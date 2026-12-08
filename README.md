@@ -1,17 +1,20 @@
 # lennertvhoy.github.io
 
-Personal portfolio and Complete Public Index for **Lennert Van Hoyweghen** — repo-native AI agent workflows, local-first Linux and Wayland tools, creative & systems research, open publications, and every public GitHub repository, live site, interactive app, archive, and profile.
+Open engineering knowledge base, digital workshop index, and machine-readable catalog maintained by **Lennert Van Hoyweghen** (`@lennertvhoy`).
 
-- **Live URL:** https://lennertvhoy.github.io/
-- **Stack:** Static HTML, CSS, and vanilla JavaScript. Zero build step, zero third-party fonts or trackers.
+- **Live Hub:** https://lennertvhoy.github.io/
+- **Companion Field Manual:** https://lennertvhoy.github.io/Lenny_Guides/
+- **Open Book (*The Last Light*):** https://lennertvhoy.github.io/Lenny_Guides/book/
+- **Stack:** Static HTML, CSS, and vanilla JavaScript — zero build step, zero third-party fonts or trackers.
 
 ## Structure
 
-- `index.html` — Semantic single-page portfolio with hero, 4-layer ecosystem map, 12-card filterable featured work grid, writing & interactive timeline block, operating principles, Almanac highlights strip, `#directory` Complete Public Index (7 live sites/apps, 16 active repos, 3 archived repos, 2 profiles), and `⌘K` command palette dialog.
-- `styles.css` — Warm off-black dark theme and archival paper light theme with responsive layout and accessible focus states.
-- `app.js` — Theme toggle (`localStorage` + `prefers-color-scheme`), featured work category filter, interactive SVG/CSS ecosystem architecture map, `#directory` category + instant search filter, and fuzzy `⌘K` / `/` command palette.
-- `assets/` — Visual previews for `boundary-chess-engine` and `sumi-cosmos`.
-- `.nojekyll` — Serves static assets directly on GitHub Pages without Jekyll processing.
+- `index.html` — Knowledge-base front door with a 2-column "Start Here by Question" hero, 4 direct interactive labs (+ `sumi-cosmos` pass comparison lightbox), unified Field Manual & *The Last Light* showcase, 4-layer interactive System Map, unified filterable catalog of all 16 active & 3 archived repositories, Field Principles, and `/` search palette.
+- `styles.css` — WCAG AA verified dark charcoal and archival paper light themes (`color-scheme` matched), opaque system-map cards, responsive mobile navigation bar, and accessible focus states.
+- `app.js` — Theme toggle, unified catalog category + text filter, gutter-routed SVG system map with inline mobile inspector, `sumi-cosmos` pass comparison lightbox (gracefully fetching `assets/sumi-passes/manifest.json` with fallback to `assets/sumi-cosmos.webp`), and fuzzy `/` / `Ctrl+K` command palette.
+- `assets/og-hub.png`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — Metadata-stripped `1200x630` OpenGraph card and multi-format favicons.
+- `robots.txt`, `sitemap.xml`, `feed.xml`, `llms.txt`, `public-index.json` — Crawler, RSS/Atom, LLM directory, and structured JSON discovery endpoints.
+- `.nojekyll` — Serves static assets directly on GitHub Pages.
 
 ## Local Preview
 

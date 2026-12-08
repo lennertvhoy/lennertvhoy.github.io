@@ -5,9 +5,12 @@
   var root = document.documentElement;
   var themeToggle = document.getElementById("theme-toggle");
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
-  var projectCards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
+  var projectCards = Array.prototype.slice.call(document.querySelectorAll("#project-grid .project-card"));
+  var catalogSearch = document.getElementById("catalog-search");
+  var catalogEmpty = document.getElementById("catalog-empty");
   var filterStatus = document.getElementById("filter-status");
   var totalCount = projectCards.length;
+  var activeCategory = "all";
   var highlightTimer = null;
 
   /* ---------------- Theme ---------------- */
@@ -45,22 +48,34 @@
     });
   }
 
-  /* ---------------- Category Filter & Card Jump ---------------- */
+  /* ---------------- Unified Blueprints Catalog Filter + Search ---------------- */
 
-  function applyFilter(category) {
+  function applyCatalogFilters() {
+    var query = catalogSearch ? catalogSearch.value.toLowerCase().trim() : "";
+    var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
     var visibleCount = 0;
 
     projectCards.forEach(function (card) {
       var categories = (card.getAttribute("data-categories") || "").split(/\s+/);
-      var match = category === "all" || categories.indexOf(category) !== -1;
-      card.hidden = !match;
-      if (match) {
+      var catMatch = activeCategory === "all" || categories.indexOf(activeCategory) !== -1;
+      var textMatch = true;
+
+      if (tokens.length > 0) {
+        var hay = (card.textContent + " " + (card.getAttribute("data-tags") || "")).toLowerCase();
+        textMatch = tokens.every(function (tok) {
+          return hay.indexOf(tok) !== -1;
+        });
+      }
+
+      var show = catMatch && textMatch;
+      card.hidden = !show;
+      if (show) {
         visibleCount += 1;
       }
     });
 
     filterButtons.forEach(function (btn) {
-      var isActive = btn.getAttribute("data-filter") === category;
+      var isActive = btn.getAttribute("data-filter") === activeCategory;
       btn.classList.toggle("is-active", isActive);
       btn.setAttribute("aria-pressed", String(isActive));
     });
@@ -68,14 +83,21 @@
     if (filterStatus) {
       filterStatus.textContent = "Showing " + visibleCount + " of " + totalCount;
     }
+    if (catalogEmpty) {
+      catalogEmpty.hidden = visibleCount > 0;
+    }
   }
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var category = btn.getAttribute("data-filter") || "all";
-      applyFilter(category);
+      activeCategory = btn.getAttribute("data-filter") || "all";
+      applyCatalogFilters();
     });
   });
+
+  if (catalogSearch) {
+    catalogSearch.addEventListener("input", applyCatalogFilters);
+  }
 
   function focusCardById(cardId) {
     var el = document.getElementById(cardId);
@@ -83,7 +105,11 @@
       return;
     }
     if (el.classList.contains("project-card") && el.hidden) {
-      applyFilter("all");
+      activeCategory = "all";
+      if (catalogSearch) {
+        catalogSearch.value = "";
+      }
+      applyCatalogFilters();
     }
     document.querySelectorAll(".is-highlighted").forEach(function (prev) {
       prev.classList.remove("is-highlighted");
@@ -98,19 +124,20 @@
     }, 2200);
   }
 
-  /* ---------------- Ecosystem Architecture Map ---------------- */
+  /* ---------------- System Map (Opaque Nodes, Gutter Wires, Inline Mobile Inspector) ---------------- */
 
   var ARCH_NODES = {
     "projectstate": {
       title: "ProjectState_Template",
       short: "ProjectState",
       layer: "State & Agent Workflows",
-      stack: "Python · AI Workflows",
-      desc: "Outcome-first repository workflow and host hooks that keep coding agents aligned with real product journeys instead of drifting across chat logs.",
+      stack: "Python · Workflow Template",
+      desc: "Outcome-first repository workflow and host hooks that keep coding agents anchored to real product journeys and verifiable receipts.",
       cardId: "repo-projectstate",
-      filterCategory: "ai-state",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/ProjectState_Template",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["studystate", "cognitionstate", "stateport", "supportplane", "krita-mcp", "rocm-gpu-tts", "lenny-guides"]
     },
     "studystate": {
@@ -118,23 +145,27 @@
       short: "StudyState",
       layer: "State & Agent Workflows",
       stack: "Python · FSRS-5 Learning",
-      desc: "Repo-native AI study brain stored in plain Markdown and YAML, combining FSRS-5 spaced repetition scheduling with evidence-graded mastery checks.",
+      desc: "Repo-native AI study brain stored in plain Markdown and YAML, combining exact FSRS-5 spaced repetition with conservative readiness checks.",
       cardId: "repo-studystate",
-      filterCategory: "teaching",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/StudyState_Template",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
+      secondaryUrl: "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
+      secondaryLabel: "FSRS-5 Lab",
       edges: ["projectstate", "cidr-converter", "lenny-guides"]
     },
     "cognitionstate": {
       title: "cognitionstate-template",
       short: "CognitionState",
       layer: "State & Agent Workflows",
-      stack: "Python · Research Template",
-      desc: "Deterministic cognitive-architecture state template with typed YAML contracts, reproducible Python runtime cycles, and explicit truth and safety boundaries.",
+      stack: "Python · Typed YAML Contracts",
+      desc: "Deterministic cognitive-architecture state template with typed YAML contracts, reproducible Python runtime cycles, and explicit truth boundaries.",
       cardId: "repo-cognitionstate",
-      filterCategory: "creative-research",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/cognitionstate-template",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["projectstate", "boundary-chess", "the-last-light"]
     },
     "stateport": {
@@ -142,143 +173,154 @@
       short: "StatePort",
       layer: "State & Agent Workflows",
       stack: "Python · AGPL-3.0",
-      desc: "Local platform for durable, user-owned AI applications with inspectable state, explicit approvals, and verifiable receipts — paired with static documentation.",
+      desc: "Local platform for durable, user-owned AI applications with inspectable plain-file state, explicit approvals, and verifiable receipts.",
       cardId: "repo-stateport",
-      filterCategory: "ai-state",
-      primaryUrl: "https://lennertvhoy.github.io/StatePort-Site/",
-      primaryLabel: "Docs Site",
-      secondaryUrl: "https://github.com/lennertvhoy/StatePort-Source",
-      secondaryLabel: "Source",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/",
+      guideLabel: "Field Guide",
+      primaryUrl: "https://github.com/lennertvhoy/StatePort-Source",
+      primaryLabel: "Repository",
+      secondaryUrl: "https://lennertvhoy.github.io/StatePort-Site/",
+      secondaryLabel: "Docs Site",
       edges: ["projectstate", "supportplane", "krita-mcp", "rocm-gpu-tts"]
     },
     "supportplane": {
       title: "SupportPlane",
       short: "SupportPlane",
       layer: "State & Agent Workflows",
-      stack: "TypeScript / K8s · Governed Support AI",
+      stack: "TypeScript / K8s · Governed AI",
       desc: "Governed AI support cockpit for IT teams and service desks with policy gates, human approvals, audit logs, and a self-hosted Kubernetes sandbox.",
       cardId: "repo-supportplane",
-      filterCategory: "ai-state",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/SupportPlane",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["projectstate", "stateport", "lenny-guides"]
     },
     "wayland-raw-accel": {
       title: "wayland-raw-accel",
       short: "wayland-raw-accel",
-      layer: "Linux & Local AI Tooling",
-      stack: "C / JS · Linux & Input",
-      desc: "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland with DPI sensitivity curves, Hyprland auto-switching, and a standalone 3D Canvas aim benchmark.",
+      layer: "Linux & Local AI",
+      stack: "C / JS · Wayland Input",
+      desc: "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland with DPI sensitivity curves, Hyprland auto-switching, and a 3D Canvas aim benchmark.",
       cardId: "repo-wayland-raw-accel",
-      filterCategory: "linux-systems",
-      primaryUrl: "https://lennertvhoy.github.io/wayland-raw-accel/",
-      primaryLabel: "3D Aim Benchmark",
-      secondaryUrl: "https://github.com/lennertvhoy/wayland-raw-accel",
-      secondaryLabel: "Source",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
+      guideLabel: "Field Guide",
+      primaryUrl: "https://github.com/lennertvhoy/wayland-raw-accel",
+      primaryLabel: "Repository",
+      secondaryUrl: "https://lennertvhoy.github.io/wayland-raw-accel/",
+      secondaryLabel: "3D Benchmark",
       edges: ["omarchy-theme", "lenny-guides"]
     },
     "krita-mcp": {
       title: "krita-mcp",
       short: "krita-mcp",
-      layer: "Linux & Local AI Tooling",
-      stack: "Python / Qt6 · Local AI / MCP",
+      layer: "Linux & Local AI",
+      stack: "Python / Qt6 · 26 MCP Tools",
       desc: "Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge plugin giving local coding agents direct, auditable canvas and layer control.",
       cardId: "repo-krita-mcp",
-      filterCategory: "linux-systems",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/krita-mcp",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["projectstate", "stateport", "omarchy-theme", "sumi-cosmos"]
     },
     "rocm-gpu-tts": {
       title: "rocm-gpu-tts",
       short: "rocm-gpu-tts",
-      layer: "Linux & Local AI Tooling",
-      stack: "Python / ROCm · Local AI",
-      desc: "Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup, Dutch/English normalization, chaptered rendering, and VRAM guardrails.",
+      layer: "Linux & Local AI",
+      stack: "Python / AMD ROCm · VoxCPM2",
+      desc: "Socket-activated AMD ROCm neural text-to-speech daemon with SpeechML markup, Dutch/English normalization, chaptered rendering, and VRAM guardrails.",
       cardId: "repo-rocm-gpu-tts",
-      filterCategory: "linux-systems",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/rocm-gpu-tts",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["projectstate", "stateport", "the-last-light", "lenny-guides"]
     },
     "omarchy-theme": {
       title: "omarchy-warm-catppuccin-theme",
-      short: "omarchy-warm-catppuccin-theme",
-      layer: "Linux & Local AI Tooling",
+      short: "omarchy-theme",
+      layer: "Linux & Local AI",
       stack: "Omarchy · Lua · MIT",
       desc: "Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with synchronized Hyprland, bar, Neovim, and terminal palettes.",
-      cardId: "card-omarchy-warm-catppuccin-theme",
-      filterCategory: "linux-systems",
+      cardId: "repo-omarchy-theme",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme",
-      primaryLabel: "Open GitHub",
-      secondaryUrl: "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
-      secondaryLabel: "Omarchy Guide",
+      primaryLabel: "Repository",
       edges: ["wayland-raw-accel", "krita-mcp", "lenny-guides"]
     },
     "boundary-chess": {
       title: "boundary-chess-engine",
       short: "boundary-chess-engine",
       layer: "Research & Generative Art",
-      stack: "Rust · AGPL-3.0",
-      desc: "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and verified static containment certificates, paired with an egui visual inspector.",
+      stack: "Rust · egui · AGPL-3.0",
+      desc: "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and static containment certificates, with an egui inspector.",
       cardId: "repo-boundary-chess",
-      filterCategory: "creative-research",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/boundary-chess-engine",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["cognitionstate", "sumi-cosmos"]
     },
     "sumi-cosmos": {
       title: "sumi-cosmos",
       short: "sumi-cosmos",
       layer: "Research & Generative Art",
-      stack: "Python / Blender · Generative Art",
+      stack: "Python / Blender · 4K Procedural",
       desc: "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into Japanese sumi-e ink-and-cosmos artwork.",
       cardId: "repo-sumi-cosmos",
-      filterCategory: "creative-research",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/sumi-cosmos",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["krita-mcp", "boundary-chess"]
     },
     "lenny-guides": {
-      title: "Lenny Guides — Field Manual",
+      title: "Lenny Guides — Builder's Almanac",
       short: "Lenny Guides",
-      layer: "Writing, Book & Almanac",
-      stack: "Bilingual (EN / NL) · MkDocs",
-      desc: "Four years of daily AI workflows, prompt patterns, failure postmortems, Linux and Wayland setups, local AI tuning, and networking runbooks.",
+      layer: "Almanac, Book & Teaching",
+      stack: "55+ EN / 14 NL · MkDocs",
+      desc: "Four years of measured AI agent workflows, prompt patterns, failure postmortems, Linux/Wayland setups, local AI tuning, and networking labs.",
       cardId: "card-lenny-guides",
-      primaryUrl: "https://lennertvhoy.github.io/Lenny_Guides/",
-      primaryLabel: "Open Almanac",
-      secondaryUrl: "https://github.com/lennertvhoy/Lenny_Guides",
-      secondaryLabel: "Source",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/",
+      guideLabel: "Open Almanac",
+      primaryUrl: "https://github.com/lennertvhoy/Lenny_Guides",
+      primaryLabel: "Repository",
       edges: ["projectstate", "studystate", "supportplane", "wayland-raw-accel", "rocm-gpu-tts", "omarchy-theme", "the-last-light", "cidr-converter"]
     },
     "the-last-light": {
       title: "The Last Light",
       short: "The Last Light",
-      layer: "Writing, Book & Almanac",
+      layer: "Almanac, Book & Teaching",
       stack: "22 Chapters · CC BY-SA 4.0",
-      desc: "An open-source 22-chapter book exploring AI systems, human agency, and conscious delegation — what we gain when tools carry the load, and what must remain ours to judge.",
+      desc: "Free ~134,000-word open-source book exploring AI systems, cognitive debt, human agency, and conscious delegation.",
       cardId: "card-the-last-light",
-      primaryUrl: "https://lennertvhoy.github.io/Lenny_Guides/book/",
-      primaryLabel: "Read Book",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/book/",
+      guideLabel: "Read Open Book",
+      primaryUrl: "https://github.com/lennertvhoy/Lenny_Guides",
+      primaryLabel: "Repository",
       edges: ["cognitionstate", "rocm-gpu-tts", "lenny-guides"]
     },
     "cidr-converter": {
       title: "LenniesAmazingCIDRConverter",
-      short: "LenniesAmazingCIDRConverter",
-      layer: "Writing, Book & Almanac",
-      stack: "PowerShell · Teaching Tool",
-      desc: "Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step and verifies student exercises with a built-in self-check.",
+      short: "CIDRConverter",
+      layer: "Almanac, Book & Teaching",
+      stack: "PowerShell 7 · VLSM",
+      desc: "Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step with a built-in student self-check.",
       cardId: "repo-cidr-converter",
-      filterCategory: "teaching",
+      guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
+      guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/LenniesAmazingCIDRConverter",
-      primaryLabel: "Open GitHub",
+      primaryLabel: "Repository",
       edges: ["studystate", "lenny-guides"]
     }
   };
 
+  var archShell = document.getElementById("arch-shell");
   var archCanvas = document.getElementById("arch-canvas");
   var archWires = document.getElementById("arch-wires");
+  var archInspector = document.getElementById("arch-inspector");
   var archButtons = Array.prototype.slice.call(document.querySelectorAll(".arch-node"));
   var archDetailLayer = document.getElementById("arch-detail-layer");
   var archDetailStack = document.getElementById("arch-detail-stack");
@@ -309,18 +351,113 @@
     return pairs;
   }
 
+  function isMobileArchLayout() {
+    return window.innerWidth <= 960;
+  }
+
+  function placeInspectorForViewport(nodeId, shouldScroll) {
+    if (!archInspector || !archShell) {
+      return;
+    }
+    if (isMobileArchLayout()) {
+      var targetBtn = archCanvas ? archCanvas.querySelector('.arch-node[data-node="' + nodeId + '"]') : null;
+      if (targetBtn && targetBtn.parentNode) {
+        if (targetBtn.nextSibling !== archInspector) {
+          targetBtn.parentNode.insertBefore(archInspector, targetBtn.nextSibling);
+        }
+        archInspector.classList.add("is-inline-mobile");
+        if (shouldScroll) {
+          archInspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    } else {
+      if (archInspector.parentNode !== archShell) {
+        archShell.appendChild(archInspector);
+      }
+      archInspector.classList.remove("is-inline-mobile");
+    }
+  }
+
+  function roundedOrthPath(points, radius) {
+    if (points.length < 2) {
+      return "";
+    }
+    var d = "M " + points[0][0].toFixed(1) + " " + points[0][1].toFixed(1);
+    for (var i = 1; i < points.length - 1; i += 1) {
+      var p0 = points[i - 1];
+      var p1 = points[i];
+      var p2 = points[i + 1];
+      var v1x = p1[0] - p0[0];
+      var v1y = p1[1] - p0[1];
+      var v2x = p2[0] - p1[0];
+      var v2y = p2[1] - p1[1];
+      var len1 = Math.hypot(v1x, v1y);
+      var len2 = Math.hypot(v2x, v2y);
+      var r = Math.min(radius, len1 / 2, len2 / 2);
+      if (r < 0.5) {
+        d += " L " + p1[0].toFixed(1) + " " + p1[1].toFixed(1);
+        continue;
+      }
+      var startX = p1[0] - (v1x / len1) * r;
+      var startY = p1[1] - (v1y / len1) * r;
+      var endX = p1[0] + (v2x / len2) * r;
+      var endY = p1[1] + (v2y / len2) * r;
+      d += " L " + startX.toFixed(1) + " " + startY.toFixed(1);
+      d += " Q " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " " + endX.toFixed(1) + " " + endY.toFixed(1);
+    }
+    var last = points[points.length - 1];
+    d += " L " + last[0].toFixed(1) + " " + last[1].toFixed(1);
+    return d;
+  }
+
   function renderArchWires() {
     if (!archCanvas || !archWires) {
       return;
     }
+    if (isMobileArchLayout()) {
+      while (archWires.firstChild) {
+        archWires.removeChild(archWires.firstChild);
+      }
+      return;
+    }
+
     var canvasRect = archCanvas.getBoundingClientRect();
     if (!canvasRect.width || !canvasRect.height) {
       return;
     }
 
-    var nodeEls = {};
-    archButtons.forEach(function (btn) {
-      nodeEls[btn.getAttribute("data-node")] = btn;
+    var layers = Array.prototype.slice.call(archCanvas.querySelectorAll(".arch-layer"));
+    var colBounds = layers.map(function (layer) {
+      var r = layer.getBoundingClientRect();
+      return {
+        left: r.left - canvasRect.left,
+        right: r.right - canvasRect.left,
+        top: r.top - canvasRect.top,
+        bottom: r.bottom - canvasRect.top
+      };
+    });
+
+    // Inter-column gutters: index i = center between col i and col i+1
+    var interGutters = [];
+    for (var c = 0; c < colBounds.length - 1; c += 1) {
+      interGutters.push((colBounds[c].right + colBounds[c + 1].left) / 2);
+    }
+
+    var nodeMeta = {};
+    layers.forEach(function (layer, colIdx) {
+      var btns = Array.prototype.slice.call(layer.querySelectorAll(".arch-node"));
+      btns.forEach(function (btn, rowIdx) {
+        var r = btn.getBoundingClientRect();
+        nodeMeta[btn.getAttribute("data-node")] = {
+          col: colIdx,
+          row: rowIdx,
+          left: r.left - canvasRect.left,
+          right: r.right - canvasRect.left,
+          top: r.top - canvasRect.top,
+          bottom: r.bottom - canvasRect.top,
+          cy: r.top - canvasRect.top + r.height / 2
+        };
+      });
     });
 
     if (wirePairs.length === 0) {
@@ -333,38 +470,76 @@
       archWires.removeChild(archWires.firstChild);
     }
 
+    var topLaneCounter = 0;
+    var bottomLaneCounter = 0;
+    var sameColCounter = {};
+    var canvasMidY = canvasRect.height / 2;
+
     wirePairs.forEach(function (pair) {
-      var a = nodeEls[pair[0]];
-      var b = nodeEls[pair[1]];
-      if (!a || !b) {
+      var ma = nodeMeta[pair[0]];
+      var mb = nodeMeta[pair[1]];
+      if (!ma || !mb) {
         return;
       }
-      var ra = a.getBoundingClientRect();
-      var rb = b.getBoundingClientRect();
 
-      var ax = ra.left - canvasRect.left + ra.width / 2;
-      var ay = ra.top - canvasRect.top + ra.height / 2;
-      var bx = rb.left - canvasRect.left + rb.width / 2;
-      var by = rb.top - canvasRect.top + rb.height / 2;
+      // Normalize left-to-right ordering
+      var left = ma.col <= mb.col ? ma : mb;
+      var right = ma.col <= mb.col ? mb : ma;
+      var colDiff = right.col - left.col;
+      var pathData = "";
 
-      // Prefer side ports when nodes sit in different columns.
-      if (Math.abs(ra.left - rb.left) > 40) {
-        if (ra.left < rb.left) {
-          ax = ra.right - canvasRect.left;
-          bx = rb.left - canvasRect.left;
+      if (colDiff === 0) {
+        // Same-column edge: route cleanly inside the column's outer gutter, never through card text.
+        var colKey = String(left.col);
+        sameColCounter[colKey] = (sameColCounter[colKey] || 0) + 1;
+        var slot = sameColCounter[colKey];
+        var useLeftSide = left.col === colBounds.length - 1;
+        var anchorX = useLeftSide ? left.left : left.right;
+        var bow = (useLeftSide ? -1 : 1) * (10 + (slot % 3) * 5);
+        var gx = anchorX + bow;
+        pathData = roundedOrthPath([
+          [anchorX, left.cy],
+          [gx, left.cy],
+          [gx, right.cy],
+          [anchorX, right.cy]
+        ], 7);
+      } else if (colDiff === 1) {
+        // Adjacent columns: smooth S-curve strictly inside the inter-column gutter.
+        var ax = left.right;
+        var ay = left.cy;
+        var bx = right.left;
+        var by = right.cy;
+        var midX = interGutters[left.col] || (ax + bx) / 2;
+        pathData = "M " + ax.toFixed(1) + " " + ay.toFixed(1) +
+          " C " + midX.toFixed(1) + " " + ay.toFixed(1) +
+          ", " + midX.toFixed(1) + " " + by.toFixed(1) +
+          ", " + bx.toFixed(1) + " " + by.toFixed(1);
+      } else {
+        // Skip-column edge (|colA - colB| > 1): route via top or bottom outer bus channel!
+        var avgY = (left.cy + right.cy) / 2;
+        var routeTop = avgY <= canvasMidY;
+        var busY;
+        if (routeTop) {
+          busY = 10 + (topLaneCounter % 4) * 5;
+          topLaneCounter += 1;
         } else {
-          ax = ra.left - canvasRect.left;
-          bx = rb.right - canvasRect.left;
+          busY = canvasRect.height - 10 - (bottomLaneCounter % 4) * 5;
+          bottomLaneCounter += 1;
         }
-      }
 
-      var dx = Math.max(28, Math.abs(bx - ax) * 0.45);
-      var cx1 = ax < bx ? ax + dx : ax - dx;
-      var cx2 = ax < bx ? bx - dx : bx + dx;
-      var pathData = "M " + ax.toFixed(1) + " " + ay.toFixed(1) +
-        " C " + cx1.toFixed(1) + " " + ay.toFixed(1) +
-        ", " + cx2.toFixed(1) + " " + by.toFixed(1) +
-        ", " + bx.toFixed(1) + " " + by.toFixed(1);
+        // Exit right side of left card into its right gutter; enter left side of right card from its left gutter.
+        var gxLeft = (interGutters[left.col] || (left.right + 12)) - 4 + ((topLaneCounter + bottomLaneCounter) % 3) * 3;
+        var gxRight = (interGutters[right.col - 1] || (right.left - 12)) + 4 - ((topLaneCounter + bottomLaneCounter) % 3) * 3;
+
+        pathData = roundedOrthPath([
+          [left.right, left.cy],
+          [gxLeft, left.cy],
+          [gxLeft, busY],
+          [gxRight, busY],
+          [gxRight, right.cy],
+          [right.left, right.cy]
+        ], 8);
+      }
 
       var path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", pathData);
@@ -422,7 +597,7 @@
     return a;
   }
 
-  function selectArchNode(nodeId) {
+  function selectArchNode(nodeId, userTriggered) {
     var spec = ARCH_NODES[nodeId];
     if (!spec) {
       return;
@@ -457,7 +632,7 @@
         chip.className = "arch-edge-chip";
         chip.textContent = target.short;
         chip.addEventListener("click", function () {
-          selectArchNode(edgeId);
+          selectArchNode(edgeId, true);
         });
         archEdgeChips.appendChild(chip);
       });
@@ -467,43 +642,34 @@
       while (archActions.firstChild) {
         archActions.removeChild(archActions.firstChild);
       }
+      if (spec.guideUrl) {
+        archActions.appendChild(createLinkEl(spec.guideUrl, (spec.guideLabel || "Field Guide") + " ->", "btn btn-primary btn-sm"));
+      }
+      if (spec.primaryUrl) {
+        archActions.appendChild(createLinkEl(spec.primaryUrl, spec.primaryLabel || "Repository", "btn btn-secondary btn-sm"));
+      }
+      if (spec.secondaryUrl) {
+        archActions.appendChild(createLinkEl(spec.secondaryUrl, spec.secondaryLabel || "Live", "card-link"));
+      }
       if (spec.cardId) {
         var jumpBtn = document.createElement("button");
         jumpBtn.type = "button";
-        jumpBtn.className = "btn btn-primary btn-sm";
-        jumpBtn.textContent = "Jump to card";
+        jumpBtn.className = "card-link card-link--muted";
+        jumpBtn.textContent = "Jump to card ↓";
         jumpBtn.addEventListener("click", function () {
           focusCardById(spec.cardId);
         });
         archActions.appendChild(jumpBtn);
-      } else if (spec.filterCategory) {
-        var filterLinkBtn = document.createElement("button");
-        filterLinkBtn.type = "button";
-        filterLinkBtn.className = "btn btn-secondary btn-sm";
-        filterLinkBtn.textContent = "Filter Linux & Systems";
-        filterLinkBtn.addEventListener("click", function () {
-          applyFilter(spec.filterCategory);
-          var workSection = document.getElementById("work");
-          if (workSection) {
-            workSection.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-        archActions.appendChild(filterLinkBtn);
-      }
-
-      if (spec.primaryUrl) {
-        archActions.appendChild(createLinkEl(spec.primaryUrl, spec.primaryLabel || "Open", "btn btn-secondary btn-sm"));
-      }
-      if (spec.secondaryUrl) {
-        archActions.appendChild(createLinkEl(spec.secondaryUrl, spec.secondaryLabel || "Source", "card-link card-link--muted"));
       }
     }
+
+    placeInspectorForViewport(nodeId, Boolean(userTriggered));
   }
 
   archButtons.forEach(function (btn) {
     var nodeId = btn.getAttribute("data-node");
     btn.addEventListener("click", function () {
-      selectArchNode(nodeId);
+      selectArchNode(nodeId, true);
     });
     btn.addEventListener("mouseenter", function () {
       hoveredNodeId = nodeId;
@@ -516,48 +682,504 @@
   });
 
   if (archCanvas) {
-    selectArchNode(selectedNodeId);
+    selectArchNode(selectedNodeId, false);
     window.requestAnimationFrame(renderArchWires);
     if (typeof ResizeObserver === "function") {
       var resizeObserver = new ResizeObserver(function () {
+        placeInspectorForViewport(selectedNodeId, false);
         window.requestAnimationFrame(renderArchWires);
       });
       resizeObserver.observe(archCanvas);
     } else {
-      window.addEventListener("resize", renderArchWires);
+      window.addEventListener("resize", function () {
+        placeInspectorForViewport(selectedNodeId, false);
+        renderArchWires();
+      });
     }
   }
 
-  /* ---------------- Command Palette (Cmd+K / /) ---------------- */
+  /* ---------------- Sumi-Cosmos Interactive Pass Comparison Lightbox ---------------- */
+
+  var sumiLightbox = document.getElementById("sumi-lightbox");
+  var sumiLightboxClose = document.getElementById("sumi-lightbox-close");
+  var sumiLightboxSub = document.getElementById("sumi-lightbox-sub");
+  var sumiPassPills = document.getElementById("sumi-pass-pills");
+  var sumiPassStage = document.getElementById("sumi-pass-stage");
+  var sumiLayerBefore = document.getElementById("sumi-layer-before");
+  var sumiImgBefore = document.getElementById("sumi-img-before");
+  var sumiImgAfter = document.getElementById("sumi-img-after");
+  var sumiLabelBefore = document.getElementById("sumi-label-before");
+  var sumiLabelAfter = document.getElementById("sumi-label-after");
+  var sumiDivider = document.getElementById("sumi-divider");
+  var sumiSlider = document.getElementById("sumi-slider");
+  var sumiSliderVal = document.getElementById("sumi-slider-val");
+  var sumiTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-open-sumi-lightbox]"));
+
+  var sumiManifestLoaded = false;
+  var sumiLastFocused = null;
+  var sumiDragging = false;
+
+  function setSumiSplit(pct) {
+    var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    if (sumiLayerBefore) {
+      sumiLayerBefore.style.clipPath = "inset(0 " + (100 - clamped) + "% 0 0)";
+    }
+    if (sumiDivider) {
+      sumiDivider.style.left = clamped + "%";
+    }
+    if (sumiSlider) {
+      sumiSlider.value = String(clamped);
+    }
+    if (sumiSliderVal) {
+      sumiSliderVal.textContent = clamped + "%";
+    }
+  }
+
+  function resolveSumiPath(p) {
+    if (!p) {
+      return "assets/sumi-cosmos.webp";
+    }
+    if (/^(https?:|\/|assets\/)/.test(p)) {
+      return p;
+    }
+    return "assets/sumi-passes/" + p.replace(/^\.\//, "");
+  }
+
+  function applySumiFallbackMode() {
+    if (sumiImgAfter) {
+      sumiImgAfter.src = "assets/sumi-cosmos.webp";
+    }
+    if (sumiImgBefore) {
+      sumiImgBefore.src = "assets/sumi-cosmos.webp";
+    }
+    if (sumiLayerBefore) {
+      sumiLayerBefore.classList.add("pass-layer--relief");
+    }
+    if (sumiLabelBefore) {
+      sumiLabelBefore.textContent = "Relief / Luminance Analysis";
+    }
+    if (sumiLabelAfter) {
+      sumiLabelAfter.textContent = "Final 4K Sumi-e Composite";
+    }
+    if (sumiPassPills) {
+      while (sumiPassPills.firstChild) {
+        sumiPassPills.removeChild(sumiPassPills.firstChild);
+      }
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "pass-pill is-active";
+      pill.textContent = "Relief Luminance vs Composite";
+      sumiPassPills.appendChild(pill);
+    }
+  }
+
+  function normalizeManifestPasses(data) {
+    if (!data) {
+      return [];
+    }
+    var list = Array.isArray(data)
+      ? data
+      : (data.passes || data.items || data.layers || []);
+    if (!Array.isArray(list)) {
+      return [];
+    }
+    return list
+      .map(function (entry, idx) {
+        if (typeof entry === "string") {
+          return { label: "Pass " + (idx + 1), src: resolveSumiPath(entry), caption: "" };
+        }
+        if (!entry || typeof entry !== "object") {
+          return null;
+        }
+        var rawSrc = entry.src || entry.file || entry.path || entry.url || entry.image;
+        if (!rawSrc) {
+          return null;
+        }
+        return {
+          label: entry.label || entry.name || entry.title || entry.id || ("Pass " + (idx + 1)),
+          src: resolveSumiPath(String(rawSrc)),
+          caption: entry.caption || entry.description || "",
+          detail: Boolean(entry.detail)
+        };
+      })
+      .filter(Boolean);
+  }
+
+  function setSumiCompareChrome(isCompare) {
+    if (sumiDivider) {
+      sumiDivider.hidden = !isCompare;
+    }
+    if (sumiLabelAfter) {
+      sumiLabelAfter.hidden = !isCompare;
+    }
+    if (sumiSlider && sumiSlider.parentElement) {
+      sumiSlider.parentElement.style.visibility = isCompare ? "visible" : "hidden";
+    }
+    if (!isCompare) {
+      if (sumiLayerBefore) {
+        sumiLayerBefore.style.clipPath = "inset(0 0 0 0)";
+      }
+    } else {
+      setSumiSplit(sumiSlider ? Number(sumiSlider.value) : 50);
+    }
+  }
+
+  function loadSumiManifest() {
+    if (sumiManifestLoaded) {
+      return;
+    }
+    sumiManifestLoaded = true;
+    if (typeof window.fetch !== "function") {
+      applySumiFallbackMode();
+      return;
+    }
+
+    window.fetch("assets/sumi-passes/manifest.json", { cache: "no-cache" })
+      .then(function (resp) {
+        if (!resp.ok) {
+          throw new Error("manifest not present");
+        }
+        return resp.json();
+      })
+      .then(function (data) {
+        var passes = normalizeManifestPasses(data);
+        var alignedPasses = passes.filter(function (p) { return !p.detail; });
+        var detailPasses = passes.filter(function (p) { return p.detail; });
+        if (alignedPasses.length < 2) {
+          applySumiFallbackMode();
+          return;
+        }
+        var finalPass = alignedPasses[alignedPasses.length - 1];
+        var beforePasses = alignedPasses.slice(0, alignedPasses.length - 1);
+
+        if (sumiImgAfter) {
+          sumiImgAfter.src = finalPass.src;
+          sumiImgAfter.alt = finalPass.label;
+        }
+        if (sumiLabelAfter) {
+          sumiLabelAfter.textContent = finalPass.label;
+        }
+        if (sumiLayerBefore) {
+          sumiLayerBefore.classList.remove("pass-layer--relief");
+        }
+
+        function selectPass(pass, activeBtn) {
+          if (sumiImgBefore) {
+            sumiImgBefore.src = pass.src;
+            sumiImgBefore.alt = pass.label;
+          }
+          if (sumiLabelBefore) {
+            sumiLabelBefore.textContent = pass.label;
+          }
+          if (sumiLightboxSub && pass.caption) {
+            sumiLightboxSub.textContent = pass.caption;
+          }
+          setSumiCompareChrome(!pass.detail);
+          if (sumiPassPills) {
+            sumiPassPills.querySelectorAll(".pass-pill").forEach(function (b) {
+              b.classList.toggle("is-active", b === activeBtn);
+              b.setAttribute("aria-pressed", String(b === activeBtn));
+            });
+          }
+        }
+
+        if (sumiPassPills) {
+          while (sumiPassPills.firstChild) {
+            sumiPassPills.removeChild(sumiPassPills.firstChild);
+          }
+          var selectable = beforePasses.concat(detailPasses);
+          selectable.forEach(function (pass, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pass-pill" + (idx === 0 ? " is-active" : "");
+            btn.setAttribute("aria-pressed", String(idx === 0));
+            btn.textContent = pass.label;
+            btn.addEventListener("click", function () {
+              selectPass(pass, btn);
+            });
+            sumiPassPills.appendChild(btn);
+            if (idx === 0) {
+              selectPass(pass, btn);
+            }
+          });
+        }
+      })
+      .catch(function () {
+        applySumiFallbackMode();
+      });
+  }
+
+  function openSumiLightbox() {
+    if (!sumiLightbox) {
+      return;
+    }
+    sumiLastFocused = document.activeElement;
+    loadSumiManifest();
+    setSumiSplit(50);
+    if (!sumiLightbox.open) {
+      sumiLightbox.showModal();
+    }
+    if (sumiSlider) {
+      sumiSlider.focus();
+    }
+  }
+
+  function closeSumiLightbox() {
+    if (!sumiLightbox) {
+      return;
+    }
+    if (sumiLightbox.open) {
+      sumiLightbox.close();
+    }
+    if (sumiLastFocused && typeof sumiLastFocused.focus === "function") {
+      sumiLastFocused.focus();
+      sumiLastFocused = null;
+    }
+  }
+
+  sumiTriggers.forEach(function (btn) {
+    btn.addEventListener("click", openSumiLightbox);
+  });
+
+  if (sumiLightboxClose) {
+    sumiLightboxClose.addEventListener("click", closeSumiLightbox);
+  }
+
+  if (sumiLightbox) {
+    sumiLightbox.addEventListener("click", function (e) {
+      if (e.target === sumiLightbox) {
+        closeSumiLightbox();
+      }
+    });
+    sumiLightbox.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeSumiLightbox();
+    });
+  }
+
+  if (sumiSlider) {
+    sumiSlider.addEventListener("input", function () {
+      setSumiSplit(Number(sumiSlider.value));
+    });
+  }
+
+  if (sumiPassStage) {
+    function updateSplitFromPointer(clientX) {
+      var rect = sumiPassStage.getBoundingClientRect();
+      if (!rect.width) {
+        return;
+      }
+      var pct = ((clientX - rect.left) / rect.width) * 100;
+      setSumiSplit(pct);
+    }
+
+    sumiPassStage.addEventListener("pointerdown", function (e) {
+      if (sumiDivider && sumiDivider.hidden) {
+        return;
+      }
+      sumiDragging = true;
+      updateSplitFromPointer(e.clientX);
+      if (sumiPassStage.setPointerCapture) {
+        try {
+          sumiPassStage.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // Ignore capture errors
+        }
+      }
+    });
+
+    sumiPassStage.addEventListener("pointermove", function (e) {
+      if (!sumiDragging) {
+        return;
+      }
+      updateSplitFromPointer(e.clientX);
+    });
+
+    sumiPassStage.addEventListener("pointerup", function () {
+      sumiDragging = false;
+    });
+
+    sumiPassStage.addEventListener("pointercancel", function () {
+      sumiDragging = false;
+    });
+  }
+
+  /* ---------------- Command Palette (/, Ctrl+K, Meta+K) ---------------- */
 
   var CMDK_ITEMS = [
-    // Interactive tools & live demos
+    // Interactive Labs
     {
-      id: "tool-delegation-router",
-      kind: "Interactive",
+      id: "lab-context-burn",
+      kind: "Lab",
+      title: "Context-Burn & Quota-Trap Simulator",
+      sub: "Replay the 623-turn 153M-token loop, 120t checkpoints & 15m telemetry lag",
+      tags: "interactive simulator context burn quota tokens 153m 408:1 checkpoints lag",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
+      dest: "Launch ↗"
+    },
+    {
+      id: "lab-fsrs-visualizer",
+      kind: "Lab",
+      title: "FSRS-5 Memory Decay Visualizer",
+      sub: "19-parameter fsrs-rs forgetting curves, conservative readiness & 400-day clock offset",
+      tags: "interactive fsrs spaced repetition study memory decay readiness yaml",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
+      dest: "Launch ↗"
+    },
+    {
+      id: "lab-delegation-router",
+      kind: "Lab",
       title: "Conscious Delegation & Compute Router",
-      sub: "Decision router across deterministic scripts, local AI, bulk & frontier lanes",
+      sub: "Score tasks across scripts, bulk workers, frontier review & human judgment",
       tags: "interactive router compute delegation routing llm cost model",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
+      dest: "Launch ↗"
+    },
+    {
+      id: "lab-aim-benchmark",
+      kind: "Lab",
+      title: "Wayland Raw-Accel Web Benchmark",
+      sub: "Playable 3D Canvas aim benchmark for mouse acceleration curves",
+      tags: "3d aim benchmark wayland raw accel sensitivity canvas interactive playable",
+      url: "https://lennertvhoy.github.io/wayland-raw-accel/",
+      dest: "Launch ↗"
+    },
+    {
+      id: "lab-sumi-inspector",
+      kind: "Lab",
+      title: "sumi-cosmos Pass Comparison Lightbox",
+      sub: "Interactive before/after slider comparing relief geometry and final sumi-e composite",
+      tags: "sumi cosmos blender relief pass slider lightbox generative art",
+      action: "sumi-lightbox",
+      dest: "Inspect ↗"
+    },
+    {
+      id: "lab-timeline",
+      kind: "Lab",
+      title: "2022–2026 Builder Timeline",
+      sub: "Interactive four-year chronicle across AI, Linux, local hardware & teaching",
+      tags: "timeline history 2022 2023 2024 2025 2026 milestones interactive",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/",
+      dest: "Launch ↗"
+    },
+
+    // Field Manual & Open Book
+    {
+      id: "kb-almanac",
+      kind: "Manual",
+      title: "Lenny Guides — Builder's Almanac",
+      sub: "55+ EN guides & 14 NL flagship pages on AI workflows, Linux & local AI",
+      tags: "lenny guides almanac field manual mkdocs en nl",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/",
       dest: "Almanac ↗"
     },
     {
-      id: "tool-aim-benchmark",
-      kind: "Live Demo",
-      title: "3D Aim Benchmark (wayland-raw-accel)",
-      sub: "Live playable 3D Canvas aim benchmark for mouse acceleration curves",
-      tags: "3d aim benchmark wayland raw accel sensitivity canvas interactive playable",
-      url: "https://lennertvhoy.github.io/wayland-raw-accel/",
-      dest: "Live ↗"
+      id: "kb-last-light",
+      kind: "Book",
+      title: "The Last Light (Open Book)",
+      sub: "~134k-word 22-chapter open book on AI, cognitive debt & human agency (CC BY-SA 4.0)",
+      tags: "book last light 22 chapters human agency conscious delegation friction",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/book/",
+      dest: "Book ↗"
+    },
+    {
+      id: "guide-postmortems",
+      kind: "Guide",
+      title: "Postmortem Museum (Agent Failure Modes)",
+      sub: "623-turn 153M-token meltdown, silent stalls & real agent failure traces",
+      tags: "postmortem museum failure modes 623 153m tokens loops verifier",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-prompts",
+      kind: "Guide",
+      title: "Prompt Armory",
+      sub: "Scoped worker briefs, negative constraints & diff-only prompt patterns",
+      tags: "prompts armory patterns briefs constraints almanac",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-projectstate",
+      kind: "Guide",
+      title: "ProjectState Workflow Guide",
+      sub: "Plain-file STATE.yaml, host hooks & external journey verification",
+      tags: "projectstate workflow state yaml hooks verification",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-cognitionstate",
+      kind: "Guide",
+      title: "CognitionState Field Guide",
+      sub: "Typed YAML contracts, hexagonal boundaries & deterministic runtime cycles",
+      tags: "cognitionstate hexagonal contracts yaml determinism",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-wayland",
+      kind: "Guide",
+      title: "Wayland Raw Accel & Input",
+      sub: "Userspace evdev-to-uinput curves, uaccess udev rules & Hyprland profiles",
+      tags: "linux wayland hyprland raw accel input monitors",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-rocm-tts",
+      kind: "Guide",
+      title: "ROCm Local TTS & VRAM Guardrails",
+      sub: "AMD ROCm VoxCPM2 daemon, SpeechML markup & warm/cold systemd units",
+      tags: "rocm amd gpu local ai tts vram inference voxcpm2",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-zero-dep-mcp",
+      kind: "Guide",
+      title: "Zero-Dependency MCP Servers",
+      sub: "Building auditable stdio MCP servers & Krita 6 Unix-socket bridges",
+      tags: "mcp server krita json-rpc unix socket local ai",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-mullvad-tailscale",
+      kind: "Guide",
+      title: "Mullvad + Tailscale Coexistence",
+      sub: "VPN kill switch coexistence, split tunneling & local SSH reachability",
+      tags: "mullvad tailscale vpn split tunnel networking wireguard",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-open-problems",
+      kind: "Guide",
+      title: "Ideas & Open Problems",
+      sub: "Unsolved agent, verification & local-systems boundaries still under study",
+      tags: "ideas open problems research questions unknowns",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/",
+      dest: "Guide ↗"
+    },
+    {
+      id: "guide-graveyard",
+      kind: "Guide",
+      title: "Project Graveyard",
+      sub: "Retired tools and archived experiments with honest notes on why they stopped",
+      tags: "project graveyard retired archived experiments nixos",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/ideas/project-graveyard/",
+      dest: "Guide ↗"
     },
 
-    // All public repos (12 featured cards + StatePort-Site + Lenny_Guides + profile + portfolio source)
+    // All 16 Active Public Repositories
     {
       id: "repo-item-projectstate",
       kind: "Repo",
       title: "ProjectState_Template",
       sub: "Outcome-first repository workflow and host hooks for coding agents",
-      tags: "python ai state workflow hooks template flagship",
+      tags: "python ai state workflow hooks template",
       url: "https://github.com/lennertvhoy/ProjectState_Template",
       cardId: "repo-projectstate",
       dest: "Card ↓"
@@ -599,7 +1221,8 @@
       sub: "Zero-tracking static documentation and release status for StatePort",
       tags: "stateport docs static github pages",
       url: "https://lennertvhoy.github.io/StatePort-Site/",
-      dest: "Live ↗"
+      cardId: "repo-stateport-site",
+      dest: "Card ↓"
     },
     {
       id: "repo-item-supportplane",
@@ -648,7 +1271,7 @@
       sub: "Warm, restrained Catppuccin Mocha theme for Omarchy, Lua & Hyprland",
       tags: "omarchy catppuccin mocha lua hyprland dotfiles linux theme mit",
       url: "https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme",
-      cardId: "card-omarchy-warm-catppuccin-theme",
+      cardId: "repo-omarchy-theme",
       dest: "Card ↓"
     },
     {
@@ -684,33 +1307,35 @@
     {
       id: "repo-item-lenny-guides",
       kind: "Repo",
-      title: "Lenny_Guides (Field Manual)",
-      sub: "Bilingual EN/NL MkDocs almanac for AI workflows, Linux & networking",
+      title: "Lenny_Guides",
+      sub: "Source repository for the Builder's Almanac, The Last Light & interactive labs",
       tags: "mkdocs almanac field manual docs en nl github",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/",
-      cardId: "card-lenny-guides",
+      url: "https://github.com/lennertvhoy/Lenny_Guides",
+      cardId: "repo-lenny-guides",
+      dest: "Card ↓"
+    },
+    {
+      id: "repo-item-hub-source",
+      kind: "Repo",
+      title: "lennertvhoy.github.io",
+      sub: "Source repository for this open engineering knowledge base and workshop hub",
+      tags: "knowledge base workshop hub html css js github pages mit",
+      url: "https://github.com/lennertvhoy/lennertvhoy.github.io",
+      cardId: "repo-hub-source",
       dest: "Card ↓"
     },
     {
       id: "repo-item-profile-readme",
       kind: "Repo",
-      title: "lennertvhoy (Profile README)",
+      title: "lennertvhoy (GitHub Index)",
       sub: "GitHub profile repository powering the @lennertvhoy overview",
       tags: "github profile readme markdown lennertvhoy",
       url: "https://github.com/lennertvhoy/lennertvhoy",
-      dest: "GitHub ↗"
-    },
-    {
-      id: "repo-item-portfolio-source",
-      kind: "Repo",
-      title: "lennertvhoy.github.io (Source)",
-      sub: "Source repository for this static portfolio & Complete Public Index",
-      tags: "portfolio source html css js github pages mit lennertvhoy.github.io",
-      url: "https://github.com/lennertvhoy/lennertvhoy.github.io",
-      dest: "GitHub ↗"
+      cardId: "repo-profile-readme",
+      dest: "Card ↓"
     },
 
-    // Archived public repositories (3)
+    // Archived Repositories (3)
     {
       id: "repo-item-nixos-homelab",
       kind: "Archived",
@@ -718,7 +1343,8 @@
       sub: "Declarative NixOS workstation flake, superseded by Arch/Omarchy",
       tags: "nixos homelab flake linux arch omarchy archived",
       url: "https://github.com/lennertvhoy/nixos-homelab",
-      dest: "Archive ↗"
+      cardId: "repo-nixos-homelab",
+      dest: "Card ↓"
     },
     {
       id: "repo-item-vib-single-cell",
@@ -727,153 +1353,53 @@
       sub: "Single-cell RNA-seq bioinformatics notebook on public GEO GSE161529",
       tags: "bioinformatics scrna-seq single-cell scanpy gse161529 jupyter archived",
       url: "https://github.com/lennertvhoy/vib_single_cell_project",
-      dest: "Archive ↗"
+      cardId: "repo-vib-single-cell",
+      dest: "Card ↓"
     },
     {
       id: "repo-item-game-center",
       kind: "Archived",
       title: "Game_Center",
-      sub: "Dutch Cisco Packet Tracer subnetting & routing lab",
+      sub: "Dutch Cisco Packet Tracer subnetting & routing classroom lab",
       tags: "cisco packet tracer networking subnetting routing dutch lab archived",
       url: "https://github.com/lennertvhoy/Game_Center",
-      dest: "Archive ↗"
+      cardId: "repo-game-center",
+      dest: "Card ↓"
     },
 
-    // Public Profiles
+    // Machine-Readable Feeds
     {
-      id: "profile-github",
-      kind: "Profile",
-      title: "GitHub (@lennertvhoy)",
-      sub: "All 16 active and 3 archived public GitHub repositories",
-      tags: "github profile lennertvhoy repos",
-      url: "https://github.com/lennertvhoy",
-      dest: "GitHub ↗"
+      id: "feed-atom",
+      kind: "Feed",
+      title: "Atom Feed (feed.xml)",
+      sub: "Subscribe to updates across the Almanac, The Last Light & open tools",
+      tags: "rss atom feed xml subscribe updates",
+      url: "https://lennertvhoy.github.io/feed.xml",
+      dest: "XML ↗"
     },
     {
-      id: "profile-linkedin",
-      kind: "Profile",
-      title: "LinkedIn",
-      sub: "Public LinkedIn profile for Lennert Van Hoyweghen",
-      tags: "linkedin profile lennert van hoyweghen",
-      url: "https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/",
-      dest: "LinkedIn ↗"
-    },
-
-    // Lenny Guides Almanac sections
-    {
-      id: "almanac-prompt-armory",
-      kind: "Almanac",
-      title: "Prompt Armory",
-      sub: "Scoped worker briefs, negative constraints & diff-only prompt patterns",
-      tags: "prompts armory patterns briefs constraints almanac",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
-      dest: "Almanac ↗"
+      id: "feed-llms",
+      kind: "Feed",
+      title: "llms.txt",
+      sub: "Markdown directory of guides, interactive labs & blueprints for AI agents",
+      tags: "llms txt markdown ai agents index discovery",
+      url: "https://lennertvhoy.github.io/llms.txt",
+      dest: "Text ↗"
     },
     {
-      id: "almanac-postmortem-museum",
-      kind: "Almanac",
-      title: "Postmortem Museum",
-      sub: "623-turn 153M-token loop, silent stalls & real agent failure modes",
-      tags: "postmortem museum failure modes 623 153m tokens loops",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-linux-wayland",
-      kind: "Almanac",
-      title: "Linux / Wayland",
-      sub: "Raw mouse input, pointer acceleration & Hyprland display ergonomics",
-      tags: "linux wayland hyprland raw accel input monitors",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-mullvad-tailscale",
-      kind: "Almanac",
-      title: "Mullvad + Tailscale",
-      sub: "VPN kill switch coexistence, split tunneling & local SSH reachability",
-      tags: "mullvad tailscale vpn split tunnel networking wireguard",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-rocm-local-ai",
-      kind: "Almanac",
-      title: "ROCm Local AI",
-      sub: "Local AMD ROCm TTS, VRAM guardrails & warm/cold systemd units",
-      tags: "rocm amd gpu local ai tts vram inference",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-dotfiles",
-      kind: "Almanac",
-      title: "Dotfiles & Arch / Omarchy",
-      sub: "Daily-driver Arch + Omarchy workstation layout, configs & systemd hygiene",
-      tags: "dotfiles arch omarchy hyprland config systemd",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-timeline",
-      kind: "Interactive",
-      title: "2022–2026 Builder Timeline",
-      sub: "Interactive filterable timeline spanning 4 years of AI, Linux, tools & writing",
-      tags: "timeline history 2022 2023 2024 2025 2026 archive milestones interactive",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/",
-      dest: "Timeline ↗"
-    },
-    {
-      id: "almanac-open-problems",
-      kind: "Almanac",
-      title: "Ideas & Open Problems",
-      sub: "Unsolved agent, verification & local-systems boundaries still under study",
-      tags: "ideas open problems research questions unknowns almanac",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/",
-      dest: "Almanac ↗"
-    },
-    {
-      id: "almanac-project-graveyard",
-      kind: "Almanac",
-      title: "Project Graveyard",
-      sub: "Retired tools and archived experiments with honest notes on why they stopped",
-      tags: "project graveyard retired archived experiments postmortem",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/ideas/project-graveyard/",
-      dest: "Almanac ↗"
-    },
-
-    // Book & Page sections
-    {
-      id: "book-the-last-light",
-      kind: "Book",
-      title: "The Last Light",
-      sub: "22-chapter open-source book on AI, cognitive debt & human agency (CC BY-SA 4.0)",
-      tags: "book last light 22 chapters human agency conscious delegation",
-      url: "https://lennertvhoy.github.io/Lenny_Guides/book/",
-      dest: "Book ↗"
-    },
-    {
-      id: "page-ecosystem",
-      kind: "Section",
-      title: "Ecosystem Architecture Map",
-      sub: "Interactive 4-layer map connecting state, Linux/AI, research & writing",
-      tags: "architecture map layers graph connections",
-      cardId: "ecosystem",
-      dest: "Section ↓"
-    },
-    {
-      id: "page-directory",
-      kind: "Section",
-      title: "Complete Public Index (#directory)",
-      sub: "Filterable index of all 7 live sites/apps, 16 active repos, 3 archives & 2 profiles",
-      tags: "directory index complete catalog all repos live sites archives profiles",
-      cardId: "directory",
-      dest: "Section ↓"
+      id: "feed-public-index",
+      kind: "Feed",
+      title: "public-index.json",
+      sub: "Structured JSON index of all 16 active repos, 4 labs, Almanac & book",
+      tags: "json api index schema repos labs",
+      url: "https://lennertvhoy.github.io/public-index.json",
+      dest: "JSON ↗"
     }
   ];
 
   var cmdkDialog = document.getElementById("cmdk-dialog");
   var cmdkTrigger = document.getElementById("cmdk-trigger");
+  var heroSearchTrigger = document.getElementById("hero-search-trigger");
   var cmdkInput = document.getElementById("cmdk-input");
   var cmdkClose = document.getElementById("cmdk-close");
   var cmdkList = document.getElementById("cmdk-list");
@@ -892,7 +1418,6 @@
     var titleLower = item.title.toLowerCase();
     var hayLower = (item.title + " " + item.kind + " " + item.sub + " " + item.tags).toLowerCase();
 
-    // Direct substring match in title
     var titlePos = titleLower.indexOf(q);
     if (titlePos !== -1) {
       var exactIndices = [];
@@ -903,7 +1428,6 @@
       return { score: bonus - titlePos, titleIndices: exactIndices };
     }
 
-    // Multi-token match across all fields
     var tokens = q.split(/\s+/).filter(Boolean);
     if (tokens.length > 1) {
       var allTokensFound = tokens.every(function (tok) {
@@ -914,12 +1438,10 @@
       }
     }
 
-    // Substring match in subtitle/tags
     if (hayLower.indexOf(q) !== -1) {
       return { score: 80, titleIndices: [] };
     }
 
-    // Fuzzy subsequence match on title
     var qi = 0;
     var indices = [];
     var consecutive = 0;
@@ -936,7 +1458,6 @@
       return { score: 40 + consecutive * 6 - indices[0], titleIndices: indices };
     }
 
-    // Fuzzy subsequence match across haystack
     var hi = 0;
     var qh = 0;
     for (; hi < hayLower.length && qh < q.length; hi += 1) {
@@ -1156,6 +1677,10 @@
 
   function activateItem(item) {
     closePalette();
+    if (item.action === "sumi-lightbox") {
+      openSumiLightbox();
+      return;
+    }
     if (item.cardId) {
       focusCardById(item.cardId);
       return;
@@ -1168,7 +1693,9 @@
   if (cmdkTrigger) {
     cmdkTrigger.addEventListener("click", openPalette);
   }
-
+  if (heroSearchTrigger) {
+    heroSearchTrigger.addEventListener("click", openPalette);
+  }
   if (cmdkClose) {
     cmdkClose.addEventListener("click", closePalette);
   }
@@ -1237,70 +1764,10 @@
     }
 
     if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      if (cmdkDialog && !cmdkDialog.open && !isEditableElement(document.activeElement)) {
+      if (cmdkDialog && !cmdkDialog.open && (!sumiLightbox || !sumiLightbox.open) && !isEditableElement(document.activeElement)) {
         e.preventDefault();
         openPalette();
       }
     }
   });
-
-  /* ---------------- Complete Public Index (#directory) ---------------- */
-
-  var dirFilterButtons = Array.prototype.slice.call(document.querySelectorAll(".dir-filter-btn"));
-  var dirRows = Array.prototype.slice.call(document.querySelectorAll("#dir-list .dir-row"));
-  var dirSearchInput = document.getElementById("dir-search");
-  var dirStatus = document.getElementById("dir-status");
-  var dirEmpty = document.getElementById("dir-empty");
-  var activeDirFilter = "all";
-
-  function applyDirectoryFilters() {
-    if (dirRows.length === 0) {
-      return;
-    }
-    var query = dirSearchInput ? dirSearchInput.value.toLowerCase().trim() : "";
-    var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
-    var visibleCount = 0;
-
-    dirRows.forEach(function (row) {
-      var cat = row.getAttribute("data-dir-cat") || "";
-      var catMatch = activeDirFilter === "all" || cat === activeDirFilter;
-      var textMatch = true;
-
-      if (tokens.length > 0) {
-        var hay = (row.textContent + " " + (row.getAttribute("data-dir-tags") || "")).toLowerCase();
-        textMatch = tokens.every(function (tok) {
-          return hay.indexOf(tok) !== -1;
-        });
-      }
-
-      var show = catMatch && textMatch;
-      row.hidden = !show;
-      if (show) {
-        visibleCount += 1;
-      }
-    });
-
-    if (dirStatus) {
-      dirStatus.textContent = "Showing " + visibleCount + " of " + dirRows.length;
-    }
-    if (dirEmpty) {
-      dirEmpty.hidden = visibleCount > 0;
-    }
-  }
-
-  dirFilterButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeDirFilter = btn.getAttribute("data-dir-filter") || "all";
-      dirFilterButtons.forEach(function (other) {
-        var isActive = other === btn;
-        other.classList.toggle("is-active", isActive);
-        other.setAttribute("aria-pressed", String(isActive));
-      });
-      applyDirectoryFilters();
-    });
-  });
-
-  if (dirSearchInput) {
-    dirSearchInput.addEventListener("input", applyDirectoryFilters);
-  }
 })();

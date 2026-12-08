@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lennertvhoy.github.io/sitemap.xml
+Sitemap: https://lennertvhoy.github.io/Lenny_Guides/sitemap.xml
+Sitemap: https://lennertvhoy.github.io/StatePort-Site/sitemap.xml
+Sitemap: https://lennertvhoy.github.io/wayland-raw-accel/sitemap.xml

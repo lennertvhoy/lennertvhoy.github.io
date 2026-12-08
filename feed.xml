@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://lennertvhoy.github.io/feed.xml</id>
+  <title>Lennert Van Hoyweghen — Open Engineering Field Notes, Tools &amp; Guides</title>
+  <subtitle>Interactive labs, measured AI agent postmortems, plain-file state workflows, local-first Linux/Wayland tooling, and The Last Light open book.</subtitle>
+  <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
+  <updated>2026-12-08T18:00:00Z</updated>
+  <author>
+    <name>Lennert Van Hoyweghen</name>
+    <uri>https://lennertvhoy.github.io/</uri>
+  </author>
+  <rights>MIT License (code) / CC BY-SA 4.0 (The Last Light)</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/</id>
+    <title>Interactive Lab: Context-Burn &amp; Quota-Trap Simulator</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T18:00:00Z</updated>
+    <category term="interactive-lab"/>
+    <summary>Replay the measured 623-turn 153M-token context resending meltdown, test mechanical 120-turn checkpoint resets against reasoning tiers, and model 15-minute quota telemetry lag across parallel sub-agents.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/</id>
+    <title>Interactive Lab: FSRS-5 Memory Decay &amp; StudyState Readiness Visualizer</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T17:30:00Z</updated>
+    <category term="interactive-lab"/>
+    <summary>Explore exact 19-parameter fsrs-rs forgetting curves, StudyState's conservative readiness gate, and a 400-day clock-offset slider with live REVIEW_STATE.yaml output.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/</id>
+    <title>Lenny Guides — Builder's Almanac (55+ EN Guides &amp; 14 NL Flagship Pages)</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T17:00:00Z</updated>
+    <category term="field-manual"/>
+    <summary>Four years of measured AI coding workflows, prompt patterns, failure postmortems, Wayland/ROCm Linux guides, and classroom networking labs kept in plain Markdown.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/book/</id>
+    <title>The Last Light — Free Open-Source Book (22 Chapters &amp; 7 Appendices)</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T16:30:00Z</updated>
+    <category term="open-book"/>
+    <summary>How to Stay Human When Everything Can Be Outsourced: ~134,000 words on cognitive debt, conscious delegation, and human agency in the age of AI (CC BY-SA 4.0).</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/</id>
+    <title>Interactive Lab: Conscious Delegation &amp; Compute Router</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T16:00:00Z</updated>
+    <category term="interactive-lab"/>
+    <summary>Score tasks across reversibility, context cost, and learning value to pick between deterministic scripts, bulk worker lanes, frontier review, or human-only execution.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/wayland-raw-accel/</id>
+    <title>wayland-raw-accel — Userspace Wayland Raw Accel Proxy &amp; 3D Web Aim Benchmark</title>
+    <link href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T15:30:00Z</updated>
+    <category term="linux-systems"/>
+    <summary>Fail-safe userspace evdev-to-uinput acceleration daemon for Wayland and Hyprland paired with a browser-based 3D Pointer-Lock aim tracking benchmark.</summary>
+  </entry>
+
+  <entry>
+    <id>https://github.com/lennertvhoy/ProjectState_Template</id>
+    <title>ProjectState_Template — Repo-Native Workflow &amp; Host Hooks for Coding Agents</title>
+    <link href="https://github.com/lennertvhoy/ProjectState_Template" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T15:00:00Z</updated>
+    <category term="blueprint"/>
+    <summary>Outcome-first plain-file STATE.yaml workflow and verification hooks keeping coding agents grounded in real product journeys instead of drifting across chat history.</summary>
+  </entry>
+
+  <entry>
+    <id>https://github.com/lennertvhoy/StudyState_Template</id>
+    <title>StudyState_Template — Plain-File FSRS-5 Study Brain &amp; Conservative Mastery Checks</title>
+    <link href="https://github.com/lennertvhoy/StudyState_Template" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T14:30:00Z</updated>
+    <category term="blueprint"/>
+    <summary>Repo-native spaced repetition study workflow using exact FSRS-5 math and conservative readiness rules stored in auditable Markdown and YAML files.</summary>
+  </entry>
+
+  <entry>
+    <id>https://github.com/lennertvhoy/rocm-gpu-tts</id>
+    <title>rocm-gpu-tts — Socket-Activated AMD ROCm Neural TTS Daemon (VoxCPM2)</title>
+    <link href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T14:00:00Z</updated>
+    <category term="local-ai"/>
+    <summary>Local offline Dutch/English neural text-to-speech daemon on AMD ROCm with SpeechML markup, chaptered rendering, and automatic VRAM guardrails.</summary>
+  </entry>
+
+  <entry>
+    <id>https://github.com/lennertvhoy/krita-mcp</id>
+    <title>krita-mcp — Zero-Dependency 26-Tool MCP Server for Krita 6</title>
+    <link href="https://github.com/lennertvhoy/krita-mcp" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T13:30:00Z</updated>
+    <category term="local-ai"/>
+    <summary>Zero-dependency stdio MCP server and Krita 6 Python Unix-socket bridge giving local coding agents direct, auditable canvas and layer operations.</summary>
+  </entry>
+</feed>
