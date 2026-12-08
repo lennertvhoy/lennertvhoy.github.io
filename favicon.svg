@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LV monogram">
+  <rect width="64" height="64" rx="12" fill="#141413"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#2c2b27" stroke-width="2"/>
+  <path d="M16 18v28h14" fill="none" stroke="#edeae2" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M31 18l9.5 28L50 18" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lennert Van Hoyweghen — Independent Engineer</title>
+  <meta name="description" content="Repo-native AI agent workflows, local-first Linux and Wayland tools, creative systems research, and open teaching tools by Lennert Van Hoyweghen.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("lvh-theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Lennert Van Hoyweghen home">
+        <span class="brand-mark" aria-hidden="true">LV</span>
+        <span class="brand-name">lennertvhoy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#ecosystem">Architecture</a>
+        <a href="#work">Work</a>
+        <a href="#writing">Writing</a>
+        <a href="#principles">Principles</a>
+        <a href="#directory">Index</a>
+        <a href="https://github.com/lennertvhoy" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="cmdk-trigger"
+          class="cmdk-trigger"
+          aria-haspopup="dialog"
+          aria-controls="cmdk-dialog"
+          aria-label="Open command palette (Command K or Slash)"
+        >
+          <span class="cmdk-trigger-text">Search</span>
+          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label">Paper</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Lennert Van Hoyweghen · Belgium</p>
+        <h1 class="hero-title">
+          Building repo-native AI workflows, local-first Linux tools, and open teaching systems.
+        </h1>
+        <p class="hero-lead">
+          Software that keeps state in plain files, runs on your own hardware without cloud lock-in, and proves its claims against real artifacts.
+          <span class="hero-aside">IT trainer with a toxic relationship with Microsoft.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
+            Read the Field Manual
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/lennertvhoy" rel="noopener noreferrer">
+            Browse GitHub
+          </a>
+          <a class="btn btn-secondary" href="https://lennertvhoy.github.io/StatePort-Site/" rel="noopener noreferrer">
+            Explore StatePort
+          </a>
+        </div>
+
+        <dl class="hero-meta" aria-label="Portfolio overview">
+          <div class="meta-item">
+            <dt>Public ecosystem</dt>
+            <dd>12 featured · 19 repos · 7 live sites</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Core stack</dt>
+            <dd>Python · Rust · C · TypeScript · PowerShell</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Default bias</dt>
+            <dd>Plain files · Local-first · Inspectable state</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="section section--tinted" aria-labelledby="ecosystem-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">01 / ECOSYSTEM ARCHITECTURE</p>
+            <h2 id="ecosystem-heading" class="section-title">Four-layer system map</h2>
+          </div>
+          <p class="arch-hint">Click any node to trace connections, inspect role, or jump to its card.</p>
+        </div>
+
+        <div class="arch-shell">
+          <div class="arch-canvas" id="arch-canvas">
+            <svg id="arch-wires" class="arch-wires" aria-hidden="true"></svg>
+
+            <div class="arch-grid">
+              <div class="arch-layer" data-layer="state">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L1</span>
+                  <h3 class="arch-layer-title">State &amp; Agent Workflows</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node is-selected" data-node="projectstate" aria-pressed="true">
+                    <span class="arch-node-name">ProjectState</span>
+                    <span class="arch-node-meta">Python · Workflow</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="studystate" aria-pressed="false">
+                    <span class="arch-node-name">StudyState</span>
+                    <span class="arch-node-meta">Python · FSRS-5</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="cognitionstate" aria-pressed="false">
+                    <span class="arch-node-name">CognitionState</span>
+                    <span class="arch-node-meta">Python · YAML Contracts</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="stateport" aria-pressed="false">
+                    <span class="arch-node-name">StatePort</span>
+                    <span class="arch-node-meta">Python · AGPL-3.0</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="supportplane" aria-pressed="false">
+                    <span class="arch-node-name">SupportPlane</span>
+                    <span class="arch-node-meta">TypeScript / K8s</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="linux">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L2</span>
+                  <h3 class="arch-layer-title">Linux &amp; Local AI Tooling</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="wayland-raw-accel" aria-pressed="false">
+                    <span class="arch-node-name">wayland-raw-accel</span>
+                    <span class="arch-node-meta">C / JS · Input Proxy</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="krita-mcp" aria-pressed="false">
+                    <span class="arch-node-name">krita-mcp</span>
+                    <span class="arch-node-meta">Python / Qt6 · 26 Tools</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="rocm-gpu-tts" aria-pressed="false">
+                    <span class="arch-node-name">rocm-gpu-tts</span>
+                    <span class="arch-node-meta">Python / ROCm · TTS</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="omarchy-theme" aria-pressed="false">
+                    <span class="arch-node-name">omarchy-warm-catppuccin-theme</span>
+                    <span class="arch-node-meta">Omarchy / Hyprland</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="research">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L3</span>
+                  <h3 class="arch-layer-title">Research &amp; Generative Art</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="boundary-chess" aria-pressed="false">
+                    <span class="arch-node-name">boundary-chess-engine</span>
+                    <span class="arch-node-meta">Rust · egui Inspector</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="sumi-cosmos" aria-pressed="false">
+                    <span class="arch-node-name">sumi-cosmos</span>
+                    <span class="arch-node-meta">Python / Blender · 4K</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="writing">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L4</span>
+                  <h3 class="arch-layer-title">Writing, Book &amp; Almanac</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="lenny-guides" aria-pressed="false">
+                    <span class="arch-node-name">Lenny Guides</span>
+                    <span class="arch-node-meta">EN / NL · Field Manual</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="the-last-light" aria-pressed="false">
+                    <span class="arch-node-name">The Last Light</span>
+                    <span class="arch-node-meta">22 Chapters · CC BY-SA</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="cidr-converter" aria-pressed="false">
+                    <span class="arch-node-name">LenniesAmazingCIDRConverter</span>
+                    <span class="arch-node-meta">PowerShell 7 · VLSM</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-inspector" id="arch-inspector" aria-live="polite">
+            <div class="arch-inspector-main">
+              <div class="arch-inspector-top">
+                <span class="arch-inspector-layer" id="arch-detail-layer">State &amp; Agent Workflows</span>
+                <span class="arch-inspector-stack" id="arch-detail-stack">Python · AI Workflows</span>
+              </div>
+              <h4 class="arch-inspector-title" id="arch-detail-title">ProjectState_Template</h4>
+              <p class="arch-inspector-desc" id="arch-detail-desc">
+                Outcome-first repository workflow and host hooks that keep coding agents aligned with real product journeys instead of drifting across chat logs.
+              </p>
+              <div class="arch-connections">
+                <span class="arch-connections-label">Connected:</span>
+                <div class="arch-edge-chips" id="arch-edge-chips"></div>
+              </div>
+            </div>
+            <div class="arch-inspector-actions" id="arch-inspector-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">02 / FEATURED WORK</p>
+            <h2 id="work-heading" class="section-title">Selected repositories &amp; systems</h2>
+          </div>
+          <p id="filter-status" class="filter-status" aria-live="polite">Showing 12 of 12</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All <span class="filter-count">12</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ai-state" aria-pressed="false">
+            AI &amp; State <span class="filter-count">7</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="linux-systems" aria-pressed="false">
+            Linux &amp; Systems <span class="filter-count">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="creative-research" aria-pressed="false">
+            Creative &amp; Research <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="teaching" aria-pressed="false">
+            Teaching <span class="filter-count">2</span>
+          </button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article id="repo-projectstate" class="project-card project-card--flagship" data-categories="ai-state">
+            <div class="card-top">
+              <span class="card-tag">Python · AI Workflows</span>
+              <span class="card-badge">Flagship Template</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">
+                ProjectState_Template
+              </a>
+            </h3>
+            <p class="card-desc">
+              Outcome-first repository workflow and host hooks that keep coding agents aligned with real product journeys instead of drifting across chat logs.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-boundary-chess" class="project-card project-card--visual" data-categories="creative-research">
+            <figure class="card-media">
+              <img
+                src="assets/boundary-chess.png"
+                alt="Boundary Chess Engine egui visual inspector displaying infinite-board boundary constraints and containment topology"
+                width="1422"
+                height="766"
+                loading="lazy"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-tag">Rust · AGPL-3.0</span>
+                <span class="card-badge">Visual Inspector</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://github.com/lennertvhoy/boundary-chess-engine" rel="noopener noreferrer">
+                  boundary-chess-engine
+                </a>
+              </h3>
+              <p class="card-desc">
+                Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and verified static containment certificates, paired with an egui visual inspector.
+              </p>
+              <div class="card-footer">
+                <a class="card-link" href="https://github.com/lennertvhoy/boundary-chess-engine" rel="noopener noreferrer">
+                  View repository <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="repo-sumi-cosmos" class="project-card project-card--visual" data-categories="creative-research">
+            <figure class="card-media">
+              <img
+                src="assets/sumi-cosmos.webp"
+                alt="Procedural 4K sumi-e ink and sacred-geometry architectural relief artwork rendered by sumi-cosmos"
+                width="1600"
+                height="1200"
+                loading="lazy"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-tag">Python / Blender · Generative Art</span>
+                <span class="card-badge">4K Procedural</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">
+                  sumi-cosmos
+                </a>
+              </h3>
+              <p class="card-desc">
+                Headless Blender and procedural composition pipeline turning 3D architectural relief passes into Japanese sumi-e ink-and-cosmos artwork.
+              </p>
+              <div class="card-footer">
+                <a class="card-link" href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">
+                  View repository <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="repo-wayland-raw-accel" class="project-card" data-categories="linux-systems">
+            <div class="card-top">
+              <span class="card-tag">C / JS · Linux &amp; Input</span>
+              <span class="card-badge card-badge--live">Live Demo</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/wayland-raw-accel" rel="noopener noreferrer">
+                wayland-raw-accel
+              </a>
+            </h3>
+            <p class="card-desc">
+              Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland with DPI sensitivity curves, Hyprland auto-switching, and a standalone 3D Canvas aim benchmark.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="noopener noreferrer">
+                3D Aim Benchmark <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/wayland-raw-accel" rel="noopener noreferrer">
+                Source
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-krita-mcp" class="project-card" data-categories="linux-systems ai-state">
+            <div class="card-top">
+              <span class="card-tag">Python / Qt6 · Local AI / MCP</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/krita-mcp" rel="noopener noreferrer">
+                krita-mcp
+              </a>
+            </h3>
+            <p class="card-desc">
+              Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge plugin giving local coding agents direct, auditable canvas and layer control.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/krita-mcp" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-rocm-gpu-tts" class="project-card" data-categories="linux-systems ai-state">
+            <div class="card-top">
+              <span class="card-tag">Python / ROCm · Local AI</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="noopener noreferrer">
+                rocm-gpu-tts
+              </a>
+            </h3>
+            <p class="card-desc">
+              Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup, Dutch/English normalization, chaptered rendering, and VRAM guardrails.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-stateport" class="project-card" data-categories="ai-state">
+            <div class="card-top">
+              <span class="card-tag">Python · AGPL-3.0</span>
+              <span class="card-badge card-badge--live">Docs Live</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/StatePort-Source" rel="noopener noreferrer">
+                StatePort-Source &amp; StatePort-Site
+              </a>
+            </h3>
+            <p class="card-desc">
+              Local platform for durable, user-owned AI applications with inspectable state, explicit approvals, and verifiable receipts — paired with zero-tracking static documentation.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://lennertvhoy.github.io/StatePort-Site/" rel="noopener noreferrer">
+                Docs Site <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/StatePort-Source" rel="noopener noreferrer">
+                Source
+              </a>
+              <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/StatePort-Site" rel="noopener noreferrer">
+                Site Repo
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-studystate" class="project-card" data-categories="ai-state teaching">
+            <div class="card-top">
+              <span class="card-tag">Python · FSRS-5 Learning</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">
+                StudyState_Template
+              </a>
+            </h3>
+            <p class="card-desc">
+              Repo-native AI study brain stored in plain Markdown and YAML, combining FSRS-5 spaced repetition scheduling with evidence-graded mastery checks.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-cognitionstate" class="project-card" data-categories="ai-state creative-research">
+            <div class="card-top">
+              <span class="card-tag">Python · Research Template</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/cognitionstate-template" rel="noopener noreferrer">
+                cognitionstate-template
+              </a>
+            </h3>
+            <p class="card-desc">
+              Deterministic cognitive-architecture state template with typed YAML contracts, reproducible Python runtime cycles, and explicit truth and safety boundaries.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/cognitionstate-template" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-supportplane" class="project-card" data-categories="ai-state">
+            <div class="card-top">
+              <span class="card-tag">TypeScript / K8s · Governed Support AI</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">
+                SupportPlane
+              </a>
+            </h3>
+            <p class="card-desc">
+              Governed AI support cockpit for IT teams and service desks with policy gates, human approvals, audit logs, and a self-hosted Kubernetes sandbox.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="card-omarchy-warm-catppuccin-theme" class="project-card" data-categories="linux-systems" data-cat="linux">
+            <div class="card-top">
+              <span class="card-tag">Omarchy · Lua · MIT</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme" rel="noopener noreferrer">
+                omarchy-warm-catppuccin-theme
+              </a>
+            </h3>
+            <p class="card-desc">
+              Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with synchronized Hyprland, bar, Neovim, and terminal palettes.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="repo-cidr-converter" class="project-card" data-categories="teaching">
+            <div class="card-top">
+              <span class="card-tag">PowerShell · Teaching Tool</span>
+            </div>
+            <h3 class="card-title">
+              <a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter" rel="noopener noreferrer">
+                LenniesAmazingCIDRConverter
+              </a>
+            </h3>
+            <p class="card-desc">
+              Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step and verifies student exercises with a built-in self-check.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter" rel="noopener noreferrer">
+                View repository <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing" class="section section--tinted" aria-labelledby="writing-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">03 / WRITING, BOOKS &amp; INTERACTIVE</p>
+            <h2 id="writing-heading" class="section-title">Field notes, book &amp; interactive timeline</h2>
+          </div>
+        </div>
+
+        <div class="writing-grid">
+          <article id="card-lenny-guides" class="writing-card">
+            <p class="card-tag">Bilingual (EN / NL) · MkDocs</p>
+            <h3 class="writing-title">Lenny Guides — Builder's Almanac</h3>
+            <p class="writing-desc">
+              Four years of daily AI workflows, prompt patterns, failure postmortems, Linux and Wayland setups, local AI tuning, and networking runbooks — 25 dimensions and 55 pages written to explain the why.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
+                Open Field Manual
+              </a>
+              <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/Lenny_Guides" rel="noopener noreferrer">
+                Repository
+              </a>
+            </div>
+          </article>
+
+          <article id="card-the-last-light" class="writing-card">
+            <p class="card-tag">22 Chapters + 7 Appendices · CC BY-SA 4.0</p>
+            <h3 class="writing-title">The Last Light</h3>
+            <p class="writing-desc">
+              An open-source 22-chapter book exploring AI systems, human agency, and conscious delegation — what we gain when tools carry the load, and what must remain ours to judge.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-secondary btn-sm" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">
+                Read The Last Light
+              </a>
+            </div>
+          </article>
+
+          <article id="card-builder-timeline" class="writing-card">
+            <p class="card-tag">Interactive · 2022–2026</p>
+            <h3 class="writing-title">2022–2026 Builder Timeline</h3>
+            <p class="writing-desc">
+              Filterable four-year chronicle tracing the progression from networking labs and NixOS experiments to Arch/Omarchy, ROCm local AI, and repo-native agent harnesses.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-secondary btn-sm" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/" rel="noopener noreferrer">
+                Explore Timeline
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">04 / HOW I BUILD</p>
+            <h2 id="principles-heading" class="section-title">Four operating principles</h2>
+          </div>
+        </div>
+
+        <ol class="principles-grid">
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">01</span>
+            <h3 class="principle-title">Plain files over black boxes</h3>
+            <p class="principle-desc">
+              If state can be read with <code>cat</code> and diffed in <code>git</code>, it stays understandable six months later and never traps your work inside vendor silos.
+            </p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">02</span>
+            <h3 class="principle-title">Verifiable demos over green mocks</h3>
+            <p class="principle-desc">
+              Run the real execution path, inspect actual outputs and screenshots, and keep holdouts frozen instead of trusting synthetic test passes.
+            </p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">03</span>
+            <h3 class="principle-title">Local-first by default</h3>
+            <p class="principle-desc">
+              Software should run on your own hardware, fail safely when stopped, and never rent back your own files or workflows.
+            </p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num" aria-hidden="true">04</span>
+            <h3 class="principle-title">Honest limits</h3>
+            <p class="principle-desc">
+              State clearly what is proven, what remains a research prototype, and what a system explicitly does not claim to do.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="almanac-strip" class="section section--tinted almanac-strip-section" aria-labelledby="almanac-strip-heading">
+      <div class="container">
+        <div class="almanac-strip-head">
+          <div>
+            <p class="section-index">05 / ALMANAC HIGHLIGHTS &amp; OPEN PROBLEMS</p>
+            <h2 id="almanac-strip-heading" class="almanac-strip-title">Direct dispatches from Lenny Guides</h2>
+          </div>
+          <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
+            Browse full Almanac <span aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
+
+        <div class="almanac-strip">
+          <article class="almanac-teaser">
+            <p class="almanac-teaser-kind">Postmortem</p>
+            <h3 class="almanac-teaser-title">
+              <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/" rel="noopener noreferrer">
+                How 623 turns burned 153M tokens (408:1 I/O)
+              </a>
+            </h3>
+            <p class="almanac-teaser-desc">
+              Why context-resending loops fail silently — and the guardrails that catch runaway burn before it hits the wall.
+            </p>
+            <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/" rel="noopener noreferrer">
+              Read failure postmortems <span aria-hidden="true">-&gt;</span>
+            </a>
+          </article>
+
+          <article class="almanac-teaser">
+            <p class="almanac-teaser-kind">Interactive Tool</p>
+            <h3 class="almanac-teaser-title">
+              <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="noopener noreferrer">
+                Conscious Delegation &amp; Compute Router
+              </a>
+            </h3>
+            <p class="almanac-teaser-desc">
+              Route engineering work deliberately between deterministic scripts, local ROCm/bulk lanes, and frontier review.
+            </p>
+            <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="noopener noreferrer">
+              Open compute router <span aria-hidden="true">-&gt;</span>
+            </a>
+          </article>
+
+          <article class="almanac-teaser">
+            <p class="almanac-teaser-kind">Open-Source Book</p>
+            <h3 class="almanac-teaser-title">
+              <a href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">
+                The Last Light — 22 chapters on staying human
+              </a>
+            </h3>
+            <p class="almanac-teaser-desc">
+              Field notes on cognitive debt, human agency, and keeping the right decisions yours when tools carry the load.
+            </p>
+            <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">
+              Read all 22 chapters <span aria-hidden="true">-&gt;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="directory" class="section" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">06 / COMPLETE PUBLIC INDEX</p>
+            <h2 id="directory-heading" class="section-title">Every public site, repo, archive &amp; profile</h2>
+          </div>
+          <p id="dir-status" class="filter-status" aria-live="polite">Showing 28 of 28</p>
+        </div>
+
+        <div class="dir-controls">
+          <div class="filter-bar dir-filter-bar" role="group" aria-label="Filter complete public index">
+            <button type="button" class="dir-filter-btn is-active" data-dir-filter="all" aria-pressed="true">
+              All <span class="filter-count">28</span>
+            </button>
+            <button type="button" class="dir-filter-btn" data-dir-filter="live" aria-pressed="false">
+              Live Sites &amp; Apps <span class="filter-count">7</span>
+            </button>
+            <button type="button" class="dir-filter-btn" data-dir-filter="active" aria-pressed="false">
+              Active Repos (16)
+            </button>
+            <button type="button" class="dir-filter-btn" data-dir-filter="archived" aria-pressed="false">
+              Archived (3)
+            </button>
+            <button type="button" class="dir-filter-btn" data-dir-filter="profile" aria-pressed="false">
+              Profiles <span class="filter-count">2</span>
+            </button>
+          </div>
+
+          <div class="dir-search-wrap">
+            <label for="dir-search" class="sr-only">Filter public index by name, stack, or topic</label>
+            <input
+              id="dir-search"
+              class="dir-search"
+              type="search"
+              placeholder="Filter index (e.g. rocm, nixos, book, cisco, state)..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+        </div>
+
+        <div class="dir-shell">
+          <ul class="dir-list" id="dir-list">
+            <!-- Live Sites, Books & Interactive Apps (7) -->
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="portfolio site index static html">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/" rel="noopener noreferrer">lennertvhoy.github.io</a>
+                  <span class="dir-badge dir-badge--live">Live Site</span>
+                  <span class="dir-meta">HTML · CSS · Vanilla JS</span>
+                </div>
+                <p class="dir-desc">Portfolio &amp; Complete Public Index — architecture map, featured builds, and full public catalog.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/" rel="noopener noreferrer">Open <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="lenny guides builder almanac mkdocs field manual en nl">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">Lenny Guides — Builder's Almanac</a>
+                  <span class="dir-badge dir-badge--live">Live Site</span>
+                  <span class="dir-meta">MkDocs · EN + NL · 55 pages</span>
+                </div>
+                <p class="dir-desc">25 dimensions and 55 pages (EN+NL) covering AI agent workflows, postmortems, Linux/Wayland, and networking.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">Open <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="the last light book 22 chapters 7 appendices cc by-sa">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">The Last Light</a>
+                  <span class="dir-badge dir-badge--live">Open Book</span>
+                  <span class="dir-meta">22 Chapters + 7 Appendices · CC BY-SA 4.0</span>
+                </div>
+                <p class="dir-desc">Open-source 22-chapter + 7-appendix book on AI systems, cognitive debt, and conscious human agency.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">Read <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="builder timeline 2022 2026 history interactive">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/" rel="noopener noreferrer">2022–2026 Builder Timeline</a>
+                  <span class="dir-badge dir-badge--live">Interactive App</span>
+                  <span class="dir-meta">Interactive · 4-Year History</span>
+                </div>
+                <p class="dir-desc">Interactive 4-year history across Linux systems, local AI infrastructure, teaching tools, and open writing.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/" rel="noopener noreferrer">Launch <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="conscious delegation compute router calculator interactive llm">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="noopener noreferrer">Conscious Delegation &amp; Compute Router</a>
+                  <span class="dir-badge dir-badge--live">Interactive App</span>
+                  <span class="dir-meta">Interactive · Task &amp; Lane Router</span>
+                </div>
+                <p class="dir-desc">Interactive task and compute-lane calculator comparing deterministic scripts, local models, and frontier review.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="noopener noreferrer">Launch <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="stateport site docs tutorials releases static">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/StatePort-Site/" rel="noopener noreferrer">StatePort Site</a>
+                  <span class="dir-badge dir-badge--live">Live Docs</span>
+                  <span class="dir-meta">Static Docs · StatePort</span>
+                </div>
+                <p class="dir-desc">Public documentation, tutorials, and release status for the local-first StatePort application platform.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/StatePort-Site/" rel="noopener noreferrer">Open <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="live" data-dir-tags="wayland raw accel 3d aim benchmark canvas game input">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="noopener noreferrer">Wayland Raw Accel — 3D Aim Benchmark</a>
+                  <span class="dir-badge dir-badge--live">Live App</span>
+                  <span class="dir-meta">HTML5 Canvas · Benchmark</span>
+                </div>
+                <p class="dir-desc">Playable browser 3D Canvas aim benchmark for evaluating pointer acceleration curves and raw mouse input.</p>
+              </div>
+              <a class="card-link dir-action" href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="noopener noreferrer">Play <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <!-- Active Public GitHub Repositories (16) -->
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="projectstate template python workflow hooks agents">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">ProjectState_Template</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python · Agent Workflow</span>
+                </div>
+                <p class="dir-desc">Outcome-first repository workflow and host hooks keeping coding agents aligned with verified product state.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="studystate template python fsrs learning spaced repetition">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">StudyState_Template</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python · FSRS-5</span>
+                </div>
+                <p class="dir-desc">Repo-native AI study brain in plain Markdown and YAML with FSRS-5 spaced repetition and mastery checks.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="cognitionstate template python yaml cognitive research">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/cognitionstate-template" rel="noopener noreferrer">cognitionstate-template</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python · YAML Contracts</span>
+                </div>
+                <p class="dir-desc">Deterministic cognitive-architecture state template with typed YAML contracts and reproducible runtime cycles.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/cognitionstate-template" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="stateport source python agpl local-first">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/StatePort-Source" rel="noopener noreferrer">StatePort-Source</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python · AGPL-3.0</span>
+                </div>
+                <p class="dir-desc">Core source for the local-first StatePort platform with inspectable state, approvals, and verifiable receipts.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/StatePort-Source" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="stateport site repo static docs">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/StatePort-Site" rel="noopener noreferrer">StatePort-Site</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">HTML / CSS · Docs Source</span>
+                </div>
+                <p class="dir-desc">Source repository for the zero-tracking StatePort static documentation, tutorials, and release portal.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/StatePort-Site" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="supportplane typescript kubernetes k8s support desk">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">SupportPlane</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">TypeScript · Kubernetes</span>
+                </div>
+                <p class="dir-desc">Governed AI support cockpit with policy gates, human approval flows, audit logs, and a Kubernetes sandbox.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="boundary chess engine rust egui infinite chess agpl">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/boundary-chess-engine" rel="noopener noreferrer">boundary-chess-engine</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Rust · egui · AGPL-3.0</span>
+                </div>
+                <p class="dir-desc">Infinite Chess boundary research engine with static containment certificates and an interactive egui inspector.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/boundary-chess-engine" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="wayland raw accel c js linux evdev uinput hyprland">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/wayland-raw-accel" rel="noopener noreferrer">wayland-raw-accel</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">C / JS · Linux Input</span>
+                </div>
+                <p class="dir-desc">Fail-safe evdev-to-uinput Raw Accel userspace proxy for Wayland/Hyprland paired with the 3D aim benchmark.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/wayland-raw-accel" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="krita mcp python qt6 socket plugin canvas">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/krita-mcp" rel="noopener noreferrer">krita-mcp</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python / Qt6 · MCP</span>
+                </div>
+                <p class="dir-desc">Zero-dependency 26-tool MCP server and Krita 6 Unix-socket bridge giving local agents auditable canvas control.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/krita-mcp" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="rocm gpu tts python amd voxcpm2 speechml">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="noopener noreferrer">rocm-gpu-tts</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python · AMD ROCm</span>
+                </div>
+                <p class="dir-desc">Socket-activated AMD ROCm VoxCPM2 neural TTS daemon with SpeechML markup, EN/NL support, and VRAM guardrails.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="sumi cosmos python blender generative art 4k">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">sumi-cosmos</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Python / Blender · 4K</span>
+                </div>
+                <p class="dir-desc">Headless Blender procedural 4K pipeline transforming 3D architectural relief passes into sumi-e ink artwork.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="omarchy warm catppuccin theme lua hyprland mit linux">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme" rel="noopener noreferrer">omarchy-warm-catppuccin-theme</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Omarchy · Lua · MIT</span>
+                </div>
+                <p class="dir-desc">Warm, restrained Catppuccin Mocha palette for the Omarchy Linux desktop across Hyprland, bar, and terminals.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="lennies amazing cidr converter powershell ipv4 vlsm subnetting">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter" rel="noopener noreferrer">LenniesAmazingCIDRConverter</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">PowerShell 7 · VLSM</span>
+                </div>
+                <p class="dir-desc">Dutch PowerShell 7 CLI for step-by-step IPv4, equal-split, host-based, and VLSM subnetting with self-check.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="lenny guides repo mkdocs almanac source">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/Lenny_Guides" rel="noopener noreferrer">Lenny_Guides</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">MkDocs · MIT / CC BY-SA 4.0</span>
+                </div>
+                <p class="dir-desc">Source repository for the Builder's Almanac, <em>The Last Light</em> book, and interactive engineering tools.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/Lenny_Guides" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="lennertvhoy github profile readme">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/lennertvhoy" rel="noopener noreferrer">lennertvhoy</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">Markdown · Profile README</span>
+                </div>
+                <p class="dir-desc">Special GitHub profile repository powering the @lennertvhoy landing overview and ecosystem summary.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/lennertvhoy" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="active" data-dir-tags="lennertvhoy github io portfolio source html css js">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/lennertvhoy.github.io" rel="noopener noreferrer">lennertvhoy.github.io</a>
+                  <span class="dir-badge">Active Repo</span>
+                  <span class="dir-meta">HTML / CSS / JS · MIT</span>
+                </div>
+                <p class="dir-desc">Source repository for this portfolio site and complete public index, built with zero build step or trackers.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/lennertvhoy.github.io" rel="noopener noreferrer">GitHub <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <!-- Archived Public GitHub Repositories (3) -->
+            <li class="dir-row" data-dir-cat="archived" data-dir-tags="nixos homelab flake linux arch omarchy archived">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/nixos-homelab" rel="noopener noreferrer">nixos-homelab</a>
+                  <span class="dir-badge dir-badge--archived">Archived</span>
+                  <span class="dir-meta">Nix · Flakes · Superseded</span>
+                </div>
+                <p class="dir-desc">Declarative NixOS workstation flake, superseded by Arch/Omarchy.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/nixos-homelab" rel="noopener noreferrer">Archive <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="archived" data-dir-tags="vib single cell project scrna-seq scanpy bioinformatics gse161529 archived">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/vib_single_cell_project" rel="noopener noreferrer">vib_single_cell_project</a>
+                  <span class="dir-badge dir-badge--archived">Archived</span>
+                  <span class="dir-meta">Python · Jupyter · Scanpy</span>
+                </div>
+                <p class="dir-desc">Single-cell RNA-seq bioinformatics notebook on public GEO <code>GSE161529</code>.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/vib_single_cell_project" rel="noopener noreferrer">Archive <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="archived" data-dir-tags="game center cisco packet tracer subnetting routing lab dutch archived">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy/Game_Center" rel="noopener noreferrer">Game_Center</a>
+                  <span class="dir-badge dir-badge--archived">Archived</span>
+                  <span class="dir-meta">Cisco Packet Tracer · NL</span>
+                </div>
+                <p class="dir-desc">Dutch Cisco Packet Tracer subnetting &amp; routing lab.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy/Game_Center" rel="noopener noreferrer">Archive <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <!-- Public Profiles (2) -->
+            <li class="dir-row" data-dir-cat="profile" data-dir-tags="github profile lennertvhoy repositories">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://github.com/lennertvhoy" rel="noopener noreferrer">GitHub (@lennertvhoy)</a>
+                  <span class="dir-badge dir-badge--profile">Profile</span>
+                  <span class="dir-meta">16 Active · 3 Archived</span>
+                </div>
+                <p class="dir-desc">Public GitHub profile hosting all active tools, templates, research prototypes, and archived repositories.</p>
+              </div>
+              <a class="card-link dir-action" href="https://github.com/lennertvhoy" rel="noopener noreferrer">Profile <span aria-hidden="true">-&gt;</span></a>
+            </li>
+
+            <li class="dir-row" data-dir-cat="profile" data-dir-tags="linkedin profile lennert van hoyweghen">
+              <div class="dir-row-main">
+                <div class="dir-row-head">
+                  <a class="dir-name" href="https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/" rel="noopener noreferrer">LinkedIn</a>
+                  <span class="dir-badge dir-badge--profile">Profile</span>
+                  <span class="dir-meta">Lennert Van Hoyweghen</span>
+                </div>
+                <p class="dir-desc">Public LinkedIn profile for Lennert Van Hoyweghen.</p>
+              </div>
+              <a class="card-link dir-action" href="https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/" rel="noopener noreferrer">Profile <span aria-hidden="true">-&gt;</span></a>
+            </li>
+          </ul>
+
+          <div id="dir-empty" class="dir-empty" hidden>
+            No matching public sites, repos, or profiles. Clear the filter or try another search term.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-name">Lennert Van Hoyweghen · Belgium</p>
+        <p class="footer-note">Static HTML, CSS &amp; vanilla JS · Zero tracking · MIT License</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/lennertvhoy" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">Field Manual</a></li>
+        <li><a href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">The Last Light</a></li>
+        <li><a href="https://lennertvhoy.github.io/StatePort-Site/" rel="noopener noreferrer">StatePort</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="cmdk-dialog" class="cmdk-dialog" aria-labelledby="cmdk-label">
+    <div class="cmdk-panel">
+      <div class="cmdk-header">
+        <span class="cmdk-prompt" aria-hidden="true">&gt;</span>
+        <label id="cmdk-label" class="sr-only" for="cmdk-input">Search repositories, almanac guides, and tools</label>
+        <input
+          id="cmdk-input"
+          class="cmdk-input"
+          type="search"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmdk-list"
+          aria-autocomplete="list"
+          aria-activedescendant=""
+          placeholder="Search repos, almanac guides, router, book, or 3D benchmark..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="cmdk-close" class="cmdk-esc" aria-label="Close command palette">ESC</button>
+      </div>
+
+      <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Search results"></ul>
+
+      <div id="cmdk-empty" class="cmdk-empty" hidden>
+        No matching repos, guides, or tools found. Try <code>state</code>, <code>wayland</code>, <code>rocm</code>, or <code>postmortem</code>.
+      </div>
+
+      <div class="cmdk-footer">
+        <span class="cmdk-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span class="cmdk-hint"><kbd>↵</kbd> open</span>
+        <span class="cmdk-hint"><kbd>esc</kbd> close</span>
+        <span class="cmdk-count" id="cmdk-count"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
