@@ -1,0 +1,50 @@
+[
+  {
+    "id": "structural-relief",
+    "label": "01 \u00b7 3D Structural Relief",
+    "caption": "Headless Blender Cycles orthographic render of five slotted parabolic spires, melted-wax Nativity relief heightfield, teardrop drips, and Tree-of-Life cypress.",
+    "stage": "Stage 1 \u00b7 Blender 3D Passes",
+    "src": "assets/sumi-passes/01-structural-relief.webp",
+    "detail": false
+  },
+  {
+    "id": "sumi-ink-cosmos",
+    "label": "02 \u00b7 Sumi-e Ink & Cosmic Wash",
+    "caption": "Wet-on-wet ink ground with cauliflower blooms, S-curve pale wash clouds, pomo splattered stars, spiral galaxies, and Sobel-driven dry-brush facade calligraphy.",
+    "stage": "Stage 2a \u00b7 Ink & Wash Layers",
+    "src": "assets/sumi-passes/02-sumi-ink-cosmos.webp",
+    "detail": false
+  },
+  {
+    "id": "gold-leaf-celestial",
+    "label": "03 \u00b7 Celestial Geometry & Gold Leaf",
+    "caption": "Ruled hyperboloid spire chords, Kepler's dual-inscribed Platonic crowns, Metatron's Cube armillary rings, golden spirals, and the molten gold singularity.",
+    "stage": "Stage 2b \u00b7 Sacred Geometry & Gold",
+    "src": "assets/sumi-passes/03-gold-leaf-celestial.webp",
+    "detail": false
+  },
+  {
+    "id": "final-composition",
+    "label": "04 \u00b7 Final Sumi-Cosmos Composition",
+    "caption": "Bilateral compositor output combining anisotropic paper fibre, warm parchment-to-blue-black ink grading, gold screen glow, and the asymmetric vermilion hanko seal.",
+    "stage": "Stage 3 \u00b7 Final Compositor",
+    "src": "assets/sumi-passes/04-final-composition.webp",
+    "detail": false
+  },
+  {
+    "id": "detail-sacred-geometry",
+    "label": "Detail \u00b7 Sacred Geometry & Crowns",
+    "caption": "1200px macro study of Metatron's Cube (13 circles, 78 chords), graduated armillary rings, mirrored golden spirals, and Kepler nested Platonic wireframes.",
+    "stage": "Macro Detail \u00b7 Upper Crown",
+    "src": "assets/sumi-passes/05-detail-sacred-geometry.webp",
+    "detail": true
+  },
+  {
+    "id": "detail-facade-singularity",
+    "label": "Detail \u00b7 Facade & Gold Singularity",
+    "caption": "1200px macro study of Nativity archivolts, unfinished rubble masonry, twin spline ink-spray arms, screen-blended gold singularity, and carved vermilion seal.",
+    "stage": "Macro Detail \u00b7 Lower Third",
+    "src": "assets/sumi-passes/06-detail-facade-singularity.webp",
+    "detail": true
+  }
+]
