@@ -234,38 +234,38 @@ def render_css(mode: str = "auto") -> str:
       - dark: fixed dark palette (e.g. full-viewport dark canvas benchmark)
       - stateport: harmonized with StatePort's #0B132B navy header & light body (WCAG AAA contrast)
     """
-    dark_vars = """  --lvh-bg: #131311;
-  --lvh-surface: #1b1b18;
-  --lvh-surface-hover: #24231e;
-  --lvh-ink: #edeae2;
-  --lvh-muted: #b5afa4;
-  --lvh-border: #2e2d27;
-  --lvh-accent: #e5b352;
-  --lvh-accent-ink: #141310;
-  --lvh-accent-soft: rgba(229, 179, 82, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);"""
+    dark_vars = """  --lvh-bg: #11111b;
+  --lvh-surface: #181825;
+  --lvh-surface-hover: #313244;
+  --lvh-ink: #cdd6f4;
+  --lvh-muted: #bac2de;
+  --lvh-border: #313244;
+  --lvh-accent: #eba0ac;
+  --lvh-accent-ink: #11111b;
+  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
+  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);"""
 
-    light_vars = """  --lvh-bg: #f1eee7;
-  --lvh-surface: #ffffff;
-  --lvh-surface-hover: #f7f4ec;
-  --lvh-ink: #181715;
-  --lvh-muted: #4c4840;
-  --lvh-border: #d6d0c3;
-  --lvh-accent: #85510a;
-  --lvh-accent-ink: #ffffff;
-  --lvh-accent-soft: rgba(133, 81, 10, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(24, 23, 21, 0.18);"""
+    light_vars = """  --lvh-bg: #e6dfd5;
+  --lvh-surface: #fffdf8;
+  --lvh-surface-hover: #eee8df;
+  --lvh-ink: #252433;
+  --lvh-muted: #45475a;
+  --lvh-border: #d8d0c6;
+  --lvh-accent: #762f44;
+  --lvh-accent-ink: #fffdf8;
+  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
+  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);"""
 
-    stateport_vars = """  --lvh-bg: #080e20;
-  --lvh-surface: #0f1a38;
-  --lvh-surface-hover: #17254d;
-  --lvh-ink: #f4f7fb;
-  --lvh-muted: #c2cde0;
-  --lvh-border: #24355e;
-  --lvh-accent: #f3c15b;
-  --lvh-accent-ink: #080e20;
-  --lvh-accent-soft: rgba(243, 193, 91, 0.18);
-  --lvh-shadow: 0 18px 42px rgba(5, 10, 24, 0.55);"""
+    stateport_vars = """  --lvh-bg: #11111b;
+  --lvh-surface: #181825;
+  --lvh-surface-hover: #313244;
+  --lvh-ink: #cdd6f4;
+  --lvh-muted: #bac2de;
+  --lvh-border: #313244;
+  --lvh-accent: #eba0ac;
+  --lvh-accent-ink: #11111b;
+  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
+  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);"""
 
     if mode == "light-auto":
         theme_block = f"""

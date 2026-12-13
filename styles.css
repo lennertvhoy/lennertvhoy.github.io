@@ -1,24 +1,24 @@
 :root {
   color-scheme: dark;
-  --bg: #111110;
-  --bg-tinted: #161614;
-  --surface: #1b1b18;
-  --surface-hover: #22221e;
-  --surface-selected: #2a2417;
-  --ink: #edeae2;
-  --ink-muted: #b5afa4;
-  --ink-subtle: #9c968b;
-  --border: #2c2b26;
-  --border-strong: #424039;
-  --accent: #dfa944;
-  --accent-ink: #141310;
-  --accent-soft: rgba(223, 169, 68, 0.14);
-  --live: #7ec495;
-  --live-bg: rgba(126, 196, 149, 0.14);
-  --info: #8cb8f0;
-  --info-bg: rgba(140, 184, 240, 0.14);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
-  --dialog-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  --bg: #1e1e2e;
+  --bg-tinted: #181825;
+  --surface: #242436;
+  --surface-hover: #313244;
+  --surface-selected: #382a38;
+  --ink: #cdd6f4;
+  --ink-muted: #bac2de;
+  --ink-subtle: #9399b2;
+  --border: #313244;
+  --border-strong: #45475a;
+  --accent: #eba0ac;
+  --accent-ink: #11111b;
+  --accent-soft: rgba(235, 160, 172, 0.15);
+  --live: #a6e3a1;
+  --live-bg: rgba(166, 227, 161, 0.14);
+  --info: #89b4fa;
+  --info-bg: rgba(137, 180, 250, 0.14);
+  --shadow: 0 1px 0 rgba(205, 214, 244, 0.04);
+  --dialog-shadow: 0 24px 64px rgba(17, 17, 27, 0.78);
   --radius: 10px;
   --radius-sm: 6px;
   --font-sans: "Inter", "Adwaita Sans", "Noto Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -27,25 +27,25 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f4ef;
-  --bg-tinted: #eeebe2;
-  --surface: #ffffff;
-  --surface-hover: #faf8f2;
-  --surface-selected: #f3ead7;
-  --ink: #181715;
-  --ink-muted: #4e4a42;
-  --ink-subtle: #5c574e;
-  --border: #dcd7cc;
-  --border-strong: #bdb6a4;
-  --accent: #85510a;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(133, 81, 10, 0.11);
-  --live: #1b6536;
-  --live-bg: rgba(27, 101, 54, 0.11);
-  --info: #1e4d8c;
-  --info-bg: rgba(30, 77, 140, 0.11);
-  --shadow: 0 1px 2px rgba(24, 23, 21, 0.06);
-  --dialog-shadow: 0 24px 64px rgba(24, 23, 21, 0.2);
+  --bg: #faf6ef;
+  --bg-tinted: #eee8df;
+  --surface: #fffdf8;
+  --surface-hover: #f5efe6;
+  --surface-selected: #f2e4e8;
+  --ink: #252433;
+  --ink-muted: #45475a;
+  --ink-subtle: #585b70;
+  --border: #d8d0c6;
+  --border-strong: #aca397;
+  --accent: #762f44;
+  --accent-ink: #fffdf8;
+  --accent-soft: rgba(118, 47, 68, 0.11);
+  --live: #254924;
+  --live-bg: rgba(37, 73, 36, 0.11);
+  --info: #244574;
+  --info-bg: rgba(36, 69, 116, 0.11);
+  --shadow: 0 1px 2px rgba(37, 36, 51, 0.06);
+  --dialog-shadow: 0 24px 64px rgba(37, 36, 51, 0.18);
 }
 
 *,
@@ -796,7 +796,7 @@ section[id] {
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
   background: rgba(17, 17, 16, 0.88);
-  border: 1px solid rgba(223, 169, 68, 0.55);
+  border: 1px solid var(--accent);
   color: #edeae2;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -2343,29 +2343,29 @@ section[id] {
 
 /* lvh-ecosystem-nav:start */
 .lvh-eco-menu, .lvh-eco-footer {
-  --lvh-bg: #131311;
-  --lvh-surface: #1b1b18;
-  --lvh-surface-hover: #24231e;
-  --lvh-ink: #edeae2;
-  --lvh-muted: #b5afa4;
-  --lvh-border: #2e2d27;
-  --lvh-accent: #e5b352;
-  --lvh-accent-ink: #141310;
-  --lvh-accent-soft: rgba(229, 179, 82, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  --lvh-bg: #11111b;
+  --lvh-surface: #181825;
+  --lvh-surface-hover: #313244;
+  --lvh-ink: #cdd6f4;
+  --lvh-muted: #bac2de;
+  --lvh-border: #313244;
+  --lvh-accent: #eba0ac;
+  --lvh-accent-ink: #11111b;
+  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
+  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
 }
 [data-theme="light"] .lvh-eco-menu,
 [data-theme="light"] .lvh-eco-footer {
-  --lvh-bg: #f1eee7;
-  --lvh-surface: #ffffff;
-  --lvh-surface-hover: #f7f4ec;
-  --lvh-ink: #181715;
-  --lvh-muted: #4c4840;
-  --lvh-border: #d6d0c3;
-  --lvh-accent: #85510a;
-  --lvh-accent-ink: #ffffff;
-  --lvh-accent-soft: rgba(133, 81, 10, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(24, 23, 21, 0.18);
+  --lvh-bg: #e6dfd5;
+  --lvh-surface: #fffdf8;
+  --lvh-surface-hover: #eee8df;
+  --lvh-ink: #252433;
+  --lvh-muted: #45475a;
+  --lvh-border: #d8d0c6;
+  --lvh-accent: #762f44;
+  --lvh-accent-ink: #fffdf8;
+  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
+  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);
 }
 .lvh-eco-menu {
   position: relative;
