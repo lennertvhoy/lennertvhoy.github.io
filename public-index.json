@@ -98,11 +98,11 @@
     "featured_guides": [
       {
         "id": "field-prompting-techniques",
-        "title": "Field Prompting Techniques — 12 Mined Agent-Steering Moves",
+        "title": "Field Prompting Techniques — 13 Mined Agent-Steering Moves",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
         "pillar": "Prompts & Postmortem Museum",
         "published": "2026-12-13",
-        "summary": "Mined from 129 real human sessions (566 turns) across 3 coding CLIs: median human steering turn is 17 words. Distills 12 surgical 10–35 word moves with a 5-minute classroom exercise each."
+        "summary": "Mined from 129 real human sessions (566 turns) across 3 coding CLIs: median human steering turn is 17 words. Distills 13 surgical 10–35 word moves (including the zero-tool frontier consultant pattern) with a 5-minute classroom exercise each."
       }
     ]
   },

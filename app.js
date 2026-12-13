@@ -1094,9 +1094,9 @@
     {
       id: "guide-field-prompting",
       kind: "Guide",
-      title: "Field Prompting Techniques (12 Mined Agent-Steering Moves)",
-      sub: "Mined from 129 real sessions (17-word median turn): surgical 10–35 word moves & 5-min exercises",
-      tags: "field prompting techniques mined steering moves 17 words 129 sessions meta-prompting demo trap escalation classroom",
+      title: "Field Prompting Techniques (13 Mined Agent-Steering Moves)",
+      sub: "Mined from 129 real sessions (17-word median turn): surgical 10–35 word moves, zero-tool frontier consultant & 5-min exercises",
+      tags: "field prompting techniques mined steering moves 17 words 129 sessions meta-prompting demo trap escalation zero-tool frontier consultant classroom",
       url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
       dest: "Guide ↗"
     },
