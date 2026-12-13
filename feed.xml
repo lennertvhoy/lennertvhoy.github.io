@@ -5,12 +5,21 @@
   <subtitle>Interactive labs, measured AI agent postmortems, plain-file state workflows, local-first Linux/Wayland tooling, and The Last Light open book.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T16:45:13Z</updated>
+  <updated>2026-12-13T07:03:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License (code) / CC BY-SA 4.0 (The Last Light)</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/</id>
+    <title>Field Guide: Field Prompting Techniques — 12 Mined Agent-Steering Moves</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T07:03:00Z</updated>
+    <category term="field-manual"/>
+    <summary>Mined from 129 real human sessions (566 turns) across 3 coding CLIs: the median human steering turn is just 17 words. Distills 12 surgical 10–35 word steering moves (meta-prompting, forced demo traps, error-class escalation, fresh-eyes escalation, blast-radius snapbacks, usage-budget routing) with a 5-minute classroom exercise for each.</summary>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>

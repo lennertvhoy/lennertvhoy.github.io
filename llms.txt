@@ -21,6 +21,7 @@
 
 ## High-Signal Field Guides
 
+- [Field Prompting Techniques — 12 Mined Agent-Steering Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): Mined from 129 real human sessions (566 turns, 17-word median steering turn) into 12 surgical 10–35 word moves with 5-minute classroom exercises.
 - [Postmortem Museum (Agent Failure Modes)](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured agent meltdowns, 408:1 I/O burn, and permanent guardrails.
 - [Prompt Armory](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): Copyable scoped worker briefs and verification constraints.
 - [ProjectState Workflow](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/): Plain-file `STATE.yaml` and external journey verification.

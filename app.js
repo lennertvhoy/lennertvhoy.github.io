@@ -1092,6 +1092,15 @@
       dest: "Essay ↗"
     },
     {
+      id: "guide-field-prompting",
+      kind: "Guide",
+      title: "Field Prompting Techniques (12 Mined Agent-Steering Moves)",
+      sub: "Mined from 129 real sessions (17-word median turn): surgical 10–35 word moves & 5-min exercises",
+      tags: "field prompting techniques mined steering moves 17 words 129 sessions meta-prompting demo trap escalation classroom",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
+      dest: "Guide ↗"
+    },
+    {
       id: "guide-postmortems",
       kind: "Guide",
       title: "Postmortem Museum (Agent Failure Modes)",
