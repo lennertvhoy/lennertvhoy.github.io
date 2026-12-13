@@ -776,4 +776,91 @@
       }
     }
   });
+
+  /* ---------------- Hub Spoken Audio Orientation ---------------- */
+  var audioEl = document.getElementById("hub-audio-el");
+  if (audioEl) {
+    var playBtn = document.getElementById("hub-audio-play");
+    var backBtn = document.getElementById("hub-audio-back");
+    var fwdBtn = document.getElementById("hub-audio-fwd");
+    var speedBtn = document.getElementById("hub-audio-speed");
+    var chBtns = Array.prototype.slice.call(document.querySelectorAll(".hub-audio-ch"));
+    var SPEEDS = [1, 1.25, 1.5, 2];
+    var speedIdx = 0;
+    var AUDIO_KEY = "lvh-audio-hub-tour-v1";
+
+    try {
+      var savedPos = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
+      if (savedPos > 2 && savedPos < 120) {
+        audioEl.addEventListener("loadedmetadata", function onMeta() {
+          audioEl.removeEventListener("loadedmetadata", onMeta);
+          if (savedPos < audioEl.duration - 3) {
+            audioEl.currentTime = savedPos;
+          }
+        });
+      }
+    } catch (e) {}
+
+    function syncAudioUi() {
+      if (playBtn) {
+        playBtn.textContent = audioEl.paused ? "Play (2:06)" : "Pause";
+        playBtn.setAttribute("aria-label", audioEl.paused ? "Play audio orientation" : "Pause audio orientation");
+      }
+      var cur = audioEl.currentTime || 0;
+      var active = 0;
+      chBtns.forEach(function (btn, idx) {
+        var start = parseFloat(btn.getAttribute("data-seek") || "0");
+        if (cur >= start - 0.3) {
+          active = idx;
+        }
+      });
+      chBtns.forEach(function (btn, idx) {
+        btn.classList.toggle("is-active", idx === active);
+      });
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (audioEl.paused) {
+          audioEl.play().catch(function () {});
+        } else {
+          audioEl.pause();
+        }
+      });
+    }
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15);
+      });
+    }
+    if (fwdBtn) {
+      fwdBtn.addEventListener("click", function () {
+        var dur = isFinite(audioEl.duration) ? audioEl.duration : 126;
+        audioEl.currentTime = Math.min(dur, (audioEl.currentTime || 0) + 30);
+      });
+    }
+    if (speedBtn) {
+      speedBtn.addEventListener("click", function () {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        speedBtn.textContent = SPEEDS[speedIdx] + "x";
+      });
+    }
+    chBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = parseFloat(btn.getAttribute("data-seek") || "0");
+        audioEl.currentTime = target;
+        audioEl.play().catch(function () {});
+        syncAudioUi();
+      });
+    });
+    audioEl.addEventListener("play", syncAudioUi);
+    audioEl.addEventListener("pause", syncAudioUi);
+    audioEl.addEventListener("timeupdate", function () {
+      syncAudioUi();
+      try {
+        localStorage.setItem(AUDIO_KEY, String(Math.floor(audioEl.currentTime || 0)));
+      } catch (e) {}
+    });
+  }
 })();

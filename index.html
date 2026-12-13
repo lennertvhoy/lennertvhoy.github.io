@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-paB+SfRbo/qZzJkflsHdo1iencXnXoGVd+CN3sDNlAU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-paB+SfRbo/qZzJkflsHdo1iencXnXoGVd+CN3sDNlAU='; default-src ; media-src 'self''self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lennert Van Hoyweghen — Practical Guides, Labs &amp; Tools</title>
   <meta name="description" content="Practical guides, interactive browser labs, and open-source tools for AI coding workflows, Linux systems, and IT teaching by Lennert Van Hoyweghen.">
@@ -171,7 +171,7 @@
             </p>
             <div class="dir-card-links">
               <a class="dir-card-primary" href="https://lennertvhoy.github.io/governing-ai-agents/">Read Guide <span aria-hidden="true">-&gt;</span></a>
-              <a class="dir-card-sub" href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Chapter 1</a>
+              <a class="dir-card-sub" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio</a>
               <a class="dir-card-sub" href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">PDF</a>
             </div>
           </article>
@@ -210,6 +210,37 @@
             </div>
           </article>
         </nav>
+
+        <section id="audio-guide" class="hub-audio" aria-label="Two-minute spoken audio orientation">
+          <div class="hub-audio-head">
+            <div>
+              <p class="hub-audio-eyebrow">Audio Orientation · 2 min · 3 Chapters</p>
+              <h2 class="hub-audio-title">Prefer to listen? Start with a 2-minute spoken tour</h2>
+            </div>
+            <div class="hub-audio-actions">
+              <button type="button" class="hub-audio-btn hub-audio-btn--primary" id="hub-audio-play" aria-label="Play audio orientation">Play (2:06)</button>
+              <button type="button" class="hub-audio-btn" id="hub-audio-back" aria-label="Rewind 15 seconds">-15s</button>
+              <button type="button" class="hub-audio-btn" id="hub-audio-fwd" aria-label="Forward 30 seconds">+30s</button>
+              <button type="button" class="hub-audio-btn" id="hub-audio-speed" aria-label="Cycle playback speed">1x</button>
+            </div>
+          </div>
+          <audio id="hub-audio-el" class="hub-audio-native" controls preload="none" src="assets/audio/hub-tour-audio.mp3">
+            Your browser does not support HTML5 audio. <a href="assets/audio/hub-tour-audio.mp3">Download the MP3</a>.
+          </audio>
+          <div class="hub-audio-chapters" role="group" aria-label="Audio chapters">
+            <button type="button" class="hub-audio-ch is-active" data-seek="0">0:00 · 1. Why these guides exist</button>
+            <button type="button" class="hub-audio-ch" data-seek="30.29">0:30 · 2. Where to start in two minutes</button>
+            <button type="button" class="hub-audio-ch" data-seek="84.16">1:24 · 3. Test the ideas yourself</button>
+          </div>
+          <details class="hub-audio-transcript">
+            <summary>Read full spoken transcript</summary>
+            <div class="hub-audio-transcript-body">
+              <p><strong>1. Why these guides exist.</strong> Welcome to lennertvhoy.github.io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux. Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.</p>
+              <p><strong>2. Where to start in two minutes.</strong> If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It is nine plain-English chapters on shared file memory, short steering prompts, independent verification, and six practical boundaries, with a printable PDF and a full spoken audio guide. If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the Diagnostic Index in Lenny Guides. Pick the symptom you are seeing and run the first concrete check. And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.</p>
+              <p><strong>3. Test the ideas yourself.</strong> You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark. When you are ready to apply the habits in your own repositories, grab ProjectState or StudyState from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.</p>
+            </div>
+          </details>
+        </section>
 
         <div class="hero-utility">
           <button
@@ -396,12 +427,12 @@
         <div class="kb-grid">
           <article id="card-governing-ai-agents" class="kb-card">
             <div class="card-top">
-              <span class="card-tag">9 Chapters · Printable PDF</span>
+              <span class="card-tag">9 Chapters · PDF · Audio</span>
               <span class="card-badge card-badge--live">Start Here</span>
             </div>
             <h3 class="kb-title">Governing AI Agents</h3>
             <p class="kb-desc">
-              <em>Keeping Long-Running Coding Agents Useful and Safe.</em> Nine plain-English chapters on shared file memory, independent verification, six hard limits, and a starter project checklist.
+              <em>Keeping Long-Running Coding Agents Useful and Safe.</em> Nine plain-English chapters on shared file memory, independent verification, six hard limits, and a starter checklist, with printable PDF and chaptered audio.
             </p>
             <ul class="kb-links" aria-label="Governing AI Agents entry points">
               <li>
@@ -411,15 +442,15 @@
                 </a>
               </li>
               <li>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch5">
-                  <span>Ch. 5–8: Six Real Limits, Multi-Project Safety &amp; Priority</span>
-                  <span class="kb-link-meta">Read -&gt;</span>
-                </a>
-              </li>
-              <li>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">
                   <span>Ch. 9: Your First AI-Assisted Project (Starter Checklist)</span>
                   <span class="kb-link-meta">Checklist -&gt;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">
+                  <span>9-Chapter Spoken Audio Guide (Browser Resume)</span>
+                  <span class="kb-link-meta">Listen -&gt;</span>
                 </a>
               </li>
               <li>
@@ -432,6 +463,9 @@
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/governing-ai-agents/">
                 Open Guide
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">
+                Listen
               </a>
               <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/governing-ai-agents" rel="noopener noreferrer">
                 Source
@@ -557,13 +591,13 @@
               All <span class="filter-count">8</span>
             </button>
             <button type="button" class="filter-btn" data-filter="ai-workflows" aria-pressed="false">
-              AI Workflows <span class="filter-count">4</span>
+              AI Workflows <span class="filter-count">3</span>
             </button>
             <button type="button" class="filter-btn" data-filter="linux-local-ai" aria-pressed="false">
               Linux &amp; Local AI <span class="filter-count">3</span>
             </button>
             <button type="button" class="filter-btn" data-filter="teaching" aria-pressed="false">
-              Teaching <span class="filter-count">1</span>
+              Teaching <span class="filter-count">2</span>
             </button>
           </div>
 
@@ -653,25 +687,25 @@
             </div>
           </article>
 
-          <article id="repo-supportplane" class="project-card" data-categories="ai-workflows" data-tags="typescript kubernetes k8s support service desk approvals prototype">
+          <article id="repo-game-center" class="project-card" data-categories="teaching" data-tags="cisco packet tracer networking router switch subnetting teaching lab">
             <div class="card-top">
-              <span class="card-tag">TypeScript · Kubernetes</span>
-              <span class="card-badge">Prototype</span>
+              <span class="card-tag">Cisco Packet Tracer · Networking</span>
+              <span class="card-badge">Classroom Lab</span>
             </div>
             <h3 class="card-title">
-              <a href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">
-                SupportPlane
+              <a href="https://github.com/lennertvhoy/Game_Center" rel="noopener noreferrer">
+                Game_Center
               </a>
             </h3>
             <p class="card-desc">
-              Self-hosted IT service-desk teaching sandbox showing how to put policy checks, human approvals, and audit logs around AI-suggested actions.
+              Complete Cisco Packet Tracer student networking lab with one router, six switches, two /24 LAN segments, physical patching docs, and verification steps.
             </p>
             <div class="card-footer">
-              <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">
-                Safety Guide <span aria-hidden="true">-&gt;</span>
+              <a class="card-link" href="https://github.com/lennertvhoy/Game_Center" rel="noopener noreferrer">
+                Open Lab <span aria-hidden="true">-&gt;</span>
               </a>
-              <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/SupportPlane" rel="noopener noreferrer">
-                GitHub
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">
+                Teaching Labs
               </a>
             </div>
           </article>

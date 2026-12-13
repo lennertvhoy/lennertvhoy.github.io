@@ -47,18 +47,25 @@ class SiteCheck:
 
 
 CORE_CHECKS: tuple[SiteCheck, ...] = (
-    SiteCheck("https://lennertvhoy.github.io/", ("lennertvhoy", "<title>", "data-lvh-nav-version", 'id="start"')),
+    SiteCheck("https://lennertvhoy.github.io/", ("lennertvhoy", "<title>", "data-lvh-nav-version", 'id="start"', 'id="audio-guide"')),
+    SiteCheck("https://lennertvhoy.github.io/assets/audio/hub-tour-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/", ("Lenny Guides", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/assets/audio/guides-overview.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/nl/", ("data-lvh-nav-version",)),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/", ("Interactive Labs", "data-lvh-nav-version", 'data-lvh-active="labs"')),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/", ("Interactieve labs", "data-lvh-nav-version", 'data-lvh-active="labs"')),
-    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/", ("Governing AI Agents", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/", ("Governing AI Agents", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf", binary_prefix=PDF_SIGNATURE),
-    SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/", ("wayland-raw-accel", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", binary_prefix=ID3_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/", ("wayland-raw-accel", "audio-guide", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/assets/wayland-raw-accel-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/", ("StatePort", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-overview-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "audio-guide", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio.mp3", binary_prefix=ID3_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "audio-guide", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/assets/sumi-cosmos-audio.mp3", binary_prefix=ID3_SIGNATURE),
 )
 
 STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (

@@ -1,0 +1,18 @@
+# Hub spoken audio orientation — ear-first, under 2 minutes, 3 chapters.
+
+[hoofdstuk 1. Why these guides exist]
+Welcome to lennertvhoy dot github dot io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux.
+[pause 400ms]
+Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.
+
+[hoofdstuk 2. Where to start in two minutes]
+If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It is nine plain-English chapters on shared file memory, short steering prompts, independent verification, and six practical boundaries, with a printable PDF and a full spoken audio guide.
+[pause 400ms]
+If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the Diagnostic Index in Lenny Guides. Pick the symptom you are seeing and run the first concrete check.
+[pause 400ms]
+And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.
+
+[hoofdstuk 3. Test the ideas yourself]
+You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark.
+[pause 400ms]
+When you are ready to apply the habits in your own repositories, grab ProjectState or StudyState from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.

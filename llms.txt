@@ -10,8 +10,8 @@
 
 ## Flagship Long-Form Guides
 
-- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf)): Nine plain-English chapters on running coding agents daily, shared plain-file memory, independent checks, six real limits, and a starter project checklist.
-- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including the 7-minute LedgerLite audit and failure modes.
+- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio Guide](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)): Nine plain-English chapters on running coding agents daily, shared plain-file memory, independent checks, six real limits, and a starter project checklist.
+- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including the 7-minute LedgerLite audit and failure modes.
 
 ## Key Reference Guides (`Lenny_Guides`)
 
@@ -38,8 +38,8 @@
 
 - [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/))
 - [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/))
-- [StatePort](https://lennertvhoy.github.io/StatePort-Site/) ([Source](https://github.com/lennertvhoy/StatePort-Source)) — Early Alpha
-- [SupportPlane](https://github.com/lennertvhoy/SupportPlane) — IT approval-gate prototype
+- [StatePort](https://lennertvhoy.github.io/StatePort-Site/) ([Archived Alpha Source](https://github.com/lennertvhoy/StatePort-Source)) — Early Alpha
+- [Game_Center](https://github.com/lennertvhoy/Game_Center) — Cisco Packet Tracer student networking lab
 - [krita-mcp](https://github.com/lennertvhoy/krita-mcp) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/))
 - [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/))
 - [wayland-raw-accel](https://github.com/lennertvhoy/wayland-raw-accel) ([3D Benchmark & Guide](https://lennertvhoy.github.io/wayland-raw-accel/))
