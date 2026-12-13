@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-08T18:00:00Z",
+  "updated_at": "2026-12-13T07:50:25Z",
   "site": {
     "title": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
     "url": "https://lennertvhoy.github.io/",
@@ -140,7 +141,22 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "Outcome-first repository workflow and host hooks keeping coding agents anchored to verified product journeys."
+      "summary": "Outcome-first repository workflow and host hooks keeping coding agents anchored to verified product journeys.",
+      "stars": 1,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:50Z",
+      "description": "Outcome-first repo workflow and host hooks for keeping coding agents aligned with real product journeys.",
+      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
+      "topics": [
+        "ai-agents",
+        "coding-agents",
+        "developer-tools",
+        "projectstate",
+        "repository-template",
+        "workflow"
+      ],
+      "license": null,
+      "archived": false
     },
     {
       "name": "StudyState_Template",
@@ -148,7 +164,23 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StudyState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "summary": "Repo-native AI study brain in plain Markdown and YAML combining FSRS-5 scheduling with conservative mastery checks."
+      "summary": "Repo-native AI study brain in plain Markdown and YAML combining FSRS-5 scheduling with conservative mastery checks.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:52Z",
+      "description": "Repo-native AI study brain in plain Markdown and YAML with FSRS-5 spaced repetition and evidence-graded readiness.",
+      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
+      "topics": [
+        "ai-agents",
+        "coding-agents",
+        "fsrs",
+        "learning",
+        "repository-template",
+        "spaced-repetition",
+        "studystate"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "cognitionstate-template",
@@ -156,7 +188,23 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/cognitionstate-template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/",
-      "summary": "Deterministic cognitive-architecture state template with typed YAML contracts and reproducible runtime cycles."
+      "summary": "Deterministic cognitive-architecture state template with typed YAML contracts and reproducible runtime cycles.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:09Z",
+      "description": "Repo-native cognitive-architecture state template and deterministic Python runtime with truth boundaries and safety contracts.",
+      "homepage": "https://lennertvhoy.github.io/#repo-cognitionstate",
+      "topics": [
+        "ai-agents",
+        "cognitive-architecture",
+        "local-first",
+        "plain-files",
+        "python",
+        "repository-template",
+        "research"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "StatePort-Source",
@@ -166,7 +214,20 @@
       "url": "https://github.com/lennertvhoy/StatePort-Source",
       "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/",
-      "summary": "Local platform for durable, user-owned AI applications with inspectable state, explicit approvals, and verifiable receipts."
+      "summary": "Local platform for durable, user-owned AI applications with inspectable state, explicit approvals, and verifiable receipts.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:19Z",
+      "description": "Local platform for running durable, user-owned AI applications with inspectable state, approvals, and receipts.",
+      "topics": [
+        "ai-agents",
+        "governance",
+        "local-first",
+        "plain-files",
+        "python",
+        "stateport"
+      ],
+      "archived": false
     },
     {
       "name": "StatePort-Site",
@@ -174,7 +235,21 @@
       "stack": "HTML / CSS",
       "url": "https://github.com/lennertvhoy/StatePort-Site",
       "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Zero-tracking static documentation portal, tutorials, and signed release notes for StatePort."
+      "summary": "Zero-tracking static documentation portal, tutorials, and signed release notes for StatePort.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:18Z",
+      "description": "Public product docs, tutorials, papers, and release status for StatePort — static HTML/CSS with zero tracking.",
+      "topics": [
+        "ai-agents",
+        "documentation",
+        "github-pages",
+        "local-first",
+        "stateport",
+        "static-site"
+      ],
+      "license": null,
+      "archived": false
     },
     {
       "name": "SupportPlane",
@@ -182,7 +257,23 @@
       "stack": "TypeScript / Kubernetes",
       "url": "https://github.com/lennertvhoy/SupportPlane",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/",
-      "summary": "Governed AI support cockpit for IT teams with policy gates, human approvals, audit logs, and a Kubernetes sandbox."
+      "summary": "Governed AI support cockpit for IT teams with policy gates, human approvals, audit logs, and a Kubernetes sandbox.",
+      "stars": 0,
+      "language": "TypeScript",
+      "pushed_at": "2026-12-13T07:49:16Z",
+      "description": "Governed AI support cockpit for IT teams and MSPs — policy, approvals, audit logs, and self-hosted Kubernetes sandbox.",
+      "homepage": "https://lennertvhoy.github.io/#repo-supportplane",
+      "topics": [
+        "ai-agents",
+        "governance",
+        "it-support",
+        "kubernetes",
+        "local-first",
+        "mcp",
+        "typescript"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "wayland-raw-accel",
@@ -191,7 +282,22 @@
       "url": "https://github.com/lennertvhoy/wayland-raw-accel",
       "homepage": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
-      "summary": "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland/Hyprland paired with a 3D Canvas aim benchmark."
+      "summary": "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland/Hyprland paired with a 3D Canvas aim benchmark.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:01Z",
+      "description": "Userspace evdev-to-uinput Raw Accel proxy for Wayland/XWayland gaming with DPI curves, Hyprland auto-switching, and 3D aim benchmark.",
+      "topics": [
+        "c",
+        "evdev",
+        "gaming",
+        "hyprland",
+        "linux",
+        "mouse-acceleration",
+        "wayland"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "krita-mcp",
@@ -199,7 +305,22 @@
       "stack": "Python / Qt6",
       "url": "https://github.com/lennertvhoy/krita-mcp",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
-      "summary": "Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge giving local agents auditable canvas control."
+      "summary": "Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge giving local agents auditable canvas control.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:03Z",
+      "description": "Zero-dependency MCP server and Krita 6 Python plugin for local AI coding agents over a private Unix socket.",
+      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
+      "topics": [
+        "ai-agents",
+        "krita",
+        "linux",
+        "local-first",
+        "mcp",
+        "python"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "rocm-gpu-tts",
@@ -207,7 +328,23 @@
       "stack": "Python / AMD ROCm",
       "url": "https://github.com/lennertvhoy/rocm-gpu-tts",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "summary": "Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup and VRAM guardrails."
+      "summary": "Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup and VRAM guardrails.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:07Z",
+      "description": "Socket-activated AMD ROCm local neural TTS daemon (VoxCPM2) with SpeechML, Dutch/English normalizer, and chaptered rendering.",
+      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      "topics": [
+        "linux",
+        "local-first",
+        "python",
+        "rocm",
+        "systemd",
+        "tts",
+        "voxcpm"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "omarchy-warm-catppuccin-theme",
@@ -216,7 +353,21 @@
       "license": "MIT",
       "url": "https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
-      "summary": "Warm, restrained Catppuccin Mocha color variant for Omarchy with synchronized Hyprland, bar, and terminal palettes."
+      "summary": "Warm, restrained Catppuccin Mocha color variant for Omarchy with synchronized Hyprland, bar, and terminal palettes.",
+      "stars": 1,
+      "language": "Lua",
+      "pushed_at": "2026-12-13T07:49:22Z",
+      "description": "Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with Hyprland and terminal palettes.",
+      "homepage": "https://lennertvhoy.github.io/#repo-omarchy-theme",
+      "topics": [
+        "catppuccin",
+        "dotfiles",
+        "hyprland",
+        "linux",
+        "omarchy",
+        "theme"
+      ],
+      "archived": false
     },
     {
       "name": "boundary-chess-engine",
@@ -225,7 +376,21 @@
       "license": "AGPL-3.0",
       "url": "https://github.com/lennertvhoy/boundary-chess-engine",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
-      "summary": "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and containment certificates."
+      "summary": "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and containment certificates.",
+      "stars": 0,
+      "language": "Rust",
+      "pushed_at": "2026-12-13T07:49:00Z",
+      "description": "Rust research engine for Infinite Chess — artificial boundaries, king escape topology, and verified containment certificates.",
+      "homepage": "https://lennertvhoy.github.io/#repo-boundary-chess",
+      "topics": [
+        "algorithms",
+        "chess-engine",
+        "formal-verification",
+        "infinite-chess",
+        "research",
+        "rust"
+      ],
+      "archived": false
     },
     {
       "name": "sumi-cosmos",
@@ -233,7 +398,23 @@
       "stack": "Python / Blender",
       "url": "https://github.com/lennertvhoy/sumi-cosmos",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
-      "summary": "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into sumi-e ink artwork."
+      "summary": "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into sumi-e ink artwork.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T07:49:06Z",
+      "description": "Procedural generative art pipeline turning headless Blender 3D relief passes into Japanese sumi-e ink-and-cosmos paintings.",
+      "homepage": "https://lennertvhoy.github.io/sumi-cosmos/",
+      "topics": [
+        "blender",
+        "generative-art",
+        "opencv",
+        "procedural-art",
+        "pycairo",
+        "python",
+        "sumi-e"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "Lenny_Guides",
@@ -242,7 +423,20 @@
       "license": "MIT / CC BY-SA 4.0",
       "url": "https://github.com/lennertvhoy/Lenny_Guides",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/",
-      "summary": "Source repository for the Builder's Almanac, The Last Light open book, and browser-native interactive labs."
+      "summary": "Source repository for the Builder's Almanac, The Last Light open book, and browser-native interactive labs.",
+      "stars": 1,
+      "language": "HTML",
+      "pushed_at": "2026-12-13T07:48:58Z",
+      "description": "Bilingual (EN/NL) hands-on guides for safe, effective AI coding-agent workflows — explaining the why, not just the commands.",
+      "topics": [
+        "ai-agents",
+        "coding-agents",
+        "developer-tools",
+        "education",
+        "guides",
+        "mkdocs"
+      ],
+      "archived": false
     },
     {
       "name": "field-notes",
@@ -250,7 +444,14 @@
       "stack": "Static HTML / CSS",
       "url": "https://github.com/lennertvhoy/field-notes",
       "homepage": "https://lennertvhoy.github.io/field-notes/",
-      "summary": "Self-contained static HTML field notes on local AI, agents, and systems — zero tracking, inline assets."
+      "summary": "Self-contained static HTML field notes on local AI, agents, and systems — zero tracking, inline assets.",
+      "stars": 0,
+      "language": "HTML",
+      "pushed_at": "2026-12-13T07:07:20Z",
+      "description": "Field notes by Lennert Van Hoyweghen. Static HTML, zero tracking.",
+      "topics": [],
+      "license": null,
+      "archived": false
     },
     {
       "name": "LenniesAmazingCIDRConverter",
@@ -258,7 +459,23 @@
       "stack": "PowerShell 7",
       "url": "https://github.com/lennertvhoy/LenniesAmazingCIDRConverter",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Dutch PowerShell 7 CLI calculating equal-split, host-based, and VLSM IPv4 subnets step by step with self-check."
+      "summary": "Dutch PowerShell 7 CLI calculating equal-split, host-based, and VLSM IPv4 subnets step by step with self-check.",
+      "stars": 0,
+      "language": "PowerShell",
+      "pushed_at": "2026-12-13T07:49:24Z",
+      "description": "PowerShell 7 CLI die IPv4-subnetting (gelijk, host-based, VLSM) stap voor stap uitrekent en nakijkt voor studenten.",
+      "homepage": "https://lennertvhoy.github.io/#repo-cidr-converter",
+      "topics": [
+        "cidr",
+        "cli",
+        "education",
+        "networking",
+        "powershell",
+        "subnetting",
+        "vlsm"
+      ],
+      "license": "MIT",
+      "archived": false
     },
     {
       "name": "lennertvhoy.github.io",
@@ -267,7 +484,20 @@
       "license": "MIT",
       "url": "https://github.com/lennertvhoy/lennertvhoy.github.io",
       "homepage": "https://lennertvhoy.github.io/",
-      "summary": "Source repository for this open engineering knowledge base, interactive system map, and discovery feeds."
+      "summary": "Source repository for this open engineering knowledge base, interactive system map, and discovery feeds.",
+      "stars": 0,
+      "language": "HTML",
+      "pushed_at": "2026-12-13T07:48:52Z",
+      "description": "Personal portfolio site for Lennert Van Hoyweghen — repo-native AI agent workflows, local-first Linux/Wayland tools, and open teaching systems.",
+      "topics": [
+        "ai-agents",
+        "github-pages",
+        "linux",
+        "local-first",
+        "portfolio",
+        "static-site"
+      ],
+      "archived": false
     },
     {
       "name": "lennertvhoy",
@@ -275,7 +505,19 @@
       "stack": "Markdown",
       "url": "https://github.com/lennertvhoy/lennertvhoy",
       "homepage": "https://lennertvhoy.github.io/",
-      "summary": "GitHub profile repository powering the @lennertvhoy ecosystem overview."
+      "summary": "GitHub profile repository powering the @lennertvhoy ecosystem overview.",
+      "stars": 0,
+      "language": null,
+      "pushed_at": "2026-12-13T07:49:26Z",
+      "description": "GitHub profile README for Lennert Van Hoyweghen",
+      "topics": [
+        "ai-agents",
+        "linux",
+        "portfolio",
+        "profile"
+      ],
+      "license": null,
+      "archived": false
     }
   ],
   "archived_repositories": [
@@ -284,20 +526,64 @@
       "stack": "Nix / Flakes",
       "url": "https://github.com/lennertvhoy/nixos-homelab",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/ideas/project-graveyard/",
-      "summary": "Declarative NixOS workstation flake, superseded by Arch and Omarchy."
+      "summary": "Declarative NixOS workstation flake, superseded by Arch and Omarchy.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-07-14T21:53:26Z",
+      "description": "Archived declarative, flake-first NixOS workstation and homelab foundation validated in KVM — superseded by Omarchy.",
+      "homepage": null,
+      "topics": [
+        "dotfiles",
+        "homelab",
+        "linux",
+        "nix-flakes",
+        "nixos",
+        "reproducible"
+      ],
+      "license": null,
+      "archived": true
     },
     {
       "name": "vib_single_cell_project",
       "stack": "Python / Scanpy",
       "url": "https://github.com/lennertvhoy/vib_single_cell_project",
-      "summary": "Single-cell RNA-seq bioinformatics notebook exploring public GEO GSE161529."
+      "summary": "Single-cell RNA-seq bioinformatics notebook exploring public GEO GSE161529.",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "pushed_at": "2026-07-14T21:02:34Z",
+      "description": "End-to-end single-cell RNA-seq bioinformatics analysis pipeline (Scanpy/AnnData) on public GEO dataset GSE161529.",
+      "homepage": null,
+      "topics": [
+        "bioinformatics",
+        "jupyter-notebook",
+        "python",
+        "scanpy",
+        "scrna-seq",
+        "single-cell"
+      ],
+      "license": null,
+      "archived": true
     },
     {
       "name": "Game_Center",
       "stack": "Cisco Packet Tracer",
       "url": "https://github.com/lennertvhoy/Game_Center",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Dutch Cisco Packet Tracer subnetting and routing classroom lab."
+      "summary": "Dutch Cisco Packet Tracer subnetting and routing classroom lab.",
+      "stars": 0,
+      "language": null,
+      "pushed_at": "2026-07-14T21:00:45Z",
+      "description": "Completed Dutch Cisco Packet Tracer enterprise networking lab covering VLANs, RFC1918 subnetting, and topology design.",
+      "homepage": null,
+      "topics": [
+        "cisco",
+        "education",
+        "networking",
+        "packet-tracer",
+        "subnetting"
+      ],
+      "license": null,
+      "archived": true
     }
   ]
 }
