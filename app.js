@@ -2354,5 +2354,22 @@
         openPalette();
       }
     }
+
+    if (e.key === "Escape") {
+      var openEco = document.querySelector(".lvh-eco-menu[open]");
+      if (openEco) {
+        openEco.removeAttribute("open");
+      }
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var openEco = document.querySelector(".lvh-eco-menu[open]");
+    if (!openEco) {
+      return;
+    }
+    if (!openEco.contains(e.target) || (e.target.closest && e.target.closest("a[href^='#']"))) {
+      openEco.removeAttribute("open");
+    }
   });
 })();
