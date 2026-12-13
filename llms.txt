@@ -1,14 +1,14 @@
-# Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides
+# Lennert Van Hoyweghen — Tools, Field Notes & Guides
 
-> Public engineering knowledge base and digital workshop maintained by Lennert Van Hoyweghen (`@lennertvhoy`). Organized below by the engineering question you are trying to answer — spanning verification engineering, symptom diagnostics, plain-file AI workflows, local Linux/Wayland/ROCm tooling, interactive browser labs, and *The Last Light* open book.
+> Public directory of tools, guides, browser labs, and field notes maintained by Lennert Van Hoyweghen (`@lennertvhoy`), covering plain-file AI coding workflows, local Linux/Wayland/ROCm software, and IT teaching.
 
 ## Start Here
 
-- [Workshop Hub](https://lennertvhoy.github.io/): Central index, symptom-driven `⌘K` diagnostic palette, 4-step reading progression, active blueprint catalog (`18` active / `3` archived), and bookmarkable System Map (`#map-<node>`).
-- [Lenny Guides — Builder's Almanac](https://lennertvhoy.github.io/Lenny_Guides/): 55+ English guides & 18 Dutch flagship pages in plain Markdown.
-- [Governing AI Agents (Monograph, PDF & Audio)](https://lennertvhoy.github.io/governing-ai-agents/): 30-minute four-year engineering distillate, 12 real workstation setups, 19-page Teaching Edition PDF, and 50-minute 8-chapter audio guide.
-- [The Last Light (Open Book, 37-Min Audio & Worksheets)](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio Guide](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [NL](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): ~134,300-word, 22-chapter + 7-appendix book with an 8-chapter 37-minute spoken audio companion, Focus Mode, typography controls, 4 reading tracks, and printable interactive scorers (CC BY-SA 4.0).
+- [Directory Hub](https://lennertvhoy.github.io/): Central index, `⌘K` search palette, active project catalog (`18` active / `3` archived), and bookmarkable System Map (`#map-<node>`).
+- [Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/): English and Dutch guides, diagnostic index, and browser labs in plain Markdown.
+- [Governing AI Agents (Guide, PDF & Audio)](https://lennertvhoy.github.io/governing-ai-agents/): Nine plain-English chapters on shared local memory, independent checks, six hard limits, and 12 small local tools, with A4 PDF and 50-minute audio guide.
 - [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML field notes on local AI, agents, and systems.
+- [The Last Light (Open Book Draft, 37-Min Audio & Worksheets)](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio Guide](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [NL](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): Exploratory ~134,000-word, 22-chapter open book draft reflecting on teaching, judgment, and deciding what to delegate to machines (CC BY-SA 4.0).
 
 ## Verification Engineering & Symptom Diagnostics
 
@@ -44,8 +44,8 @@
 
 - [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([StudyState Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/)): Repo-native AI study brain in Markdown/YAML with FSRS-5 scheduling and conservative mastery checks.
 - [FSRS-5 Memory Decay & Readiness Visualizer](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/): Exact 19-parameter `fsrs-rs` forgetting curves and 400-day clock-offset simulator.
-- [The Last Light (Open Book & 37-Min Audio)](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [Nederlands](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): Free ~134,300-word, 22-chapter + 7-appendix book with an 8-chapter spoken audio companion on cognitive debt, conscious delegation, and human agency, plus interactive worksheets in Appendices A/B/C/D/F (CC BY-SA 4.0).
-- [Governing AI Agents (Teaching PDF & Audio)](https://lennertvhoy.github.io/governing-ai-agents/): 30-minute technical distillate with active-recall Pause & Check cards, 19-page Teaching Edition PDF, and 50-minute chaptered audio guide.
+- [The Last Light (Open Book Draft & 37-Min Audio)](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [Nederlands](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): Exploratory ~134,000-word, 22-chapter open book draft and audio summary on cognitive debt, teaching, and deciding what to delegate (CC BY-SA 4.0).
+- [Governing AI Agents (Guide, PDF & Audio)](https://lennertvhoy.github.io/governing-ai-agents/): Nine plain-English chapters with Pause & Check exercises, A4 PDF, and 50-minute chaptered audio guide.
 - [Conscious Delegation Essay](https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/): What to automate and what must remain human judgment.
 - [LenniesAmazingCIDRConverter](https://github.com/lennertvhoy/LenniesAmazingCIDRConverter) ([Teaching Labs](https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/)): Dutch PowerShell 7 CLI for IPv4, host-based, and VLSM subnetting with self-check.
 - [Lenny Guides (Nederlands)](https://lennertvhoy.github.io/Lenny_Guides/nl/): 18 Dutch flagship engineering, diagnostic, book-overview, and student guides.
@@ -56,7 +56,7 @@
 - [boundary-chess-engine](https://github.com/lennertvhoy/boundary-chess-engine): Rust Infinite Chess boundary engine with egui visual containment inspector (AGPL-3.0).
 - [sumi-cosmos](https://github.com/lennertvhoy/sumi-cosmos) ([Live Pass Explorer](https://lennertvhoy.github.io/sumi-cosmos/)): Headless Blender 4K procedural relief-to-sumi-e generative art pipeline.
 - [Lenny_Guides](https://github.com/lennertvhoy/Lenny_Guides): Source for the Builder's Almanac, Diagnostic Index, *The Last Light*, and interactive labs.
-- [governing-ai-agents](https://github.com/lennertvhoy/governing-ai-agents): Source for the 30-minute AI-agent governance monograph, Teaching Edition PDF, and 50-minute chaptered audio guide.
+- [governing-ai-agents](https://github.com/lennertvhoy/governing-ai-agents): Source for the 9-chapter AI-agent guide, printable A4 PDF, and 50-minute audio guide.
 - [field-notes](https://github.com/lennertvhoy/field-notes): Source for zero-tracking static HTML field notes.
 - [lennertvhoy.github.io](https://github.com/lennertvhoy/lennertvhoy.github.io): Source for this open engineering knowledge base hub.
 - [lennertvhoy](https://github.com/lennertvhoy/lennertvhoy): GitHub profile overview repository.
