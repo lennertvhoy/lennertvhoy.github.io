@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
   "generated_at": "2026-12-13T08:15:00Z",
-  "updated_at": "2026-12-13T08:21:22Z",
-  "checked_at": "2026-12-13T08:21:22Z",
-  "last_success_at": "2026-12-13T08:21:22Z",
+  "updated_at": "2026-12-13T16:38:33Z",
+  "checked_at": "2026-12-13T16:38:33Z",
+  "last_success_at": "2026-12-13T16:38:33Z",
   "site": {
     "title": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
     "url": "https://lennertvhoy.github.io/",
@@ -340,7 +340,13 @@
     "chapters": 22,
     "appendices": 7,
     "curated_tracks": 4,
-    "interactive_worksheets": ["appendix-a", "appendix-b", "appendix-c", "appendix-d", "appendix-f"],
+    "interactive_worksheets": [
+      "appendix-a",
+      "appendix-b",
+      "appendix-c",
+      "appendix-d",
+      "appendix-f"
+    ],
     "free": true
   },
   "field_notes": {
@@ -485,7 +491,7 @@
       "summary": "Governed AI support cockpit for IT teams with policy gates, human approvals, audit logs, and a Kubernetes sandbox.",
       "stars": 0,
       "language": "TypeScript",
-      "pushed_at": "2026-12-13T08:20:27Z",
+      "pushed_at": "2026-12-13T08:43:21Z",
       "description": "Governed AI support cockpit for IT teams and MSPs — policy, approvals, audit logs, and self-hosted Kubernetes sandbox.",
       "homepage": "https://lennertvhoy.github.io/#repo-supportplane",
       "topics": [
@@ -580,7 +586,7 @@
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
       "summary": "Warm, restrained Catppuccin Mocha color variant for Omarchy with synchronized Hyprland, bar, and terminal palettes.",
       "stars": 1,
-      "language": "Lua",
+      "language": "Python",
       "pushed_at": "2026-12-13T08:20:30Z",
       "description": "Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with Hyprland and terminal palettes.",
       "homepage": "https://lennertvhoy.github.io/#repo-omarchy-theme",
@@ -650,8 +656,8 @@
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/",
       "summary": "Source repository for the Builder's Almanac, The Last Light open book & interactive toolkits, and browser-native labs.",
       "stars": 1,
-      "language": "HTML",
-      "pushed_at": "2026-12-13T08:20:13Z",
+      "language": "Python",
+      "pushed_at": "2026-12-13T16:35:17Z",
       "description": "Bilingual (EN/NL) hands-on guides for safe, effective AI coding-agent workflows — explaining the why, not just the commands.",
       "topics": [
         "ai-agents",
@@ -672,7 +678,7 @@
       "summary": "Four-year AI-agent governance distillate, 12 real workstation setups, Teaching Edition PDF, and 50-minute chaptered audio guide.",
       "stars": 0,
       "language": "HTML",
-      "pushed_at": "2026-12-13T13:13:58Z",
+      "pushed_at": "2026-12-13T16:35:24Z",
       "description": "Governing AI Agents: Four-year field distillate, 12 real workstation setups, Teaching Edition PDF, and 50-min chaptered audio guide.",
       "topics": [],
       "license": null,
@@ -687,7 +693,7 @@
       "summary": "Self-contained static HTML field notes on local AI, agents, and systems — zero tracking, inline assets.",
       "stars": 0,
       "language": "HTML",
-      "pushed_at": "2026-12-13T07:07:20Z",
+      "pushed_at": "2026-12-13T13:03:08Z",
       "description": "Field notes by Lennert Van Hoyweghen. Static HTML, zero tracking.",
       "topics": [],
       "license": null,
@@ -702,7 +708,7 @@
       "summary": "Dutch PowerShell 7 CLI calculating equal-split, host-based, and VLSM IPv4 subnets step by step with self-check.",
       "stars": 0,
       "language": "PowerShell",
-      "pushed_at": "2026-12-13T08:20:31Z",
+      "pushed_at": "2026-12-13T08:22:42Z",
       "description": "PowerShell 7 CLI die IPv4-subnetting (gelijk, host-based, VLSM) stap voor stap uitrekent en nakijkt voor studenten.",
       "homepage": "https://lennertvhoy.github.io/#repo-cidr-converter",
       "topics": [
@@ -726,8 +732,8 @@
       "homepage": "https://lennertvhoy.github.io/",
       "summary": "Source repository for this open engineering knowledge base, interactive system map, and discovery feeds.",
       "stars": 0,
-      "language": "HTML",
-      "pushed_at": "2026-12-13T08:20:10Z",
+      "language": "JavaScript",
+      "pushed_at": "2026-12-13T16:36:25Z",
       "description": "Personal portfolio site for Lennert Van Hoyweghen — repo-native AI agent workflows, local-first Linux/Wayland tools, and open teaching systems.",
       "topics": [
         "ai-agents",
