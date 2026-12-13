@@ -176,7 +176,7 @@ def check_urls(include_strict: bool = False, timeout: float = 15.0) -> int:
                 check.url,
                 headers={"User-Agent": USER_AGENT},
                 timeout=timeout,
-                read_limit=131072,
+                read_limit=4096 if check.binary_prefix is not None else 524288,
             )
             elapsed_ms = int((time.monotonic() - start) * 1000)
             marker_ok, marker_note = _verify_markers(check, body)
