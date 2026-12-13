@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-08T18:00:00Z",
-  "updated_at": "2026-12-13T07:50:25Z",
+  "schema_version": "2.1",
+  "generated_at": "2026-12-13T08:15:00Z",
+  "checked_at": "2026-12-13T08:15:00Z",
+  "last_success_at": "2026-12-13T08:15:00Z",
   "site": {
     "title": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
     "url": "https://lennertvhoy.github.io/",
@@ -16,14 +17,201 @@
     "linkedin": "https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/"
   },
   "counts": {
-    "interactive_labs": 4,
+    "interactive_labs": 5,
+    "diagnostics": 10,
     "active_repos": 17,
     "archived_repos": 3,
     "almanac_pillars": 6,
     "book_chapters": 22,
     "book_appendices": 7
   },
+  "evidence_policy": {
+    "Measured": "Published method, environment, sample size, and recorded results.",
+    "Reproduced": "Independent rerun with comparable results and linked evidence.",
+    "Heuristic": "Practitioner guidance with explicitly stated limitations."
+  },
+  "diagnostics": [
+    {
+      "id": "rules-vanish-mid-session",
+      "symptom": "Rules vanish mid-session",
+      "aliases": [
+        "agent forgets earlier decisions",
+        "instructions ignored",
+        "constraints dropped after compaction",
+        "context drift",
+        "agents.md ignored"
+      ],
+      "cause": "Static prompt rules decay as chat history fills or compacts; only deterministic host hooks survive turn 20+.",
+      "first_test": "Check if the rule lives only in prompt prose or in a PreToolUse/Stop hook (measured 0/3 -> 3/3 retention once moved to hooks).",
+      "evidence": "Measured",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#rules-vanish-mid-session",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "tests-green-bug-shipped",
+      "symptom": "Tests green, bug shipped",
+      "aliases": [
+        "mock passed real path broke",
+        "correlated verifier",
+        "agent wrote its own tests",
+        "false green ci",
+        "tautological tests",
+        "mutation survived"
+      ],
+      "cause": "The same model or context wrote both implementation and assertions, sharing blind spots and mocking away the real boundary.",
+      "first_test": "Inject one deliberate mutant into boundary logic and rerun the suite; if tests stay green, separate author and verifier.",
+      "evidence": "Reproduced",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "quota-vanishing-fast",
+      "symptom": "Quota vanishing fast",
+      "aliases": [
+        "burning tokens",
+        "context burn",
+        "5h window hit 90%",
+        "153m tokens",
+        "subagent fanout spike",
+        "cost explosion",
+        "408:1"
+      ],
+      "cause": "Long sessions resend full context every turn (measured 408:1 read/write tax) and parallel sub-agents hit 15m telemetry lag.",
+      "first_test": "Divide total input/cache-read tokens by output tokens; above 150:1, checkpoint state to disk and start a fresh session.",
+      "evidence": "Measured",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "unrequested-gates",
+      "symptom": "Agent stalls behind unrequested gates",
+      "aliases": [
+        "dry run by default",
+        "asks permission every step",
+        "too many guardrails",
+        "safe and doing nothing",
+        "shadow mode"
+      ],
+      "cause": "Agents invent dry-run flags, daily caps, or confirmation loops not requested in the brief, halting end-to-end delivery.",
+      "first_test": "Grep new config for dry_run, shadow, allowlist, or invented caps; verify a real end-to-end run receipt exists.",
+      "evidence": "Reproduced",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#unrequested-gates",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "prompt-bloat",
+      "symptom": "Longer prompts produce worse agent steering",
+      "aliases": [
+        "wall of text prompt",
+        "agent misses point",
+        "how long should steering prompts be",
+        "prompt bloat",
+        "17 words"
+      ],
+      "cause": "Multi-paragraph steering dilutes the active constraint; across 129 real sessions (566 turns), effective steering had a 17-word median.",
+      "first_test": "Cut the steering turn to one error class, one scope boundary, and one observable receipt in <= 35 words.",
+      "evidence": "Measured",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "wrong-model-tier",
+      "symptom": "Expensive frontier model wasted on mechanical toil",
+      "aliases": [
+        "model routing",
+        "when to use local model vs frontier",
+        "bulk worker lane",
+        "compute routing",
+        "delegation"
+      ],
+      "cause": "Sending inventories, renames, or log sweeps to frontier reasoning models drains quotas without improving output quality.",
+      "first_test": "Score the task on reversibility, stakes, and judgment; move deterministic checks to scripts and bulk work to worker lanes.",
+      "evidence": "Heuristic",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "study-mastery-illusion",
+      "symptom": "Passed practice quiz once, forgot by exam day",
+      "aliases": [
+        "cramming forgets",
+        "fsrs decay",
+        "lucky guess promoted",
+        "spaced repetition failure",
+        "studystate readiness"
+      ],
+      "cause": "Single-trial recognition promotes lucky guesses before memory stability survives multi-week decay.",
+      "first_test": "Scrub 30 days forward in the FSRS-5 visualizer and require independent recall receipts before marking a topic ready.",
+      "evidence": "Measured",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "vram-oom-local-ai",
+      "symptom": "Local GPU inference hangs or starves desktop VRAM",
+      "aliases": [
+        "rocm oom",
+        "vram leak",
+        "gpu tts freezes",
+        "amd rocm crash",
+        "local tts memory"
+      ],
+      "cause": "Resident inference daemons hold gigabytes of VRAM indefinitely and collide with interactive GPU workloads.",
+      "first_test": "Check free VRAM admission before model load and move idle daemons to socket-activated unload timers.",
+      "evidence": "Reproduced",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      "lab_url": "https://github.com/lennertvhoy/rocm-gpu-tts",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "wayland-mouse-accel-missing",
+      "symptom": "Custom mouse acceleration curve breaks under Wayland",
+      "aliases": [
+        "raw accel wayland",
+        "libinput curve",
+        "evdev grab stuck",
+        "hyprland mouse sensitivity"
+      ],
+      "cause": "Wayland compositors restrict pointer injection and naive evdev grabs can lock input if the daemon crashes.",
+      "first_test": "Verify uaccess udev permissions and test fail-safe ungrab on SIGTERM before tuning curves in the 3D benchmark.",
+      "evidence": "Reproduced",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
+      "lab_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "id": "vpn-breaks-tailscale",
+      "symptom": "VPN kill switch drops Tailscale and local SSH",
+      "aliases": [
+        "mullvad tailscale conflict",
+        "wireguard routing loop",
+        "split tunnel broken",
+        "lan unreachable behind vpn"
+      ],
+      "cause": "Strict VPN firewall rules drop Tailscale CGNAT and local subnet traffic unless routing policy explicitly exempts them.",
+      "first_test": "Inspect active policy routing rules and verify Tailscale peer reachability while public egress still exits via VPN.",
+      "evidence": "Reproduced",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
+      "reviewed_at": "2026-12-13"
+    }
+  ],
   "interactive_labs": [
+    {
+      "id": "mutation-testing-lab",
+      "title": "Would Your Tests Catch This? — Mutation Testing Lab",
+      "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
+      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
+      "category": "verification-engineering",
+      "summary": "Inject realistic boundary bugs into green test suites to expose correlated assertions and see how independent verifiers and stronger checks kill surviving mutants."
+    },
     {
       "id": "context-burn-simulator",
       "title": "Context-Burn & Quota-Trap Simulator",
@@ -60,6 +248,7 @@
   "almanac": {
     "title": "Lenny Guides — Builder's Almanac",
     "url": "https://lennertvhoy.github.io/Lenny_Guides/",
+    "diagnostics_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
     "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/",
     "repo_url": "https://github.com/lennertvhoy/Lenny_Guides",
     "og_image": "https://lennertvhoy.github.io/Lenny_Guides/assets/images/og-almanac.png",
@@ -97,6 +286,22 @@
       }
     ],
     "featured_guides": [
+      {
+        "id": "symptom-diagnostics",
+        "title": "Symptom-First Diagnostic Index",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
+        "pillar": "Prompts & Postmortem Museum",
+        "published": "2026-12-13",
+        "summary": "Symptom-first troubleshooting index matching observable AI agent, verification, and local-Linux failures directly to root cause, first diagnostic test, and runnable lab."
+      },
+      {
+        "id": "correlated-verifier-problem",
+        "title": "The Correlated Verifier Problem",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
+        "pillar": "Prompts & Postmortem Museum",
+        "published": "2026-12-13",
+        "summary": "Why green test suites authored in the same context as the implementation still ship boundary bugs — and how mutation checks and independent verifiers break blind-spot correlation."
+      },
       {
         "id": "field-prompting-techniques",
         "title": "Field Prompting Techniques — 13 Mined Agent-Steering Moves",
@@ -397,6 +602,7 @@
       "category": "creative-research",
       "stack": "Python / Blender",
       "url": "https://github.com/lennertvhoy/sumi-cosmos",
+      "homepage": "https://lennertvhoy.github.io/sumi-cosmos/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
       "summary": "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into sumi-e ink artwork.",
       "stars": 0,

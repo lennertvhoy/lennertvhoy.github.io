@@ -10,8 +10,15 @@
   var catalogEmpty = document.getElementById("catalog-empty");
   var filterStatus = document.getElementById("filter-status");
   var totalCount = projectCards.length;
-  var activeCategory = "all";
+  var activeCategory = "active";
   var highlightTimer = null;
+  var VALID_CATEGORIES = ["active", "all", "ai-state", "linux-systems", "creative-research", "teaching-docs", "archived"];
+  var CATEGORY_ALIASES = {
+    "research": "creative-research",
+    "linux": "linux-systems",
+    "ai": "ai-state",
+    "teaching": "teaching-docs"
+  };
 
   /* ---------------- Theme ---------------- */
 
@@ -50,6 +57,37 @@
 
   /* ---------------- Unified Blueprints Catalog Filter + Search ---------------- */
 
+  function normalizeCategorySlug(raw) {
+    if (!raw) {
+      return null;
+    }
+    var slug = String(raw).toLowerCase().trim();
+    if (CATEGORY_ALIASES[slug]) {
+      slug = CATEGORY_ALIASES[slug];
+    }
+    return VALID_CATEGORIES.indexOf(slug) !== -1 ? slug : null;
+  }
+
+  function syncCategoryUrl(category) {
+    if (!window.history || typeof window.history.replaceState !== "function") {
+      return;
+    }
+    try {
+      var url = new URL(window.location.href);
+      if (category === "active") {
+        url.searchParams.delete("category");
+      } else {
+        url.searchParams.set("category", category);
+      }
+      if (!url.hash || url.hash === "#catalog" || url.hash === "#blueprints") {
+        url.hash = "#catalog";
+      }
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      // Ignore URL update errors on restricted protocols (e.g. file://).
+    }
+  }
+
   function applyCatalogFilters() {
     var query = catalogSearch ? catalogSearch.value.toLowerCase().trim() : "";
     var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
@@ -57,7 +95,15 @@
 
     projectCards.forEach(function (card) {
       var categories = (card.getAttribute("data-categories") || "").split(/\s+/);
-      var catMatch = activeCategory === "all" || categories.indexOf(activeCategory) !== -1;
+      var isArchived = categories.indexOf("archived") !== -1;
+      var catMatch = false;
+      if (activeCategory === "all") {
+        catMatch = true;
+      } else if (activeCategory === "active") {
+        catMatch = !isArchived;
+      } else {
+        catMatch = categories.indexOf(activeCategory) !== -1;
+      }
       var textMatch = true;
 
       if (tokens.length > 0) {
@@ -81,7 +127,11 @@
     });
 
     if (filterStatus) {
-      filterStatus.textContent = "Showing " + visibleCount + " of " + totalCount;
+      if (activeCategory === "active" && tokens.length === 0) {
+        filterStatus.textContent = "Showing " + visibleCount + " active of " + totalCount;
+      } else {
+        filterStatus.textContent = "Showing " + visibleCount + " of " + totalCount;
+      }
     }
     if (catalogEmpty) {
       catalogEmpty.hidden = visibleCount > 0;
@@ -90,14 +140,17 @@
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeCategory = btn.getAttribute("data-filter") || "all";
+      activeCategory = btn.getAttribute("data-filter") || "active";
       applyCatalogFilters();
+      syncCategoryUrl(activeCategory);
     });
   });
 
   if (catalogSearch) {
     catalogSearch.addEventListener("input", applyCatalogFilters);
   }
+
+  applyCatalogFilters();
 
   function focusCardById(cardId) {
     var el = document.getElementById(cardId);
@@ -274,6 +327,8 @@
       guideLabel: "Field Guide",
       primaryUrl: "https://github.com/lennertvhoy/sumi-cosmos",
       primaryLabel: "Repository",
+      secondaryUrl: "https://lennertvhoy.github.io/sumi-cosmos/",
+      secondaryLabel: "Live Explorer",
       edges: ["krita-mcp", "boundary-chess"]
     },
     "lenny-guides": {
@@ -597,7 +652,57 @@
     return a;
   }
 
-  function selectArchNode(nodeId, userTriggered) {
+  function buildMapNodeUrl(nodeId) {
+    var base = window.location.href.split("#")[0].split("?")[0];
+    if (window.location.origin && window.location.origin !== "null") {
+      base = window.location.origin + window.location.pathname;
+    }
+    return base + "#map-" + encodeURIComponent(nodeId);
+  }
+
+  function copyTextToClipboard(text, onDone) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        onDone(true);
+      }, function () {
+        fallbackCopyText(text, onDone);
+      });
+      return;
+    }
+    fallbackCopyText(text, onDone);
+  }
+
+  function fallbackCopyText(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      onDone(Boolean(ok));
+    } catch (e) {
+      onDone(false);
+    }
+  }
+
+  function syncMapHash(nodeId) {
+    if (!window.history || typeof window.history.replaceState !== "function") {
+      return;
+    }
+    try {
+      var url = new URL(window.location.href);
+      url.hash = "#map-" + nodeId;
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      // Ignore history errors on file://
+    }
+  }
+
+  function selectArchNode(nodeId, userTriggered, updateHash) {
     var spec = ARCH_NODES[nodeId];
     if (!spec) {
       return;
@@ -632,7 +737,7 @@
         chip.className = "arch-edge-chip";
         chip.textContent = target.short;
         chip.addEventListener("click", function () {
-          selectArchNode(edgeId, true);
+          selectArchNode(edgeId, true, true);
         });
         archEdgeChips.appendChild(chip);
       });
@@ -655,12 +760,34 @@
         var jumpBtn = document.createElement("button");
         jumpBtn.type = "button";
         jumpBtn.className = "card-link card-link--muted";
-        jumpBtn.textContent = "Jump to card ↓";
+        jumpBtn.textContent = "Jump to card ↑";
         jumpBtn.addEventListener("click", function () {
           focusCardById(spec.cardId);
         });
         archActions.appendChild(jumpBtn);
       }
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "arch-copy-btn";
+      copyBtn.setAttribute("aria-label", "Copy direct link to " + spec.title + " in the System Map");
+      copyBtn.textContent = "Copy link";
+      copyBtn.addEventListener("click", function () {
+        var targetUrl = buildMapNodeUrl(nodeId);
+        syncMapHash(nodeId);
+        copyTextToClipboard(targetUrl, function (ok) {
+          copyBtn.textContent = ok ? "Copied ✓" : "Link ready";
+          copyBtn.classList.add("is-copied");
+          window.setTimeout(function () {
+            copyBtn.textContent = "Copy link";
+            copyBtn.classList.remove("is-copied");
+          }, 1800);
+        });
+      });
+      archActions.appendChild(copyBtn);
+    }
+
+    if (updateHash) {
+      syncMapHash(nodeId);
     }
 
     placeInspectorForViewport(nodeId, Boolean(userTriggered));
@@ -669,7 +796,7 @@
   archButtons.forEach(function (btn) {
     var nodeId = btn.getAttribute("data-node");
     btn.addEventListener("click", function () {
-      selectArchNode(nodeId, true);
+      selectArchNode(nodeId, true, true);
     });
     btn.addEventListener("mouseenter", function () {
       hoveredNodeId = nodeId;
@@ -682,7 +809,7 @@
   });
 
   if (archCanvas) {
-    selectArchNode(selectedNodeId, false);
+    selectArchNode(selectedNodeId, false, false);
     window.requestAnimationFrame(renderArchWires);
     if (typeof ResizeObserver === "function") {
       var resizeObserver = new ResizeObserver(function () {
@@ -697,6 +824,58 @@
       });
     }
   }
+
+  function restoreUrlState(shouldScroll) {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var catParam = normalizeCategorySlug(params.get("category"));
+      if (catParam) {
+        activeCategory = catParam;
+        applyCatalogFilters();
+      }
+    } catch (e) {
+      // Ignore malformed query string
+    }
+
+    var hash = window.location.hash || "";
+    if (!hash) {
+      return;
+    }
+    var rawId = hash.slice(1);
+    if (rawId.indexOf("map-") === 0) {
+      var mapNodeId = decodeURIComponent(rawId.slice(4));
+      if (ARCH_NODES[mapNodeId]) {
+        selectArchNode(mapNodeId, false, false);
+        if (shouldScroll) {
+          var ecoEl = document.getElementById("ecosystem");
+          if (ecoEl) {
+            ecoEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+      return;
+    }
+
+    if (rawId === "blueprints") {
+      var catSection = document.getElementById("catalog");
+      if (catSection && shouldScroll) {
+        catSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    if (rawId.indexOf("repo-") === 0 || rawId.indexOf("lab-") === 0 || rawId.indexOf("card-") === 0) {
+      focusCardById(rawId);
+    }
+  }
+
+  restoreUrlState(true);
+  window.addEventListener("hashchange", function () {
+    restoreUrlState(true);
+  });
+  window.addEventListener("popstate", function () {
+    restoreUrlState(false);
+  });
 
   /* ---------------- Sumi-Cosmos Interactive Pass Comparison Lightbox ---------------- */
 
@@ -1004,10 +1183,155 @@
     });
   }
 
-  /* ---------------- Command Palette (/, Ctrl+K, Meta+K) ---------------- */
+  /* ---------------- Symptom Diagnostic Index + Grouped Command Palette (/, Ctrl+K, Meta+K) ---------------- */
 
-  var CMDK_ITEMS = [
-    // Interactive Labs
+  var EVIDENCE_CRITERIA = {
+    "Measured": "Measured: published method, environment, sample size, and recorded results.",
+    "Reproduced": "Reproduced: independent rerun with comparable results and linked evidence.",
+    "Heuristic": "Heuristic: practitioner guidance with explicitly stated limitations."
+  };
+
+  var SYMPTOM_INDEX = [
+    {
+      id: "diag-rules-vanish",
+      symptom: "Rules vanish mid-session",
+      aliases: ["agent forgets earlier decisions", "instructions ignored", "constraints dropped after compaction", "context drift", "agents.md ignored"],
+      cause: "Static prompt rules decay as chat history fills or compacts; only deterministic host hooks survive turn 20+.",
+      firstTest: "Check if the rule lives only in prompt prose or in a PreToolUse/Stop hook (measured 0/3 -> 3/3 retention once moved to hooks).",
+      evidence: "Measured",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#rules-vanish-mid-session",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
+      labLabel: "ProjectState Guide",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-tests-green-bug-shipped",
+      symptom: "Tests green, bug shipped",
+      aliases: ["mock passed real path broke", "correlated verifier", "agent wrote its own tests", "false green ci", "tautological tests", "mutation survived"],
+      cause: "The same model or context wrote both implementation and assertions, sharing blind spots and mocking away the real boundary.",
+      firstTest: "Inject one deliberate mutant into boundary logic and rerun the suite; if tests stay green, separate author and verifier.",
+      evidence: "Reproduced",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
+      labLabel: "Mutation Lab",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-quota-vanishing-fast",
+      symptom: "Quota vanishing fast",
+      aliases: ["burning tokens", "context burn", "5h window hit 90%", "153m tokens", "subagent fanout spike", "cost explosion", "408:1"],
+      cause: "Long sessions resend full context every turn (measured 408:1 read/write tax) and parallel sub-agents hit 15m telemetry lag.",
+      firstTest: "Divide total input/cache-read tokens by output tokens; above 150:1, checkpoint state to disk and start a fresh session.",
+      evidence: "Measured",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
+      labLabel: "Context-Burn Lab",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-unrequested-gates",
+      symptom: "Agent stalls behind unrequested gates",
+      aliases: ["dry run by default", "asks permission every step", "too many guardrails", "safe and doing nothing", "shadow mode"],
+      cause: "Agents invent dry-run flags, daily caps, or confirmation loops not requested in the brief, halting end-to-end delivery.",
+      firstTest: "Grep new config for dry_run, shadow, allowlist, or invented caps; verify a real end-to-end run receipt exists.",
+      evidence: "Reproduced",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#unrequested-gates",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
+      labLabel: "Field Prompting",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-prompt-bloat",
+      symptom: "Longer prompts produce worse agent steering",
+      aliases: ["wall of text prompt", "agent misses point", "how long should steering prompts be", "prompt bloat", "17 words"],
+      cause: "Multi-paragraph steering dilutes the active constraint; across 129 real sessions (566 turns), effective steering had a 17-word median.",
+      firstTest: "Cut the steering turn to one error class, one scope boundary, and one observable receipt in <= 35 words.",
+      evidence: "Measured",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
+      labLabel: "Prompt Armory",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-wrong-model-tier",
+      symptom: "Expensive frontier model wasted on mechanical toil",
+      aliases: ["model routing", "when to use local model vs frontier", "bulk worker lane", "compute routing", "delegation"],
+      cause: "Sending inventories, renames, or log sweeps to frontier reasoning models drains quotas without improving output quality.",
+      firstTest: "Score the task on reversibility, stakes, and judgment; move deterministic checks to scripts and bulk work to worker lanes.",
+      evidence: "Heuristic",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
+      labLabel: "Delegation Router",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-study-illusion",
+      symptom: "Passed practice quiz once, forgot by exam day",
+      aliases: ["cramming forgets", "fsrs decay", "lucky guess promoted", "spaced repetition failure", "studystate readiness"],
+      cause: "Single-trial recognition promotes lucky guesses before memory stability survives multi-week decay.",
+      firstTest: "Scrub 30 days forward in the FSRS-5 visualizer and require independent recall receipts before marking a topic ready.",
+      evidence: "Measured",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
+      labLabel: "FSRS-5 Lab",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-vram-oom",
+      symptom: "Local GPU inference hangs or starves desktop VRAM",
+      aliases: ["rocm oom", "vram leak", "gpu tts freezes", "amd rocm crash", "local tts memory"],
+      cause: "Resident inference daemons hold gigabytes of VRAM indefinitely and collide with interactive GPU workloads.",
+      firstTest: "Check free VRAM admission before model load and move idle daemons to socket-activated unload timers.",
+      evidence: "Reproduced",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      labUrl: "https://github.com/lennertvhoy/rocm-gpu-tts",
+      labLabel: "rocm-gpu-tts",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-wayland-accel",
+      symptom: "Custom mouse acceleration curve breaks under Wayland",
+      aliases: ["raw accel wayland", "libinput curve", "evdev grab stuck", "hyprland mouse sensitivity"],
+      cause: "Wayland compositors restrict pointer injection and naive evdev grabs can lock input if the daemon crashes.",
+      firstTest: "Verify uaccess udev permissions and test fail-safe ungrab on SIGTERM before tuning curves in the 3D benchmark.",
+      evidence: "Reproduced",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
+      labUrl: "https://lennertvhoy.github.io/wayland-raw-accel/",
+      labLabel: "3D Benchmark",
+      reviewedAt: "2026-12-13"
+    },
+    {
+      id: "diag-vpn-tailscale",
+      symptom: "VPN kill switch drops Tailscale and local SSH",
+      aliases: ["mullvad tailscale conflict", "wireguard routing loop", "split tunnel broken", "lan unreachable behind vpn"],
+      cause: "Strict VPN firewall rules drop Tailscale CGNAT and local subnet traffic unless routing policy explicitly exempts them.",
+      firstTest: "Inspect active policy routing rules and verify Tailscale peer reachability while public egress still exits via VPN.",
+      evidence: "Reproduced",
+      sourceUrl: "https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/",
+      labUrl: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
+      labLabel: "Diagnostics",
+      reviewedAt: "2026-12-13"
+    }
+  ];
+
+  var CMDK_GROUPS = [
+    { id: "diagnoses", label: "Diagnoses" },
+    { id: "experiments", label: "Experiments" },
+    { id: "reading", label: "Reading" },
+    { id: "source", label: "Source" }
+  ];
+
+  var CMDK_BASE_ITEMS = [
+    // Interactive Labs (Experiments)
+    {
+      id: "lab-mutation-testing",
+      kind: "Lab",
+      title: "Would Your Tests Catch This? — Mutation Testing Lab",
+      sub: "Inject real bugs into green suites and watch correlated assertions miss them",
+      tags: "interactive mutation testing lab correlated verifier bugs assertions verification green tests",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
+      dest: "Launch ↗"
+    },
     {
       id: "lab-context-burn",
       kind: "Lab",
@@ -1090,6 +1414,24 @@
       tags: "field notes essay tor routed agent local ai consumer gpu vm static html",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
       dest: "Essay ↗"
+    },
+    {
+      id: "guide-diagnostics",
+      kind: "Guide",
+      title: "Symptom-First Diagnostic Index",
+      sub: "Match observable AI, verification, and Linux failure symptoms to root cause and first test",
+      tags: "diagnostics troubleshooting symptoms rules vanish green tests quota vram wayland",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
+      dest: "Diagnostics ↗"
+    },
+    {
+      id: "guide-correlated-verifier",
+      kind: "Guide",
+      title: "The Correlated Verifier Problem",
+      sub: "Why AI-written tests stay green while real boundary bugs ship — and how to break correlation",
+      tags: "correlated verifier problem verification engineering mutation testing mocks false green postmortem",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
+      dest: "Postmortem ↗"
     },
     {
       id: "guide-field-prompting",
@@ -1418,33 +1760,76 @@
       id: "feed-public-index",
       kind: "Feed",
       title: "public-index.json",
-      sub: "Structured JSON index of all 17 active repos, 4 labs, Field Notes, Almanac & book",
-      tags: "json api index schema repos labs field notes",
+      sub: "Versioned JSON index of 10 diagnostics, 5 labs, 17 active repos, Field Notes, Almanac & book",
+      tags: "json api index schema repos labs diagnostics field notes",
       url: "https://lennertvhoy.github.io/public-index.json",
       dest: "JSON ↗"
     }
   ];
 
+  function inferCmdkGroup(item) {
+    if (item.group) {
+      return item.group;
+    }
+    if (item.kind === "Symptom") {
+      return "diagnoses";
+    }
+    if (item.kind === "Lab") {
+      return "experiments";
+    }
+    if (item.kind === "Manual" || item.kind === "Book" || item.kind === "Essay" || item.kind === "Guide") {
+      return "reading";
+    }
+    return "source";
+  }
+
+  var CMDK_ITEMS = SYMPTOM_INDEX.map(function (s) {
+    return {
+      id: s.id,
+      group: "diagnoses",
+      kind: "Symptom",
+      title: s.symptom,
+      sub: s.cause,
+      firstTest: s.firstTest,
+      evidence: s.evidence,
+      reviewedAt: s.reviewedAt,
+      aliases: s.aliases,
+      tags: s.aliases.join(" ") + " " + s.firstTest + " " + s.evidence,
+      url: s.sourceUrl,
+      labUrl: s.labUrl,
+      labLabel: s.labLabel,
+      dest: "Guide ↗"
+    };
+  }).concat(CMDK_BASE_ITEMS.map(function (item) {
+    item.group = inferCmdkGroup(item);
+    return item;
+  }));
+
   var cmdkDialog = document.getElementById("cmdk-dialog");
   var cmdkTrigger = document.getElementById("cmdk-trigger");
   var heroSearchTrigger = document.getElementById("hero-search-trigger");
+  var symptomChips = Array.prototype.slice.call(document.querySelectorAll("[data-symptom-query]"));
   var cmdkInput = document.getElementById("cmdk-input");
   var cmdkClose = document.getElementById("cmdk-close");
   var cmdkList = document.getElementById("cmdk-list");
   var cmdkEmpty = document.getElementById("cmdk-empty");
   var cmdkCount = document.getElementById("cmdk-count");
 
-  var filteredItems = CMDK_ITEMS.slice();
+  var filteredItems = [];
   var activeIndex = 0;
   var lastFocusedEl = null;
 
   function scoreMatch(query, item) {
-    if (!query) {
-      return { score: 1, titleIndices: [] };
+    if (!query || !query.trim()) {
+      return { score: item.group === "diagnoses" ? 10 : 1, titleIndices: [] };
     }
     var q = query.toLowerCase().trim();
     var titleLower = item.title.toLowerCase();
-    var hayLower = (item.title + " " + item.kind + " " + item.sub + " " + item.tags).toLowerCase();
+    var isDiag = item.group === "diagnoses";
+    var hayLower = (
+      item.title + " " + item.kind + " " + item.sub + " " +
+      (item.firstTest || "") + " " + (item.tags || "")
+    ).toLowerCase();
 
     var titlePos = titleLower.indexOf(q);
     if (titlePos !== -1) {
@@ -1452,8 +1837,16 @@
       for (var i = 0; i < q.length; i += 1) {
         exactIndices.push(titlePos + i);
       }
-      var bonus = titlePos === 0 ? 180 : 140;
+      var bonus = isDiag ? (titlePos === 0 ? 340 : 300) : (titlePos === 0 ? 180 : 140);
       return { score: bonus - titlePos, titleIndices: exactIndices };
+    }
+
+    if (isDiag && Array.isArray(item.aliases)) {
+      for (var ai = 0; ai < item.aliases.length; ai += 1) {
+        if (item.aliases[ai].toLowerCase().indexOf(q) !== -1) {
+          return { score: 250, titleIndices: [] };
+        }
+      }
     }
 
     var tokens = q.split(/\s+/).filter(Boolean);
@@ -1462,12 +1855,12 @@
         return hayLower.indexOf(tok) !== -1;
       });
       if (allTokensFound) {
-        return { score: 95, titleIndices: [] };
+        return { score: isDiag ? 200 : 95, titleIndices: [] };
       }
     }
 
     if (hayLower.indexOf(q) !== -1) {
-      return { score: 80, titleIndices: [] };
+      return { score: isDiag ? 165 : 80, titleIndices: [] };
     }
 
     var qi = 0;
@@ -1483,7 +1876,7 @@
       }
     }
     if (qi === q.length) {
-      return { score: 40 + consecutive * 6 - indices[0], titleIndices: indices };
+      return { score: (isDiag ? 85 : 40) + consecutive * 6 - indices[0], titleIndices: indices };
     }
 
     var hi = 0;
@@ -1494,7 +1887,7 @@
       }
     }
     if (qh === q.length) {
-      return { score: 15, titleIndices: [] };
+      return { score: isDiag ? 30 : 15, titleIndices: [] };
     }
 
     return null;
@@ -1548,21 +1941,39 @@
     if (!cmdkList) {
       return;
     }
-    var scored = [];
+    var hasQuery = Boolean(query && query.trim());
+    var buckets = { diagnoses: [], experiments: [], reading: [], source: [] };
+
     CMDK_ITEMS.forEach(function (item) {
       var res = scoreMatch(query, item);
       if (res) {
-        scored.push({ item: item, score: res.score, titleIndices: res.titleIndices });
+        var grp = item.group || "source";
+        if (!buckets[grp]) {
+          buckets[grp] = [];
+        }
+        buckets[grp].push({ item: item, score: res.score, titleIndices: res.titleIndices });
       }
     });
 
-    if (query.trim()) {
-      scored.sort(function (a, b) {
-        return b.score - a.score;
+    var flat = [];
+    var groupedRender = [];
+    CMDK_GROUPS.forEach(function (g) {
+      var list = buckets[g.id] || [];
+      if (list.length === 0) {
+        return;
+      }
+      if (hasQuery) {
+        list.sort(function (a, b) {
+          return b.score - a.score;
+        });
+      }
+      groupedRender.push({ group: g, entries: list });
+      list.forEach(function (entry) {
+        flat.push(entry);
       });
-    }
+    });
 
-    filteredItems = scored;
+    filteredItems = flat;
     if (activeIndex >= filteredItems.length) {
       activeIndex = Math.max(0, filteredItems.length - 1);
     }
@@ -1591,55 +2002,108 @@
       cmdkCount.textContent = filteredItems.length + " of " + CMDK_ITEMS.length;
     }
 
-    filteredItems.forEach(function (entry, idx) {
-      var item = entry.item;
-      var li = document.createElement("li");
-      li.id = "cmdk-opt-" + item.id;
-      li.className = "cmdk-item" + (idx === activeIndex ? " is-active" : "");
-      li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", String(idx === activeIndex));
+    var flatIdx = 0;
+    groupedRender.forEach(function (section) {
+      var hdr = document.createElement("li");
+      hdr.className = "cmdk-group-header";
+      hdr.setAttribute("role", "presentation");
+      var hdrLabel = document.createElement("span");
+      hdrLabel.textContent = section.group.label;
+      var hdrCount = document.createElement("span");
+      hdrCount.textContent = String(section.entries.length);
+      hdr.appendChild(hdrLabel);
+      hdr.appendChild(hdrCount);
+      cmdkList.appendChild(hdr);
 
-      var main = document.createElement("div");
-      main.className = "cmdk-item-main";
+      section.entries.forEach(function (entry) {
+        var idx = flatIdx;
+        flatIdx += 1;
+        var item = entry.item;
 
-      var head = document.createElement("div");
-      head.className = "cmdk-item-head";
+        var li = document.createElement("li");
+        li.id = "cmdk-opt-" + item.id;
+        li.className = "cmdk-item" + (idx === activeIndex ? " is-active" : "");
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(idx === activeIndex));
 
-      var kind = document.createElement("span");
-      kind.className = "cmdk-item-kind";
-      kind.textContent = item.kind;
+        var main = document.createElement("div");
+        main.className = "cmdk-item-main";
 
-      var title = document.createElement("span");
-      title.className = "cmdk-item-title";
-      title.appendChild(buildHighlightedTitle(item.title, entry.titleIndices));
+        var head = document.createElement("div");
+        head.className = "cmdk-item-head";
 
-      head.appendChild(kind);
-      head.appendChild(title);
+        var kind = document.createElement("span");
+        kind.className = "cmdk-item-kind";
+        kind.textContent = item.kind;
+        head.appendChild(kind);
 
-      var sub = document.createElement("span");
-      sub.className = "cmdk-item-sub";
-      sub.textContent = item.sub;
-
-      main.appendChild(head);
-      main.appendChild(sub);
-
-      var dest = document.createElement("span");
-      dest.className = "cmdk-item-dest";
-      dest.textContent = item.dest || "Open ↗";
-
-      li.appendChild(main);
-      li.appendChild(dest);
-
-      li.addEventListener("mousemove", function () {
-        if (activeIndex !== idx) {
-          setActiveIndex(idx, false);
+        if (item.evidence) {
+          var badge = document.createElement("span");
+          badge.className = "evidence-badge evidence-badge--" + item.evidence.toLowerCase();
+          badge.textContent = item.evidence;
+          badge.title = (EVIDENCE_CRITERIA[item.evidence] || item.evidence) + (item.reviewedAt ? " (Reviewed " + item.reviewedAt + ")" : "");
+          head.appendChild(badge);
         }
-      });
-      li.addEventListener("click", function () {
-        activateItem(item);
-      });
 
-      cmdkList.appendChild(li);
+        var title = document.createElement("span");
+        title.className = "cmdk-item-title";
+        title.appendChild(buildHighlightedTitle(item.title, entry.titleIndices));
+        head.appendChild(title);
+
+        var sub = document.createElement("span");
+        sub.className = "cmdk-item-sub";
+        sub.textContent = item.sub;
+
+        main.appendChild(head);
+        main.appendChild(sub);
+
+        if (item.firstTest) {
+          var testBox = document.createElement("div");
+          testBox.className = "cmdk-item-test";
+          var testLabel = document.createElement("span");
+          testLabel.className = "cmdk-item-test-label";
+          testLabel.textContent = "First test:";
+          testBox.appendChild(testLabel);
+          testBox.appendChild(document.createTextNode(item.firstTest));
+          main.appendChild(testBox);
+        }
+
+        var actions = document.createElement("div");
+        actions.className = "cmdk-item-actions";
+
+        var dest = document.createElement("span");
+        dest.className = "cmdk-item-dest";
+        dest.textContent = item.dest || "Open ↗";
+        actions.appendChild(dest);
+
+        if (item.labUrl) {
+          var labLink = document.createElement("a");
+          labLink.className = "cmdk-item-lab";
+          labLink.href = item.labUrl;
+          labLink.target = "_blank";
+          labLink.rel = "noopener noreferrer";
+          labLink.textContent = (item.labLabel || "Lab") + " ↗";
+          labLink.addEventListener("click", function (e) {
+            e.stopPropagation();
+            closePalette();
+          });
+          actions.appendChild(labLink);
+        }
+
+        li.appendChild(main);
+        li.appendChild(actions);
+
+        li.addEventListener("mousemove", function () {
+          if (activeIndex !== idx) {
+            setActiveIndex(idx, false);
+          }
+        });
+        li.addEventListener("click", function () {
+          activateItem(item);
+        });
+
+        cmdkList.appendChild(li);
+      });
     });
 
     updateActiveDescendant();
@@ -1688,19 +2152,26 @@
     }
   }
 
-  function openPalette() {
+  function openPalette(initialQuery) {
     if (!cmdkDialog || !cmdkInput) {
       return;
     }
-    if (cmdkDialog.open) {
-      return;
+    var seed = typeof initialQuery === "string" ? initialQuery : "";
+    if (!cmdkDialog.open) {
+      lastFocusedEl = document.activeElement;
+      cmdkDialog.showModal();
     }
-    lastFocusedEl = document.activeElement;
-    cmdkInput.value = "";
+    cmdkInput.value = seed;
     activeIndex = 0;
-    renderCmdkResults("");
-    cmdkDialog.showModal();
+    renderCmdkResults(seed);
     cmdkInput.focus();
+    if (seed) {
+      try {
+        cmdkInput.setSelectionRange(seed.length, seed.length);
+      } catch (e) {
+        // Ignore selection errors on search inputs in some engines.
+      }
+    }
   }
 
   function activateItem(item) {
@@ -1719,11 +2190,21 @@
   }
 
   if (cmdkTrigger) {
-    cmdkTrigger.addEventListener("click", openPalette);
+    cmdkTrigger.addEventListener("click", function () {
+      openPalette("");
+    });
   }
   if (heroSearchTrigger) {
-    heroSearchTrigger.addEventListener("click", openPalette);
+    heroSearchTrigger.addEventListener("click", function () {
+      openPalette("");
+    });
   }
+  symptomChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var q = chip.getAttribute("data-symptom-query") || chip.textContent.trim();
+      openPalette(q);
+    });
+  });
   if (cmdkClose) {
     cmdkClose.addEventListener("click", closePalette);
   }

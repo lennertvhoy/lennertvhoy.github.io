@@ -62,7 +62,7 @@
         "@id": "https://lennertvhoy.github.io/#website",
         "name": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
         "url": "https://lennertvhoy.github.io/",
-        "description": "A public engineering knowledge base and digital workshop featuring interactive labs, the Builder's Almanac, Field Notes, The Last Light open book, and 17 open-source blueprints.",
+        "description": "A public engineering knowledge base and digital workshop featuring symptom-first diagnostics, interactive labs, the Builder's Almanac, Field Notes, The Last Light open book, and 17 open-source blueprints.",
         "inLanguage": "en",
         "author": {
           "@id": "https://lennertvhoy.github.io/#person"
@@ -100,8 +100,8 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#labs">Labs</a>
         <a href="#knowledge">Field Manual</a>
-        <a href="#ecosystem">System Map</a>
         <a href="#catalog">Blueprints</a>
+        <a href="#ecosystem">System Map</a>
         <a href="#principles">Principles</a>
         <a href="https://github.com/lennertvhoy" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -140,8 +140,8 @@
       <div class="container mobile-nav-inner">
         <a href="#labs">Labs</a>
         <a href="#knowledge">Field Manual &amp; Book</a>
+        <a href="#catalog">Blueprints (17)</a>
         <a href="#ecosystem">System Map</a>
-        <a href="#catalog">Blueprints (20)</a>
         <a href="#principles">Principles</a>
         <a href="https://github.com/lennertvhoy" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -158,7 +158,7 @@
               Field notes, interactive labs, and open blueprints you can borrow tonight.
             </h1>
             <p class="hero-lead">
-              A public notebook of systems, tools, and hard-won lessons — built to inform, spark ideas, and hand you working blueprints in plain files you can inspect, test, and run on your own hardware.
+              A public notebook of measured systems, verification labs, and plain-file blueprints — built to diagnose real failures and run on your own hardware.
             </p>
 
             <button
@@ -172,16 +172,31 @@
                 <circle cx="8.5" cy="8.5" r="5.5"/>
                 <path d="M13 13l4 4" stroke-linecap="round"/>
               </svg>
-              <span class="hero-search-label">Search guides, tools &amp; repos…</span>
-              <kbd class="kbd kbd-desktop" aria-hidden="true">/</kbd>
+              <span class="hero-search-label">Diagnose a symptom, search labs, guides &amp; repos…</span>
+              <span class="hero-search-keys" aria-hidden="true">
+                <kbd class="kbd kbd-desktop">⌘K</kbd>
+                <kbd class="kbd kbd-desktop">/</kbd>
+              </span>
             </button>
+
+            <div class="hero-symptoms" aria-label="Quick symptom diagnostics">
+              <span class="hero-symptoms-label">Diagnose fast:</span>
+              <div class="hero-symptom-chips">
+                <button type="button" class="symptom-chip" data-symptom-query="Rules vanish mid-session">
+                  Rules vanish mid-session
+                </button>
+                <button type="button" class="symptom-chip" data-symptom-query="Tests green, bug shipped">
+                  Tests green, bug shipped
+                </button>
+                <button type="button" class="symptom-chip" data-symptom-query="Quota vanishing fast">
+                  Quota vanishing fast
+                </button>
+              </div>
+            </div>
 
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
                 Open Field Manual
-              </a>
-              <a class="btn btn-secondary" href="#labs">
-                Try Interactive Labs
               </a>
               <a class="btn btn-secondary" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">
                 Read The Last Light
@@ -191,47 +206,46 @@
 
           <aside class="hero-doors" aria-labelledby="doors-heading">
             <div class="hero-doors-head">
-              <h2 id="doors-heading" class="hero-doors-title">Start Here by Question</h2>
-              <span class="hero-doors-sub">4 quick doorways</span>
+              <h2 id="doors-heading" class="hero-doors-title">Start by Task</h2>
+              <span class="hero-doors-sub">3 doorways</span>
             </div>
             <ul class="door-list">
               <li class="door-item">
-                <a class="door-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/" rel="noopener noreferrer">
+                <a class="door-link" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">
                   <div>
-                    <span class="door-q">How do I stop agents burning tokens?</span>
-                    <span class="door-dest">Context-Burn Lab &amp; Postmortems</span>
+                    <span class="door-q">Diagnose a symptom</span>
+                    <span class="door-dest">Symptom-First Diagnostic Index</span>
                   </div>
                   <span class="door-arrow" aria-hidden="true">-&gt;</span>
                 </a>
               </li>
               <li class="door-item">
-                <a class="door-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/" rel="noopener noreferrer">
+                <a class="door-link" href="#labs">
                   <div>
-                    <span class="door-q">How do I study without forgetting?</span>
-                    <span class="door-dest">FSRS-5 Memory Decay Lab</span>
+                    <span class="door-q">Try an interactive lab</span>
+                    <span class="door-dest">5 browser-native simulators &amp; benchmarks</span>
                   </div>
                   <span class="door-arrow" aria-hidden="true">-&gt;</span>
                 </a>
               </li>
               <li class="door-item">
-                <a class="door-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/" rel="noopener noreferrer">
+                <a class="door-link" href="#catalog">
                   <div>
-                    <span class="door-q">How do I structure an AI repo?</span>
-                    <span class="door-dest">ProjectState + Field Manual</span>
-                  </div>
-                  <span class="door-arrow" aria-hidden="true">-&gt;</span>
-                </a>
-              </li>
-              <li class="door-item">
-                <a class="door-link" href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="noopener noreferrer">
-                  <div>
-                    <span class="door-q">What happens when friction disappears?</span>
-                    <span class="door-dest"><em>The Last Light</em> (Free Open Book)</span>
+                    <span class="door-q">Explore source blueprints</span>
+                    <span class="door-dest">17 active plain-file repos &amp; tools</span>
                   </div>
                   <span class="door-arrow" aria-hidden="true">-&gt;</span>
                 </a>
               </li>
             </ul>
+            <a class="door-featured" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="noopener noreferrer">
+              <div class="door-featured-top">
+                <span class="card-badge card-badge--live">New Lab</span>
+                <span class="door-featured-tag">Verification Engineering</span>
+              </div>
+              <span class="door-featured-title">Would Your Tests Catch This? — Mutation Lab</span>
+              <span class="door-featured-sub">Inject bugs into a green suite and watch correlated assertions miss them -&gt;</span>
+            </a>
           </aside>
         </div>
       </div>
@@ -248,6 +262,32 @@
         </div>
 
         <div class="labs-grid">
+          <article id="lab-mutation-testing" class="lab-card lab-card--featured">
+            <div class="card-top">
+              <span class="card-tag">Interactive Lab · Verification Engineering</span>
+              <span class="card-badge card-badge--live">New · Live Lab</span>
+            </div>
+            <h3 class="lab-title">
+              <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="noopener noreferrer">
+                Would Your Tests Catch This? — Mutation Testing Lab
+              </a>
+            </h3>
+            <p class="lab-desc">
+              Inject real boundary bugs into green code and watch correlated, AI-written assertions pass while the system breaks — then tighten assertions or swap in an independent verifier to see the mutation score flip.
+            </p>
+            <div class="card-footer">
+              <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="noopener noreferrer">
+                Launch Mutation Lab <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="noopener noreferrer">
+                The Correlated Verifier Problem
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">
+                Diagnostic Index
+              </a>
+            </div>
+          </article>
+
           <article id="lab-context-burn" class="lab-card">
             <div class="card-top">
               <span class="card-tag">Interactive Simulator · AI Quotas</span>
@@ -370,8 +410,11 @@
               <button type="button" class="btn btn-primary btn-sm" data-open-sumi-lightbox>
                 Open Pass Lightbox
               </button>
-              <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/" rel="noopener noreferrer">
-                Pipeline Notes <span aria-hidden="true">-&gt;</span>
+              <a class="card-link" href="https://lennertvhoy.github.io/sumi-cosmos/" rel="noopener noreferrer">
+                Live Explorer <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/" rel="noopener noreferrer">
+                Pipeline Notes
               </a>
               <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">
                 Source
@@ -403,6 +446,18 @@
               Four years of daily AI agent workflows, measured failure postmortems, plain-file state templates, Linux/Wayland/ROCm guides, and hands-on networking labs written to explain the <em>why</em>.
             </p>
             <ul class="kb-links" aria-label="Featured Field Manual chapters">
+              <li>
+                <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">
+                  <span>Symptom-First Diagnostic Index — Match Failure to First Test</span>
+                  <span class="kb-link-meta">Diagnostics -&gt;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="noopener noreferrer">
+                  <span>The Correlated Verifier Problem — Why Green Suites Ship Bugs</span>
+                  <span class="kb-link-meta">Postmortem -&gt;</span>
+                </a>
+              </li>
               <li>
                 <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/" rel="noopener noreferrer">
                   <span>Field Prompting Techniques — 13 Mined Steering Moves (17-Word Median)</span>
@@ -437,6 +492,9 @@
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
                 Open Field Manual
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">
+                Diagnostics
               </a>
               <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/field-notes/" rel="noopener noreferrer">
                 Field Notes
@@ -498,150 +556,20 @@
       </div>
     </section>
 
-    <section id="ecosystem" class="section section--tinted" aria-labelledby="ecosystem-heading">
+    <section id="catalog" class="section section--tinted" aria-labelledby="catalog-heading">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-index">03 / SYSTEM MAP</p>
-            <h2 id="ecosystem-heading" class="section-title">How the tools, guides &amp; workflows connect</h2>
+            <p class="section-index">03 / OPEN-SOURCE BLUEPRINTS &amp; TOOLS</p>
+            <h2 id="catalog-heading" class="section-title">17 active blueprints &amp; 3 archived references</h2>
           </div>
-          <p class="arch-hint">Select any node to trace links, open its Field Guide, or jump to its blueprint.</p>
-        </div>
-
-        <div class="arch-shell" id="arch-shell">
-          <div class="arch-canvas" id="arch-canvas">
-            <svg id="arch-wires" class="arch-wires" aria-hidden="true"></svg>
-
-            <div class="arch-grid">
-              <div class="arch-layer" data-layer="state" data-col="0">
-                <div class="arch-layer-head">
-                  <span class="arch-layer-num">L1</span>
-                  <h3 class="arch-layer-title">State &amp; Agent Workflows</h3>
-                </div>
-                <div class="arch-nodes">
-                  <button type="button" class="arch-node is-selected" data-node="projectstate" aria-pressed="true">
-                    <span class="arch-node-name">ProjectState</span>
-                    <span class="arch-node-meta">Python · Workflow</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="studystate" aria-pressed="false">
-                    <span class="arch-node-name">StudyState</span>
-                    <span class="arch-node-meta">Python · FSRS-5</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="cognitionstate" aria-pressed="false">
-                    <span class="arch-node-name">CognitionState</span>
-                    <span class="arch-node-meta">Python · YAML Contracts</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="stateport" aria-pressed="false">
-                    <span class="arch-node-name">StatePort</span>
-                    <span class="arch-node-meta">Python · AGPL-3.0</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="supportplane" aria-pressed="false">
-                    <span class="arch-node-name">SupportPlane</span>
-                    <span class="arch-node-meta">TypeScript / K8s</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="arch-layer" data-layer="linux" data-col="1">
-                <div class="arch-layer-head">
-                  <span class="arch-layer-num">L2</span>
-                  <h3 class="arch-layer-title">Linux &amp; Local AI</h3>
-                </div>
-                <div class="arch-nodes">
-                  <button type="button" class="arch-node" data-node="wayland-raw-accel" aria-pressed="false">
-                    <span class="arch-node-name">wayland-raw-accel</span>
-                    <span class="arch-node-meta">C / JS · Input Proxy</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="krita-mcp" aria-pressed="false">
-                    <span class="arch-node-name">krita-mcp</span>
-                    <span class="arch-node-meta">Python / Qt6 · 26 Tools</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="rocm-gpu-tts" aria-pressed="false">
-                    <span class="arch-node-name">rocm-gpu-tts</span>
-                    <span class="arch-node-meta">Python / ROCm · TTS</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="omarchy-theme" aria-pressed="false">
-                    <span class="arch-node-name">omarchy-warm-catppuccin-theme</span>
-                    <span class="arch-node-meta">Omarchy / Hyprland</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="arch-layer" data-layer="research" data-col="2">
-                <div class="arch-layer-head">
-                  <span class="arch-layer-num">L3</span>
-                  <h3 class="arch-layer-title">Research &amp; Generative Art</h3>
-                </div>
-                <div class="arch-nodes">
-                  <button type="button" class="arch-node" data-node="boundary-chess" aria-pressed="false">
-                    <span class="arch-node-name">boundary-chess-engine</span>
-                    <span class="arch-node-meta">Rust · egui Inspector</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="sumi-cosmos" aria-pressed="false">
-                    <span class="arch-node-name">sumi-cosmos</span>
-                    <span class="arch-node-meta">Python / Blender · 4K</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="arch-layer" data-layer="writing" data-col="3">
-                <div class="arch-layer-head">
-                  <span class="arch-layer-num">L4</span>
-                  <h3 class="arch-layer-title">Almanac, Book &amp; Teaching</h3>
-                </div>
-                <div class="arch-nodes">
-                  <button type="button" class="arch-node" data-node="lenny-guides" aria-pressed="false">
-                    <span class="arch-node-name">Lenny Guides</span>
-                    <span class="arch-node-meta">55+ EN / 14 NL · Almanac</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="the-last-light" aria-pressed="false">
-                    <span class="arch-node-name">The Last Light</span>
-                    <span class="arch-node-meta">22 Chapters · CC BY-SA</span>
-                  </button>
-                  <button type="button" class="arch-node" data-node="cidr-converter" aria-pressed="false">
-                    <span class="arch-node-name">LenniesAmazingCIDRConverter</span>
-                    <span class="arch-node-meta">PowerShell 7 · VLSM</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="arch-inspector" id="arch-inspector" aria-live="polite">
-            <div class="arch-inspector-main">
-              <div class="arch-inspector-top">
-                <span class="arch-inspector-layer" id="arch-detail-layer">State &amp; Agent Workflows</span>
-                <span class="arch-inspector-stack" id="arch-detail-stack">Python · Workflow Template</span>
-              </div>
-              <h4 class="arch-inspector-title" id="arch-detail-title">ProjectState_Template</h4>
-              <p class="arch-inspector-desc" id="arch-detail-desc">
-                Outcome-first repository workflow and host hooks that keep coding agents aligned with real product journeys instead of drifting across chat logs.
-              </p>
-              <div class="arch-connections">
-                <span class="arch-connections-label">Connected:</span>
-                <div class="arch-edge-chips" id="arch-edge-chips"></div>
-              </div>
-            </div>
-            <div class="arch-inspector-actions" id="arch-inspector-actions"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="section" aria-labelledby="catalog-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-index">04 / OPEN-SOURCE BLUEPRINTS &amp; TOOLS</p>
-            <h2 id="catalog-heading" class="section-title">All 17 active repositories &amp; 3 archived references</h2>
-          </div>
-          <p id="filter-status" class="filter-status" aria-live="polite">Showing 20 of 20</p>
+          <p id="filter-status" class="filter-status" aria-live="polite">Showing 17 active of 20</p>
         </div>
 
         <div class="catalog-controls">
           <div class="filter-bar" role="group" aria-label="Filter blueprints by area">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-              All <span class="filter-count">20</span>
+            <button type="button" class="filter-btn is-active" data-filter="active" aria-pressed="true">
+              Active <span class="filter-count">17</span>
             </button>
             <button type="button" class="filter-btn" data-filter="ai-state" aria-pressed="false">
               AI &amp; State <span class="filter-count">6</span>
@@ -657,6 +585,9 @@
             </button>
             <button type="button" class="filter-btn" data-filter="archived" aria-pressed="false">
               Archived <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">
+              All <span class="filter-count">20</span>
             </button>
           </div>
 
@@ -736,8 +667,8 @@
                 <button type="button" class="card-link" data-open-sumi-lightbox>
                   Compare passes <span aria-hidden="true">-&gt;</span>
                 </button>
-                <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/" rel="noopener noreferrer">
-                  Field Guide
+                <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/sumi-cosmos/" rel="noopener noreferrer">
+                  Live Explorer
                 </a>
                 <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/sumi-cosmos" rel="noopener noreferrer">
                   Repository
@@ -999,7 +930,7 @@
               </a>
             </h3>
             <p class="card-desc">
-              Source repository for the Builder's Almanac (55+ EN guides, 14 NL flagship pages), <em>The Last Light</em> open book, and three browser-native interactive labs.
+              Source repository for the Builder's Almanac (55+ EN guides, 14 NL flagship pages), the Symptom-First Diagnostic Index, <em>The Last Light</em> open book, and browser-native interactive labs.
             </p>
             <div class="card-footer">
               <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">
@@ -1101,7 +1032,7 @@
           </article>
 
           <!-- Archived References (3) -->
-          <article id="repo-nixos-homelab" class="project-card project-card--archived" data-categories="archived" data-tags="nixos homelab flake linux arch omarchy archived">
+          <article id="repo-nixos-homelab" class="project-card project-card--archived" data-categories="archived" data-tags="nixos homelab flake linux arch omarchy archived" hidden>
             <div class="card-top">
               <span class="card-tag">Nix · Flakes · Superseded</span>
               <span class="card-badge card-badge--archived">Archived</span>
@@ -1124,7 +1055,7 @@
             </div>
           </article>
 
-          <article id="repo-vib-single-cell" class="project-card project-card--archived" data-categories="archived" data-tags="bioinformatics scrna-seq single-cell scanpy gse161529 jupyter archived">
+          <article id="repo-vib-single-cell" class="project-card project-card--archived" data-categories="archived" data-tags="bioinformatics scrna-seq single-cell scanpy gse161529 jupyter archived" hidden>
             <div class="card-top">
               <span class="card-tag">Python · Jupyter · Scanpy</span>
               <span class="card-badge card-badge--archived">Archived</span>
@@ -1144,7 +1075,7 @@
             </div>
           </article>
 
-          <article id="repo-game-center" class="project-card project-card--archived" data-categories="archived" data-tags="cisco packet tracer networking subnetting routing dutch lab archived">
+          <article id="repo-game-center" class="project-card project-card--archived" data-categories="archived" data-tags="cisco packet tracer networking subnetting routing dutch lab archived" hidden>
             <div class="card-top">
               <span class="card-tag">Cisco Packet Tracer · NL</span>
               <span class="card-badge card-badge--archived">Archived</span>
@@ -1174,6 +1105,136 @@
       </div>
     </section>
 
+    <section id="ecosystem" class="section" aria-labelledby="ecosystem-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">04 / SYSTEM MAP</p>
+            <h2 id="ecosystem-heading" class="section-title">How the tools, guides &amp; workflows connect</h2>
+          </div>
+          <p class="arch-hint">Select any node to trace links, copy a bookmarkable <code>#map-</code> link, or open its blueprint.</p>
+        </div>
+
+        <div class="arch-shell" id="arch-shell">
+          <div class="arch-canvas" id="arch-canvas">
+            <svg id="arch-wires" class="arch-wires" aria-hidden="true"></svg>
+
+            <div class="arch-grid">
+              <div class="arch-layer" data-layer="state" data-col="0">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L1</span>
+                  <h3 class="arch-layer-title">State &amp; Agent Workflows</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node is-selected" data-node="projectstate" aria-pressed="true">
+                    <span class="arch-node-name">ProjectState</span>
+                    <span class="arch-node-meta">Python · Workflow</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="studystate" aria-pressed="false">
+                    <span class="arch-node-name">StudyState</span>
+                    <span class="arch-node-meta">Python · FSRS-5</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="cognitionstate" aria-pressed="false">
+                    <span class="arch-node-name">CognitionState</span>
+                    <span class="arch-node-meta">Python · YAML Contracts</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="stateport" aria-pressed="false">
+                    <span class="arch-node-name">StatePort</span>
+                    <span class="arch-node-meta">Python · AGPL-3.0</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="supportplane" aria-pressed="false">
+                    <span class="arch-node-name">SupportPlane</span>
+                    <span class="arch-node-meta">TypeScript / K8s</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="linux" data-col="1">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L2</span>
+                  <h3 class="arch-layer-title">Linux &amp; Local AI</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="wayland-raw-accel" aria-pressed="false">
+                    <span class="arch-node-name">wayland-raw-accel</span>
+                    <span class="arch-node-meta">C / JS · Input Proxy</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="krita-mcp" aria-pressed="false">
+                    <span class="arch-node-name">krita-mcp</span>
+                    <span class="arch-node-meta">Python / Qt6 · 26 Tools</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="rocm-gpu-tts" aria-pressed="false">
+                    <span class="arch-node-name">rocm-gpu-tts</span>
+                    <span class="arch-node-meta">Python / ROCm · TTS</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="omarchy-theme" aria-pressed="false">
+                    <span class="arch-node-name">omarchy-warm-catppuccin-theme</span>
+                    <span class="arch-node-meta">Omarchy / Hyprland</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="research" data-col="2">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L3</span>
+                  <h3 class="arch-layer-title">Research &amp; Generative Art</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="boundary-chess" aria-pressed="false">
+                    <span class="arch-node-name">boundary-chess-engine</span>
+                    <span class="arch-node-meta">Rust · egui Inspector</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="sumi-cosmos" aria-pressed="false">
+                    <span class="arch-node-name">sumi-cosmos</span>
+                    <span class="arch-node-meta">Python / Blender · 4K</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-layer" data-layer="writing" data-col="3">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-num">L4</span>
+                  <h3 class="arch-layer-title">Almanac, Book &amp; Teaching</h3>
+                </div>
+                <div class="arch-nodes">
+                  <button type="button" class="arch-node" data-node="lenny-guides" aria-pressed="false">
+                    <span class="arch-node-name">Lenny Guides</span>
+                    <span class="arch-node-meta">55+ EN / 14 NL · Almanac</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="the-last-light" aria-pressed="false">
+                    <span class="arch-node-name">The Last Light</span>
+                    <span class="arch-node-meta">22 Chapters · CC BY-SA</span>
+                  </button>
+                  <button type="button" class="arch-node" data-node="cidr-converter" aria-pressed="false">
+                    <span class="arch-node-name">LenniesAmazingCIDRConverter</span>
+                    <span class="arch-node-meta">PowerShell 7 · VLSM</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-inspector" id="arch-inspector" aria-live="polite">
+            <div class="arch-inspector-main">
+              <div class="arch-inspector-top">
+                <span class="arch-inspector-layer" id="arch-detail-layer">State &amp; Agent Workflows</span>
+                <span class="arch-inspector-stack" id="arch-detail-stack">Python · Workflow Template</span>
+              </div>
+              <h4 class="arch-inspector-title" id="arch-detail-title">ProjectState_Template</h4>
+              <p class="arch-inspector-desc" id="arch-detail-desc">
+                Outcome-first repository workflow and host hooks that keep coding agents aligned with real product journeys instead of drifting across chat logs.
+              </p>
+              <div class="arch-connections">
+                <span class="arch-connections-label">Connected:</span>
+                <div class="arch-edge-chips" id="arch-edge-chips"></div>
+              </div>
+            </div>
+            <div class="arch-inspector-actions" id="arch-inspector-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="principles" class="section section--tinted" aria-labelledby="principles-heading">
       <div class="container">
         <div class="section-head">
@@ -1199,11 +1260,16 @@
             <span class="principle-num" aria-hidden="true">02</span>
             <h3 class="principle-title">Trust verified artifacts, not green mocks</h3>
             <p class="principle-desc">
-              Run the real path, inspect actual outputs and screenshots, and keep independent holdouts frozen so plausible summaries never pass for working software.
+              Run the real path, separate author from verifier, and test with mutants so correlated assertions and plausible summaries never pass for working software.
             </p>
-            <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/" rel="noopener noreferrer">
-              Read: Postmortem Museum <span aria-hidden="true">-&gt;</span>
-            </a>
+            <div class="card-footer">
+              <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="noopener noreferrer">
+                Correlated Verifier Problem <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">
+                Diagnostic Index
+              </a>
+            </div>
           </li>
           <li class="principle-card">
             <span class="principle-num" aria-hidden="true">03</span>
@@ -1243,6 +1309,7 @@
         <li><a href="llms.txt">llms.txt</a></li>
         <li><a href="public-index.json">public-index.json</a></li>
         <li><a href="https://lennertvhoy.github.io/Lenny_Guides/" rel="noopener noreferrer">Field Manual</a></li>
+        <li><a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="noopener noreferrer">Diagnostics</a></li>
         <li><a href="https://lennertvhoy.github.io/field-notes/" rel="noopener noreferrer">Field Notes</a></li>
       </ul>
     </div>
@@ -1252,7 +1319,7 @@
     <div class="cmdk-panel">
       <div class="cmdk-header">
         <span class="cmdk-prompt" aria-hidden="true">&gt;</span>
-        <label id="cmdk-label" class="sr-only" for="cmdk-input">Search guides, interactive labs, and repositories</label>
+        <label id="cmdk-label" class="sr-only" for="cmdk-input">Diagnose a symptom or search labs, guides, and repositories</label>
         <input
           id="cmdk-input"
           class="cmdk-input"
@@ -1262,7 +1329,7 @@
           aria-controls="cmdk-list"
           aria-autocomplete="list"
           aria-activedescendant=""
-          placeholder="Search labs, field guides, repos, book, or postmortems…"
+          placeholder="Describe a symptom, or search labs, guides, repos…"
           autocomplete="off"
           spellcheck="false"
         >
@@ -1272,7 +1339,7 @@
       <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Search results"></ul>
 
       <div id="cmdk-empty" class="cmdk-empty" hidden>
-        No matching labs, guides, or blueprints found. Try <code>fsrs</code>, <code>context</code>, <code>wayland</code>, <code>rocm</code>, or <code>postmortem</code>.
+        No matching diagnoses, labs, guides, or blueprints found. Try <code>rules vanish</code>, <code>green tests</code>, <code>quota</code>, <code>fsrs</code>, <code>wayland</code>, or <code>rocm</code>.
       </div>
 
       <div class="cmdk-footer">

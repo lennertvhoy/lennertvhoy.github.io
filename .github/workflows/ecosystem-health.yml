@@ -5,12 +5,16 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Deny all token scopes by default; grant only what the job strictly needs.
+permissions: {}
 
 jobs:
   health-and-refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Required solely to commit and push refreshed public-index.json back to main.
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,11 +24,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Check live ecosystem URLs and refresh public-index.json
+      - name: Check live ecosystem URLs, content markers, and refresh public-index.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 scripts/refresh_public_index.py --check-urls --strict-new-urls --refresh-metadata
+          python3 -B scripts/refresh_public_index.py --check-urls --strict-new-urls --refresh-metadata
 
       - name: Commit and push updated public-index.json if changed
         run: |

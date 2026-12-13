@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Verify live ecosystem URLs and deterministically refresh public-index.json metadata.
+"""Verify live ecosystem URLs (HTTP 200 + content markers) and refresh public-index.json.
+
+Hardened for CI reliability:
+- Checks expected HTML/text/binary content markers per live site (HTTP 200 alone can hide broken pages).
+- Retries transient HTTP/network failures with short exponential backoff and distinguishes rate limits.
+- Preserves last-known-good metadata on transient failure instead of overwriting fields with blanks.
+- Writes validated JSON atomically via temp file + os.replace.
 
 Uses only the Python 3 standard library.
 """
@@ -12,36 +18,55 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 GITHUB_USER = "lennertvhoy"
 GITHUB_API_URL = f"https://api.github.com/users/{GITHUB_USER}/repos?type=public&per_page=100"
-USER_AGENT = "lennertvhoy-ecosystem-health/1.0"
+USER_AGENT = "lennertvhoy-ecosystem-health/2.1"
 
-CORE_URLS: tuple[str, ...] = (
-    "https://lennertvhoy.github.io/",
-    "https://lennertvhoy.github.io/Lenny_Guides/",
-    "https://lennertvhoy.github.io/Lenny_Guides/book/",
-    "https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/",
-    "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
-    "https://lennertvhoy.github.io/wayland-raw-accel/",
-    "https://lennertvhoy.github.io/StatePort-Site/",
-    "https://lennertvhoy.github.io/field-notes/",
-    "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
+TRANSIENT_HTTP_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+DEFAULT_MAX_ATTEMPTS = 3
+BACKOFF_BASE_SECONDS = 0.5
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+@dataclass(frozen=True)
+class SiteCheck:
+    url: str
+    markers: tuple[str, ...] = ()
+    binary_prefix: bytes | None = None
+
+
+CORE_CHECKS: tuple[SiteCheck, ...] = (
+    SiteCheck("https://lennertvhoy.github.io/", ("lennertvhoy", "<title>")),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/", ("Lenny Guides",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/book/", ("Last Light",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/", ("Timeline",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/", ("Delegation",)),
+    SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/", ("wayland-raw-accel",)),
+    SiteCheck("https://lennertvhoy.github.io/StatePort-Site/", ("StatePort",)),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes",)),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed",)),
+    SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox")),
 )
 
-STRICT_NEW_URLS: tuple[str, ...] = (
-    "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
-    "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
-    "https://lennertvhoy.github.io/feed.xml",
-    "https://lennertvhoy.github.io/llms.txt",
-    "https://lennertvhoy.github.io/public-index.json",
-    "https://lennertvhoy.github.io/assets/og-hub.png",
+STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/", ("Context",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/", ("FSRS",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/", ("Mutation",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/diagnostics/", ("Diagnostic",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/", ("Correlated Verifier",)),
+    SiteCheck("https://lennertvhoy.github.io/feed.xml", ("<feed", "http://www.w3.org/2005/Atom")),
+    SiteCheck("https://lennertvhoy.github.io/llms.txt", ("lennertvhoy.github.io",)),
+    SiteCheck("https://lennertvhoy.github.io/public-index.json", ('"schema_version"', '"diagnostics"')),
+    SiteCheck("https://lennertvhoy.github.io/assets/og-hub.png", binary_prefix=PNG_SIGNATURE),
 )
 
 MANAGED_METADATA_FIELDS: tuple[str, ...] = (
@@ -56,48 +81,119 @@ MANAGED_METADATA_FIELDS: tuple[str, ...] = (
 )
 
 
-def check_urls(include_strict: bool = False, timeout: float = 15.0) -> int:
-    """Check HTTP 200 health on live ecosystem URLs and print a status table."""
-    urls = list(CORE_URLS)
-    if include_strict:
-        urls.extend(STRICT_NEW_URLS)
+def _is_rate_limited(exc: urllib.error.HTTPError) -> bool:
+    """Detect HTTP 429 or GitHub X-RateLimit-Remaining: 0 responses."""
+    if exc.code == 429:
+        return True
+    if exc.code == 403 and exc.headers:
+        remaining = exc.headers.get("X-RateLimit-Remaining")
+        if remaining == "0":
+            return True
+    return False
 
-    results: list[tuple[str, str, int, str]] = []
-    failures = 0
 
-    for url in urls:
-        req = urllib.request.Request(
-            url,
-            method="GET",
-            headers={"User-Agent": USER_AGENT},
-        )
-        start = time.monotonic()
+def _fetch_with_retry(
+    url: str,
+    headers: dict[str, str],
+    timeout: float = 15.0,
+    max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+    read_limit: int | None = None,
+) -> tuple[int, bytes, Any, str, int]:
+    """Perform HTTP GET with short exponential backoff on transient failures.
+
+    Returns (status_code, body_bytes, response_headers, final_url, attempts_used).
+    """
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(url, method="GET", headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                code = getattr(resp, "status", resp.getcode())
-                elapsed_ms = int((time.monotonic() - start) * 1000)
-                ok = code == 200
-                status_label = "OK" if ok else "FAIL"
-                if not ok:
-                    failures += 1
-                results.append((status_label, str(code), elapsed_ms, url))
+                code = int(getattr(resp, "status", resp.getcode()))
+                body = resp.read(read_limit) if read_limit is not None else resp.read()
+                final_url = resp.geturl()
+                if code in TRANSIENT_HTTP_CODES and attempt < max_attempts:
+                    time.sleep(BACKOFF_BASE_SECONDS * (3 ** (attempt - 1)))
+                    continue
+                return code, body, resp.headers, final_url, attempt
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            retryable = exc.code in TRANSIENT_HTTP_CODES or _is_rate_limited(exc)
+            if retryable and attempt < max_attempts:
+                time.sleep(BACKOFF_BASE_SECONDS * (3 ** (attempt - 1)))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < max_attempts:
+                time.sleep(BACKOFF_BASE_SECONDS * (3 ** (attempt - 1)))
+                continue
+            raise
+
+    assert last_exc is not None
+    raise last_exc
+
+
+def _verify_markers(check: SiteCheck, body: bytes) -> tuple[bool, str]:
+    """Validate expected binary prefix or case-insensitive content markers."""
+    if check.binary_prefix is not None:
+        if body.startswith(check.binary_prefix):
+            return True, "binary-ok"
+        return False, "bad-binary-header"
+
+    if not check.markers:
+        return True, "no-marker"
+
+    text = body.decode("utf-8", errors="ignore").lower()
+    missing = [m for m in check.markers if m.lower() not in text]
+    if missing:
+        return False, f"missing:{','.join(missing)}"
+    return True, "marker-ok"
+
+
+def check_urls(include_strict: bool = False, timeout: float = 15.0) -> int:
+    """Check HTTP 200 and expected content markers on live ecosystem URLs."""
+    checks = list(CORE_CHECKS)
+    if include_strict:
+        checks.extend(STRICT_NEW_CHECKS)
+
+    results: list[tuple[str, str, str, int, str]] = []
+    failures = 0
+
+    for check in checks:
+        start = time.monotonic()
+        try:
+            code, body, _headers, _final_url, attempts = _fetch_with_retry(
+                check.url,
+                headers={"User-Agent": USER_AGENT},
+                timeout=timeout,
+                read_limit=131072,
+            )
+            elapsed_ms = int((time.monotonic() - start) * 1000)
+            marker_ok, marker_note = _verify_markers(check, body)
+            ok = code == 200 and marker_ok
+            status_label = "OK" if ok else "FAIL"
+            if not ok:
+                failures += 1
+            note = marker_note if attempts == 1 else f"{marker_note}(try={attempts})"
+            results.append((status_label, str(code), note, elapsed_ms, check.url))
         except urllib.error.HTTPError as exc:
             elapsed_ms = int((time.monotonic() - start) * 1000)
             failures += 1
-            results.append(("FAIL", str(exc.code), elapsed_ms, url))
+            code_note = "RATE_LIMIT" if _is_rate_limited(exc) else "http-err"
+            results.append(("FAIL", str(exc.code), code_note, elapsed_ms, check.url))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             elapsed_ms = int((time.monotonic() - start) * 1000)
             failures += 1
-            results.append(("ERR", type(exc).__name__, elapsed_ms, url))
+            results.append(("ERR", type(exc).__name__, "net-err", elapsed_ms, check.url))
 
-    print("\nEcosystem URL Health Check")
-    print(f"{'STATUS':<6}  {'CODE':<10}  {'TIME':>7}  URL")
-    print(f"{'-' * 6}  {'-' * 10}  {'-' * 7}  {'-' * 48}")
-    for status_label, code_str, elapsed_ms, url in results:
-        print(f"{status_label:<6}  {code_str:<10}  {elapsed_ms:>5}ms  {url}")
+    print("\nEcosystem URL & Content-Marker Health Check")
+    print(f"{'STATUS':<6}  {'CODE':<10}  {'CHECK':<18}  {'TIME':>7}  URL")
+    print(f"{'-' * 6}  {'-' * 10}  {'-' * 18}  {'-' * 7}  {'-' * 48}")
+    for status_label, code_str, note, elapsed_ms, url in results:
+        print(f"{status_label:<6}  {code_str:<10}  {note:<18}  {elapsed_ms:>5}ms  {url}")
 
     passed = len(results) - failures
-    print(f"\nURL check summary: {passed}/{len(results)} returned HTTP 200.")
+    print(f"\nURL check summary: {passed}/{len(results)} returned HTTP 200 with valid content markers.")
     return 0 if failures == 0 else 1
 
 
@@ -113,7 +209,7 @@ def _parse_next_link(link_header: str | None) -> str | None:
 
 
 def fetch_public_repos(token: str | None = None, timeout: float = 20.0) -> dict[str, dict[str, Any]]:
-    """Fetch public repositories for GITHUB_USER via the GitHub REST API."""
+    """Fetch public repositories for GITHUB_USER via the GitHub REST API with retries."""
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
@@ -126,10 +222,13 @@ def fetch_public_repos(token: str | None = None, timeout: float = 20.0) -> dict[
     next_url: str | None = GITHUB_API_URL
 
     while next_url:
-        req = urllib.request.Request(next_url, method="GET", headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-            link_header = resp.headers.get("Link")
+        _code, body, resp_headers, _final_url, _attempts = _fetch_with_retry(
+            next_url,
+            headers=headers,
+            timeout=timeout,
+        )
+        payload = json.loads(body.decode("utf-8"))
+        link_header = resp_headers.get("Link") if resp_headers else None
 
         if not isinstance(payload, list):
             raise RuntimeError(f"Unexpected GitHub API payload type: {type(payload).__name__}")
@@ -144,6 +243,16 @@ def fetch_public_repos(token: str | None = None, timeout: float = 20.0) -> dict[
         next_url = _parse_next_link(link_header)
 
     return repos
+
+
+def _preserve_nonempty(candidate: Any, existing: Any) -> Any:
+    """Return candidate when non-empty; otherwise preserve last-known-good existing value."""
+    if isinstance(candidate, str):
+        if candidate.strip():
+            return candidate.strip()
+    elif candidate is not None:
+        return candidate
+    return existing
 
 
 def _resolve_license(gh_repo: dict[str, Any], existing_license: Any) -> str | None:
@@ -164,7 +273,7 @@ def _resolve_license(gh_repo: dict[str, Any], existing_license: Any) -> str | No
 
 
 def _resolve_homepage(gh_repo: dict[str, Any], existing_homepage: Any) -> str | None:
-    """Resolve homepage URL from GitHub metadata, falling back to existing manual URL."""
+    """Resolve homepage URL from GitHub metadata, falling back to last-known-good URL."""
     gh_homepage = gh_repo.get("homepage")
     if isinstance(gh_homepage, str) and gh_homepage.strip():
         return gh_homepage.strip()
@@ -174,38 +283,102 @@ def _resolve_homepage(gh_repo: dict[str, Any], existing_homepage: Any) -> str | 
 
 
 def _compute_repo_updates(gh_repo: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
-    """Compute deterministic GitHub metadata values for a repository entry."""
-    raw_topics = gh_repo.get("topics") or []
-    topics = sorted({str(topic) for topic in raw_topics if str(topic)})
+    """Compute deterministic GitHub metadata values while preserving last-known-good values."""
+    raw_topics = gh_repo.get("topics")
+    if isinstance(raw_topics, list):
+        topics = sorted({str(topic) for topic in raw_topics if str(topic)})
+    else:
+        topics = entry.get("topics") or []
+
+    stars_raw = gh_repo.get("stargazers_count")
+    stars = int(stars_raw) if isinstance(stars_raw, int) else int(entry.get("stars") or 0)
 
     return {
-        "stars": int(gh_repo.get("stargazers_count") or 0),
-        "language": gh_repo.get("language"),
-        "pushed_at": gh_repo.get("pushed_at"),
-        "description": gh_repo.get("description"),
+        "stars": stars,
+        "language": _preserve_nonempty(gh_repo.get("language"), entry.get("language")),
+        "pushed_at": _preserve_nonempty(gh_repo.get("pushed_at"), entry.get("pushed_at")),
+        "description": _preserve_nonempty(gh_repo.get("description"), entry.get("description")),
         "homepage": _resolve_homepage(gh_repo, entry.get("homepage")),
         "topics": topics,
         "license": _resolve_license(gh_repo, entry.get("license")),
-        "archived": bool(gh_repo.get("archived", False)),
+        "archived": bool(gh_repo.get("archived", entry.get("archived", False))),
     }
 
 
-def _insert_updated_at(data: dict[str, Any], timestamp: str) -> dict[str, Any]:
-    """Set top-level updated_at deterministically right after generated_at."""
-    if "updated_at" in data:
-        data["updated_at"] = timestamp
-        return data
-
+def _set_top_level_timestamps(
+    data: dict[str, Any],
+    *,
+    checked_at: str | None = None,
+    last_success_at: str | None = None,
+    updated_at: str | None = None,
+) -> dict[str, Any]:
+    """Set checked_at, last_success_at, and optional updated_at deterministically near top."""
     rebuilt: dict[str, Any] = {}
+    managed_keys = {"updated_at", "checked_at", "last_success_at"}
     inserted = False
+
+    def _emit_timestamps() -> None:
+        if updated_at is not None:
+            rebuilt["updated_at"] = updated_at
+        elif "updated_at" in data:
+            rebuilt["updated_at"] = data["updated_at"]
+        if checked_at is not None:
+            rebuilt["checked_at"] = checked_at
+        elif "checked_at" in data:
+            rebuilt["checked_at"] = data["checked_at"]
+        if last_success_at is not None:
+            rebuilt["last_success_at"] = last_success_at
+        elif "last_success_at" in data:
+            rebuilt["last_success_at"] = data["last_success_at"]
+
     for key, value in data.items():
+        if key in managed_keys:
+            continue
         rebuilt[key] = value
         if key == "generated_at":
-            rebuilt["updated_at"] = timestamp
+            _emit_timestamps()
             inserted = True
+
     if not inserted:
-        rebuilt["updated_at"] = timestamp
+        _emit_timestamps()
+
     return rebuilt
+
+
+def _validate_index(data: dict[str, Any]) -> None:
+    """Validate structural invariants and uniqueness before atomic write."""
+    if not data.get("schema_version"):
+        raise ValueError("public-index.json missing schema_version")
+    seen_repos: set[str] = set()
+    for section in ("active_repositories", "archived_repositories"):
+        entries = data.get(section)
+        if not isinstance(entries, list):
+            raise ValueError(f"public-index.json section {section!r} must be a list")
+        for entry in entries:
+            name = entry.get("name")
+            if not isinstance(name, str) or not name:
+                raise ValueError(f"Empty repository name in {section!r}")
+            low = name.lower()
+            if low in seen_repos:
+                raise ValueError(f"Duplicate repository entry: {name}")
+            seen_repos.add(low)
+
+
+def _atomic_write_json(path: Path, data: dict[str, Any]) -> None:
+    """Validate and atomically write JSON via a sibling temp file + os.replace."""
+    _validate_index(data)
+    rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=".public-index.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(rendered)
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
 
 
 def refresh_metadata(index_path: Path, dry_run: bool = False) -> int:
@@ -217,9 +390,20 @@ def refresh_metadata(index_path: Path, dry_run: bool = False) -> int:
     original_text = index_path.read_text(encoding="utf-8")
     data = json.loads(original_text)
     updated = copy.deepcopy(data)
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or None
-    repos = fetch_public_repos(token=token)
+    try:
+        repos = fetch_public_repos(token=token)
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
+        reason = "GitHub API rate limit" if isinstance(exc, urllib.error.HTTPError) and _is_rate_limited(exc) else str(exc)
+        print(f"\nWarning: transient metadata fetch failure ({reason}). Preserving last-known-good metadata.", file=sys.stderr)
+        if not dry_run:
+            preserved = _set_top_level_timestamps(updated, checked_at=now_iso)
+            _atomic_write_json(index_path, preserved)
+            print(f"Preserved last-known-good entries in {index_path} (checked_at={now_iso}, last_success_at unchanged).")
+        return 1
+
     repos_lower = {name.lower(): repo for name, repo in repos.items()}
 
     changes: list[tuple[str, str, str, Any, Any]] = []
@@ -253,26 +437,29 @@ def refresh_metadata(index_path: Path, dry_run: bool = False) -> int:
     print("\nGitHub Repository Metadata Refresh")
     print(f"Fetched {len(repos)} public repositories for @{GITHUB_USER}.")
     if missing_from_api:
-        print(f"Warning: {len(missing_from_api)} index entries not returned by API: {', '.join(missing_from_api)}")
+        print(f"Warning: {len(missing_from_api)} index entries not returned by API (preserved last-known-good): {', '.join(missing_from_api)}")
 
     if not changes:
         print("No substantive repository metadata changes; public-index.json is up to date.")
         return 0
 
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    updated = _insert_updated_at(updated, now_iso)
+    updated = _set_top_level_timestamps(
+        updated,
+        checked_at=now_iso,
+        last_success_at=now_iso,
+        updated_at=now_iso,
+    )
 
     print(f"Detected {len(changes)} metadata field change(s):")
     for section, name, field, old_val, new_val in changes:
         print(f"  - [{section}] {name}.{field}: {old_val!r} -> {new_val!r}")
 
     if dry_run:
-        print(f"Dry run enabled: {index_path} was NOT modified (would set updated_at={now_iso}).")
+        print(f"Dry run enabled: {index_path} was NOT modified (would set checked_at/last_success_at/updated_at={now_iso}).")
         return 0
 
-    rendered = json.dumps(updated, indent=2, ensure_ascii=False) + "\n"
-    index_path.write_text(rendered, encoding="utf-8")
-    print(f"Updated {index_path} (updated_at={now_iso}).")
+    _atomic_write_json(index_path, updated)
+    print(f"Updated {index_path} atomically (updated_at={now_iso}).")
     return 0
 
 
@@ -280,17 +467,17 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     default_index = Path(__file__).resolve().parent.parent / "public-index.json"
     parser = argparse.ArgumentParser(
-        description="Check live ecosystem URLs and refresh public-index.json metadata from GitHub."
+        description="Check live ecosystem URLs (status + content markers) and refresh public-index.json metadata."
     )
     parser.add_argument(
         "--check-urls",
         action="store_true",
-        help="Verify HTTP 200 on core live ecosystem URLs.",
+        help="Verify HTTP 200 and expected content markers on core live ecosystem URLs.",
     )
     parser.add_argument(
         "--strict-new-urls",
         action="store_true",
-        help="Also verify post-push hub/lab/feed URLs when checking URLs.",
+        help="Also verify post-push hub/lab/diagnostic/feed URLs when checking URLs.",
     )
     parser.add_argument(
         "--refresh-metadata",

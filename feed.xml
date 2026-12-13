@@ -5,12 +5,39 @@
   <subtitle>Interactive labs, measured AI agent postmortems, plain-file state workflows, local-first Linux/Wayland tooling, and The Last Light open book.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-13T07:45:00Z</updated>
+  <updated>2026-12-13T08:15:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License (code) / CC BY-SA 4.0 (The Last Light)</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/</id>
+    <title>Interactive Lab: Would Your Tests Catch This? (Mutation Testing Lab)</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T08:15:00Z</updated>
+    <category term="interactive-lab"/>
+    <summary>Inject realistic boundary bugs into green test suites to see correlated AI-written assertions pass while real invariants break — then harden assertions or switch to an independent verifier to kill surviving mutants.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/</id>
+    <title>Field Guide: The Correlated Verifier Problem</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T08:10:00Z</updated>
+    <category term="verification"/>
+    <summary>Why tests authored in the same model context as the implementation share blind spots, mock away real boundaries, and ship broken behavior under green CI — plus concrete verifier separation and mutation-testing protocols.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</id>
+    <title>Diagnostic Index: Symptom-First Troubleshooting for AI &amp; Local Systems</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T08:05:00Z</updated>
+    <category term="diagnostics"/>
+    <summary>Symptom-first diagnostic index linking observable engineering failures — vanishing rules, green tests shipping bugs, quota meltdowns, unrequested gates, VRAM OOMs, and Wayland input traps — directly to root cause, first diagnostic test, and runnable lab.</summary>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/</id>

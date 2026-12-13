@@ -1,67 +1,73 @@
 # Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides
 
-> A public engineering knowledge base and digital workshop maintained by Lennert Van Hoyweghen (`@lennertvhoy`). Everything here focuses on plain-file AI coding workflows, local-first Linux/Wayland/ROCm tooling, honest failure postmortems, interactive browser labs, and *The Last Light* open book.
+> Public engineering knowledge base and digital workshop maintained by Lennert Van Hoyweghen (`@lennertvhoy`). Organized below by the engineering question you are trying to answer — spanning verification engineering, symptom diagnostics, plain-file AI workflows, local Linux/Wayland/ROCm tooling, interactive browser labs, and *The Last Light* open book.
 
-## Primary Knowledge Base & Open Book
+## Start Here
 
-- [Workshop Hub](https://lennertvhoy.github.io/): Central index, 4-question entry desk, interactive system map, and catalog of all 17 active & 3 archived repos.
-- [Lenny Guides — Builder's Almanac](https://lennertvhoy.github.io/Lenny_Guides/): 55+ English guides & 14 Dutch flagship pages on AI workflows, failure postmortems, Linux/Wayland, local AI, and teaching labs.
-- [Lenny Guides (Nederlands)](https://lennertvhoy.github.io/Lenny_Guides/nl/): Dutch student and core engineering guides.
-- [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML field notes on local AI, agents, and systems — starting with [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) (11 December 2026).
+- [Workshop Hub](https://lennertvhoy.github.io/): Central index, symptom-driven `⌘K` diagnostic palette, active blueprint catalog (`17` active / `3` archived), and bookmarkable System Map (`#map-<node>`).
+- [Lenny Guides — Builder's Almanac](https://lennertvhoy.github.io/Lenny_Guides/): 55+ English guides & 14 Dutch flagship pages in plain Markdown.
+- [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML field notes on local AI, agents, and systems.
+
+## Verification Engineering & Symptom Diagnostics
+
+> How do I diagnose why an AI workflow failed or why green tests still shipped a bug?
+
+- [Symptom-First Diagnostic Index](https://lennertvhoy.github.io/Lenny_Guides/diagnostics/): Match observable failure symptoms (`Rules vanish mid-session`, `Tests green, bug shipped`, `Quota vanishing fast`, VRAM OOM, Wayland grabs, VPN routing) straight to root cause and first test.
+- [The Correlated Verifier Problem](https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/): Why test suites written in the same context as the implementation miss real boundary bugs, and how independent verifiers break blind-spot correlation.
+- [Would Your Tests Catch This? — Mutation Testing Lab](https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/): Interactive browser lab injecting realistic boundary bugs into green suites so you can inspect surviving mutants live.
+- [Postmortem Museum (Agent Failure Modes)](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured failure traces including the 623-turn / 153M-token (`408:1` read/write tax) resending meltdown and permanent guardrails.
+
+## How Do I Keep AI Agents Aligned & Stop Burning Quota?
+
+- [Context-Burn & Quota-Trap Simulator](https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/): Interactive simulator replaying the 623-turn resending loop, 120-turn checkpoint resets, and 15-minute quota telemetry lag.
+- [Field Prompting Techniques — 13 Mined Agent-Steering Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): Mined from 129 real sessions (566 turns; `17-word` median steering turn) into 13 surgical moves including the zero-tool frontier consultant pattern.
+- [Prompt Armory](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): Copyable scoped worker briefs, negative constraints, and diff-only prompt patterns.
+- [Conscious Delegation & Compute Router](https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/): Interactive 5-criterion decision matrix routing tasks across scripts, bulk workers, frontier review, and human-only judgment.
+- [Why Plain Files Win](https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/): Essay on inspectable, `git diff`-able workflow state over black-box platforms.
+- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Field Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/)): Outcome-first repo workflow and host hooks (`0/3 -> 3/3` rule retention).
+- [cognitionstate-template](https://github.com/lennertvhoy/cognitionstate-template) ([Field Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/)): Deterministic cognitive-architecture state template with typed YAML contracts.
+- [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) & [StatePort-Site](https://lennertvhoy.github.io/StatePort-Site/): Local-first open-core platform (AGPL-3.0) with inspectable plain-file state, explicit approvals, and verifiable receipts.
+- [SupportPlane](https://github.com/lennertvhoy/SupportPlane) ([Safety Boundaries](https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/)): Governed AI support cockpit with policy gates, human approvals, audit logs, and self-hosted Kubernetes sandbox.
+
+## How Do I Run Local AI, Wayland Input & Linux Tools Without Lock-In?
+
+- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/): Field note on wiring a local model into an isolated Tor-only VM on a home GPU and why the old cost curve broke.
+- [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts) ([ROCm TTS & VRAM Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/)): Socket-activated AMD ROCm VoxCPM2 neural TTS daemon with SpeechML markup and VRAM guardrails.
+- [krita-mcp](https://github.com/lennertvhoy/krita-mcp) ([Zero-Dep MCP Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/)): Zero-dependency 26-tool stdio MCP server and Krita 6 Unix-socket bridge plugin.
+- [wayland-raw-accel](https://github.com/lennertvhoy/wayland-raw-accel) ([Wayland Input Guide](https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/) · [3D Web Benchmark](https://lennertvhoy.github.io/wayland-raw-accel/)): Fail-safe userspace `evdev`-to-`uinput` acceleration proxy for Wayland/Hyprland.
+- [omarchy-warm-catppuccin-theme](https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme) ([Arch/Omarchy Guide](https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/)): Warm Catppuccin Mocha palette for Omarchy, Hyprland, and terminals.
+- [Mullvad + Tailscale Coexistence](https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/): Keeping Tailscale and local SSH alive under a strict VPN kill switch.
+
+## How Do I Teach, Study & Preserve Human Judgment?
+
+- [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([StudyState Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/)): Repo-native AI study brain in Markdown/YAML with FSRS-5 scheduling and conservative mastery checks.
+- [FSRS-5 Memory Decay & Readiness Visualizer](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/): Exact 19-parameter `fsrs-rs` forgetting curves and 400-day clock-offset simulator.
 - [The Last Light (Open Book)](https://lennertvhoy.github.io/Lenny_Guides/book/): Free ~134,000-word, 22-chapter + 7-appendix book on cognitive debt, conscious delegation, and human agency (CC BY-SA 4.0).
-- [StatePort Documentation](https://lennertvhoy.github.io/StatePort-Site/): Static documentation and release portal for the local-first StatePort runtime.
+- [Conscious Delegation Essay](https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/): What to automate and what must remain human judgment.
+- [LenniesAmazingCIDRConverter](https://github.com/lennertvhoy/LenniesAmazingCIDRConverter) ([Teaching Labs](https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/)): Dutch PowerShell 7 CLI for IPv4, host-based, and VLSM subnetting with self-check.
+- [Lenny Guides (Nederlands)](https://lennertvhoy.github.io/Lenny_Guides/nl/): 14 Dutch flagship engineering and student guides.
+- [2022–2026 Builder Timeline](https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/): Filterable four-year engineering chronicle with receipts.
 
-## Interactive Browser Labs
+## Research, Generative Art & Ecosystem Source
 
-- [Context-Burn & Quota-Trap Simulator](https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/): Replay the measured 623-turn 153M-token resending loop, 120-turn checkpoint resets, and 15-minute quota telemetry lag.
-- [FSRS-5 Memory Decay & Readiness Visualizer](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/): Exact 19-parameter `fsrs-rs` forgetting curves, StudyState's conservative readiness gate, and 400-day clock-offset simulation.
-- [Conscious Delegation & Compute Router](https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/): Decision matrix routing tasks across deterministic scripts, bulk worker lanes, frontier review, and human-only work.
-- [Wayland Raw-Accel Web Benchmark](https://lennertvhoy.github.io/wayland-raw-accel/): Playable 3D Pointer-Lock aim tracking benchmark for evaluating mouse sensitivity curves.
-- [2022–2026 Builder Timeline](https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/): Filterable four-year engineering chronicle across Linux, local AI, teaching, and writing.
-
-## High-Signal Field Guides
-
-- [Field Prompting Techniques — 13 Mined Agent-Steering Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): Mined from 129 real human sessions (566 turns, 17-word median steering turn) into 13 surgical 10–35 word moves (including the zero-tool frontier consultant pattern) with 5-minute classroom exercises.
-- [Postmortem Museum (Agent Failure Modes)](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured agent meltdowns, 408:1 I/O burn, and permanent guardrails.
-- [Prompt Armory](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): Copyable scoped worker briefs and verification constraints.
-- [ProjectState Workflow](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/): Plain-file `STATE.yaml` and external journey verification.
-- [StudyState Workflow](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/): Repo-native FSRS-5 spaced repetition and evidence-graded mastery.
-- [CognitionState Architecture](https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/): Hexagonal typed YAML contracts and deterministic runtime traces.
-- [Wayland Raw Accel & Input](https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/): Userspace `evdev` to `uinput` curves and Hyprland profiles.
-- [ROCm Local TTS & VRAM Guardrails](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/): Socket-activated AMD ROCm VoxCPM2 setup and SpeechML normalization.
-- [Zero-Dependency MCP Servers](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/): Stdio JSON-RPC architecture and Krita 6 Unix-socket bridge.
-- [Why Plain Files Win](https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/): Essay on durable, inspectable, git-diffable workflow state.
-- [Conscious Delegation](https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/): Essay on what to automate and what must remain human judgment.
-
-## Active Public Repositories (17)
-
-- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template): Outcome-first repo workflow and host hooks for coding agents.
-- [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template): Repo-native AI study brain in plain Markdown/YAML with FSRS-5 scheduling.
-- [cognitionstate-template](https://github.com/lennertvhoy/cognitionstate-template): Deterministic cognitive-architecture state template with typed YAML contracts.
-- [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source): Local-first platform for durable, user-owned AI applications (AGPL-3.0).
-- [StatePort-Site](https://github.com/lennertvhoy/StatePort-Site): Zero-tracking static documentation and release portal for StatePort.
-- [SupportPlane](https://github.com/lennertvhoy/SupportPlane): Governed AI support cockpit with policy gates, approvals, and K8s sandbox.
-- [wayland-raw-accel](https://github.com/lennertvhoy/wayland-raw-accel): Userspace evdev-to-uinput Raw Accel proxy for Wayland/Hyprland + 3D benchmark.
-- [krita-mcp](https://github.com/lennertvhoy/krita-mcp): Zero-dependency 26-tool MCP server and Krita 6 Unix-socket bridge.
-- [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts): Socket-activated AMD ROCm VoxCPM2 neural TTS daemon with SpeechML.
-- [omarchy-warm-catppuccin-theme](https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme): Warm Catppuccin Mocha palette for Omarchy, Hyprland, and terminals.
-- [boundary-chess-engine](https://github.com/lennertvhoy/boundary-chess-engine): Rust Infinite Chess boundary engine with egui visual containment inspector.
-- [sumi-cosmos](https://github.com/lennertvhoy/sumi-cosmos): Headless Blender 4K procedural relief-to-sumi-e generative art pipeline.
-- [Lenny_Guides](https://github.com/lennertvhoy/Lenny_Guides): Source for the Builder's Almanac, *The Last Light*, and interactive labs.
-- [field-notes](https://github.com/lennertvhoy/field-notes): Zero-tracking static HTML field notes on local AI, agents, and systems.
-- [LenniesAmazingCIDRConverter](https://github.com/lennertvhoy/LenniesAmazingCIDRConverter): Dutch PowerShell 7 CLI for IPv4 and VLSM subnetting with self-check.
+- [boundary-chess-engine](https://github.com/lennertvhoy/boundary-chess-engine): Rust Infinite Chess boundary engine with egui visual containment inspector (AGPL-3.0).
+- [sumi-cosmos](https://github.com/lennertvhoy/sumi-cosmos) ([Live Pass Explorer](https://lennertvhoy.github.io/sumi-cosmos/)): Headless Blender 4K procedural relief-to-sumi-e generative art pipeline.
+- [Lenny_Guides](https://github.com/lennertvhoy/Lenny_Guides): Source for the Builder's Almanac, Diagnostic Index, *The Last Light*, and interactive labs.
+- [field-notes](https://github.com/lennertvhoy/field-notes): Source for zero-tracking static HTML field notes.
 - [lennertvhoy.github.io](https://github.com/lennertvhoy/lennertvhoy.github.io): Source for this open engineering knowledge base hub.
-- [lennertvhoy](https://github.com/lennertvhoy/lennertvhoy): GitHub profile index repository.
-
-## Archived Reference Repositories (3)
-
-- [nixos-homelab](https://github.com/lennertvhoy/nixos-homelab): Declarative NixOS workstation flake, superseded by Arch/Omarchy.
-- [vib_single_cell_project](https://github.com/lennertvhoy/vib_single_cell_project): Single-cell RNA-seq bioinformatics notebook on public GEO `GSE161529`.
-- [Game_Center](https://github.com/lennertvhoy/Game_Center): Dutch Cisco Packet Tracer subnetting and routing lab.
+- [lennertvhoy](https://github.com/lennertvhoy/lennertvhoy): GitHub profile overview repository.
 
 ## Machine-Readable Endpoints
 
-- [public-index.json](https://lennertvhoy.github.io/public-index.json): Structured JSON catalog of all repositories, interactive labs, Almanac pillars, and *The Last Light*.
-- [feed.xml](https://lennertvhoy.github.io/feed.xml): Atom 1.0 feed of new guides, labs, and blueprint releases.
-- [sitemap.xml](https://lennertvhoy.github.io/sitemap.xml): XML sitemap covering the root hub and sub-sites.
+- [public-index.json](https://lennertvhoy.github.io/public-index.json): Versioned JSON catalog (`schema_version: 2.1`) of 10 diagnostics, 5 labs, 17 active repos, 3 archived repos, Field Notes, Almanac, and *The Last Light*.
+- [feed.xml](https://lennertvhoy.github.io/feed.xml): Atom 1.0 feed of releases, interactive labs, diagnostic guides, and essays.
+- [sitemap.xml](https://lennertvhoy.github.io/sitemap.xml): XML sitemap covering the root hub, Almanac labs, diagnostics, and sub-sites.
 - [Almanac Search Index](https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json): Full-text MkDocs Material search index for `Lenny_Guides`.
+
+## Archived Reference Repositories (3)
+
+Read-only historical references kept online for provenance and student continuity:
+
+- [nixos-homelab](https://github.com/lennertvhoy/nixos-homelab): Declarative NixOS workstation flake, superseded by Arch/Omarchy ([Project Graveyard](https://lennertvhoy.github.io/Lenny_Guides/ideas/project-graveyard/)).
+- [vib_single_cell_project](https://github.com/lennertvhoy/vib_single_cell_project): Single-cell RNA-seq bioinformatics notebook on public GEO `GSE161529`.
+- [Game_Center](https://github.com/lennertvhoy/Game_Center): Dutch Cisco Packet Tracer subnetting and routing classroom lab.
