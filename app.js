@@ -1083,6 +1083,15 @@
       dest: "Book ↗"
     },
     {
+      id: "kb-field-notes",
+      kind: "Essay",
+      title: "Field Notes — Tor-Routed AI Agent on a Consumer GPU",
+      sub: "Self-contained static HTML field notes on local AI, agents, isolated Tor VMs & cost curves",
+      tags: "field notes essay tor routed agent local ai consumer gpu vm static html",
+      url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
+      dest: "Essay ↗"
+    },
+    {
       id: "guide-postmortems",
       kind: "Guide",
       title: "Postmortem Museum (Agent Failure Modes)",
@@ -1173,7 +1182,7 @@
       dest: "Guide ↗"
     },
 
-    // All 16 Active Public Repositories
+    // All 17 Active Public Repositories
     {
       id: "repo-item-projectstate",
       kind: "Repo",
@@ -1315,6 +1324,16 @@
       dest: "Card ↓"
     },
     {
+      id: "repo-item-field-notes",
+      kind: "Repo",
+      title: "field-notes",
+      sub: "Self-contained static HTML field notes on local AI, agents & systems (zero tracking)",
+      tags: "field notes static html essays local ai agents tor vm zero tracking",
+      url: "https://github.com/lennertvhoy/field-notes",
+      cardId: "repo-field-notes",
+      dest: "Card ↓"
+    },
+    {
       id: "repo-item-hub-source",
       kind: "Repo",
       title: "lennertvhoy.github.io",
@@ -1390,8 +1409,8 @@
       id: "feed-public-index",
       kind: "Feed",
       title: "public-index.json",
-      sub: "Structured JSON index of all 16 active repos, 4 labs, Almanac & book",
-      tags: "json api index schema repos labs",
+      sub: "Structured JSON index of all 17 active repos, 4 labs, Field Notes, Almanac & book",
+      tags: "json api index schema repos labs field notes",
       url: "https://lennertvhoy.github.io/public-index.json",
       dest: "JSON ↗"
     }

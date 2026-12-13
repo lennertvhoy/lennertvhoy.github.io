@@ -31,6 +31,8 @@ CORE_URLS: tuple[str, ...] = (
     "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
     "https://lennertvhoy.github.io/wayland-raw-accel/",
     "https://lennertvhoy.github.io/StatePort-Site/",
+    "https://lennertvhoy.github.io/field-notes/",
+    "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
 )
 
 STRICT_NEW_URLS: tuple[str, ...] = (

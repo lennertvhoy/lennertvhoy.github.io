@@ -16,7 +16,7 @@
   },
   "counts": {
     "interactive_labs": 4,
-    "active_repos": 16,
+    "active_repos": 17,
     "archived_repos": 3,
     "almanac_pillars": 6,
     "book_chapters": 22,
@@ -106,6 +106,22 @@
     "chapters": 22,
     "appendices": 7,
     "free": true
+  },
+  "field_notes": {
+    "title": "Field notes · Lennert Van Hoyweghen",
+    "url": "https://lennertvhoy.github.io/field-notes/",
+    "repo_url": "https://github.com/lennertvhoy/field-notes",
+    "description": "Field notes by Lennert Van Hoyweghen on local AI, agents and the systems around them. Static HTML, zero tracking.",
+    "articles": [
+      {
+        "id": "tor-routed-agent",
+        "title": "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
+        "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
+        "published": "2026-12-11",
+        "reading_time_minutes": 22,
+        "summary": "Wiring a local AI model into an isolated, Tor-only virtual machine on a consumer GPU — architecture, isolation boundaries, and why the old cost curve broke."
+      }
+    ]
   },
   "active_repositories": [
     {
@@ -217,6 +233,14 @@
       "url": "https://github.com/lennertvhoy/Lenny_Guides",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/",
       "summary": "Source repository for the Builder's Almanac, The Last Light open book, and browser-native interactive labs."
+    },
+    {
+      "name": "field-notes",
+      "category": "teaching-docs",
+      "stack": "Static HTML / CSS",
+      "url": "https://github.com/lennertvhoy/field-notes",
+      "homepage": "https://lennertvhoy.github.io/field-notes/",
+      "summary": "Self-contained static HTML field notes on local AI, agents, and systems — zero tracking, inline assets."
     },
     {
       "name": "LenniesAmazingCIDRConverter",

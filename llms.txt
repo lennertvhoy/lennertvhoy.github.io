@@ -4,9 +4,10 @@
 
 ## Primary Knowledge Base & Open Book
 
-- [Workshop Hub](https://lennertvhoy.github.io/): Central index, 4-question entry desk, interactive system map, and catalog of all 16 active & 3 archived repos.
+- [Workshop Hub](https://lennertvhoy.github.io/): Central index, 4-question entry desk, interactive system map, and catalog of all 17 active & 3 archived repos.
 - [Lenny Guides — Builder's Almanac](https://lennertvhoy.github.io/Lenny_Guides/): 55+ English guides & 14 Dutch flagship pages on AI workflows, failure postmortems, Linux/Wayland, local AI, and teaching labs.
 - [Lenny Guides (Nederlands)](https://lennertvhoy.github.io/Lenny_Guides/nl/): Dutch student and core engineering guides.
+- [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML field notes on local AI, agents, and systems — starting with [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) (11 December 2026).
 - [The Last Light (Open Book)](https://lennertvhoy.github.io/Lenny_Guides/book/): Free ~134,000-word, 22-chapter + 7-appendix book on cognitive debt, conscious delegation, and human agency (CC BY-SA 4.0).
 - [StatePort Documentation](https://lennertvhoy.github.io/StatePort-Site/): Static documentation and release portal for the local-first StatePort runtime.
 
@@ -31,7 +32,7 @@
 - [Why Plain Files Win](https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/): Essay on durable, inspectable, git-diffable workflow state.
 - [Conscious Delegation](https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/): Essay on what to automate and what must remain human judgment.
 
-## Active Public Repositories (16)
+## Active Public Repositories (17)
 
 - [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template): Outcome-first repo workflow and host hooks for coding agents.
 - [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template): Repo-native AI study brain in plain Markdown/YAML with FSRS-5 scheduling.
@@ -46,6 +47,7 @@
 - [boundary-chess-engine](https://github.com/lennertvhoy/boundary-chess-engine): Rust Infinite Chess boundary engine with egui visual containment inspector.
 - [sumi-cosmos](https://github.com/lennertvhoy/sumi-cosmos): Headless Blender 4K procedural relief-to-sumi-e generative art pipeline.
 - [Lenny_Guides](https://github.com/lennertvhoy/Lenny_Guides): Source for the Builder's Almanac, *The Last Light*, and interactive labs.
+- [field-notes](https://github.com/lennertvhoy/field-notes): Zero-tracking static HTML field notes on local AI, agents, and systems.
 - [LenniesAmazingCIDRConverter](https://github.com/lennertvhoy/LenniesAmazingCIDRConverter): Dutch PowerShell 7 CLI for IPv4 and VLSM subnetting with self-check.
 - [lennertvhoy.github.io](https://github.com/lennertvhoy/lennertvhoy.github.io): Source for this open engineering knowledge base hub.
 - [lennertvhoy](https://github.com/lennertvhoy/lennertvhoy): GitHub profile index repository.
