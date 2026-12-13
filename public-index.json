@@ -1,8 +1,9 @@
 {
   "schema_version": "2.1",
   "generated_at": "2026-12-13T08:15:00Z",
-  "checked_at": "2026-12-13T08:15:00Z",
-  "last_success_at": "2026-12-13T08:15:00Z",
+  "updated_at": "2026-12-13T08:21:22Z",
+  "checked_at": "2026-12-13T08:21:22Z",
+  "last_success_at": "2026-12-13T08:21:22Z",
   "site": {
     "title": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
     "url": "https://lennertvhoy.github.io/",
@@ -349,7 +350,7 @@
       "summary": "Outcome-first repository workflow and host hooks keeping coding agents anchored to verified product journeys.",
       "stars": 1,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:50Z",
+      "pushed_at": "2026-12-13T08:20:24Z",
       "description": "Outcome-first repo workflow and host hooks for keeping coding agents aligned with real product journeys.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
       "topics": [
@@ -372,7 +373,7 @@
       "summary": "Repo-native AI study brain in plain Markdown and YAML combining FSRS-5 scheduling with conservative mastery checks.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:52Z",
+      "pushed_at": "2026-12-13T08:20:26Z",
       "description": "Repo-native AI study brain in plain Markdown and YAML with FSRS-5 spaced repetition and evidence-graded readiness.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
       "topics": [
@@ -396,7 +397,7 @@
       "summary": "Deterministic cognitive-architecture state template with typed YAML contracts and reproducible runtime cycles.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:09Z",
+      "pushed_at": "2026-12-13T08:20:23Z",
       "description": "Repo-native cognitive-architecture state template and deterministic Python runtime with truth boundaries and safety contracts.",
       "homepage": "https://lennertvhoy.github.io/#repo-cognitionstate",
       "topics": [
@@ -443,7 +444,7 @@
       "summary": "Zero-tracking static documentation portal, tutorials, and signed release notes for StatePort.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:18Z",
+      "pushed_at": "2026-12-13T08:01:23Z",
       "description": "Public product docs, tutorials, papers, and release status for StatePort — static HTML/CSS with zero tracking.",
       "topics": [
         "ai-agents",
@@ -465,7 +466,7 @@
       "summary": "Governed AI support cockpit for IT teams with policy gates, human approvals, audit logs, and a Kubernetes sandbox.",
       "stars": 0,
       "language": "TypeScript",
-      "pushed_at": "2026-12-13T07:49:16Z",
+      "pushed_at": "2026-12-13T08:20:27Z",
       "description": "Governed AI support cockpit for IT teams and MSPs — policy, approvals, audit logs, and self-hosted Kubernetes sandbox.",
       "homepage": "https://lennertvhoy.github.io/#repo-supportplane",
       "topics": [
@@ -490,7 +491,7 @@
       "summary": "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland/Hyprland paired with a 3D Canvas aim benchmark.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:01Z",
+      "pushed_at": "2026-12-13T08:20:16Z",
       "description": "Userspace evdev-to-uinput Raw Accel proxy for Wayland/XWayland gaming with DPI curves, Hyprland auto-switching, and 3D aim benchmark.",
       "topics": [
         "c",
@@ -513,7 +514,7 @@
       "summary": "Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge giving local agents auditable canvas control.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:03Z",
+      "pushed_at": "2026-12-13T08:20:18Z",
       "description": "Zero-dependency MCP server and Krita 6 Python plugin for local AI coding agents over a private Unix socket.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
       "topics": [
@@ -536,7 +537,7 @@
       "summary": "Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup and VRAM guardrails.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:07Z",
+      "pushed_at": "2026-12-13T08:20:21Z",
       "description": "Socket-activated AMD ROCm local neural TTS daemon (VoxCPM2) with SpeechML, Dutch/English normalizer, and chaptered rendering.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
       "topics": [
@@ -561,7 +562,7 @@
       "summary": "Warm, restrained Catppuccin Mocha color variant for Omarchy with synchronized Hyprland, bar, and terminal palettes.",
       "stars": 1,
       "language": "Lua",
-      "pushed_at": "2026-12-13T07:49:22Z",
+      "pushed_at": "2026-12-13T08:20:30Z",
       "description": "Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with Hyprland and terminal palettes.",
       "homepage": "https://lennertvhoy.github.io/#repo-omarchy-theme",
       "topics": [
@@ -584,7 +585,7 @@
       "summary": "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and containment certificates.",
       "stars": 0,
       "language": "Rust",
-      "pushed_at": "2026-12-13T07:49:00Z",
+      "pushed_at": "2026-12-13T08:20:15Z",
       "description": "Rust research engine for Infinite Chess — artificial boundaries, king escape topology, and verified containment certificates.",
       "homepage": "https://lennertvhoy.github.io/#repo-boundary-chess",
       "topics": [
@@ -607,9 +608,8 @@
       "summary": "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into sumi-e ink artwork.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:06Z",
+      "pushed_at": "2026-12-13T08:20:20Z",
       "description": "Procedural generative art pipeline turning headless Blender 3D relief passes into Japanese sumi-e ink-and-cosmos paintings.",
-      "homepage": "https://lennertvhoy.github.io/sumi-cosmos/",
       "topics": [
         "blender",
         "generative-art",
@@ -632,7 +632,7 @@
       "summary": "Source repository for the Builder's Almanac, The Last Light open book, and browser-native interactive labs.",
       "stars": 1,
       "language": "HTML",
-      "pushed_at": "2026-12-13T07:48:58Z",
+      "pushed_at": "2026-12-13T08:20:13Z",
       "description": "Bilingual (EN/NL) hands-on guides for safe, effective AI coding-agent workflows — explaining the why, not just the commands.",
       "topics": [
         "ai-agents",
@@ -668,7 +668,7 @@
       "summary": "Dutch PowerShell 7 CLI calculating equal-split, host-based, and VLSM IPv4 subnets step by step with self-check.",
       "stars": 0,
       "language": "PowerShell",
-      "pushed_at": "2026-12-13T07:49:24Z",
+      "pushed_at": "2026-12-13T08:20:31Z",
       "description": "PowerShell 7 CLI die IPv4-subnetting (gelijk, host-based, VLSM) stap voor stap uitrekent en nakijkt voor studenten.",
       "homepage": "https://lennertvhoy.github.io/#repo-cidr-converter",
       "topics": [
@@ -693,7 +693,7 @@
       "summary": "Source repository for this open engineering knowledge base, interactive system map, and discovery feeds.",
       "stars": 0,
       "language": "HTML",
-      "pushed_at": "2026-12-13T07:48:52Z",
+      "pushed_at": "2026-12-13T08:20:10Z",
       "description": "Personal portfolio site for Lennert Van Hoyweghen — repo-native AI agent workflows, local-first Linux/Wayland tools, and open teaching systems.",
       "topics": [
         "ai-agents",
@@ -714,7 +714,7 @@
       "summary": "GitHub profile repository powering the @lennertvhoy ecosystem overview.",
       "stars": 0,
       "language": null,
-      "pushed_at": "2026-12-13T07:49:26Z",
+      "pushed_at": "2026-12-13T08:20:33Z",
       "description": "GitHub profile README for Lennert Van Hoyweghen",
       "topics": [
         "ai-agents",
