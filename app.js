@@ -334,33 +334,63 @@
     "lenny-guides": {
       title: "Lenny Guides — Builder's Almanac",
       short: "Lenny Guides",
-      layer: "Almanac, Book & Teaching",
-      stack: "55+ EN / 14 NL · MkDocs",
+      layer: "Almanac, Monograph & Book",
+      stack: "55+ EN / 18 NL · MkDocs",
       desc: "Four years of measured AI agent workflows, prompt patterns, failure postmortems, Linux/Wayland setups, local AI tuning, and networking labs.",
       cardId: "card-lenny-guides",
       guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/",
       guideLabel: "Open Almanac",
       primaryUrl: "https://github.com/lennertvhoy/Lenny_Guides",
       primaryLabel: "Repository",
-      edges: ["projectstate", "studystate", "supportplane", "wayland-raw-accel", "rocm-gpu-tts", "omarchy-theme", "the-last-light", "cidr-converter"]
+      edges: ["projectstate", "studystate", "supportplane", "wayland-raw-accel", "rocm-gpu-tts", "omarchy-theme", "governing-ai-agents", "the-last-light", "field-notes", "cidr-converter"]
+    },
+    "governing-ai-agents": {
+      title: "Governing AI Agents (Monograph & Audio)",
+      short: "Governing AI Agents",
+      layer: "Almanac, Monograph & Book",
+      stack: "30m Distillate · PDF · 50m Audio",
+      desc: "Four-year AI-agent governance distillate in 9 chapters with 6 inline SVGs, 12 real workstation setups, a 19-page Teaching Edition PDF, and an 8-chapter 50-minute audio guide.",
+      cardId: "card-governing-ai-agents",
+      guideUrl: "https://lennertvhoy.github.io/governing-ai-agents/",
+      guideLabel: "Open Monograph",
+      primaryUrl: "https://github.com/lennertvhoy/governing-ai-agents",
+      primaryLabel: "Repository",
+      secondaryUrl: "https://lennertvhoy.github.io/governing-ai-agents/#audio-guide",
+      secondaryLabel: "Listen (50m)",
+      edges: ["projectstate", "studystate", "supportplane", "rocm-gpu-tts", "lenny-guides", "the-last-light", "field-notes"]
     },
     "the-last-light": {
-      title: "The Last Light",
+      title: "The Last Light (Book & Audio)",
       short: "The Last Light",
-      layer: "Almanac, Book & Teaching",
-      stack: "22 Chapters · CC BY-SA 4.0",
-      desc: "Free ~134,000-word open-source book exploring AI systems, cognitive debt, human agency, and conscious delegation.",
+      layer: "Almanac, Monograph & Book",
+      stack: "22 Ch. + 7 Kits · 37m Audio",
+      desc: "Free ~134,300-word open-source book exploring cognitive debt, human agency, conscious delegation, and classroom design — with an 8-chapter 37-minute audio companion, Focus Mode, and printable worksheets.",
       cardId: "card-the-last-light",
       guideUrl: "https://lennertvhoy.github.io/Lenny_Guides/book/",
       guideLabel: "Read Open Book",
       primaryUrl: "https://github.com/lennertvhoy/Lenny_Guides",
       primaryLabel: "Repository",
-      edges: ["cognitionstate", "rocm-gpu-tts", "lenny-guides"]
+      secondaryUrl: "https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide",
+      secondaryLabel: "Listen (37m)",
+      edges: ["studystate", "cognitionstate", "rocm-gpu-tts", "lenny-guides", "governing-ai-agents", "field-notes"]
+    },
+    "field-notes": {
+      title: "Field Notes (Static HTML Essays)",
+      short: "Field Notes",
+      layer: "Almanac, Monograph & Book",
+      stack: "Static HTML · Zero Tracking",
+      desc: "Standalone deep-dive technical essays on local AI, agents, and isolated consumer-GPU setups — starting with An Autonomous, Tor-Routed AI Agent on a Consumer GPU.",
+      cardId: "repo-field-notes",
+      guideUrl: "https://lennertvhoy.github.io/field-notes/",
+      guideLabel: "Read Field Notes",
+      primaryUrl: "https://github.com/lennertvhoy/field-notes",
+      primaryLabel: "Repository",
+      edges: ["rocm-gpu-tts", "lenny-guides", "governing-ai-agents", "the-last-light"]
     },
     "cidr-converter": {
       title: "LenniesAmazingCIDRConverter",
       short: "CIDRConverter",
-      layer: "Almanac, Book & Teaching",
+      layer: "Almanac, Monograph & Book",
       stack: "PowerShell 7 · VLSM",
       desc: "Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step with a built-in student self-check.",
       cardId: "repo-cidr-converter",
@@ -1387,24 +1417,60 @@
       dest: "Launch ↗"
     },
 
-    // Field Manual & Open Book
+    // Field Manual, Monograph & Open Book
     {
       id: "kb-almanac",
       kind: "Manual",
       title: "Lenny Guides — Builder's Almanac",
-      sub: "55+ EN guides & 14 NL flagship pages on AI workflows, Linux & local AI",
+      sub: "55+ EN guides & 18 NL flagship pages on AI workflows, Linux & local AI",
       tags: "lenny guides almanac field manual mkdocs en nl",
       url: "https://lennertvhoy.github.io/Lenny_Guides/",
       dest: "Almanac ↗"
     },
     {
+      id: "kb-governing-ai-agents",
+      kind: "Monograph",
+      title: "Governing AI Agents (30-Min Monograph, PDF & 50-Min Audio)",
+      sub: "Four-year engineering distillate, 12 real workstation setups, Teaching Edition PDF & 8-chapter audio guide",
+      tags: "governing ai agents monograph distillate pdf audio guide 50 min 12 setups layer 8 9 blind verification",
+      url: "https://lennertvhoy.github.io/governing-ai-agents/",
+      dest: "Monograph ↗"
+    },
+    {
       id: "kb-last-light",
       kind: "Book",
-      title: "The Last Light (Open Book)",
-      sub: "~134k-word 22-chapter open book on AI, cognitive debt & human agency (CC BY-SA 4.0)",
-      tags: "book last light 22 chapters human agency conscious delegation friction",
+      title: "The Last Light (Open Book, 37-Min Audio & Worksheets)",
+      sub: "~134.3k-word 22-chapter open book with 8-chapter audio companion, 4 reading tracks, Focus Mode & printable toolkits (CC BY-SA 4.0)",
+      tags: "book last light 22 chapters audio guide companion 37 min listen mp3 human agency conscious delegation cognitive debt worksheets tracks focus mode",
       url: "https://lennertvhoy.github.io/Lenny_Guides/book/",
       dest: "Book ↗"
+    },
+    {
+      id: "kb-last-light-audio",
+      kind: "Book",
+      title: "The Last Light — 8-Chapter Spoken Audio Companion (37 min)",
+      sub: "Chaptered MP3 companion walking through Front Matter, Parts I–V & Appendices A–G with sticky mini-player and local resume",
+      tags: "last light audio companion podcast mp3 listen 37 min 8 chapters spoken guide resume",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide",
+      dest: "Audio ↗"
+    },
+    {
+      id: "kb-last-light-worksheets",
+      kind: "Book",
+      title: "The Last Light — Appendices A–F Interactive Toolkits",
+      sub: "Live Delegation Triage, Maturity Ladder (/32), Cognitive Debt Audit (/60), Classroom & Governance (/150) scorers",
+      tags: "appendix decision tree maturity ladder cognitive debt audit classroom toolkit governance starter kit worksheet scorer",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/book/#operational-toolkits-printable-worksheets-appendices-ag",
+      dest: "Toolkits ↗"
+    },
+    {
+      id: "kb-last-light-nl",
+      kind: "Book",
+      title: "The Last Light — Nederlands Overzicht (NL)",
+      sub: "Nederlandse samenvatting, 4 leesroutes en koppelingen naar Nederlandstalige gidsen",
+      tags: "nederlands boek last light overzicht leesroutes bewust delegeren cognitieve schuld",
+      url: "https://lennertvhoy.github.io/Lenny_Guides/nl/book/",
+      dest: "NL ↗"
     },
     {
       id: "kb-field-notes",
@@ -1675,6 +1741,16 @@
       dest: "Card ↓"
     },
     {
+      id: "repo-item-governing-ai-agents",
+      kind: "Repo",
+      title: "governing-ai-agents",
+      sub: "Four-year AI-agent governance monograph, Teaching Edition PDF, 12 setups & 50-min audio guide",
+      tags: "governing ai agents monograph pdf audio guide teaching setups github pages",
+      url: "https://github.com/lennertvhoy/governing-ai-agents",
+      cardId: "repo-governing-ai-agents",
+      dest: "Card ↓"
+    },
+    {
       id: "repo-item-field-notes",
       kind: "Repo",
       title: "field-notes",
@@ -1777,7 +1853,7 @@
     if (item.kind === "Lab") {
       return "experiments";
     }
-    if (item.kind === "Manual" || item.kind === "Book" || item.kind === "Essay" || item.kind === "Guide") {
+    if (item.kind === "Manual" || item.kind === "Monograph" || item.kind === "Book" || item.kind === "Essay" || item.kind === "Guide") {
       return "reading";
     }
     return "source";

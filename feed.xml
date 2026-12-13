@@ -5,12 +5,30 @@
   <subtitle>Interactive labs, measured AI agent postmortems, plain-file state workflows, local-first Linux/Wayland tooling, and The Last Light open book.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-13T08:15:00Z</updated>
+  <updated>2026-12-13T16:00:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License (code) / CC BY-SA 4.0 (The Last Light)</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/book/#reader-2026-12-13</id>
+    <title>Open Book Upgrade: The Last Light Long-Form Reader, Interactive Toolkits &amp; Dutch Overview</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T16:00:00Z</updated>
+    <category term="open-book"/>
+    <summary>Upgraded The Last Light (~134,300 words, 22 chapters, 7 appendices) with a scoped book reader (sticky chapter jumper, chapter-relative progress, typography controls, Focus Mode, local resume), 4 trackable reading tracks, interactive printable scorers in Appendices A/B/C/D/F, end-of-chapter Almanac/Monograph bridges, and a dedicated Dutch overview (/nl/book/).</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
+    <title>Monograph &amp; Audio Guide: Governing AI Agents — Four-Year Field Distillate</title>
+    <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T13:15:00Z</updated>
+    <category term="monograph"/>
+    <summary>Nine-chapter engineering distillate of four years running real AI agents — covering Layer 8/9 OSI, 17-word steering, blind verification, six hard limits, 12 real workstation setups, a 19-page Teaching Edition PDF, and a 50-minute 8-chapter audio guide.</summary>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/</id>

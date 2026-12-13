@@ -457,6 +457,22 @@ code {
   gap: 0.65rem;
 }
 
+.hero-monograph-note {
+  margin: 0.95rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.hero-monograph-note a {
+  color: var(--accent);
+  font-weight: 560;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.hero-monograph-note a:hover {
+  text-decoration-color: var(--accent);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -794,10 +810,59 @@ section[id] {
 }
 
 /* 02 / Field Manual & Book */
+/* Reading Progression Strip (Section 02) */
+.reading-progression {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.progression-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.progression-step:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.progression-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.progression-title {
+  font-size: 0.94rem;
+  font-weight: 620;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.progression-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
 .kb-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
 .kb-card {
@@ -806,7 +871,7 @@ section[id] {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 1.55rem 1.6rem;
+  padding: 1.35rem 1.4rem;
   box-shadow: var(--shadow);
   scroll-margin-top: 5rem;
   transition: border-color 0.15s ease, box-shadow 0.2s ease;
@@ -1954,6 +2019,10 @@ section[id] {
   .hero-grid,
   .kb-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reading-progression {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .arch-wires {

@@ -35,6 +35,8 @@ TRANSIENT_HTTP_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 DEFAULT_MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 0.5
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PDF_SIGNATURE = b"%PDF-"
+ID3_SIGNATURE = b"ID3"
 
 
 @dataclass(frozen=True)
@@ -47,7 +49,12 @@ class SiteCheck:
 CORE_CHECKS: tuple[SiteCheck, ...] = (
     SiteCheck("https://lennertvhoy.github.io/", ("lennertvhoy", "<title>")),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/", ("Lenny Guides",)),
-    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/book/", ("Last Light",)),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/book/", ("Last Light", "data-book-page", "audio-guide")),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/nl/book/", ("The Last Light", "leesroutes", "audio-guide")),
+    SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/assets/audio/the-last-light-audio-guide.mp3", binary_prefix=ID3_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/", ("Governing AI Agents", "audio-guide")),
+    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf", binary_prefix=PDF_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/", ("Timeline",)),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/", ("Delegation",)),
     SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/", ("wayland-raw-accel",)),

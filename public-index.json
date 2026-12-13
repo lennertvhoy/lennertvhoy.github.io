@@ -20,11 +20,12 @@
   "counts": {
     "interactive_labs": 5,
     "diagnostics": 10,
-    "active_repos": 17,
+    "active_repos": 18,
     "archived_repos": 3,
     "almanac_pillars": 6,
     "book_chapters": 22,
-    "book_appendices": 7
+    "book_appendices": 7,
+    "monograph_chapters": 9
   },
   "evidence_policy": {
     "Measured": "Published method, environment, sample size, and recorded results.",
@@ -313,15 +314,33 @@
       }
     ]
   },
+  "monograph": {
+    "title": "Governing AI Agents: From Stateless Prompts to Viable Systems",
+    "url": "https://lennertvhoy.github.io/governing-ai-agents/",
+    "repo_url": "https://github.com/lennertvhoy/governing-ai-agents",
+    "pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf",
+    "audio_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3",
+    "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
+    "published": "2026-12-13",
+    "chapters": 9,
+    "audio_duration_minutes": 50,
+    "summary": "Four-year AI-agent governance distillate covering Layer 8/9 OSI, 17-word steering, blind verification, six hard limits, 12 real workstation setups, Teaching Edition PDF, and 8-chapter audio guide."
+  },
   "book": {
     "title": "The Last Light",
     "subtitle": "How to Stay Human When Everything Can Be Outsourced",
     "url": "https://lennertvhoy.github.io/Lenny_Guides/book/",
+    "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/book/",
+    "audio_url": "https://lennertvhoy.github.io/Lenny_Guides/assets/audio/the-last-light-audio-guide.mp3",
+    "audio_chapters": 8,
+    "audio_duration_minutes": 37,
     "og_image": "https://lennertvhoy.github.io/Lenny_Guides/assets/images/og-last-light.png",
     "license": "CC BY-SA 4.0",
-    "word_count_approx": 134000,
+    "word_count_approx": 134300,
     "chapters": 22,
     "appendices": 7,
+    "curated_tracks": 4,
+    "interactive_worksheets": ["appendix-a", "appendix-b", "appendix-c", "appendix-d", "appendix-f"],
     "free": true
   },
   "field_notes": {
@@ -629,7 +648,7 @@
       "license": "MIT / CC BY-SA 4.0",
       "url": "https://github.com/lennertvhoy/Lenny_Guides",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/",
-      "summary": "Source repository for the Builder's Almanac, The Last Light open book, and browser-native interactive labs.",
+      "summary": "Source repository for the Builder's Almanac, The Last Light open book & interactive toolkits, and browser-native labs.",
       "stars": 1,
       "language": "HTML",
       "pushed_at": "2026-12-13T08:20:13Z",
@@ -642,6 +661,21 @@
         "guides",
         "mkdocs"
       ],
+      "archived": false
+    },
+    {
+      "name": "governing-ai-agents",
+      "category": "teaching-docs",
+      "stack": "Static HTML / PDF / Audio",
+      "url": "https://github.com/lennertvhoy/governing-ai-agents",
+      "homepage": "https://lennertvhoy.github.io/governing-ai-agents/",
+      "summary": "Four-year AI-agent governance distillate, 12 real workstation setups, Teaching Edition PDF, and 50-minute chaptered audio guide.",
+      "stars": 0,
+      "language": "HTML",
+      "pushed_at": "2026-12-13T13:13:58Z",
+      "description": "Governing AI Agents: Four-year field distillate, 12 real workstation setups, Teaching Edition PDF, and 50-min chaptered audio guide.",
+      "topics": [],
+      "license": null,
       "archived": false
     },
     {
