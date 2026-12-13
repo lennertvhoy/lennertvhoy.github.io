@@ -2,13 +2,16 @@
 
 > Public directory of tools, guides, browser labs, and field notes maintained by Lennert Van Hoyweghen (`@lennertvhoy`), covering plain-file AI coding workflows, local Linux/Wayland/ROCm software, and IT teaching.
 
-## Start Here
+## Start Here (7 Canonical Sections)
 
-- [Directory Hub](https://lennertvhoy.github.io/): Central index, `⌘K` search palette, active project catalog (`18` active / `3` archived), and bookmarkable System Map (`#map-<node>`).
-- [Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/): English and Dutch guides, diagnostic index, and browser labs in plain Markdown.
-- [Governing AI Agents (Guide, PDF & Audio)](https://lennertvhoy.github.io/governing-ai-agents/): Nine plain-English chapters on shared local memory, independent checks, six hard limits, and 12 small local tools, with A4 PDF and 50-minute audio guide.
-- [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML field notes on local AI, agents, and systems.
-- [The Last Light (Open Book Draft, 37-Min Audio & Worksheets)](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio Guide](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [NL](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): Exploratory ~134,000-word, 22-chapter open book draft reflecting on teaching, judgment, and deciding what to delegate to machines (CC BY-SA 4.0).
+- [Directory Hub](https://lennertvhoy.github.io/): 7-section site directory (`/#directory`), `⌘K` search palette, active project catalog (`18` active / `3` archived), and bookmarkable System Map (`#map-<node>`).
+- [Guides](https://lennertvhoy.github.io/Lenny_Guides/): Practical field manual (55+ EN, 18 NL guides) and symptom-first diagnostic index.
+- [Labs & Demos](https://lennertvhoy.github.io/Lenny_Guides/interactive/): All 7 interactive browser tools — 5 engineering simulators plus `sumi-cosmos` and `wayland-raw-accel`.
+- [Book — The Last Light](https://lennertvhoy.github.io/Lenny_Guides/book/) ([Audio Guide](https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide) · [NL](https://lennertvhoy.github.io/Lenny_Guides/nl/book/)): 22-chapter open book draft, 7 interactive printable worksheets, and 37-minute chaptered audio companion (CC BY-SA 4.0).
+- [Monograph — Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/): Nine plain-English chapters on shared local memory, independent checks, six hard limits, and 12 small local tools, with A4 PDF and 50-minute audio guide.
+- [Field Notes](https://lennertvhoy.github.io/field-notes/): Standalone, zero-tracking static HTML investigations on local AI and autonomous agents.
+- [StatePort](https://lennertvhoy.github.io/StatePort-Site/): Local-first AI runtime documentation, tutorials, Windows/WSL2 installer, and signed release status.
+- [Projects](https://lennertvhoy.github.io/#catalog): 18 active open-source blueprints, 3 archives, and interactive 4-layer System Map.
 
 ## Verification Engineering & Symptom Diagnostics
 
@@ -63,6 +66,7 @@
 
 ## Machine-Readable Endpoints
 
+- [navigation.json](https://lennertvhoy.github.io/navigation.json): Canonical cross-site navigation manifest defining the 7 permanent sections, labels, URLs, and route prefixes shared across all 7 GitHub Pages sites.
 - [public-index.json](https://lennertvhoy.github.io/public-index.json): Versioned JSON catalog (`schema_version: 2.1`) of 10 diagnostics, 5 labs, 18 active repos, 3 archived repos, Governing AI Agents monograph, Field Notes, Almanac, and *The Last Light*.
 - [feed.xml](https://lennertvhoy.github.io/feed.xml): Atom 1.0 feed of releases, interactive labs, diagnostic guides, and essays.
 - [sitemap.xml](https://lennertvhoy.github.io/sitemap.xml): XML sitemap covering the root hub, Almanac labs, diagnostics, and sub-sites.

@@ -2309,6 +2309,38 @@ section[id] {
   }
 }
 
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 0.45rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.86rem;
+  }
+
+  .header-controls {
+    gap: 0.35rem;
+  }
+
+  .lvh-eco-trigger {
+    padding: 0.32rem 0.54rem;
+    font-size: 0.74rem;
+  }
+
+  .cmdk-trigger {
+    padding: 0.36rem 0.48rem;
+  }
+
+  .theme-toggle {
+    padding: 0.42rem 0.5rem;
+  }
+
+  .theme-label {
+    display: none;
+  }
+}
+
 /* lvh-ecosystem-nav:start */
 .lvh-eco-menu, .lvh-eco-footer {
   --lvh-bg: #131311;

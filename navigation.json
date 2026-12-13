@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "nav_version": "2026-12-13.1",
+  "origin": "https://lennertvhoy.github.io",
+  "site_name": "lennertvhoy",
+  "site_title": "lennertvhoy.github.io",
+  "site_tagline": "Open engineering guides, interactive labs, books, essays, StatePort docs, and plain-file blueprints.",
+  "home_url": "https://lennertvhoy.github.io/",
+  "directory_url": "https://lennertvhoy.github.io/#directory",
+  "github_url": "https://github.com/lennertvhoy",
+  "sections": [
+    {
+      "id": "guides",
+      "label": "Guides",
+      "nl_label": "Gidsen",
+      "meta": "55+ EN · 18 NL",
+      "summary": "Practical field manual for AI workflows, Linux/Wayland, local AI, and symptom diagnostics.",
+      "short_summary": "Field manual, workflows, Linux & diagnostics",
+      "url": "https://lennertvhoy.github.io/Lenny_Guides/",
+      "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/",
+      "prefixes": ["/Lenny_Guides/"],
+      "sublinks": [
+        { "label": "Diagnose", "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" },
+        { "label": "Nederlands", "url": "https://lennertvhoy.github.io/Lenny_Guides/nl/" }
+      ]
+    },
+    {
+      "id": "labs",
+      "label": "Labs & Demos",
+      "nl_label": "Labs & Demo's",
+      "meta": "7 Interactive",
+      "summary": "Five browser-native engineering simulators plus the sumi-cosmos pass explorer and 3D aim benchmark.",
+      "short_summary": "5 simulators, pass explorer & 3D benchmark",
+      "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/",
+      "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/",
+      "prefixes": [
+        "/Lenny_Guides/interactive/",
+        "/Lenny_Guides/nl/interactive/",
+        "/sumi-cosmos/",
+        "/wayland-raw-accel/"
+      ],
+      "sublinks": [
+        { "label": "Mutation Lab", "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" },
+        { "label": "sumi-cosmos", "url": "https://lennertvhoy.github.io/sumi-cosmos/" },
+        { "label": "3D Benchmark", "url": "https://lennertvhoy.github.io/wayland-raw-accel/" }
+      ]
+    },
+    {
+      "id": "book",
+      "label": "Book",
+      "nl_label": "Boek",
+      "meta": "22 Ch · 37m Audio",
+      "summary": "The Last Light: 22-chapter open book on human agency with 7 printable worksheets and audio companion.",
+      "short_summary": "The Last Light — 22 chapters, worksheets & audio",
+      "url": "https://lennertvhoy.github.io/Lenny_Guides/book/",
+      "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/book/",
+      "prefixes": ["/Lenny_Guides/book/", "/Lenny_Guides/nl/book/"],
+      "sublinks": [
+        { "label": "Audio (37m)", "url": "https://lennertvhoy.github.io/Lenny_Guides/book/#audio-guide" },
+        { "label": "Worksheets", "url": "https://lennertvhoy.github.io/Lenny_Guides/book/appendix-a-decision-tree/" }
+      ]
+    },
+    {
+      "id": "monograph",
+      "label": "Monograph",
+      "nl_label": "Monografie",
+      "meta": "9 Ch · PDF · Audio",
+      "summary": "Governing AI Agents: 30-minute engineering distillate, 12 real setups, Teaching PDF, and 50-min audio.",
+      "short_summary": "Governing AI Agents — PDF, setups & audio",
+      "url": "https://lennertvhoy.github.io/governing-ai-agents/",
+      "prefixes": ["/governing-ai-agents/"],
+      "sublinks": [
+        { "label": "12 Setups", "url": "https://lennertvhoy.github.io/governing-ai-agents/#ch9" },
+        { "label": "Audio (50m)", "url": "https://lennertvhoy.github.io/governing-ai-agents/#audio-guide" },
+        { "label": "PDF", "url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf" }
+      ]
+    },
+    {
+      "id": "field-notes",
+      "label": "Field Notes",
+      "nl_label": "Veldnotities",
+      "meta": "Deep-Dive Essays",
+      "summary": "Self-contained static HTML investigations on local AI and autonomous agents — starting with Tor-Routed Agent.",
+      "short_summary": "Standalone local-AI & agent case studies",
+      "url": "https://lennertvhoy.github.io/field-notes/",
+      "prefixes": ["/field-notes/"],
+      "sublinks": [
+        { "label": "Tor-Routed Agent", "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/" }
+      ]
+    },
+    {
+      "id": "stateport",
+      "label": "StatePort",
+      "nl_label": "StatePort",
+      "meta": "37 Docs · Alpha",
+      "summary": "Local-first AI runtime documentation, tutorials, Windows/WSL2 installer, and signed release status.",
+      "short_summary": "Local-first AI runtime docs & releases",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/",
+      "prefixes": ["/StatePort-Site/"],
+      "sublinks": [
+        { "label": "Docs", "url": "https://lennertvhoy.github.io/StatePort-Site/docs/" },
+        { "label": "Releases", "url": "https://lennertvhoy.github.io/StatePort-Site/releases/" }
+      ]
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "nl_label": "Projecten",
+      "meta": "18 Repos · Map",
+      "summary": "Browse all 18 active open-source blueprints, 3 archived references, and the 4-layer interactive system map.",
+      "short_summary": "18 blueprints, archives & system map",
+      "url": "https://lennertvhoy.github.io/#catalog",
+      "prefixes": ["/#catalog", "/#ecosystem"],
+      "sublinks": [
+        { "label": "Catalog (18)", "url": "https://lennertvhoy.github.io/#catalog" },
+        { "label": "System Map", "url": "https://lennertvhoy.github.io/#ecosystem" }
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "home",
+      "label": "Hub Home",
+      "url": "https://lennertvhoy.github.io/"
+    },
+    {
+      "id": "diagnose",
+      "label": "Diagnose a Symptom",
+      "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/"
+    },
+    {
+      "id": "sumi",
+      "label": "sumi-cosmos",
+      "url": "https://lennertvhoy.github.io/sumi-cosmos/"
+    },
+    {
+      "id": "accel",
+      "label": "3D Aim Benchmark",
+      "url": "https://lennertvhoy.github.io/wayland-raw-accel/"
+    },
+    {
+      "id": "map",
+      "label": "System Map",
+      "url": "https://lennertvhoy.github.io/#ecosystem"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/lennertvhoy"
+    }
+  ]
+}
