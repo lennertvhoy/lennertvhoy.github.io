@@ -175,7 +175,7 @@ def render_footer_matrix(
     active_id: str,
     locale: str = "en",
 ) -> str:
-    """Render the canonical 7-section footer directory band."""
+    """Render the canonical footer directory band."""
     version = manifest["nav_version"]
     home_url = manifest["home_url"]
     sections = manifest["sections"]
@@ -183,9 +183,9 @@ def render_footer_matrix(
         "Verder op lennertvhoy.github.io" if locale == "nl" else "Across lennertvhoy.github.io"
     )
     here_badge = "Hier" if locale == "nl" else "Here"
-    home_lbl = "Overzicht" if locale == "nl" else "Hub Home"
-    diag_lbl = "Probleem diagnosticeren" if locale == "nl" else "Diagnose a Symptom"
-    map_lbl = "Systeemkaart" if locale == "nl" else "System Map"
+    home_lbl = "Overzicht" if locale == "nl" else "Home"
+    diag_lbl = "Probleem oplossen" if locale == "nl" else "Diagnose a Problem"
+    guide_lbl = "Governing AI Agents"
 
     items: list[str] = []
     for sec in sections:
@@ -212,8 +212,8 @@ def render_footer_matrix(
         f'      <a class="lvh-eco-footer-brand" href="{esc(home_url)}">{esc(heading)}</a>\n'
         f'      <div class="lvh-eco-footer-quick">\n'
         f'        <a href="{esc(home_url)}">{esc(home_lbl)}</a>\n'
+        f'        <a href="https://lennertvhoy.github.io/governing-ai-agents/">{esc(guide_lbl)}</a>\n'
         f'        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">{esc(diag_lbl)}</a>\n'
-        f'        <a href="https://lennertvhoy.github.io/#ecosystem">{esc(map_lbl)}</a>\n'
         f'        <a href="{esc(manifest["github_url"])}">GitHub</a>\n'
         f'      </div>\n'
         f'    </div>\n'
@@ -714,7 +714,7 @@ def replace_block(text: str, start_marker: str, end_marker: str, payload: str) -
 
 
 def check_files(manifest: dict, paths: list[Path]) -> int:
-    """Verify every supplied HTML/template file carries the current nav_version and all 7 canonical URLs."""
+    """Verify every supplied HTML/template file carries the current nav_version and all canonical URLs."""
     version = manifest["nav_version"]
     required_urls = [s["url"] for s in manifest["sections"]]
     failed = 0
@@ -735,8 +735,37 @@ def check_files(manifest: dict, paths: list[Path]) -> int:
             print(f"[DRIFT] {path}: missing {', '.join(missing[:4])}{extra}")
             failed += 1
         else:
-            print(f"[OK]    {path}: nav_version={version}, all 7 canonical sections present")
+            print(f"[OK]    {path}: nav_version={version}, all {len(required_urls)} canonical sections present")
     return 1 if failed else 0
+
+
+def sync_markers(
+    manifest: dict,
+    paths: list[Path],
+    active_id: str,
+    locale: str = "en",
+    css_mode: str | None = None,
+    extra_class: str = "",
+) -> int:
+    """Update bar, footer, and optional CSS marker blocks in place."""
+    bar_html = render_bar(manifest, active_id, locale=locale, extra_class=extra_class)
+    footer_html = render_footer_matrix(manifest, active_id, locale=locale)
+    css_text = render_css(css_mode) if css_mode else None
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        orig = text
+        if BAR_START in text and BAR_END in text:
+            text = replace_block(text, BAR_START, BAR_END, bar_html)
+        if FOOTER_START in text and FOOTER_END in text:
+            text = replace_block(text, FOOTER_START, FOOTER_END, footer_html)
+        if css_text is not None and CSS_START in text and CSS_END in text:
+            text = replace_block(text, CSS_START, CSS_END, css_text)
+        if text != orig:
+            path.write_text(text, encoding="utf-8")
+            print(f"[SYNC]  {path}")
+        else:
+            print(f"[SAME]  {path}")
+    return 0
 
 
 def main() -> int:
@@ -746,10 +775,22 @@ def main() -> int:
     parser.add_argument("--css", choices=["auto", "light-auto", "dark", "stateport"], help="Print scoped CSS")
     parser.add_argument("--locale", choices=["en", "nl"], default="en")
     parser.add_argument("--extra-class", default="")
-    parser.add_argument("--check", nargs="+", metavar="FILE", help="Verify files carry current nav_version and all 7 canonical URLs")
+    parser.add_argument("--sync-markers", nargs="+", metavar="FILE", help="Sync bar/footer/CSS markers in files")
+    parser.add_argument("--active", default="home", help="Active section ID for --sync-markers")
+    parser.add_argument("--css-mode", choices=["auto", "light-auto", "dark", "stateport"], help="Optional CSS mode for --sync-markers")
+    parser.add_argument("--check", nargs="+", metavar="FILE", help="Verify files carry current nav_version and all canonical URLs")
     args = parser.parse_args()
 
     manifest = load_manifest()
+    if args.sync_markers:
+        return sync_markers(
+            manifest,
+            [Path(p) for p in args.sync_markers],
+            active_id=args.active,
+            locale=args.locale,
+            css_mode=args.css_mode,
+            extra_class=args.extra_class,
+        )
     if args.bar:
         print(render_bar(manifest, args.bar, locale=args.locale, extra_class=args.extra_class))
         return 0

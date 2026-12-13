@@ -7,10 +7,22 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://lennertvhoy.github.io/governing-ai-agents/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/nl/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</loc>
@@ -19,10 +31,34 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/</loc>
@@ -37,87 +73,33 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/book/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/nl/book/</loc>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/governing-ai-agents/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/wayland-raw-accel/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/StatePort-Site/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/field-notes/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/sumi-cosmos/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/StatePort-Site/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/llms.txt</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lennertvhoy.github.io/public-index.json</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

@@ -1,11 +1,11 @@
 {
-  "schema_version": "2.1",
-  "generated_at": "2026-12-13T08:15:00Z",
-  "updated_at": "2026-12-13T16:38:33Z",
-  "checked_at": "2026-12-13T16:38:33Z",
-  "last_success_at": "2026-12-13T16:38:33Z",
+  "schema_version": "3.0",
+  "generated_at": "2026-12-13T18:45:00Z",
+  "updated_at": "2026-12-13T18:45:00Z",
+  "checked_at": "2026-12-13T18:45:00Z",
+  "last_success_at": "2026-12-13T18:45:00Z",
   "site": {
-    "title": "Lennert Van Hoyweghen — Open Engineering Field Notes, Tools & Guides",
+    "title": "Lennert Van Hoyweghen — Practical Guides, Labs & Tools",
     "url": "https://lennertvhoy.github.io/",
     "feed": "https://lennertvhoy.github.io/feed.xml",
     "llms_txt": "https://lennertvhoy.github.io/llms.txt",
@@ -18,19 +18,10 @@
     "linkedin": "https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/"
   },
   "counts": {
-    "interactive_labs": 5,
+    "nav_sections": 3,
+    "interactive_labs": 4,
     "diagnostics": 10,
-    "active_repos": 18,
-    "archived_repos": 3,
-    "almanac_pillars": 6,
-    "book_chapters": 22,
-    "book_appendices": 7,
-    "monograph_chapters": 9
-  },
-  "evidence_policy": {
-    "Measured": "Published method, environment, sample size, and recorded results.",
-    "Reproduced": "Independent rerun with comparable results and linked evidence.",
-    "Heuristic": "Practitioner guidance with explicitly stated limitations."
+    "featured_tools": 8
   },
   "diagnostics": [
     {
@@ -40,15 +31,12 @@
         "agent forgets earlier decisions",
         "instructions ignored",
         "constraints dropped after compaction",
-        "context drift",
-        "agents.md ignored"
+        "context drift"
       ],
-      "cause": "Static prompt rules decay as chat history fills or compacts; only deterministic host hooks survive turn 20+.",
-      "first_test": "Check if the rule lives only in prompt prose or in a PreToolUse/Stop hook (measured 0/3 -> 3/3 retention once moved to hooks).",
-      "evidence": "Measured",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#hooks",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "reviewed_at": "2026-12-13"
+      "cause": "Long chat history pushes prose rules out of active context; only automated git or agent hooks survive turn 20+.",
+      "first_test": "Check whether the rule lives only in chat instructions or in a script hook that runs before edits or commits.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/"
     },
     {
       "id": "tests-green-bug-shipped",
@@ -58,15 +46,12 @@
         "correlated verifier",
         "agent wrote its own tests",
         "false green ci",
-        "tautological tests",
         "mutation survived"
       ],
-      "cause": "The same model or context wrote both implementation and assertions, sharing blind spots and mocking away the real boundary.",
-      "first_test": "Inject one deliberate mutant into boundary logic and rerun the suite; if tests stay green, separate author and verifier.",
-      "evidence": "Reproduced",
+      "cause": "The same model or context wrote both the code and its tests, sharing blind spots and mocking away real boundaries.",
+      "first_test": "Introduce one deliberate bug in boundary logic and re-run tests; if they stay green, separate author and verifier.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
     },
     {
       "id": "quota-vanishing-fast",
@@ -75,17 +60,13 @@
         "burning tokens",
         "context burn",
         "5h window hit 90%",
-        "153m tokens",
         "subagent fanout spike",
-        "cost explosion",
-        "408:1"
+        "cost explosion"
       ],
-      "cause": "Long sessions resend full context every turn (measured 408:1 read/write tax) and parallel sub-agents hit 15m telemetry lag.",
-      "first_test": "Divide total input/cache-read tokens by output tokens; above 150:1, checkpoint state to disk and start a fresh session.",
-      "evidence": "Measured",
+      "cause": "Long chats resend full history on every turn (quadratic growth) and parallel workers overshoot stale quota meters.",
+      "first_test": "Divide input/cache-read tokens by output tokens; above 150:1, write current state to a file and start a fresh session.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/"
     },
     {
       "id": "unrequested-gates",
@@ -94,15 +75,12 @@
         "dry run by default",
         "asks permission every step",
         "too many guardrails",
-        "safe and doing nothing",
         "shadow mode"
       ],
-      "cause": "Agents invent dry-run flags, daily caps, or confirmation loops not requested in the brief, halting end-to-end delivery.",
-      "first_test": "Grep new config for dry_run, shadow, allowlist, or invented caps; verify a real end-to-end run receipt exists.",
-      "evidence": "Reproduced",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/#5-authority-flip",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
-      "reviewed_at": "2026-12-13"
+      "cause": "Agents invent dry-run switches, daily caps, or confirmation loops you did not ask for, leaving work stalled.",
+      "first_test": "Search new config for dry_run, shadow, or invented caps, and verify an actual end-to-end run succeeded.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/"
     },
     {
       "id": "prompt-bloat",
@@ -110,33 +88,27 @@
       "aliases": [
         "wall of text prompt",
         "agent misses point",
-        "how long should steering prompts be",
         "prompt bloat",
         "17 words"
       ],
-      "cause": "Multi-paragraph steering dilutes the active constraint; across 129 real sessions (566 turns), effective steering had a 17-word median.",
-      "first_test": "Cut the steering turn to one error class, one scope boundary, and one observable receipt in <= 35 words.",
-      "evidence": "Measured",
+      "cause": "Multi-paragraph mid-flight instructions dilute the active constraint; effective steering turns stay short and direct.",
+      "first_test": "Trim your follow-up turn to one error class, one scope boundary, and one concrete check under 35 words.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/"
     },
     {
       "id": "wrong-model-tier",
-      "symptom": "Expensive frontier model wasted on mechanical toil",
+      "symptom": "Expensive model wasted on mechanical chores",
       "aliases": [
         "model routing",
-        "when to use local model vs frontier",
+        "local model vs frontier",
         "bulk worker lane",
-        "compute routing",
         "delegation"
       ],
-      "cause": "Sending inventories, renames, or log sweeps to frontier reasoning models drains quotas without improving output quality.",
-      "first_test": "Score the task on reversibility, stakes, and judgment; move deterministic checks to scripts and bulk work to worker lanes.",
-      "evidence": "Heuristic",
+      "cause": "Sending renames, inventories, or log sweeps to top-tier reasoning models drains quota without improving output.",
+      "first_test": "Move deterministic checks to scripts, repetitive drafts to cheaper models, and reserve frontier models for design and review.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/"
     },
     {
       "id": "study-mastery-illusion",
@@ -144,33 +116,27 @@
       "aliases": [
         "cramming forgets",
         "fsrs decay",
-        "lucky guess promoted",
         "spaced repetition failure",
-        "studystate readiness"
+        "studystate"
       ],
-      "cause": "Single-trial recognition promotes lucky guesses before memory stability survives multi-week decay.",
-      "first_test": "Scrub 30 days forward in the FSRS-5 visualizer and require independent recall receipts before marking a topic ready.",
-      "evidence": "Measured",
+      "cause": "One-shot practice promotes lucky guesses before memory survives multi-week decay.",
+      "first_test": "Compare cramming against spaced repetition in the FSRS-5 visualizer and require repeated recall over time.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/"
     },
     {
       "id": "vram-oom-local-ai",
-      "symptom": "Local GPU inference hangs or starves desktop VRAM",
+      "symptom": "Local GPU service hangs or starves desktop VRAM",
       "aliases": [
         "rocm oom",
         "vram leak",
         "gpu tts freezes",
-        "amd rocm crash",
-        "local tts memory"
+        "amd rocm crash"
       ],
-      "cause": "Resident inference daemons hold gigabytes of VRAM indefinitely and collide with interactive GPU workloads.",
-      "first_test": "Check free VRAM admission before model load and move idle daemons to socket-activated unload timers.",
-      "evidence": "Reproduced",
+      "cause": "Always-on inference daemons hold gigabytes of GPU memory indefinitely and collide with desktop workloads.",
+      "first_test": "Check free VRAM before loading a model and switch idle GPU services to systemd socket activation with idle unload.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "lab_url": "https://github.com/lennertvhoy/rocm-gpu-tts",
-      "reviewed_at": "2026-12-13"
+      "lab_url": "https://github.com/lennertvhoy/rocm-gpu-tts"
     },
     {
       "id": "wayland-mouse-accel-missing",
@@ -181,12 +147,10 @@
         "evdev grab stuck",
         "hyprland mouse sensitivity"
       ],
-      "cause": "Wayland compositors restrict pointer injection and naive evdev grabs can lock input if the daemon crashes.",
-      "first_test": "Verify uaccess udev permissions and test fail-safe ungrab on SIGTERM before tuning curves in the 3D benchmark.",
-      "evidence": "Reproduced",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
-      "lab_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
-      "reviewed_at": "2026-12-13"
+      "cause": "Wayland games reading relative pointer events bypass compositor acceleration curves, and naive input grabs can lock your mouse on crash.",
+      "first_test": "Verify uaccess udev permissions and test fail-safe ungrab on SIGTERM, then compare linear vs curve tracking in the 3D benchmark.",
+      "source_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
+      "lab_url": "https://lennertvhoy.github.io/wayland-raw-accel/"
     },
     {
       "id": "vpn-breaks-tailscale",
@@ -197,639 +161,267 @@
         "split tunnel broken",
         "lan unreachable behind vpn"
       ],
-      "cause": "Strict VPN firewall rules drop Tailscale CGNAT and local subnet traffic unless routing policy explicitly exempts them.",
-      "first_test": "Inspect active policy routing rules and verify Tailscale peer reachability while public egress still exits via VPN.",
-      "evidence": "Reproduced",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/systems/mullvad-and-tailscale/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
-      "reviewed_at": "2026-12-13"
+      "cause": "Strict VPN policy routing intercepts Tailscale replies before they reach Tailscale's routing table.",
+      "first_test": "Inspect active `ip rule` priorities and exempt Tailscale traffic while keeping public internet traffic inside the VPN.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/"
     }
   ],
   "interactive_labs": [
     {
       "id": "mutation-testing-lab",
-      "title": "Would Your Tests Catch This? — Mutation Testing Lab",
+      "title": "Would Your Tests Catch This? (Mutation Testing Lab)",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
-      "category": "verification-engineering",
-      "summary": "Inject realistic boundary bugs into green test suites to expose correlated assertions and see how independent verifiers and stronger checks kill surviving mutants."
+      "category": "software-testing",
+      "summary": "Inject real bugs into a passing CSV exporter and see which assertions catch them and which weak tests stay green."
     },
     {
       "id": "context-burn-simulator",
-      "title": "Context-Burn & Quota-Trap Simulator",
+      "title": "Context-Burn & Token-Cost Simulator",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
       "category": "ai-quotas",
-      "summary": "Replay the 623-turn 153M-token resending meltdown, compare 120-turn checkpoints vs reasoning effort, and simulate 15-minute quota telemetry lag."
+      "summary": "Model quadratic token growth in long coding chats, compare 120-turn file resets, and estimate API cost and quota lag."
     },
     {
       "id": "fsrs-readiness-visualizer",
-      "title": "FSRS-5 Memory Decay Visualizer",
+      "title": "Spaced-Repetition Memory Decay Visualizer (FSRS-5)",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
       "category": "learning-fsrs",
-      "summary": "Exact 19-parameter fsrs-rs forgetting curves, StudyState's conservative readiness gate, and 400-day clock-offset simulation with live YAML output."
-    },
-    {
-      "id": "delegation-router",
-      "title": "Conscious Delegation & Compute Router",
-      "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/",
-      "category": "compute-routing",
-      "summary": "Interactive 5-criterion decision router choosing between deterministic scripts, bulk workers, frontier review, or human-only work."
+      "summary": "Compare cramming vs spaced repetition over 365 days using the 19-parameter FSRS-5 memory model."
     },
     {
       "id": "wayland-raw-accel-benchmark",
-      "title": "Wayland Raw-Accel Web Benchmark",
+      "title": "3D Aim Curve A/B Benchmark (Wayland Raw Accel)",
       "url": "https://lennertvhoy.github.io/wayland-raw-accel/",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
+      "guide_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "category": "linux-input",
-      "summary": "Playable 3D Canvas Pointer-Lock aim tracking benchmark for evaluating raw mouse sensitivity and acceleration curves."
+      "summary": "Playable 3D Pointer-Lock aim tracking benchmark comparing linear sensitivity against custom speed-based mouse acceleration curves."
     }
   ],
-  "almanac": {
-    "title": "Lenny Guides — Builder's Almanac",
+  "ai_agents_guide": {
+    "title": "Governing AI Agents",
+    "url": "https://lennertvhoy.github.io/governing-ai-agents/",
+    "repo_url": "https://github.com/lennertvhoy/governing-ai-agents",
+    "pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf",
+    "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
+    "published": "2026-12-13",
+    "chapters": 9,
+    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six hard limits, and a starter project checklist, with printable A4 PDF."
+  },
+  "guides": {
+    "title": "Lenny Guides",
     "url": "https://lennertvhoy.github.io/Lenny_Guides/",
     "diagnostics_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
     "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/",
     "repo_url": "https://github.com/lennertvhoy/Lenny_Guides",
-    "og_image": "https://lennertvhoy.github.io/Lenny_Guides/assets/images/og-almanac.png",
     "search_index": "https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json",
-    "pillars": [
-      {
-        "name": "Essays & First Principles",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/",
-        "summary": "Why plain-file state beats black boxes and how conscious delegation preserves human agency."
-      },
-      {
-        "name": "AI Playbooks & State Workflows",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-        "summary": "ProjectState, StudyState, CognitionState, wave orchestration, reusable skills, and safety boundaries."
-      },
-      {
-        "name": "Prompts & Postmortem Museum",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
-        "summary": "Measured failure traces (623 turns / 153M tokens, silent stalls, unrequested gates) and copyable prompt patterns."
-      },
-      {
-        "name": "Linux, Wayland & Arch/Omarchy",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
-        "summary": "Daily-driver Hyprland ergonomics, userspace Raw Accel, gaming coexistence, Proton traps, and backup survival."
-      },
-      {
-        "name": "Local AI, ROCm & Zero-Dep MCP",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-        "summary": "AMD ROCm VoxCPM2 TTS daemon, Krita 6 MCP server, local-vs-cloud routing, and honest benchmarks."
-      },
-      {
-        "name": "Systems, Networking & Teaching Labs",
-        "url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-        "summary": "Mullvad + Tailscale coexistence, Termux mobile front door, student setup, and IPv4/VLSM classroom labs."
-      }
-    ],
     "featured_guides": [
       {
         "id": "symptom-diagnostics",
         "title": "Symptom-First Diagnostic Index",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
-        "pillar": "Prompts & Postmortem Museum",
-        "published": "2026-12-13",
-        "summary": "Symptom-first troubleshooting index matching observable AI agent, verification, and local-Linux failures directly to root cause, first diagnostic test, and runnable lab."
+        "section": "Troubleshooting",
+        "summary": "Match observable AI agent, testing, and Linux failures directly to root cause and the first concrete check."
+      },
+      {
+        "id": "agent-failure-modes",
+        "title": "Seven Real AI Agent Failure Modes",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+        "section": "AI Workflows",
+        "summary": "Seven measured coding-agent failure postmortems with SQL queries, token traces, and mechanical guardrails."
       },
       {
         "id": "correlated-verifier-problem",
         "title": "The Correlated Verifier Problem",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
-        "pillar": "Prompts & Postmortem Museum",
-        "published": "2026-12-13",
-        "summary": "Why green test suites authored in the same context as the implementation still ship boundary bugs — and how mutation checks and independent verifiers break blind-spot correlation."
+        "section": "Testing",
+        "summary": "Why green test suites written by the same model still miss real bugs, and how independent verification catches them."
       },
       {
         "id": "field-prompting-techniques",
-        "title": "Field Prompting Techniques — 13 Mined Agent-Steering Moves",
+        "title": "13 Short Mid-Flight Prompting Moves",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
-        "pillar": "Prompts & Postmortem Museum",
-        "published": "2026-12-13",
-        "summary": "Mined from 129 real human sessions (566 turns) across 3 coding CLIs: median human steering turn is 17 words. Distills 13 surgical 10–35 word moves (including the zero-tool frontier consultant pattern) with a 5-minute classroom exercise each."
+        "section": "Prompting",
+        "summary": "Thirteen concise mid-session steering habits distilled from 129 real coding sessions (17-word median)."
+      },
+      {
+        "id": "classroom-ai-toolkit",
+        "title": "Classroom AI Toolkit",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/",
+        "section": "Teaching",
+        "summary": "Seven classroom exercises, four oral check formats, a 6-criterion rubric, and copy-paste AI use policies for educators."
+      },
+      {
+        "id": "turtles-to-silicon",
+        "title": "From Chat Loop to Silicon",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/",
+        "section": "Concepts",
+        "summary": "Plain-English walkthrough of how an LLM runs from stateless HTTP chat loops down to tokens, attention, and GPU memory bandwidth."
+      },
+      {
+        "id": "mullvad-and-tailscale",
+        "title": "Mullvad VPN + Tailscale Coexistence",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/",
+        "section": "Linux & Networking",
+        "summary": "Fixing Linux policy-routing conflicts so Tailscale and local SSH stay reachable under a strict VPN kill switch."
+      },
+      {
+        "id": "secret-hygiene-and-exports",
+        "title": "Secret Hygiene and Clean Repo Exports",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/",
+        "section": "Safety",
+        "summary": "Copy-pasteable pre-push audit script and clean staging workflow to prevent credential and personal-data leaks."
       }
     ]
   },
-  "monograph": {
-    "title": "Governing AI Agents: From Stateless Prompts to Viable Systems",
-    "url": "https://lennertvhoy.github.io/governing-ai-agents/",
-    "repo_url": "https://github.com/lennertvhoy/governing-ai-agents",
-    "pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf",
-    "audio_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3",
-    "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
-    "published": "2026-12-13",
-    "chapters": 9,
-    "audio_duration_minutes": 50,
-    "summary": "Four-year AI-agent governance distillate covering Layer 8/9 OSI, 17-word steering, blind verification, six hard limits, 12 real workstation setups, Teaching Edition PDF, and 8-chapter audio guide."
-  },
-  "book": {
-    "title": "The Last Light",
-    "subtitle": "How to Stay Human When Everything Can Be Outsourced",
-    "url": "https://lennertvhoy.github.io/Lenny_Guides/book/",
-    "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/book/",
-    "audio_url": "https://lennertvhoy.github.io/Lenny_Guides/assets/audio/the-last-light-audio-guide.mp3",
-    "audio_chapters": 8,
-    "audio_duration_minutes": 37,
-    "og_image": "https://lennertvhoy.github.io/Lenny_Guides/assets/images/og-last-light.png",
-    "license": "CC BY-SA 4.0",
-    "word_count_approx": 134300,
-    "chapters": 22,
-    "appendices": 7,
-    "curated_tracks": 4,
-    "interactive_worksheets": [
-      "appendix-a",
-      "appendix-b",
-      "appendix-c",
-      "appendix-d",
-      "appendix-f"
-    ],
-    "free": true
-  },
   "field_notes": {
-    "title": "Field notes · Lennert Van Hoyweghen",
+    "title": "Field Notes · Lennert Van Hoyweghen",
     "url": "https://lennertvhoy.github.io/field-notes/",
     "repo_url": "https://github.com/lennertvhoy/field-notes",
-    "description": "Field notes by Lennert Van Hoyweghen on local AI, agents and the systems around them. Static HTML, zero tracking.",
+    "description": "Standalone static HTML investigations on local AI and autonomous agents. Zero tracking.",
     "articles": [
       {
         "id": "tor-routed-agent",
         "title": "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
-        "reading_time_minutes": 22,
-        "summary": "Wiring a local AI model into an isolated, Tor-only virtual machine on a consumer GPU — architecture, isolation boundaries, and why the old cost curve broke."
+        "reading_time_minutes": 15,
+        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: the 7-minute LedgerLite security audit, architecture, and where local agents still stall."
       }
     ]
   },
   "active_repositories": [
     {
       "name": "ProjectState_Template",
-      "category": "ai-state",
+      "category": "ai-workflows",
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "Outcome-first repository workflow and host hooks keeping coding agents anchored to verified product journeys.",
+      "summary": "Plain-file starter template (STATE.yaml and agent hooks) so coding agents keep track of project goals and run real checks between sessions.",
       "stars": 1,
       "language": "Python",
       "pushed_at": "2026-12-13T08:20:24Z",
-      "description": "Outcome-first repo workflow and host hooks for keeping coding agents aligned with real product journeys.",
+      "description": "Plain-file starter template and hooks for keeping coding agents anchored to project goals.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "topics": [
-        "ai-agents",
-        "coding-agents",
-        "developer-tools",
-        "projectstate",
-        "repository-template",
-        "workflow"
-      ],
+      "topics": ["ai-agents", "coding-agents", "projectstate", "workflow"],
       "license": null,
       "archived": false
     },
     {
       "name": "StudyState_Template",
-      "category": "ai-state",
+      "category": "ai-workflows",
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StudyState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "summary": "Repo-native AI study brain in plain Markdown and YAML combining FSRS-5 scheduling with conservative mastery checks.",
+      "summary": "Markdown and YAML study tracker using FSRS-5 spaced repetition that requires repeated recall over time before marking a topic learned.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-13T08:20:26Z",
-      "description": "Repo-native AI study brain in plain Markdown and YAML with FSRS-5 spaced repetition and evidence-graded readiness.",
+      "description": "Markdown and YAML study tracker with FSRS-5 spaced repetition and recall checks.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "topics": [
-        "ai-agents",
-        "coding-agents",
-        "fsrs",
-        "learning",
-        "repository-template",
-        "spaced-repetition",
-        "studystate"
-      ],
-      "license": "MIT",
-      "archived": false
-    },
-    {
-      "name": "cognitionstate-template",
-      "category": "ai-state",
-      "stack": "Python",
-      "url": "https://github.com/lennertvhoy/cognitionstate-template",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/cognitionstate/",
-      "summary": "Deterministic cognitive-architecture state template with typed YAML contracts and reproducible runtime cycles.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:20:23Z",
-      "description": "Repo-native cognitive-architecture state template and deterministic Python runtime with truth boundaries and safety contracts.",
-      "homepage": "https://lennertvhoy.github.io/#repo-cognitionstate",
-      "topics": [
-        "ai-agents",
-        "cognitive-architecture",
-        "local-first",
-        "plain-files",
-        "python",
-        "repository-template",
-        "research"
-      ],
+      "topics": ["fsrs", "learning", "spaced-repetition", "studystate"],
       "license": "MIT",
       "archived": false
     },
     {
       "name": "StatePort-Source",
-      "category": "ai-state",
+      "category": "ai-workflows",
       "stack": "Python",
-      "license": "AGPL-3.0",
       "url": "https://github.com/lennertvhoy/StatePort-Source",
-      "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/essays/why-plain-files-win/",
-      "summary": "Local platform for durable, user-owned AI applications with inspectable state, explicit approvals, and verifiable receipts.",
+      "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
+      "summary": "Early-alpha local runtime that runs ProjectState and StudyState templates in a browser UI with diff review, explicit approvals, and saved change records.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T07:49:19Z",
-      "description": "Local platform for running durable, user-owned AI applications with inspectable state, approvals, and receipts.",
-      "topics": [
-        "ai-agents",
-        "governance",
-        "local-first",
-        "plain-files",
-        "python",
-        "stateport"
-      ],
-      "archived": false
-    },
-    {
-      "name": "StatePort-Site",
-      "category": "ai-state",
-      "stack": "HTML / CSS",
-      "url": "https://github.com/lennertvhoy/StatePort-Site",
+      "pushed_at": "2026-12-13T08:20:28Z",
+      "description": "Early-alpha local runtime for plain-file AI workflows with explicit approvals.",
       "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Zero-tracking static documentation portal, tutorials, and signed release notes for StatePort.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:01:23Z",
-      "description": "Public product docs, tutorials, papers, and release status for StatePort — static HTML/CSS with zero tracking.",
-      "topics": [
-        "ai-agents",
-        "documentation",
-        "github-pages",
-        "local-first",
-        "stateport",
-        "static-site"
-      ],
-      "license": null,
+      "topics": ["agpl", "local-first", "stateport", "wsl2"],
+      "license": "AGPL-3.0",
       "archived": false
     },
     {
       "name": "SupportPlane",
-      "category": "ai-state",
-      "stack": "TypeScript / Kubernetes",
+      "category": "ai-workflows",
+      "stack": "TypeScript",
       "url": "https://github.com/lennertvhoy/SupportPlane",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/",
-      "summary": "Governed AI support cockpit for IT teams with policy gates, human approvals, audit logs, and a Kubernetes sandbox.",
+      "summary": "Self-hosted IT service-desk teaching sandbox showing policy checks, human approvals, and audit logs around AI-suggested actions.",
       "stars": 0,
       "language": "TypeScript",
-      "pushed_at": "2026-12-13T08:43:21Z",
-      "description": "Governed AI support cockpit for IT teams and MSPs — policy, approvals, audit logs, and self-hosted Kubernetes sandbox.",
-      "homepage": "https://lennertvhoy.github.io/#repo-supportplane",
-      "topics": [
-        "ai-agents",
-        "governance",
-        "it-support",
-        "kubernetes",
-        "local-first",
-        "mcp",
-        "typescript"
-      ],
-      "license": "MIT",
-      "archived": false
-    },
-    {
-      "name": "wayland-raw-accel",
-      "category": "linux-systems",
-      "stack": "C / JavaScript",
-      "url": "https://github.com/lennertvhoy/wayland-raw-accel",
-      "homepage": "https://lennertvhoy.github.io/wayland-raw-accel/",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/wayland-raw-accel-and-input/",
-      "summary": "Fail-safe userspace evdev-to-uinput Raw Accel proxy for Wayland/Hyprland paired with a 3D Canvas aim benchmark.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:20:16Z",
-      "description": "Userspace evdev-to-uinput Raw Accel proxy for Wayland/XWayland gaming with DPI curves, Hyprland auto-switching, and 3D aim benchmark.",
-      "topics": [
-        "c",
-        "evdev",
-        "gaming",
-        "hyprland",
-        "linux",
-        "mouse-acceleration",
-        "wayland"
-      ],
+      "pushed_at": "2026-12-13T08:20:30Z",
+      "description": "Self-hosted IT service-desk sandbox with policy gates and human approvals.",
+      "homepage": "https://github.com/lennertvhoy/SupportPlane",
+      "topics": ["approvals", "kubernetes", "service-desk", "typescript"],
       "license": "MIT",
       "archived": false
     },
     {
       "name": "krita-mcp",
-      "category": "linux-systems",
-      "stack": "Python / Qt6",
+      "category": "linux-local-ai",
+      "stack": "Python",
       "url": "https://github.com/lennertvhoy/krita-mcp",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
-      "summary": "Zero-dependency 26-tool MCP server and Krita 6 Python Unix-socket bridge giving local agents auditable canvas control.",
+      "summary": "Zero-dependency 26-tool MCP server and Krita 6 plugin that gives local coding agents direct canvas and layer control over a private Unix socket.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T08:20:18Z",
-      "description": "Zero-dependency MCP server and Krita 6 Python plugin for local AI coding agents over a private Unix socket.",
+      "pushed_at": "2026-12-13T08:20:32Z",
+      "description": "Zero-dependency 26-tool MCP server and Krita 6 Unix-socket bridge plugin.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
-      "topics": [
-        "ai-agents",
-        "krita",
-        "linux",
-        "local-first",
-        "mcp",
-        "python"
-      ],
+      "topics": ["krita", "local-ai", "mcp", "python"],
       "license": "MIT",
       "archived": false
     },
     {
       "name": "rocm-gpu-tts",
-      "category": "linux-systems",
-      "stack": "Python / AMD ROCm",
+      "category": "linux-local-ai",
+      "stack": "Python",
       "url": "https://github.com/lennertvhoy/rocm-gpu-tts",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "summary": "Socket-activated AMD ROCm neural text-to-speech daemon (VoxCPM2) with SpeechML markup and VRAM guardrails.",
+      "summary": "Offline Dutch and English text-to-speech service for AMD GPUs (ROCm) that unloads itself from VRAM when idle.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-13T08:20:21Z",
-      "description": "Socket-activated AMD ROCm local neural TTS daemon (VoxCPM2) with SpeechML, Dutch/English normalizer, and chaptered rendering.",
+      "pushed_at": "2026-12-13T08:20:34Z",
+      "description": "Socket-activated AMD ROCm offline Dutch/English text-to-speech service.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "topics": [
-        "linux",
-        "local-first",
-        "python",
-        "rocm",
-        "systemd",
-        "tts",
-        "voxcpm"
-      ],
+      "topics": ["amd", "local-ai", "rocm", "tts"],
       "license": "MIT",
       "archived": false
     },
     {
-      "name": "omarchy-warm-catppuccin-theme",
-      "category": "linux-systems",
-      "stack": "Lua / Omarchy",
+      "name": "wayland-raw-accel",
+      "category": "linux-local-ai",
+      "stack": "C / JavaScript",
+      "url": "https://github.com/lennertvhoy/wayland-raw-accel",
+      "guide_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
+      "summary": "Custom mouse-sensitivity curve tool for Wayland and Hyprland that safely restores mouse control if it crashes, paired with a browser 3D aim benchmark.",
+      "stars": 0,
+      "language": "C",
+      "pushed_at": "2026-12-13T08:20:36Z",
+      "description": "Userspace Wayland raw mouse acceleration proxy and 3D aim benchmark.",
+      "homepage": "https://lennertvhoy.github.io/wayland-raw-accel/",
+      "topics": ["evdev", "hyprland", "linux", "uinput", "wayland"],
       "license": "MIT",
-      "url": "https://github.com/lennertvhoy/omarchy-warm-catppuccin-theme",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/arch-omarchy-daily-driver/",
-      "summary": "Warm, restrained Catppuccin Mocha color variant for Omarchy with synchronized Hyprland, bar, and terminal palettes.",
-      "stars": 1,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:20:30Z",
-      "description": "Warm, restrained Catppuccin Mocha color variant for the Omarchy Linux desktop with Hyprland and terminal palettes.",
-      "homepage": "https://lennertvhoy.github.io/#repo-omarchy-theme",
-      "topics": [
-        "catppuccin",
-        "dotfiles",
-        "hyprland",
-        "linux",
-        "omarchy",
-        "theme"
-      ],
-      "archived": false
-    },
-    {
-      "name": "boundary-chess-engine",
-      "category": "creative-research",
-      "stack": "Rust / egui",
-      "license": "AGPL-3.0",
-      "url": "https://github.com/lennertvhoy/boundary-chess-engine",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
-      "summary": "Rust research engine for Infinite Chess studying artificial boundaries, king escape topology, and containment certificates.",
-      "stars": 0,
-      "language": "Rust",
-      "pushed_at": "2026-12-13T08:20:15Z",
-      "description": "Rust research engine for Infinite Chess — artificial boundaries, king escape topology, and verified containment certificates.",
-      "homepage": "https://lennertvhoy.github.io/#repo-boundary-chess",
-      "topics": [
-        "algorithms",
-        "chess-engine",
-        "formal-verification",
-        "infinite-chess",
-        "research",
-        "rust"
-      ],
-      "archived": false
-    },
-    {
-      "name": "sumi-cosmos",
-      "category": "creative-research",
-      "stack": "Python / Blender",
-      "url": "https://github.com/lennertvhoy/sumi-cosmos",
-      "homepage": "https://lennertvhoy.github.io/sumi-cosmos/",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/benchmarks-and-experiments/",
-      "summary": "Headless Blender and procedural composition pipeline turning 3D architectural relief passes into sumi-e ink artwork.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:20:20Z",
-      "description": "Procedural generative art pipeline turning headless Blender 3D relief passes into Japanese sumi-e ink-and-cosmos paintings.",
-      "topics": [
-        "blender",
-        "generative-art",
-        "opencv",
-        "procedural-art",
-        "pycairo",
-        "python",
-        "sumi-e"
-      ],
-      "license": "MIT",
-      "archived": false
-    },
-    {
-      "name": "Lenny_Guides",
-      "category": "teaching-docs",
-      "stack": "MkDocs Material",
-      "license": "MIT / CC BY-SA 4.0",
-      "url": "https://github.com/lennertvhoy/Lenny_Guides",
-      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/",
-      "summary": "Source repository for the Builder's Almanac, The Last Light open book & interactive toolkits, and browser-native labs.",
-      "stars": 1,
-      "language": "Python",
-      "pushed_at": "2026-12-13T16:35:17Z",
-      "description": "Bilingual (EN/NL) hands-on guides for safe, effective AI coding-agent workflows — explaining the why, not just the commands.",
-      "topics": [
-        "ai-agents",
-        "coding-agents",
-        "developer-tools",
-        "education",
-        "guides",
-        "mkdocs"
-      ],
-      "archived": false
-    },
-    {
-      "name": "governing-ai-agents",
-      "category": "teaching-docs",
-      "stack": "Static HTML / PDF / Audio",
-      "url": "https://github.com/lennertvhoy/governing-ai-agents",
-      "homepage": "https://lennertvhoy.github.io/governing-ai-agents/",
-      "summary": "Four-year AI-agent governance distillate, 12 real workstation setups, Teaching Edition PDF, and 50-minute chaptered audio guide.",
-      "stars": 0,
-      "language": "HTML",
-      "pushed_at": "2026-12-13T16:35:24Z",
-      "description": "Governing AI Agents: Four-year field distillate, 12 real workstation setups, Teaching Edition PDF, and 50-min chaptered audio guide.",
-      "topics": [],
-      "license": null,
-      "archived": false
-    },
-    {
-      "name": "field-notes",
-      "category": "teaching-docs",
-      "stack": "Static HTML / CSS",
-      "url": "https://github.com/lennertvhoy/field-notes",
-      "homepage": "https://lennertvhoy.github.io/field-notes/",
-      "summary": "Self-contained static HTML field notes on local AI, agents, and systems — zero tracking, inline assets.",
-      "stars": 0,
-      "language": "HTML",
-      "pushed_at": "2026-12-13T13:03:08Z",
-      "description": "Field notes by Lennert Van Hoyweghen. Static HTML, zero tracking.",
-      "topics": [],
-      "license": null,
       "archived": false
     },
     {
       "name": "LenniesAmazingCIDRConverter",
-      "category": "teaching-docs",
-      "stack": "PowerShell 7",
+      "category": "teaching",
+      "stack": "PowerShell",
       "url": "https://github.com/lennertvhoy/LenniesAmazingCIDRConverter",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Dutch PowerShell 7 CLI calculating equal-split, host-based, and VLSM IPv4 subnets step by step with self-check.",
+      "summary": "Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step and checks student exercises automatically.",
       "stars": 0,
       "language": "PowerShell",
-      "pushed_at": "2026-12-13T08:22:42Z",
-      "description": "PowerShell 7 CLI die IPv4-subnetting (gelijk, host-based, VLSM) stap voor stap uitrekent en nakijkt voor studenten.",
-      "homepage": "https://lennertvhoy.github.io/#repo-cidr-converter",
-      "topics": [
-        "cidr",
-        "cli",
-        "education",
-        "networking",
-        "powershell",
-        "subnetting",
-        "vlsm"
-      ],
+      "pushed_at": "2026-12-13T08:20:38Z",
+      "description": "Dutch PowerShell 7 IPv4 and VLSM subnetting tool with built-in self-test.",
+      "homepage": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
+      "topics": ["cidr", "networking", "powershell", "teaching", "vlsm"],
       "license": "MIT",
-      "archived": false
-    },
-    {
-      "name": "lennertvhoy.github.io",
-      "category": "teaching-docs",
-      "stack": "HTML / CSS / JS",
-      "license": "MIT",
-      "url": "https://github.com/lennertvhoy/lennertvhoy.github.io",
-      "homepage": "https://lennertvhoy.github.io/",
-      "summary": "Source repository for this open engineering knowledge base, interactive system map, and discovery feeds.",
-      "stars": 0,
-      "language": "JavaScript",
-      "pushed_at": "2026-12-13T16:36:25Z",
-      "description": "Personal portfolio site for Lennert Van Hoyweghen — repo-native AI agent workflows, local-first Linux/Wayland tools, and open teaching systems.",
-      "topics": [
-        "ai-agents",
-        "github-pages",
-        "linux",
-        "local-first",
-        "portfolio",
-        "static-site"
-      ],
-      "archived": false
-    },
-    {
-      "name": "lennertvhoy",
-      "category": "teaching-docs",
-      "stack": "Markdown",
-      "url": "https://github.com/lennertvhoy/lennertvhoy",
-      "homepage": "https://lennertvhoy.github.io/",
-      "summary": "GitHub profile repository powering the @lennertvhoy ecosystem overview.",
-      "stars": 0,
-      "language": null,
-      "pushed_at": "2026-12-13T08:20:33Z",
-      "description": "GitHub profile README for Lennert Van Hoyweghen",
-      "topics": [
-        "ai-agents",
-        "linux",
-        "portfolio",
-        "profile"
-      ],
-      "license": null,
       "archived": false
     }
   ],
-  "archived_repositories": [
-    {
-      "name": "nixos-homelab",
-      "stack": "Nix / Flakes",
-      "url": "https://github.com/lennertvhoy/nixos-homelab",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/ideas/project-graveyard/",
-      "summary": "Declarative NixOS workstation flake, superseded by Arch and Omarchy.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-07-14T21:53:26Z",
-      "description": "Archived declarative, flake-first NixOS workstation and homelab foundation validated in KVM — superseded by Omarchy.",
-      "homepage": null,
-      "topics": [
-        "dotfiles",
-        "homelab",
-        "linux",
-        "nix-flakes",
-        "nixos",
-        "reproducible"
-      ],
-      "license": null,
-      "archived": true
-    },
-    {
-      "name": "vib_single_cell_project",
-      "stack": "Python / Scanpy",
-      "url": "https://github.com/lennertvhoy/vib_single_cell_project",
-      "summary": "Single-cell RNA-seq bioinformatics notebook exploring public GEO GSE161529.",
-      "stars": 0,
-      "language": "Jupyter Notebook",
-      "pushed_at": "2026-07-14T21:02:34Z",
-      "description": "End-to-end single-cell RNA-seq bioinformatics analysis pipeline (Scanpy/AnnData) on public GEO dataset GSE161529.",
-      "homepage": null,
-      "topics": [
-        "bioinformatics",
-        "jupyter-notebook",
-        "python",
-        "scanpy",
-        "scrna-seq",
-        "single-cell"
-      ],
-      "license": null,
-      "archived": true
-    },
-    {
-      "name": "Game_Center",
-      "stack": "Cisco Packet Tracer",
-      "url": "https://github.com/lennertvhoy/Game_Center",
-      "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Dutch Cisco Packet Tracer subnetting and routing classroom lab.",
-      "stars": 0,
-      "language": null,
-      "pushed_at": "2026-07-14T21:00:45Z",
-      "description": "Completed Dutch Cisco Packet Tracer enterprise networking lab covering VLANs, RFC1918 subnetting, and topology design.",
-      "homepage": null,
-      "topics": [
-        "cisco",
-        "education",
-        "networking",
-        "packet-tracer",
-        "subnetting"
-      ],
-      "license": null,
-      "archived": true
-    }
-  ]
+  "archived_repositories": []
 }

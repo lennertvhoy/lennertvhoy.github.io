@@ -1,33 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://lennertvhoy.github.io/feed.xml</id>
-  <title>Lennert Van Hoyweghen — Open Engineering Field Notes, Tools &amp; Guides</title>
-  <subtitle>Interactive labs, measured AI agent postmortems, plain-file state workflows, local-first Linux/Wayland tooling, and The Last Light open book.</subtitle>
+  <title>Lennert Van Hoyweghen — Practical Guides, Labs &amp; Tools</title>
+  <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-13T16:00:00Z</updated>
+  <updated>2026-12-13T18:45:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
-  <rights>MIT License (code) / CC BY-SA 4.0 (The Last Light)</rights>
-
-  <entry>
-    <id>https://lennertvhoy.github.io/Lenny_Guides/book/#reader-2026-12-13</id>
-    <title>Open Book Upgrade: The Last Light Long-Form Reader, Interactive Toolkits &amp; Dutch Overview</title>
-    <link href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T16:00:00Z</updated>
-    <category term="open-book"/>
-    <summary>Upgraded The Last Light (~134,300 words, 22 chapters, 7 appendices) with a scoped book reader (sticky chapter jumper, chapter-relative progress, typography controls, Focus Mode, local resume), 4 trackable reading tracks, interactive printable scorers in Appendices A/B/C/D/F, end-of-chapter Almanac/Monograph bridges, and a dedicated Dutch overview (/nl/book/).</summary>
-  </entry>
+  <rights>MIT License</rights>
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
-    <title>Monograph &amp; Audio Guide: Governing AI Agents — Four-Year Field Distillate</title>
+    <title>Governing AI Agents — Plain-English Guide &amp; Printable PDF</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T13:15:00Z</updated>
-    <category term="monograph"/>
-    <summary>Nine-chapter engineering distillate of four years running real AI agents — covering Layer 8/9 OSI, 17-word steering, blind verification, six hard limits, 12 real workstation setups, a 19-page Teaching Edition PDF, and a 50-minute 8-chapter audio guide.</summary>
+    <updated>2026-12-13T18:45:00Z</updated>
+    <category term="guides"/>
+    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six hard limits, multi-project safety, and a starter project checklist with printable A4 PDF.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/</id>
+    <title>Classroom AI Toolkit — Exercises, Oral Checks &amp; Policies</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T18:40:00Z</updated>
+    <category term="teaching"/>
+    <summary>Seven practical classroom exercises, four oral verification drills, a 6-criterion grading rubric, and three copy-paste AI disclosure policy templates for teachers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>
+    <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
+    <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T17:00:00Z</updated>
+    <category term="deep-dive"/>
+    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: the 7-minute LedgerLite security audit, architecture diagrams, and where local agents still fail.</summary>
   </entry>
 
   <entry>
@@ -36,132 +45,60 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T08:15:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Inject realistic boundary bugs into green test suites to see correlated AI-written assertions pass while real invariants break — then harden assertions or switch to an independent verifier to kill surviving mutants.</summary>
+    <summary>Inject real bugs into a passing CSV exporter to see weak assertions stay green, then tighten checks or swap in an independent verifier to catch surviving bugs.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/</id>
-    <title>Field Guide: The Correlated Verifier Problem</title>
+    <title>The Correlated Verifier Problem</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T08:10:00Z</updated>
-    <category term="verification"/>
-    <summary>Why tests authored in the same model context as the implementation share blind spots, mock away real boundaries, and ship broken behavior under green CI — plus concrete verifier separation and mutation-testing protocols.</summary>
+    <category term="testing"/>
+    <summary>Why tests authored in the same model context as the implementation miss boundary bugs, and how independent checks and mutation testing catch them.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</id>
-    <title>Diagnostic Index: Symptom-First Troubleshooting for AI &amp; Local Systems</title>
+    <title>Symptom-First Diagnostic Index</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T08:05:00Z</updated>
     <category term="diagnostics"/>
-    <summary>Symptom-first diagnostic index linking observable engineering failures — vanishing rules, green tests shipping bugs, quota meltdowns, unrequested gates, VRAM OOMs, and Wayland input traps — directly to root cause, first diagnostic test, and runnable lab.</summary>
+    <summary>Match observable AI agent, software testing, and Linux failures directly to root cause, the first concrete check, and a matching guide or browser lab.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/</id>
-    <title>Field Guide: Field Prompting Techniques — 13 Mined Agent-Steering Moves</title>
+    <title>13 Short Mid-Flight Prompting Moves</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T07:45:00Z</updated>
-    <category term="field-manual"/>
-    <summary>Mined from 129 real human sessions (566 turns) across 3 coding CLIs: the median human steering turn is just 17 words. Distills 13 surgical 10–35 word steering moves (meta-prompting, forced demo traps, error-class escalation, fresh-eyes escalation, blast-radius snapbacks, usage-budget routing, zero-tool frontier consultant) with a 5-minute classroom exercise for each.</summary>
-  </entry>
-
-  <entry>
-    <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>
-    <title>Field Notes: An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
-    <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T16:45:13Z</updated>
-    <category term="field-notes"/>
-    <summary>Wiring a local AI model into an isolated, Tor-only virtual machine on a home desktop GPU — what was built, how isolation works, and why the old cost curve just broke. Self-contained static HTML with zero tracking.</summary>
+    <category term="guides"/>
+    <summary>Mined from 129 real coding sessions (17-word median steering turn): 13 concise mid-session steering habits with a 5-minute exercise for each.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/</id>
-    <title>Interactive Lab: Context-Burn &amp; Quota-Trap Simulator</title>
+    <title>Interactive Lab: Context-Burn &amp; Token-Cost Simulator</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T18:00:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Replay the measured 623-turn 153M-token context resending meltdown, test mechanical 120-turn checkpoint resets against reasoning tiers, and model 15-minute quota telemetry lag across parallel sub-agents.</summary>
+    <summary>Model quadratic token growth in long coding chats, compare 120-turn plain-file checkpoints, and estimate API cost and parallel sub-agent quota spikes.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/</id>
-    <title>Interactive Lab: FSRS-5 Memory Decay &amp; StudyState Readiness Visualizer</title>
+    <title>Interactive Lab: Spaced-Repetition Memory Decay Visualizer (FSRS-5)</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T17:30:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Explore exact 19-parameter fsrs-rs forgetting curves, StudyState's conservative readiness gate, and a 400-day clock-offset slider with live REVIEW_STATE.yaml output.</summary>
-  </entry>
-
-  <entry>
-    <id>https://lennertvhoy.github.io/Lenny_Guides/</id>
-    <title>Lenny Guides — Builder's Almanac (55+ EN Guides &amp; 14 NL Flagship Pages)</title>
-    <link href="https://lennertvhoy.github.io/Lenny_Guides/" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T17:00:00Z</updated>
-    <category term="field-manual"/>
-    <summary>Four years of measured AI coding workflows, prompt patterns, failure postmortems, Wayland/ROCm Linux guides, and classroom networking labs kept in plain Markdown.</summary>
-  </entry>
-
-  <entry>
-    <id>https://lennertvhoy.github.io/Lenny_Guides/book/</id>
-    <title>The Last Light — Free Open-Source Book (22 Chapters &amp; 7 Appendices)</title>
-    <link href="https://lennertvhoy.github.io/Lenny_Guides/book/" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T16:30:00Z</updated>
-    <category term="open-book"/>
-    <summary>How to Stay Human When Everything Can Be Outsourced: ~134,000 words on cognitive debt, conscious delegation, and human agency in the age of AI (CC BY-SA 4.0).</summary>
-  </entry>
-
-  <entry>
-    <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/</id>
-    <title>Interactive Lab: Conscious Delegation &amp; Compute Router</title>
-    <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/delegation-router/" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T16:00:00Z</updated>
-    <category term="interactive-lab"/>
-    <summary>Score tasks across reversibility, context cost, and learning value to pick between deterministic scripts, bulk worker lanes, frontier review, or human-only execution.</summary>
+    <summary>Compare cramming against spaced repetition over 365 days using the 19-parameter FSRS-5 memory model.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/wayland-raw-accel/</id>
-    <title>wayland-raw-accel — Userspace Wayland Raw Accel Proxy &amp; 3D Web Aim Benchmark</title>
+    <title>wayland-raw-accel — Wayland Raw Mouse Acceleration &amp; 3D Aim Benchmark</title>
     <link href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T15:30:00Z</updated>
-    <category term="linux-systems"/>
-    <summary>Fail-safe userspace evdev-to-uinput acceleration daemon for Wayland and Hyprland paired with a browser-based 3D Pointer-Lock aim tracking benchmark.</summary>
-  </entry>
-
-  <entry>
-    <id>https://github.com/lennertvhoy/ProjectState_Template</id>
-    <title>ProjectState_Template — Repo-Native Workflow &amp; Host Hooks for Coding Agents</title>
-    <link href="https://github.com/lennertvhoy/ProjectState_Template" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T15:00:00Z</updated>
-    <category term="blueprint"/>
-    <summary>Outcome-first plain-file STATE.yaml workflow and verification hooks keeping coding agents grounded in real product journeys instead of drifting across chat history.</summary>
-  </entry>
-
-  <entry>
-    <id>https://github.com/lennertvhoy/StudyState_Template</id>
-    <title>StudyState_Template — Plain-File FSRS-5 Study Brain &amp; Conservative Mastery Checks</title>
-    <link href="https://github.com/lennertvhoy/StudyState_Template" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T14:30:00Z</updated>
-    <category term="blueprint"/>
-    <summary>Repo-native spaced repetition study workflow using exact FSRS-5 math and conservative readiness rules stored in auditable Markdown and YAML files.</summary>
-  </entry>
-
-  <entry>
-    <id>https://github.com/lennertvhoy/rocm-gpu-tts</id>
-    <title>rocm-gpu-tts — Socket-Activated AMD ROCm Neural TTS Daemon (VoxCPM2)</title>
-    <link href="https://github.com/lennertvhoy/rocm-gpu-tts" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T14:00:00Z</updated>
-    <category term="local-ai"/>
-    <summary>Local offline Dutch/English neural text-to-speech daemon on AMD ROCm with SpeechML markup, chaptered rendering, and automatic VRAM guardrails.</summary>
-  </entry>
-
-  <entry>
-    <id>https://github.com/lennertvhoy/krita-mcp</id>
-    <title>krita-mcp — Zero-Dependency 26-Tool MCP Server for Krita 6</title>
-    <link href="https://github.com/lennertvhoy/krita-mcp" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T13:30:00Z</updated>
-    <category term="local-ai"/>
-    <summary>Zero-dependency stdio MCP server and Krita 6 Python Unix-socket bridge giving local coding agents direct, auditable canvas and layer operations.</summary>
+    <category term="interactive-lab"/>
+    <summary>Custom mouse-sensitivity curve proxy for Wayland and Hyprland paired with an interactive 3D Pointer-Lock aim tracking benchmark.</summary>
   </entry>
 </feed>
