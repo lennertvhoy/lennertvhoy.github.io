@@ -44,7 +44,7 @@
       "cause": "Static prompt rules decay as chat history fills or compacts; only deterministic host hooks survive turn 20+.",
       "first_test": "Check if the rule lives only in prompt prose or in a PreToolUse/Stop hook (measured 0/3 -> 3/3 retention once moved to hooks).",
       "evidence": "Measured",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#rules-vanish-mid-session",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#hooks",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
       "reviewed_at": "2026-12-13"
     },
@@ -98,7 +98,7 @@
       "cause": "Agents invent dry-run flags, daily caps, or confirmation loops not requested in the brief, halting end-to-end delivery.",
       "first_test": "Grep new config for dry_run, shadow, allowlist, or invented caps; verify a real end-to-end run receipt exists.",
       "evidence": "Reproduced",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/#unrequested-gates",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/#5-authority-flip",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
       "reviewed_at": "2026-12-13"
     },
