@@ -232,9 +232,64 @@
     }
   ];
 
-  var searchItems = FALLBACK_ITEMS.slice();
+  var LENNY_GUIDES_BASE = "https://lennertvhoy.github.io/Lenny_Guides/";
+  var LENNY_GUIDES_INDEX_URL = "https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json";
+  var CURATED_TIER_BONUS = 1000;
+  var DUTCH_QUERY_RE = /\b(nl|nederlands|dutch|gids|gidsen|probleem|diagnosticeren|bewust|delegeren|veiligheidsgrenzen|veiligheid|studenten|studentenopstelling|opstelling|gespreid|herhalen|interactieve|oefeningen|fouten|uitgelichte|onderdelen|werkwijze|stappenplan|handleiding|uitleg|waarom|wanneer|hoeveel|zonder|tussen|omdat|samenvatting|bijhouden|controle|afspraken|zelfstandig)\b/i;
+
+  var curatedItems = FALLBACK_ITEMS.slice();
+  var curatedPageUrls = Object.create(null);
+  var federatedItems = [];
+  var federatedState = "idle";
   var filteredItems = [];
   var activeIdx = 0;
+
+  function normalizePageUrl(url) {
+    if (!url) {
+      return "";
+    }
+    return String(url).split("#")[0].replace(/\/+$/, "").toLowerCase();
+  }
+
+  function rebuildCuratedPageUrls(items) {
+    var map = Object.create(null);
+    items.forEach(function (item) {
+      var norm = normalizePageUrl(item.url);
+      if (norm) {
+        map[norm] = true;
+      }
+    });
+    curatedPageUrls = map;
+  }
+
+  function stripHtml(raw) {
+    if (!raw) {
+      return "";
+    }
+    return String(raw)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, "\"")
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function truncateText(text, maxLen) {
+    if (!text || text.length <= maxLen) {
+      return text || "";
+    }
+    return text.slice(0, maxLen - 1).replace(/\s+$/, "") + "…";
+  }
+
+  function isDutchQuery(q) {
+    return Boolean(q && DUTCH_QUERY_RE.test(q));
+  }
+
+  rebuildCuratedPageUrls(curatedItems);
 
   function loadIndexItems() {
     if (typeof window.fetch !== "function") {
@@ -318,6 +373,18 @@
           });
         }
 
+        if (Array.isArray(data.experiments)) {
+          data.experiments.forEach(function (exp) {
+            pushItem({
+              kind: "Experiment",
+              title: exp.title,
+              subtitle: exp.summary || "",
+              url: exp.url,
+              keywords: [exp.title, exp.category, exp.summary, "sumi-cosmos blender ink art pipeline"].join(" ")
+            });
+          });
+        }
+
         if (Array.isArray(data.active_repositories)) {
           data.active_repositories.forEach(function (repo) {
             pushItem({
@@ -331,7 +398,8 @@
         }
 
         if (built.length > 0) {
-          searchItems = built;
+          curatedItems = built;
+          rebuildCuratedPageUrls(curatedItems);
           if (cmdkDialog && cmdkDialog.open) {
             renderCmdk(cmdkInput ? cmdkInput.value : "");
           }
@@ -342,11 +410,87 @@
       });
   }
 
+  function parseFederatedDocs(docs) {
+    if (!Array.isArray(docs)) {
+      return [];
+    }
+    var pageTitleByPath = Object.create(null);
+    docs.forEach(function (doc) {
+      if (!doc || typeof doc.location !== "string") {
+        return;
+      }
+      var loc = doc.location;
+      if (loc.indexOf("#") === -1) {
+        var pathKey = loc.replace(/\/+$/, "");
+        pageTitleByPath[pathKey] = stripHtml(doc.title || "");
+      }
+    });
+
+    var parsed = [];
+    docs.forEach(function (doc) {
+      if (!doc || typeof doc.location !== "string") {
+        return;
+      }
+      var loc = doc.location;
+      var hashIdx = loc.indexOf("#");
+      var pagePath = (hashIdx === -1 ? loc : loc.slice(0, hashIdx)).replace(/\/+$/, "");
+      var isSection = hashIdx !== -1;
+      var fullUrl = LENNY_GUIDES_BASE + loc.replace(/^\/+/, "");
+      var title = stripHtml(doc.title || "");
+      var pageTitle = pageTitleByPath[pagePath] || title;
+      var body = stripHtml(doc.text || "");
+      if (!title && !body) {
+        return;
+      }
+      var displayTitle = isSection && pageTitle && title !== pageTitle
+        ? title + " — " + pageTitle
+        : (title || pageTitle);
+      var subText = body || (isSection ? pageTitle : "");
+      parsed.push({
+        kind: isSection ? "Guide Section" : "Guide",
+        title: displayTitle,
+        subtitle: truncateText(subText, 130),
+        url: fullUrl,
+        pageUrl: normalizePageUrl(fullUrl),
+        pageTitle: pageTitle,
+        heading: isSection ? title : "",
+        body: body,
+        isSection: isSection,
+        isNl: loc === "nl" || loc.indexOf("nl/") === 0
+      });
+    });
+    return parsed;
+  }
+
+  function ensureFederatedIndex() {
+    if (federatedState !== "idle" || typeof window.fetch !== "function") {
+      return;
+    }
+    federatedState = "loading";
+    window.fetch(LENNY_GUIDES_INDEX_URL)
+      .then(function (resp) {
+        if (!resp.ok) {
+          throw new Error("HTTP " + resp.status);
+        }
+        return resp.json();
+      })
+      .then(function (data) {
+        federatedItems = parseFederatedDocs(data && data.docs);
+        federatedState = "loaded";
+        if (cmdkDialog && cmdkDialog.open) {
+          renderCmdk(cmdkInput ? cmdkInput.value : "");
+        }
+      })
+      .catch(function () {
+        federatedState = "error";
+      });
+  }
+
   loadIndexItems();
 
   function scoreItem(item, tokens) {
     if (tokens.length === 0) {
-      return 1;
+      return CURATED_TIER_BONUS;
     }
     var titleLow = item.title.toLowerCase();
     var hay = (item.kind + " " + item.title + " " + item.subtitle + " " + (item.keywords || "")).toLowerCase();
@@ -361,6 +505,40 @@
       } else {
         score += 1;
       }
+    }
+    return CURATED_TIER_BONUS + score;
+  }
+
+  function scoreFederatedItem(item, tokens, q) {
+    var pageLow = item.pageTitle.toLowerCase();
+    var headLow = item.heading.toLowerCase();
+    var bodyLow = item.body.toLowerCase();
+    var hay = pageLow + " " + headLow + " " + bodyLow;
+    var score = 0;
+
+    for (var i = 0; i < tokens.length; i += 1) {
+      var tok = tokens[i];
+      if (hay.indexOf(tok) === -1) {
+        return 0;
+      }
+      if (pageLow.indexOf(tok) !== -1) {
+        score += 12;
+      } else if (headLow.indexOf(tok) !== -1) {
+        score += 5;
+      } else {
+        score += 1;
+      }
+    }
+
+    if (q.length >= 3) {
+      if (pageLow.indexOf(q) !== -1) {
+        score += 6;
+      } else if (headLow.indexOf(q) !== -1) {
+        score += 3;
+      }
+    }
+    if (!item.isSection) {
+      score += 0.5;
     }
     return score;
   }
@@ -395,14 +573,45 @@
     }
     var q = (rawQuery || "").toLowerCase().trim();
     var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var allowNl = isDutchQuery(q);
 
+    var activeFederated = [];
+    for (var f = 0; f < federatedItems.length; f += 1) {
+      var fed = federatedItems[f];
+      if (curatedPageUrls[fed.pageUrl]) {
+        continue;
+      }
+      if (fed.isNl && !allowNl) {
+        continue;
+      }
+      activeFederated.push(fed);
+    }
+
+    var totalIndexedCount = curatedItems.length + activeFederated.length;
     var scored = [];
-    searchItems.forEach(function (item) {
+
+    curatedItems.forEach(function (item) {
       var sc = scoreItem(item, tokens);
       if (sc > 0) {
         scored.push({ item: item, score: sc });
       }
     });
+
+    if (tokens.length > 0 && activeFederated.length > 0) {
+      var bestFedByPage = Object.create(null);
+      activeFederated.forEach(function (item) {
+        var sc = scoreFederatedItem(item, tokens, q);
+        if (sc > 0) {
+          var prev = bestFedByPage[item.pageUrl];
+          if (!prev || sc > prev.score) {
+            bestFedByPage[item.pageUrl] = { item: item, score: sc };
+          }
+        }
+      });
+      Object.keys(bestFedByPage).forEach(function (key) {
+        scored.push(bestFedByPage[key]);
+      });
+    }
 
     if (tokens.length > 0) {
       scored.sort(function (a, b) {
@@ -458,7 +667,7 @@
       cmdkEmpty.hidden = filteredItems.length !== 0;
     }
     if (cmdkCount) {
-      cmdkCount.textContent = filteredItems.length + " of " + searchItems.length + " items";
+      cmdkCount.textContent = filteredItems.length + " of " + totalIndexedCount + " items";
     }
     if (cmdkInput && filteredItems.length > 0) {
       cmdkInput.setAttribute("aria-activedescendant", "cmdk-opt-0");
@@ -469,6 +678,7 @@
     if (!cmdkDialog) {
       return;
     }
+    ensureFederatedIndex();
     if (!cmdkDialog.open) {
       if (typeof cmdkDialog.showModal === "function") {
         cmdkDialog.showModal();

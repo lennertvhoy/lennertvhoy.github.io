@@ -293,6 +293,15 @@
       }
     ]
   },
+  "experiments": [
+    {
+      "id": "sumi-cosmos",
+      "title": "sumi-cosmos (Art Pipeline)",
+      "url": "https://lennertvhoy.github.io/sumi-cosmos/",
+      "category": "generative-art",
+      "summary": "Interactive visual pass explorer and 4K lightbox gallery: Blender 3D relief passes transformed into Japanese sumi-e ink, sacred geometry, and molten gold."
+    }
+  ],
   "active_repositories": [
     {
       "name": "ProjectState_Template",
@@ -307,7 +316,7 @@
       "description": "Plain-file starter template and hooks for keeping coding agents anchored to project goals.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
       "topics": ["ai-agents", "coding-agents", "projectstate", "workflow"],
-      "license": null,
+      "license": "ProjectState Free Use / Teaching Rights Reserved",
       "archived": false
     },
     {

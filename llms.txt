@@ -45,6 +45,10 @@
 - [wayland-raw-accel](https://github.com/lennertvhoy/wayland-raw-accel) ([3D Benchmark & Guide](https://lennertvhoy.github.io/wayland-raw-accel/))
 - [LenniesAmazingCIDRConverter](https://github.com/lennertvhoy/LenniesAmazingCIDRConverter)
 
+## Experiments
+
+- [sumi-cosmos (Art Pipeline)](https://lennertvhoy.github.io/sumi-cosmos/): Interactive visual pass breakdown and 4K lightbox gallery for a Blender 3D and procedural sumi-e ink pipeline.
+
 ## Machine-Readable Endpoints
 
 - [navigation.json](https://lennertvhoy.github.io/navigation.json)

@@ -2589,3 +2589,23 @@ section[id] {
   .lvh-eco-grid { grid-template-columns: 1fr; }
 }
 /* lvh-ecosystem-nav:end */
+
+@media print {
+  .site-header,
+  .hero-utility,
+  .catalog-controls,
+  .cmdk-dialog {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .project-card,
+  .principle-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
