@@ -1732,6 +1732,19 @@ section[id] {
   text-decoration: underline;
 }
 
+.footer-links-machine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.footer-links-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
 /* Command Palette Dialog */
 .cmdk-dialog,
 .lightbox-dialog {

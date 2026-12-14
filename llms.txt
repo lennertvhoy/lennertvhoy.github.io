@@ -6,17 +6,17 @@
 
 - [Guides](https://lennertvhoy.github.io/Lenny_Guides/): Modular EN & NL guides, symptom-first diagnostics, failure postmortems, Linux/ROCm setups, and classroom teaching toolkits.
 - [Interactive Labs](https://lennertvhoy.github.io/Lenny_Guides/interactive/): Four browser-native engineering simulators and benchmarks (Mutation Testing Lab, Context-Burn Simulator, FSRS-5 Memory Decay Visualizer, 3D Aim Curve Benchmark).
-- [Tools](https://lennertvhoy.github.io/#tools): Eight curated open-source templates, local AI utilities, Linux tools, and the StatePort early-alpha runtime.
+- [Tools](https://lennertvhoy.github.io/#tools): Eight curated open-source and source-available templates, local AI utilities, Linux tools, and the archived StatePort alpha snapshot.
 
 ## Flagship Long-Form Guides
 
 - [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio Guide](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)): Nine plain-English chapters on running coding agents daily, shared plain-file memory, independent checks, six real limits, and a starter project checklist.
-- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including the 7-minute LedgerLite audit and failure modes.
+- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including a 7-minute automated security audit of a small sample app and failure modes.
 
 ## Key Reference Guides (`Lenny_Guides`)
 
 - [Symptom-First Diagnostic Index](https://lennertvhoy.github.io/Lenny_Guides/diagnostics/): Match observable agent, testing, and Linux failures directly to root cause and the first check.
-- [Seven Real AI Agent Failure Modes](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured failure traces (623-turn token spiral, blind-verifier ledger, MCP schema overhead) and concrete guards.
+- [Seven Real AI Agent Failure Modes](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured failure traces (623-turn token spiral, independent verification log, MCP schema overhead) and concrete guards.
 - [The Correlated Verifier Problem](https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/): Why tests written by the same model miss boundary bugs, and how independent verification catches them.
 - [13 Short Mid-Flight Prompting Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): Concise steering habits mined from 129 real sessions (17-word median) with 5-minute exercises.
 - [Copy-Paste Prompt Patterns](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): Before/after prompt diffs and reusable Turn-0 contracts.
@@ -34,11 +34,11 @@
 - [Spaced-Repetition Memory Decay Visualizer (FSRS-5)](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/)
 - [3D Aim Curve A/B Benchmark (Wayland Raw Accel)](https://lennertvhoy.github.io/wayland-raw-accel/)
 
-## Curated Open-Source Tools (8)
+## Curated Open-Source & Source-Available Tools (8)
 
 - [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/))
 - [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/))
-- [StatePort](https://lennertvhoy.github.io/StatePort-Site/) ([Archived Alpha Source](https://github.com/lennertvhoy/StatePort-Source)) — Early Alpha
+- [StatePort](https://lennertvhoy.github.io/StatePort-Site/) ([Archived Alpha Source](https://github.com/lennertvhoy/StatePort-Source)) — Archived Alpha.26 snapshot (standalone ProjectState and StudyState templates remain active)
 - [Game_Center](https://github.com/lennertvhoy/Game_Center) — Cisco Packet Tracer student networking lab
 - [krita-mcp](https://github.com/lennertvhoy/krita-mcp) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/))
 - [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/))
@@ -47,7 +47,7 @@
 
 ## Experiments
 
-- [sumi-cosmos (Art Pipeline)](https://lennertvhoy.github.io/sumi-cosmos/): Interactive visual pass breakdown and 4K lightbox gallery for a Blender 3D and procedural sumi-e ink pipeline.
+- [sumi-cosmos (Archived Art Pipeline)](https://lennertvhoy.github.io/sumi-cosmos/): Completed, archived art experiment with an interactive visual pass breakdown and 4K lightbox gallery for a Blender 3D and procedural Japanese ink-wash (sumi-e) pipeline.
 
 ## Machine-Readable Endpoints
 

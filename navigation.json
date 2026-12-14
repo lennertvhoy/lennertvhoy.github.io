@@ -4,7 +4,7 @@
   "origin": "https://lennertvhoy.github.io",
   "site_name": "lennertvhoy",
   "site_title": "lennertvhoy.github.io",
-  "site_tagline": "Practical guides, interactive engineering labs, and open-source tools for AI coding workflows, Linux, and IT teaching.",
+  "site_tagline": "Practical guides, interactive engineering labs, and open-source and source-available tools for AI coding workflows, Linux, and IT teaching.",
   "home_url": "https://lennertvhoy.github.io/",
   "directory_url": "https://lennertvhoy.github.io/#start",
   "github_url": "https://github.com/lennertvhoy",
@@ -55,15 +55,15 @@
       "id": "tools",
       "label": "Tools",
       "nl_label": "Tools",
-      "meta": "Open Source",
-      "summary": "Curated open-source templates, local AI utilities, Linux tools, and the StatePort alpha runtime.",
-      "short_summary": "Open-source templates, utilities & StatePort",
+      "meta": "Local Tools",
+      "summary": "Curated open-source and source-available templates, local AI utilities, Linux tools, and the archived StatePort alpha snapshot.",
+      "short_summary": "Open-source templates, Linux utilities & local tools",
       "url": "https://lennertvhoy.github.io/#tools",
       "prefixes": [
         "/StatePort-Site/"
       ],
       "sublinks": [
-        { "label": "StatePort (Alpha)", "url": "https://lennertvhoy.github.io/StatePort-Site/" },
+        { "label": "StatePort (Archived Alpha)", "url": "https://lennertvhoy.github.io/StatePort-Site/" },
         { "label": "ProjectState", "url": "https://github.com/lennertvhoy/ProjectState_Template" },
         { "label": "GitHub Profile", "url": "https://github.com/lennertvhoy" }
       ]

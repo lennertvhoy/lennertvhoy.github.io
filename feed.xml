@@ -36,7 +36,7 @@
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T17:00:00Z</updated>
     <category term="deep-dive"/>
-    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: the 7-minute LedgerLite security audit, architecture diagrams, and where local agents still fail.</summary>
+    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 7-minute automated security audit of a small sample app, architecture diagrams, and where local agents still fail.</summary>
   </entry>
 
   <entry>

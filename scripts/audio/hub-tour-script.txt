@@ -1,4 +1,5 @@
-# Hub spoken audio orientation — ear-first, under 2 minutes, 3 chapters.
+# Hub spoken audio orientation — ear-first, 2:06, 3 chapters.
+# Note: `[hoofdstuk ...]` (Dutch for "chapter") and `[pause ...]` are chapter and timing tags read by the local TTS renderer.
 
 [hoofdstuk 1. Why these guides exist]
 Welcome to lennertvhoy dot github dot io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux.
@@ -15,4 +16,4 @@ And if you want a deep dive into running an open-weight model locally inside a T
 [hoofdstuk 3. Test the ideas yourself]
 You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark.
 [pause 400ms]
-When you are ready to apply the habits in your own repositories, grab ProjectState or StudyState from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.
+When you are ready to apply the habits in your own repositories, grab the plain-file project tracker (ProjectState) or study tracker (StudyState) from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.

@@ -290,7 +290,7 @@
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
         "reading_time_minutes": 15,
-        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: the 7-minute LedgerLite security audit, architecture, and where local agents still stall."
+        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 7-minute automated security audit of a small sample app, architecture, and where local agents still stall."
       }
     ]
   },
@@ -335,27 +335,6 @@
         "studystate"
       ],
       "license": "MIT",
-      "archived": false
-    },
-    {
-      "name": "StatePort-Source",
-      "category": "ai-workflows",
-      "stack": "Python",
-      "url": "https://github.com/lennertvhoy/StatePort-Source",
-      "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Early-alpha local runtime that runs ProjectState and StudyState templates in a browser UI with diff review, explicit approvals, and saved change records.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-13T08:20:28Z",
-      "description": "Early-alpha local runtime for plain-file AI workflows with explicit approvals.",
-      "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
-      "topics": [
-        "agpl",
-        "local-first",
-        "stateport",
-        "wsl2"
-      ],
-      "license": "AGPL-3.0",
       "archived": false
     },
     {
@@ -467,14 +446,38 @@
       "archived": false
     }
   ],
-  "archived_repositories": [],
+  "archived_repositories": [
+    {
+      "name": "StatePort-Source",
+      "category": "ai-workflows",
+      "stack": "Python",
+      "url": "https://github.com/lennertvhoy/StatePort-Source",
+      "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
+      "summary": "Read-only Alpha.26 snapshot of a local browser runtime for ProjectState and StudyState with diff review and explicit approvals. Archived; standalone ProjectState and StudyState templates remain active.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-13T08:20:28Z",
+      "description": "Archived Alpha.26 snapshot of a local runtime for plain-file AI workflows with explicit approvals.",
+      "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
+      "topics": [
+        "agpl",
+        "archived",
+        "local-first",
+        "stateport",
+        "wsl2"
+      ],
+      "license": "AGPL-3.0",
+      "archived": true
+    }
+  ],
   "experiments": [
     {
       "id": "sumi-cosmos",
-      "title": "sumi-cosmos (Art Pipeline)",
+      "title": "sumi-cosmos (Archived Art Pipeline)",
       "url": "https://lennertvhoy.github.io/sumi-cosmos/",
       "category": "generative-art",
-      "summary": "Interactive visual pass explorer and 4K lightbox gallery: Blender 3D relief passes transformed into Japanese sumi-e ink, sacred geometry, and molten gold."
+      "archived": true,
+      "summary": "Completed, archived generative art experiment with an interactive visual pass explorer and 4K lightbox gallery: Blender 3D relief passes transformed into Japanese sumi-e ink, sacred geometry, and molten gold."
     }
   ]
 }

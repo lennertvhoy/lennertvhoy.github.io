@@ -262,7 +262,7 @@
       title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
       subtitle: "15-minute deep dive on running a local coding agent inside a Tor-only VM on a 16 GB AMD GPU.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
-      keywords: "tor local ai gpu field notes ledgerlite security audit"
+      keywords: "tor local ai gpu field notes security audit"
     },
     {
       kind: "Guide",
@@ -458,11 +458,23 @@
         if (Array.isArray(data.active_repositories)) {
           data.active_repositories.forEach(function (repo) {
             pushItem({
-              kind: "Tool",
+              kind: repo.archived ? "Archived Tool" : "Tool",
               title: repo.name,
               subtitle: repo.summary || repo.description || "",
               url: repo.homepage || repo.url,
-              keywords: [repo.name, repo.category, repo.stack, repo.summary].concat(repo.topics || []).join(" ")
+              keywords: [repo.name, repo.category, repo.stack, repo.summary, repo.archived ? "archived" : ""].concat(repo.topics || []).join(" ")
+            });
+          });
+        }
+
+        if (Array.isArray(data.archived_repositories)) {
+          data.archived_repositories.forEach(function (repo) {
+            pushItem({
+              kind: "Archived Tool",
+              title: repo.name,
+              subtitle: repo.summary || repo.description || "",
+              url: repo.homepage || repo.url,
+              keywords: [repo.name, repo.category, repo.stack, repo.summary, "archived"].concat(repo.topics || []).join(" ")
             });
           });
         }
@@ -783,7 +795,11 @@
       cmdkEmpty.hidden = filteredItems.length !== 0;
     }
     if (cmdkCount) {
-      cmdkCount.textContent = filteredItems.length + " of " + totalIndexedCount + " items";
+      if (scored.length > filteredItems.length) {
+        cmdkCount.textContent = "Showing " + filteredItems.length + " of " + scored.length + " matches (" + totalIndexedCount + " indexed)";
+      } else {
+        cmdkCount.textContent = filteredItems.length + " of " + totalIndexedCount + " items";
+      }
     }
     if (cmdkInput) {
       var isOpen = Boolean(cmdkDialog && cmdkDialog.open);
@@ -925,7 +941,8 @@
 
     try {
       var parsedSaved = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
-      if (parsedSaved > 2 && parsedSaved < 120) {
+      var resumeCeiling = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration - 3 : 120;
+      if (parsedSaved > 2 && parsedSaved < resumeCeiling) {
         savedPos = parsedSaved;
       }
     } catch (e) {}
