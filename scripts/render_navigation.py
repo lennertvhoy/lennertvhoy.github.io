@@ -575,9 +575,11 @@ def render_css(mode: str = "auto") -> str:
   font-weight: 600;
 }}
 .lvh-eco-shortcut {{
+  display: inline-flex;
+  align-items: center;
   color: var(--lvh-ink);
   text-decoration: none;
-  padding: 2px 7px;
+  padding: 0.3rem 0.65rem;
   border-radius: 5px;
   background: var(--lvh-bg);
   border: 1px solid var(--lvh-border);
@@ -628,6 +630,10 @@ def render_css(mode: str = "auto") -> str:
   font-size: 12.5px;
 }}
 .lvh-eco-footer-quick a {{
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  border-radius: 5px;
   color: var(--lvh-muted);
   text-decoration: none;
   font-weight: 500;

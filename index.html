@@ -125,10 +125,18 @@
           type="button"
           id="theme-toggle"
           class="theme-toggle"
-          aria-label="Switch to light theme"
+          aria-label="Light theme"
           aria-pressed="false"
         >
-          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-icon" aria-hidden="true">
+            <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="3.5"/>
+              <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16.5 12.2A6.5 6.5 0 0 1 7.8 3.5a6.5 6.5 0 1 0 8.7 8.7Z"/>
+            </svg>
+          </span>
           <span class="theme-label">Light</span>
         </button>
       </div>
@@ -228,9 +236,9 @@
             Your browser does not support HTML5 audio. <a href="assets/audio/hub-tour-audio.mp3">Download the MP3</a>.
           </audio>
           <div class="hub-audio-chapters" role="group" aria-label="Audio chapters">
-            <button type="button" class="hub-audio-ch is-active" data-seek="0">0:00 · 1. Why these guides exist</button>
-            <button type="button" class="hub-audio-ch" data-seek="30.29">0:30 · 2. Where to start in two minutes</button>
-            <button type="button" class="hub-audio-ch" data-seek="84.16">1:24 · 3. Test the ideas yourself</button>
+            <button type="button" class="hub-audio-ch is-active" data-seek="0" aria-pressed="true">0:00 · 1. Why these guides exist</button>
+            <button type="button" class="hub-audio-ch" data-seek="30.29" aria-pressed="false">0:30 · 2. Where to start in two minutes</button>
+            <button type="button" class="hub-audio-ch" data-seek="84.16" aria-pressed="false">1:24 · 3. Test the ideas yourself</button>
           </div>
           <details class="hub-audio-transcript">
             <summary>Read full spoken transcript</summary>
@@ -256,7 +264,7 @@
             </svg>
             <span class="hero-search-label">Search guides, symptoms, labs &amp; tools…</span>
             <span class="hero-search-keys" aria-hidden="true">
-              <kbd class="kbd kbd-desktop">⌘K</kbd>
+              <kbd class="kbd kbd-desktop" id="hero-cmdk-kbd">⌘K</kbd>
               <kbd class="kbd kbd-desktop">/</kbd>
             </span>
           </button>
@@ -430,7 +438,9 @@
               <span class="card-tag">9 Chapters · PDF · Audio</span>
               <span class="card-badge card-badge--live">Start Here</span>
             </div>
-            <h3 class="kb-title">Governing AI Agents</h3>
+            <h3 class="kb-title">
+              <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+            </h3>
             <p class="kb-desc">
               <em>Keeping Long-Running Coding Agents Useful and Safe.</em> Nine plain-English chapters on shared file memory, independent verification, six hard limits, and a starter checklist, with printable PDF and chaptered audio.
             </p>
@@ -478,7 +488,9 @@
               <span class="card-tag">EN &amp; NL · Reference Guides</span>
               <span class="card-badge card-badge--live">Guides</span>
             </div>
-            <h3 class="kb-title">Lenny Guides</h3>
+            <h3 class="kb-title">
+              <a href="https://lennertvhoy.github.io/Lenny_Guides/">Lenny Guides</a>
+            </h3>
             <p class="kb-desc">
               Modular practical guides on AI coding workflows, real agent failure postmortems, Linux and AMD ROCm setups, Tailscale networking, and classroom teaching checklists.
             </p>
@@ -532,7 +544,9 @@
               <span class="card-tag">15 min read · Standalone Essay</span>
               <span class="card-badge card-badge--live">Deep Dive</span>
             </div>
-            <h3 class="kb-title">An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h3>
+            <h3 class="kb-title">
+              <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">An Autonomous, Tor-Routed AI Agent on a Consumer GPU</a>
+            </h3>
             <p class="kb-desc">
               What happened when I wired a local open-weight model into a Tor-only virtual machine on a home desktop GPU: the 7-minute security audit, architecture diagrams, and where local agents still break.
             </p>
@@ -804,7 +818,8 @@
         </div>
 
         <div id="catalog-empty" class="catalog-empty" hidden>
-          No matching tools found. Clear the search box or switch back to <strong>All</strong>.
+          <p class="catalog-empty-text">No matching tools found. Clear the search box or switch back to <strong>All</strong>.</p>
+          <button type="button" id="catalog-reset" class="btn-inline">Reset filters</button>
         </div>
       </div>
     </section>
@@ -919,10 +934,9 @@
           class="cmdk-input"
           type="search"
           role="combobox"
-          aria-expanded="true"
+          aria-expanded="false"
           aria-controls="cmdk-list"
           aria-autocomplete="list"
-          aria-activedescendant=""
           placeholder="Describe a symptom, or search guides, labs, tools…"
           autocomplete="off"
           spellcheck="false"

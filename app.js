@@ -33,7 +33,7 @@
       var isLight = theme === "light";
       var label = themeToggle.querySelector(".theme-label");
       themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      themeToggle.setAttribute("aria-label", "Light theme");
       if (label) {
         label.textContent = isLight ? "Dark" : "Light";
       }
@@ -56,6 +56,25 @@
     });
   }
 
+  /* ---------------- Mobile Nav Overflow Cue ---------------- */
+
+  var mobileNav = document.querySelector(".mobile-nav");
+  var mobileNavInner = mobileNav ? mobileNav.querySelector(".mobile-nav-inner") : null;
+
+  function syncMobileNavOverflow() {
+    if (!mobileNav || !mobileNavInner) {
+      return;
+    }
+    var hasMoreRight = mobileNavInner.scrollWidth - mobileNavInner.clientWidth - mobileNavInner.scrollLeft > 2;
+    mobileNav.classList.toggle("has-overflow-right", hasMoreRight);
+  }
+
+  if (mobileNav && mobileNavInner) {
+    mobileNavInner.addEventListener("scroll", syncMobileNavOverflow, { passive: true });
+    window.addEventListener("resize", syncMobileNavOverflow);
+    syncMobileNavOverflow();
+  }
+
   /* ---------------- Tools Filter + Search ---------------- */
 
   function normalizeCategorySlug(raw) {
@@ -73,9 +92,15 @@
     var query = catalogSearch ? catalogSearch.value.toLowerCase().trim() : "";
     var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
     var visibleCount = 0;
+    var countsByCat = {
+      all: 0,
+      "ai-workflows": 0,
+      "linux-local-ai": 0,
+      teaching: 0
+    };
 
     projectCards.forEach(function (card) {
-      var categories = (card.getAttribute("data-categories") || "").split(/\s+/);
+      var categories = (card.getAttribute("data-categories") || "").split(/\s+/).filter(Boolean);
       var catMatch = activeCategory === "all" || categories.indexOf(activeCategory) !== -1;
       var textMatch = true;
 
@@ -86,10 +111,27 @@
         });
       }
 
+      if (textMatch) {
+        countsByCat.all += 1;
+        categories.forEach(function (cat) {
+          if (Object.prototype.hasOwnProperty.call(countsByCat, cat)) {
+            countsByCat[cat] += 1;
+          }
+        });
+      }
+
       var show = catMatch && textMatch;
       card.hidden = !show;
       if (show) {
         visibleCount += 1;
+      }
+    });
+
+    filterButtons.forEach(function (btn) {
+      var cat = btn.getAttribute("data-filter");
+      var countEl = btn.querySelector(".filter-count");
+      if (countEl && Object.prototype.hasOwnProperty.call(countsByCat, cat)) {
+        countEl.textContent = String(countsByCat[cat]);
       }
     });
 
@@ -119,6 +161,24 @@
 
   if (catalogSearch) {
     catalogSearch.addEventListener("input", applyCatalogFilters);
+  }
+
+  var catalogReset = document.getElementById("catalog-reset");
+  if (catalogReset) {
+    catalogReset.addEventListener("click", function () {
+      if (catalogSearch) {
+        catalogSearch.value = "";
+      }
+      var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      if (allBtn) {
+        allBtn.click();
+      } else {
+        setActiveCategory("all");
+      }
+      if (catalogSearch) {
+        catalogSearch.focus();
+      }
+    });
   }
 
   // Support old #catalog bookmarks by scrolling to #tools
@@ -153,10 +213,19 @@
   var heroSearchTrigger = document.getElementById("hero-search-trigger");
   var cmdkClose = document.getElementById("cmdk-close");
   var cmdkKbd = document.getElementById("cmdk-kbd");
+  var heroCmdkKbd = document.getElementById("hero-cmdk-kbd");
   var symptomChips = Array.prototype.slice.call(document.querySelectorAll("[data-symptom-query]"));
 
-  if (cmdkKbd && navigator.platform && /mac/i.test(navigator.platform)) {
-    cmdkKbd.textContent = "⌘K";
+  var isMac = Boolean(
+    (navigator.userAgentData && /mac/i.test(navigator.userAgentData.platform || "")) ||
+    (navigator.platform && /mac/i.test(navigator.platform))
+  );
+  var shortcutLabel = isMac ? "⌘K" : "Ctrl+K";
+  if (cmdkKbd) {
+    cmdkKbd.textContent = shortcutLabel;
+  }
+  if (heroCmdkKbd) {
+    heroCmdkKbd.textContent = shortcutLabel;
   }
 
   var FALLBACK_ITEMS = [
@@ -243,6 +312,7 @@
   var federatedState = "idle";
   var filteredItems = [];
   var activeIdx = 0;
+  var cmdkReturnFocus = null;
 
   function normalizePageUrl(url) {
     if (!url) {
@@ -401,7 +471,7 @@
           curatedItems = built;
           rebuildCuratedPageUrls(curatedItems);
           if (cmdkDialog && cmdkDialog.open) {
-            renderCmdk(cmdkInput ? cmdkInput.value : "");
+            renderCmdk(cmdkInput ? cmdkInput.value : "", true);
           }
         }
       })
@@ -478,7 +548,7 @@
         federatedItems = parseFederatedDocs(data && data.docs);
         federatedState = "loaded";
         if (cmdkDialog && cmdkDialog.open) {
-          renderCmdk(cmdkInput ? cmdkInput.value : "");
+          renderCmdk(cmdkInput ? cmdkInput.value : "", true);
         }
       })
       .catch(function () {
@@ -543,20 +613,40 @@
     return score;
   }
 
-  function updateActiveOption() {
+  function updateActiveOption(shouldScroll) {
     if (!cmdkList) {
       return;
     }
     var nodes = cmdkList.querySelectorAll(".cmdk-item");
+    if (nodes.length === 0) {
+      if (cmdkInput) {
+        cmdkInput.removeAttribute("aria-activedescendant");
+      }
+      return;
+    }
     nodes.forEach(function (node, idx) {
       var isAct = idx === activeIdx;
       node.classList.toggle("is-active", isAct);
       node.setAttribute("aria-selected", String(isAct));
       if (isAct && cmdkInput) {
         cmdkInput.setAttribute("aria-activedescendant", node.id);
-        node.scrollIntoView({ block: "nearest" });
+        if (shouldScroll) {
+          node.scrollIntoView({ block: "nearest" });
+        }
       }
     });
+  }
+
+  function restoreCmdkFocus() {
+    var target = cmdkReturnFocus;
+    cmdkReturnFocus = null;
+    if (cmdkInput) {
+      cmdkInput.setAttribute("aria-expanded", "false");
+      cmdkInput.removeAttribute("aria-activedescendant");
+    }
+    if (target && typeof target.focus === "function" && document.contains(target)) {
+      target.focus();
+    }
   }
 
   function openItem(item) {
@@ -567,10 +657,13 @@
     window.location.href = item.url;
   }
 
-  function renderCmdk(rawQuery) {
+  function renderCmdk(rawQuery, preserveSelection) {
     if (!cmdkList) {
       return;
     }
+    var prevUrl = preserveSelection && filteredItems[activeIdx] ? filteredItems[activeIdx].url : null;
+    var prevIdx = preserveSelection ? activeIdx : 0;
+
     var q = (rawQuery || "").toLowerCase().trim();
     var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
     var allowNl = isDutchQuery(q);
@@ -622,22 +715,42 @@
     filteredItems = scored.slice(0, 14).map(function (entry) {
       return entry.item;
     });
-    activeIdx = 0;
+
+    if (preserveSelection && filteredItems.length > 0) {
+      var matchedIdx = -1;
+      if (prevUrl) {
+        for (var m = 0; m < filteredItems.length; m += 1) {
+          if (filteredItems[m].url === prevUrl) {
+            matchedIdx = m;
+            break;
+          }
+        }
+      }
+      activeIdx = matchedIdx !== -1 ? matchedIdx : Math.min(prevIdx, filteredItems.length - 1);
+    } else {
+      activeIdx = 0;
+    }
 
     cmdkList.textContent = "";
     filteredItems.forEach(function (item, idx) {
+      var isAct = idx === activeIdx;
       var li = document.createElement("li");
-      li.className = "cmdk-item" + (idx === 0 ? " is-active" : "");
+      li.className = "cmdk-item" + (isAct ? " is-active" : "");
       li.id = "cmdk-opt-" + idx;
       li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", String(idx === 0));
+      li.setAttribute("aria-selected", String(isAct));
+
+      var link = document.createElement("a");
+      link.className = "cmdk-item-link";
+      link.href = item.url;
+      link.tabIndex = -1;
 
       var badge = document.createElement("span");
-      badge.className = "cmdk-kind";
+      badge.className = "cmdk-item-kind";
       badge.textContent = item.kind;
 
-      var body = document.createElement("span");
-      body.className = "cmdk-item-body";
+      var main = document.createElement("span");
+      main.className = "cmdk-item-main";
 
       var title = document.createElement("span");
       title.className = "cmdk-item-title";
@@ -647,17 +760,20 @@
       sub.className = "cmdk-item-sub";
       sub.textContent = item.subtitle;
 
-      body.appendChild(title);
-      body.appendChild(sub);
-      li.appendChild(badge);
-      li.appendChild(body);
+      main.appendChild(title);
+      main.appendChild(sub);
+      link.appendChild(badge);
+      link.appendChild(main);
+      li.appendChild(link);
 
       li.addEventListener("mouseenter", function () {
         activeIdx = idx;
-        updateActiveOption();
+        updateActiveOption(false);
       });
-      li.addEventListener("click", function () {
-        openItem(item);
+      link.addEventListener("click", function (ev) {
+        if (!ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && ev.button === 0) {
+          closeCmdk();
+        }
       });
 
       cmdkList.appendChild(li);
@@ -669,8 +785,15 @@
     if (cmdkCount) {
       cmdkCount.textContent = filteredItems.length + " of " + totalIndexedCount + " items";
     }
-    if (cmdkInput && filteredItems.length > 0) {
-      cmdkInput.setAttribute("aria-activedescendant", "cmdk-opt-0");
+    if (cmdkInput) {
+      var isOpen = Boolean(cmdkDialog && cmdkDialog.open);
+      if (isOpen && filteredItems.length > 0) {
+        cmdkInput.setAttribute("aria-expanded", "true");
+        cmdkInput.setAttribute("aria-activedescendant", "cmdk-opt-" + activeIdx);
+      } else {
+        cmdkInput.setAttribute("aria-expanded", "false");
+        cmdkInput.removeAttribute("aria-activedescendant");
+      }
     }
   }
 
@@ -680,6 +803,7 @@
     }
     ensureFederatedIndex();
     if (!cmdkDialog.open) {
+      cmdkReturnFocus = document.activeElement;
       if (typeof cmdkDialog.showModal === "function") {
         cmdkDialog.showModal();
       } else {
@@ -688,7 +812,7 @@
     }
     if (cmdkInput) {
       cmdkInput.value = initialQuery || "";
-      renderCmdk(cmdkInput.value);
+      renderCmdk(cmdkInput.value, false);
       cmdkInput.focus();
       cmdkInput.select();
     }
@@ -702,6 +826,7 @@
       cmdkDialog.close();
     } else {
       cmdkDialog.removeAttribute("open");
+      restoreCmdkFocus();
     }
   }
 
@@ -724,6 +849,7 @@
         closeCmdk();
       }
     });
+    cmdkDialog.addEventListener("close", restoreCmdkFocus);
   }
 
   symptomChips.forEach(function (chip) {
@@ -734,25 +860,30 @@
 
   if (cmdkInput) {
     cmdkInput.addEventListener("input", function () {
-      renderCmdk(cmdkInput.value);
+      renderCmdk(cmdkInput.value, false);
     });
     cmdkInput.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowDown") {
         ev.preventDefault();
         if (filteredItems.length > 0) {
           activeIdx = (activeIdx + 1) % filteredItems.length;
-          updateActiveOption();
+          updateActiveOption(true);
         }
       } else if (ev.key === "ArrowUp") {
         ev.preventDefault();
         if (filteredItems.length > 0) {
           activeIdx = (activeIdx - 1 + filteredItems.length) % filteredItems.length;
-          updateActiveOption();
+          updateActiveOption(true);
         }
       } else if (ev.key === "Enter") {
         if (filteredItems[activeIdx]) {
           ev.preventDefault();
-          openItem(filteredItems[activeIdx]);
+          var activeLink = cmdkList ? cmdkList.querySelector("#cmdk-opt-" + activeIdx + " .cmdk-item-link") : null;
+          if (activeLink) {
+            activeLink.click();
+          } else {
+            openItem(filteredItems[activeIdx]);
+          }
         }
       }
     });
@@ -788,25 +919,41 @@
     var SPEEDS = [1, 1.25, 1.5, 2];
     var speedIdx = 0;
     var AUDIO_KEY = "lvh-audio-hub-tour-v1";
+    var pendingSeek = null;
+    var userSought = false;
+    var savedPos = 0;
 
     try {
-      var savedPos = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
-      if (savedPos > 2 && savedPos < 120) {
-        audioEl.addEventListener("loadedmetadata", function onMeta() {
-          audioEl.removeEventListener("loadedmetadata", onMeta);
-          if (savedPos < audioEl.duration - 3) {
-            audioEl.currentTime = savedPos;
-          }
-        });
+      var parsedSaved = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
+      if (parsedSaved > 2 && parsedSaved < 120) {
+        savedPos = parsedSaved;
       }
     } catch (e) {}
+
+    function clampAudioSeek(sec) {
+      var dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 126;
+      return Math.max(0, Math.min(dur, sec));
+    }
+
+    function syncSpeedUi() {
+      if (!speedBtn) {
+        return;
+      }
+      var rate = audioEl.playbackRate || 1;
+      var rounded = Math.round(rate * 100) / 100;
+      speedBtn.textContent = rounded + "x";
+      var matched = SPEEDS.indexOf(rounded);
+      if (matched !== -1) {
+        speedIdx = matched;
+      }
+    }
 
     function syncAudioUi() {
       if (playBtn) {
         playBtn.textContent = audioEl.paused ? "Play (2:06)" : "Pause";
         playBtn.setAttribute("aria-label", audioEl.paused ? "Play audio orientation" : "Pause audio orientation");
       }
-      var cur = audioEl.currentTime || 0;
+      var cur = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);
       var active = 0;
       chBtns.forEach(function (btn, idx) {
         var start = parseFloat(btn.getAttribute("data-seek") || "0");
@@ -815,9 +962,41 @@
         }
       });
       chBtns.forEach(function (btn, idx) {
-        btn.classList.toggle("is-active", idx === active);
+        var isAct = idx === active;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-pressed", String(isAct));
       });
     }
+
+    function seekAudio(target, playOnSeek) {
+      userSought = true;
+      var clamped = clampAudioSeek(target);
+      if (audioEl.readyState < 1) {
+        pendingSeek = clamped;
+        audioEl.load();
+        if (playOnSeek) {
+          audioEl.play().catch(function () {});
+        }
+      } else {
+        pendingSeek = null;
+        audioEl.currentTime = clamped;
+        if (playOnSeek) {
+          audioEl.play().catch(function () {});
+        }
+      }
+      syncAudioUi();
+    }
+
+    audioEl.addEventListener("loadedmetadata", function () {
+      if (pendingSeek !== null) {
+        var target = clampAudioSeek(pendingSeek);
+        pendingSeek = null;
+        audioEl.currentTime = target;
+      } else if (!userSought && savedPos > 2 && isFinite(audioEl.duration) && savedPos < audioEl.duration - 3) {
+        audioEl.currentTime = savedPos;
+      }
+      syncAudioUi();
+    });
 
     if (playBtn) {
       playBtn.addEventListener("click", function () {
@@ -830,37 +1009,215 @@
     }
     if (backBtn) {
       backBtn.addEventListener("click", function () {
-        audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15);
+        var base = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);
+        seekAudio(base - 15, audioEl.readyState < 1);
       });
     }
     if (fwdBtn) {
       fwdBtn.addEventListener("click", function () {
-        var dur = isFinite(audioEl.duration) ? audioEl.duration : 126;
-        audioEl.currentTime = Math.min(dur, (audioEl.currentTime || 0) + 30);
+        var base = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);
+        seekAudio(base + 30, audioEl.readyState < 1);
       });
     }
     if (speedBtn) {
       speedBtn.addEventListener("click", function () {
         speedIdx = (speedIdx + 1) % SPEEDS.length;
         audioEl.playbackRate = SPEEDS[speedIdx];
-        speedBtn.textContent = SPEEDS[speedIdx] + "x";
+        syncSpeedUi();
       });
     }
     chBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = parseFloat(btn.getAttribute("data-seek") || "0");
-        audioEl.currentTime = target;
-        audioEl.play().catch(function () {});
-        syncAudioUi();
+        seekAudio(target, true);
       });
     });
     audioEl.addEventListener("play", syncAudioUi);
     audioEl.addEventListener("pause", syncAudioUi);
+    audioEl.addEventListener("seeked", syncAudioUi);
+    audioEl.addEventListener("ratechange", syncSpeedUi);
     audioEl.addEventListener("timeupdate", function () {
       syncAudioUi();
-      try {
-        localStorage.setItem(AUDIO_KEY, String(Math.floor(audioEl.currentTime || 0)));
-      } catch (e) {}
+      if (pendingSeek === null) {
+        try {
+          localStorage.setItem(AUDIO_KEY, String(Math.floor(audioEl.currentTime || 0)));
+        } catch (e) {}
+      }
     });
+
+    syncAudioUi();
+    syncSpeedUi();
   }
+
+  /* ---------------- CSP-Safe Spotlight Lightbox ---------------- */
+  var spotlightDialog = null;
+  var spotlightImg = null;
+  var spotlightCaption = null;
+  var spotlightClose = null;
+  var spotlightReturnFocus = null;
+
+  function ensureSpotlightDialog() {
+    if (spotlightDialog) {
+      return spotlightDialog;
+    }
+    var existing = document.querySelector("dialog.spotlight-dialog");
+    if (existing) {
+      spotlightDialog = existing;
+      spotlightImg = existing.querySelector(".spotlight-img");
+      spotlightCaption = existing.querySelector(".spotlight-caption");
+      spotlightClose = existing.querySelector(".spotlight-close");
+      return spotlightDialog;
+    }
+
+    spotlightDialog = document.createElement("dialog");
+    spotlightDialog.className = "spotlight-dialog";
+    spotlightDialog.setAttribute("aria-label", "Image preview");
+
+    var bar = document.createElement("div");
+    bar.className = "spotlight-bar";
+
+    spotlightCaption = document.createElement("p");
+    spotlightCaption.className = "spotlight-caption";
+
+    spotlightClose = document.createElement("button");
+    spotlightClose.type = "button";
+    spotlightClose.className = "spotlight-close";
+    spotlightClose.setAttribute("aria-label", "Close image preview");
+    spotlightClose.textContent = "Close (ESC)";
+
+    var stage = document.createElement("div");
+    stage.className = "spotlight-stage";
+
+    spotlightImg = document.createElement("img");
+    spotlightImg.className = "spotlight-img";
+    spotlightImg.alt = "";
+
+    bar.appendChild(spotlightCaption);
+    bar.appendChild(spotlightClose);
+    stage.appendChild(spotlightImg);
+    spotlightDialog.appendChild(bar);
+    spotlightDialog.appendChild(stage);
+    document.body.appendChild(spotlightDialog);
+
+    spotlightClose.addEventListener("click", closeSpotlight);
+    spotlightDialog.addEventListener("click", function (ev) {
+      if (ev.target === spotlightDialog) {
+        closeSpotlight();
+      }
+    });
+    spotlightDialog.addEventListener("close", restoreSpotlightFocus);
+
+    return spotlightDialog;
+  }
+
+  function restoreSpotlightFocus() {
+    var target = spotlightReturnFocus;
+    spotlightReturnFocus = null;
+    if (target && typeof target.focus === "function" && document.contains(target)) {
+      target.focus();
+    }
+  }
+
+  function closeSpotlight() {
+    if (!spotlightDialog || !spotlightDialog.open) {
+      return;
+    }
+    if (typeof spotlightDialog.close === "function") {
+      spotlightDialog.close();
+    } else {
+      spotlightDialog.removeAttribute("open");
+      restoreSpotlightFocus();
+    }
+  }
+
+  function openSpotlightFromTrigger(trigger) {
+    if (!trigger) {
+      return;
+    }
+    var imgEl = trigger.tagName && trigger.tagName.toLowerCase() === "img"
+      ? trigger
+      : trigger.querySelector("img");
+    var attrSrc = (trigger.getAttribute("data-spotlight") || "").trim();
+    var src = (attrSrc && attrSrc !== "true")
+      ? attrSrc
+      : (imgEl ? (imgEl.currentSrc || imgEl.getAttribute("src") || "") : "");
+    if (!src) {
+      return;
+    }
+
+    var figCaptionEl = trigger.querySelector ? trigger.querySelector("figcaption") : null;
+    var altText = imgEl ? (imgEl.getAttribute("alt") || "") : "";
+    var captionText = (trigger.getAttribute("data-spotlight-caption") || "").trim()
+      || (figCaptionEl ? figCaptionEl.textContent.trim() : "")
+      || altText;
+
+    ensureSpotlightDialog();
+    spotlightReturnFocus = document.activeElement || trigger;
+
+    if (spotlightImg) {
+      spotlightImg.src = src;
+      spotlightImg.alt = altText || captionText;
+    }
+    if (spotlightCaption) {
+      spotlightCaption.textContent = captionText;
+      spotlightCaption.hidden = !captionText;
+    }
+
+    if (!spotlightDialog.open) {
+      if (typeof spotlightDialog.showModal === "function") {
+        spotlightDialog.showModal();
+      } else {
+        spotlightDialog.setAttribute("open", "");
+      }
+    }
+    if (spotlightClose) {
+      spotlightClose.focus();
+    }
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-spotlight]")).forEach(function (el) {
+    var tag = el.tagName ? el.tagName.toLowerCase() : "";
+    if (tag !== "button" && tag !== "a") {
+      if (!el.hasAttribute("tabindex")) {
+        el.setAttribute("tabindex", "0");
+      }
+      if (!el.hasAttribute("role")) {
+        el.setAttribute("role", "button");
+      }
+    }
+  });
+
+  document.addEventListener("click", function (ev) {
+    if (!ev.target || typeof ev.target.closest !== "function") {
+      return;
+    }
+    var trigger = ev.target.closest("[data-spotlight]");
+    if (!trigger) {
+      return;
+    }
+    if (ev.target.closest("a") && ev.target.closest("a") !== trigger) {
+      return;
+    }
+    ev.preventDefault();
+    openSpotlightFromTrigger(trigger);
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") {
+      return;
+    }
+    if (!ev.target || typeof ev.target.closest !== "function") {
+      return;
+    }
+    var trigger = ev.target.closest("[data-spotlight]");
+    if (!trigger || trigger !== ev.target) {
+      return;
+    }
+    var tag = trigger.tagName ? trigger.tagName.toLowerCase() : "";
+    if (tag === "button" || tag === "a") {
+      return;
+    }
+    ev.preventDefault();
+    openSpotlightFromTrigger(trigger);
+  });
 })();
