@@ -20,13 +20,19 @@
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/nl/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/fr/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -103,6 +109,42 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -128,7 +170,7 @@
   </url>
   <url>
     <loc>https://lennertvhoy.github.io/StatePort-Site/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

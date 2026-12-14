@@ -5,7 +5,7 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-14T13:00:00Z</updated>
+  <updated>2026-12-14T13:15:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -14,20 +14,20 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
-    <title>Governing AI Agents: 9 Chapters, 55 Prompt Templates &amp; Printable PDF</title>
+    <title>Governing AI Agents: 9 Chapters, 65 Prompt Templates &amp; Printable PDF</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <updated>2026-12-14T13:00:00Z</updated>
+    <updated>2026-12-14T13:15:00Z</updated>
     <category term="guides"/>
-    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six hard limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
+    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six real limits, 65 copy-paste prompt templates (core templates expanded, specialized scenario templates collapsed per chapter on the web), 7 end-to-end chained prompt workflows, 4 execution shapes, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/</id>
-    <title>Copy-Paste Prompt Patterns</title>
+    <title>34 Copy-Paste Prompt Patterns</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="guides"/>
-    <summary>Reusable copy-paste prompt templates and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims.</summary>
+    <summary>34 reusable copy-paste prompt patterns, 7 chained prompt recipes, and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims.</summary>
   </entry>
 
   <entry>
@@ -45,21 +45,21 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="workflows"/>
-    <summary>Merge parallel agent branches inside the Git object store with compare-and-swap safety, quarantine 30-day untouched scripts with auto-restoring tripwires, and capture OOM and crash logs.</summary>
+    <summary>Merge parallel agent branches inside the Git object store with compare-and-swap safety, move 30-day untouched scripts into a 14-day quarantine with auto-restoring tripwires, and capture OOM and crash logs.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/</id>
-    <title>Data Isolation, Door Checks, and Crash-Safe Outbox</title>
+    <title>Data Isolation, Door Checks, and Crash-Safe Outboxes</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="safety"/>
-    <summary>Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with a crash-safe SQLite outbox.</summary>
+    <summary>Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with crash-safe SQLite outboxes.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/</id>
-    <title>Queue Scheduling, Quota Bands, and Anti-Stall Monitoring</title>
+    <title>Queue Scheduling &amp; Anti-Stall Health</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="workflows"/>
@@ -106,18 +106,18 @@
     <id>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</id>
     <title>Symptom-First Diagnostic Index</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T08:05:00Z</updated>
+    <updated>2026-12-14T13:15:00Z</updated>
     <category term="diagnostics"/>
-    <summary>Match observable AI agent, software testing, and Linux failures directly to root cause, the first concrete check, and a matching guide or browser lab.</summary>
+    <summary>Match 19 entries covering observable AI agent, software testing, Linux, and teaching failures directly to root cause, the first concrete check, and a matching guide or browser lab.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/</id>
-    <title>13 Short Mid-Flight Prompting Moves</title>
+    <title>16 Short Mid-Flight Prompting Moves</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T07:45:00Z</updated>
     <category term="guides"/>
-    <summary>Mined from 129 real coding sessions (17-word median steering turn): 13 concise mid-session steering habits with a 5-minute exercise for each.</summary>
+    <summary>Mined from 966 real prompts across 4 coding CLIs (16-word median steering turn): 16 concise mid-session steering habits with a 5-minute exercise for each.</summary>
   </entry>
 
   <entry>

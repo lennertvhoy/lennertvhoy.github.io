@@ -1,8 +1,8 @@
 {
-  "title": "lennertvhoy.github.io \u2014 Two-Minute Audio Orientation",
+  "title": "lennertvhoy.github.io \u2014 Audio Orientation",
   "file": "hub-tour-audio.mp3",
-  "duration_seconds": 125.68,
-  "size_bytes": 1509483,
+  "duration_seconds": 140.92,
+  "size_bytes": 1692225,
   "chapters": [
     {
       "title": "1. Why these guides exist",
@@ -12,12 +12,12 @@
     {
       "title": "2. Where to start in two minutes",
       "start": 30.29,
-      "end": 84.16
+      "end": 95.56
     },
     {
       "title": "3. Test the ideas yourself",
-      "start": 84.16,
-      "end": 125.68
+      "start": 95.56,
+      "end": 140.92
     }
   ]
 }

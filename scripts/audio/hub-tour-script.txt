@@ -1,4 +1,4 @@
-# Hub spoken audio orientation — ear-first, 2:06, 3 chapters.
+# Hub spoken audio orientation — ear-first, 2:21, 3 chapters.
 # Note: `[hoofdstuk ...]` (Dutch for "chapter") and `[pause ...]` are chapter and timing tags read by the local TTS renderer.
 
 [hoofdstuk 1. Why these guides exist]
@@ -7,9 +7,9 @@ Welcome to lennertvhoy dot github dot io. I teach IT in Belgium, and everything 
 Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.
 
 [hoofdstuk 2. Where to start in two minutes]
-If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It is nine plain-English chapters on shared file memory, short steering prompts, independent verification, and six practical boundaries, with a printable PDF and a full spoken audio guide.
+If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It is nine plain-English chapters on the Layer 9 mental model, shared file memory, short steering prompts, four execution shapes, seven multi-agent patterns, sixty-five copy-paste prompt templates, independent verification, and six real limits, with a printable PDF and a full spoken audio guide.
 [pause 400ms]
-If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the Diagnostic Index in Lenny Guides. Pick the symptom you are seeing and run the first concrete check.
+If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check.
 [pause 400ms]
 And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.
 

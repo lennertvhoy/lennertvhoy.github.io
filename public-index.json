@@ -1,9 +1,9 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-13T18:45:00Z",
-  "updated_at": "2026-12-14T13:00:00Z",
-  "checked_at": "2026-12-13T18:45:00Z",
-  "last_success_at": "2026-12-13T18:45:00Z",
+  "generated_at": "2026-12-14T13:15:00Z",
+  "updated_at": "2026-12-14T13:15:00Z",
+  "checked_at": "2026-12-14T13:15:00Z",
+  "last_success_at": "2026-12-14T13:15:00Z",
   "site": {
     "title": "Lennert Van Hoyweghen — Practical Guides, Labs & Tools",
     "url": "https://lennertvhoy.github.io/",
@@ -20,151 +20,285 @@
   "counts": {
     "nav_sections": 3,
     "interactive_labs": 4,
-    "diagnostics": 10,
+    "diagnostics": 19,
+    "featured_guides": 16,
     "featured_tools": 8
   },
   "diagnostics": [
     {
-      "id": "rules-vanish-mid-session",
-      "symptom": "Rules vanish mid-session",
+      "id": "rules-disappear-mid-session",
+      "symptom": "Rules disappear mid-session",
       "aliases": [
+        "Rules vanish mid-session",
         "agent forgets earlier decisions",
         "instructions ignored",
         "constraints dropped after compaction",
         "context drift"
       ],
-      "cause": "Long chat history pushes prose rules out of active context; only automated git or agent hooks survive turn 20+.",
-      "first_test": "Check whether the rule lives only in chat instructions or in a script hook that runs before edits or commits.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      "cause": "Long chat history pushes prose rules out of active context; only automated git or host-level agent hooks survive turn 20+.",
+      "first_test": "Replay the same task with host-level enforcement hooks toggled off vs. on.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#hooks",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/"
     },
     {
-      "id": "tests-green-bug-shipped",
-      "symptom": "Tests green, bug shipped",
+      "id": "tiny-edit-huge-context",
+      "symptom": "Tiny edit consumes huge context",
       "aliases": [
-        "mock passed real path broke",
-        "correlated verifier",
-        "agent wrote its own tests",
-        "false green ci",
-        "mutation survived"
-      ],
-      "cause": "The same model or context wrote both the code and its tests, sharing blind spots and mocking away real boundaries.",
-      "first_test": "Introduce one deliberate bug in boundary logic and re-run tests; if they stay green, separate author and verifier.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
-    },
-    {
-      "id": "quota-vanishing-fast",
-      "symptom": "Quota vanishing fast",
-      "aliases": [
+        "Quota vanishing fast",
         "burning tokens",
         "context burn",
         "5h window hit 90%",
         "subagent fanout spike",
         "cost explosion"
       ],
-      "cause": "Long chats resend full history on every turn (quadratic growth) and parallel workers overshoot stale quota meters.",
-      "first_test": "Divide input/cache-read tokens by output tokens; above 150:1, write current state to a file and start a fresh session.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
+      "cause": "Long chats resend full history on every turn (quadratic token growth) and parallel workers overshoot stale quota meters.",
+      "first_test": "Compare resent (uncached) input tokens against newly generated output tokens.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#resends",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/"
     },
     {
-      "id": "unrequested-gates",
-      "symptom": "Agent stalls behind unrequested gates",
+      "id": "consultant-demands-repo",
+      "symptom": "Isolated review model asks for full repo access",
       "aliases": [
-        "dry run by default",
-        "asks permission every step",
-        "too many guardrails",
-        "shadow mode"
-      ],
-      "cause": "Agents invent dry-run switches, daily caps, or confirmation loops you did not ask for, leaving work stalled.",
-      "first_test": "Search new config for dry_run, shadow, or invented caps, and verify an actual end-to-end run succeeded.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/"
-    },
-    {
-      "id": "prompt-bloat",
-      "symptom": "Longer prompts produce worse agent steering",
-      "aliases": [
-        "wall of text prompt",
-        "agent misses point",
-        "prompt bloat",
-        "17 words"
-      ],
-      "cause": "Multi-paragraph mid-flight instructions dilute the active constraint; effective steering turns stay short and direct.",
-      "first_test": "Trim your follow-up turn to one error class, one scope boundary, and one concrete check under 35 words.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/"
-    },
-    {
-      "id": "wrong-model-tier",
-      "symptom": "Expensive model wasted on mechanical chores",
-      "aliases": [
+        "zero-tool review",
+        "sanitized brief",
         "model routing",
         "local model vs frontier",
-        "bulk worker lane",
-        "delegation"
+        "expensive model wasted on mechanical chores"
       ],
-      "cause": "Sending renames, inventories, or log sweeps to top-tier reasoning models drains quota without improving output.",
-      "first_test": "Move deterministic checks to scripts, repetitive drafts to cheaper models, and reserve frontier models for design and review.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/",
+      "cause": "A zero-tool review model stalls when the brief omits concrete schemas, boundaries, or measurements needed to judge the design.",
+      "first_test": "Check whether your sanitized architecture brief included exact schemas, constraints, and measurements.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/#zero-tool",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/"
     },
     {
-      "id": "study-mastery-illusion",
-      "symptom": "Passed practice quiz once, forgot by exam day",
+      "id": "green-dashboard-stuck-queue",
+      "symptom": "Dashboard is green while approved tasks sit stuck",
       "aliases": [
-        "cramming forgets",
-        "fsrs decay",
-        "spaced repetition failure",
-        "studystate"
+        "stuck queue",
+        "anti-stall",
+        "agent stalls behind unrequested gates",
+        "dry run by default",
+        "shadow mode"
       ],
-      "cause": "One-shot practice promotes lucky guesses before memory survives multi-week decay.",
-      "first_test": "Compare cramming against spaced repetition in the FSRS-5 visualizer and require repeated recall over time.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/"
+      "cause": "Daemon liveness checks stay green even when unrequested gates, broken routing, or silent scheduling failures block approved work.",
+      "first_test": "Measure oldest approved wait age and 7-day completed job count instead of daemon liveness.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/#anti-stall-metrics",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/"
     },
     {
-      "id": "vram-oom-local-ai",
-      "symptom": "Local GPU service hangs or starves desktop VRAM",
+      "id": "chat-looping-after-two-fixes",
+      "symptom": "Chat keeps looping after two failed fix attempts",
       "aliases": [
+        "fresh eyes",
+        "fix loop",
+        "longer prompts produce worse agent steering",
+        "prompt bloat",
+        "wall of text prompt"
+      ],
+      "cause": "Earlier wrong guesses stay in chat history and anchor the model into repeating variations of the same broken patch.",
+      "first_test": "Stop patching in the same thread and hand only the raw error log and relevant file paths to a fresh zero-history session.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/#6-fresh-eyes-escalation",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/"
+    },
+    {
+      "id": "green-locally-broken-remotely",
+      "symptom": "Green locally, broken remotely",
+      "aliases": [
+        "works on my machine",
+        "stale remote",
+        "clean clone mismatch",
+        "untracked file missing"
+      ],
+      "cause": "Local uncommitted files, untracked assets, or unpushed commits pass tests in the working tree while the remote branch is missing them.",
+      "first_test": "Compare the remote commit SHA and file list against a fresh clean clone.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#delivery",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/"
+    },
+    {
+      "id": "valid-csv-fails-tests",
+      "symptom": "Valid CSV output fails tests",
+      "aliases": [
+        "brittle assertions",
+        "csv quoting test failure",
+        "Tests green, bug shipped",
+        "mutation testing"
+      ],
+      "cause": "Tests assert one exact serialization string instead of validating RFC-compliant parsed data across valid quoting styles.",
+      "first_test": "Run the assertion against both minimal-quoting and always-quoted valid CSV outputs.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/#brittleness",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
+    },
+    {
+      "id": "two-reviewers-miss-defect",
+      "symptom": "Two reviewers miss the identical defect",
+      "aliases": [
+        "Tests green, bug shipped",
+        "correlated verifier",
+        "agent wrote its own tests",
+        "mock passed real path broke",
+        "false green ci",
+        "anchoring bias"
+      ],
+      "cause": "Reviewers anchored on the same summary, model context, or fixture inherit the author's exact blind spots.",
+      "first_test": "Check whether both reviewers read the same narrative or fixture instead of inspecting artifacts independently.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#anchoring",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
+    },
+    {
+      "id": "test-runner-silently-skips-tests",
+      "symptom": "Test runner exits green while silently skipping new tests",
+      "aliases": [
+        "skipped tests",
+        "false green test runner",
+        "0 tests collected",
+        "red test check"
+      ],
+      "cause": "Filename conventions, test filters, or missing discovery config cause the runner to report success without executing the new file.",
+      "first_test": "Plant one deliberately failing assertion in the new test file and confirm your exact test command actually fails.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#test-runner-check",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
+    },
+    {
+      "id": "public-page-confuses-cold-reader",
+      "symptom": "Public README, guide, or diagram confuses a first-time reader",
+      "aliases": [
+        "cold reader",
+        "undefined acronyms",
+        "insider jargon",
+        "documentation audit"
+      ],
+      "cause": "Assumed prior context leaves project names, acronyms, OS requirements, or local paths unexplained to someone landing directly on the page.",
+      "first_test": "Run a zero-context cold-reader check for undefined acronyms, missing prerequisites, unrunnable commands, and private tool leaks.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/"
+    },
+    {
+      "id": "duplicate-outbound-send-after-crash",
+      "symptom": "Agent crashes mid-request and risks sending duplicate messages or API writes",
+      "aliases": [
+        "duplicate send",
+        "idempotency key",
+        "crash-safe outbox",
+        "NEEDS_CHECK"
+      ],
+      "cause": "Retrying an external side effect after an ambiguous crash without an outbox state and idempotency key duplicates messages or mutations.",
+      "first_test": "Inspect rows stuck in NEEDS_CHECK and verify remote state read-only inside the key retention window before any retry.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/#crash-safe-outbox",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/"
+    },
+    {
+      "id": "gui-launches-invisibly",
+      "symptom": "GUI agent window opens invisibly or steals desktop focus",
+      "aliases": [
+        "headless desktop",
+        "focus stolen",
+        "nested hyprland",
+        "wayland display"
+      ],
+      "cause": "Mismatched Wayland or Hyprland environment variables route GUI agent windows onto the live desktop or an unrendered workspace.",
+      "first_test": "Inspect WAYLAND_DISPLAY and HYPRLAND_INSTANCE_SIGNATURE to confirm which compositor receives the window.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/#display",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/"
+    },
+    {
+      "id": "gpu-remains-idle",
+      "symptom": "Local AMD GPU (Linux/ROCm) remains idle or hits VRAM contention",
+      "aliases": [
+        "Local GPU service hangs or starves desktop VRAM",
         "rocm oom",
         "vram leak",
         "gpu tts freezes",
         "amd rocm crash"
       ],
-      "cause": "Always-on inference daemons hold gigabytes of GPU memory indefinitely and collide with desktop workloads.",
-      "first_test": "Check free VRAM before loading a model and switch idle GPU services to systemd socket activation with idle unload.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
+      "cause": "Missing ROCm device visibility or always-on GPU daemons holding gigabytes of VRAM leave inference on CPU or starve desktop workloads.",
+      "first_test": "Check rocminfo GPU devices and free GPU memory under /sys/class/drm/card*/device/mem_info_vram_*.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/#discovery",
       "lab_url": "https://github.com/lennertvhoy/rocm-gpu-tts"
     },
     {
-      "id": "wayland-mouse-accel-missing",
-      "symptom": "Custom mouse acceleration curve breaks under Wayland",
+      "id": "mcp-interactive-only",
+      "symptom": "MCP server works only in an interactive shell",
       "aliases": [
-        "raw accel wayland",
-        "libinput curve",
-        "evdev grab stuck",
-        "hyprland mouse sensitivity"
+        "mcp env missing",
+        "stdio mcp fails",
+        "krita-mcp",
+        "non-interactive PATH"
       ],
-      "cause": "Wayland games reading relative pointer events bypass compositor acceleration curves, and naive input grabs can lock your mouse on crash.",
-      "first_test": "Verify uaccess udev permissions and test fail-safe ungrab on SIGTERM, then compare linear vs curve tracking in the 3D benchmark.",
-      "source_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
-      "lab_url": "https://lennertvhoy.github.io/wayland-raw-accel/"
+      "cause": "Non-interactive agent launchers inherit a stripped environment missing login-shell PATH entries or XDG_RUNTIME_DIR socket paths.",
+      "first_test": "Compare PATH and XDG_RUNTIME_DIR in the non-interactive launcher against your login shell.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/#environment",
+      "lab_url": "https://github.com/lennertvhoy/krita-mcp"
     },
     {
-      "id": "vpn-breaks-tailscale",
-      "symptom": "VPN kill switch drops Tailscale and local SSH",
+      "id": "cleanup-deleted-active-script-or-image",
+      "symptom": "Cleanup script deleted a rarely used script or container image still needed later",
       "aliases": [
-        "mullvad tailscale conflict",
-        "wireguard routing loop",
-        "split tunnel broken",
-        "lan unreachable behind vpn"
+        "script quarantine",
+        "auto-restoring stub",
+        "tripwire",
+        "deleted container image"
       ],
-      "cause": "Strict VPN policy routing intercepts Tailscale replies before they reach Tailscale's routing table.",
-      "first_test": "Inspect active `ip rule` priorities and exempt Tailscale traffic while keeping public internet traffic inside the VPN.",
-      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/",
-      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/"
+      "cause": "Hard-deleting old utilities or unpinned images removes rarely run tools before a monthly or seasonal workflow invokes them.",
+      "first_test": "Check whether untouched scripts move to a 14-day quarantine with auto-restoring stubs and whether container images are checked against pinned digests.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/#quarantine-cleanup",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/"
+    },
+    {
+      "id": "merge-broke-dirty-tree-or-combined-code",
+      "symptom": "Parallel agent merge clobbered dirty edits or broke combined code after a clean text merge",
+      "aliases": [
+        "parallel git merge",
+        "dirty tree clobbered",
+        "merge-tree",
+        "compare-and-swap"
+      ],
+      "cause": "Merging directly in a shared working directory overwrites local edits, and conflict-free text merges can still break combined semantics.",
+      "first_test": "Build the merged tree with git merge-tree --write-tree, run full combined tests in a detached worktree, and advance the branch with compare-and-swap.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/#object-store-merge",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/"
+    },
+    {
+      "id": "secret-indexed-in-local-sqlite",
+      "symptom": "Deleted secret still shows up inside local SQLite search database",
+      "aliases": [
+        "sqlite secret leak",
+        "wal checkpoint",
+        "vacuum",
+        "fts5 secure delete"
+      ],
+      "cause": "SQLite DELETE leaves old bytes on free pages and in write-ahead log (WAL) files until the database is vacuumed and checkpointed.",
+      "first_test": "Delete the row, run VACUUM and PRAGMA wal_checkpoint(TRUNCATE), then scan the database and WAL files with strings.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/#sqlite-vacuum",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/"
+    },
+    {
+      "id": "students-equate-green-correctness",
+      "symptom": "Students equate green tests with correctness",
+      "aliases": [
+        "Tests green, bug shipped",
+        "mutation survived",
+        "weak assertions",
+        "classroom testing"
+      ],
+      "cause": "Passing happy-path assertions give false confidence when nobody checks whether the suite fails on deliberate edge-case bugs.",
+      "first_test": "Count surviving mutants after running the test suite against deliberate injected bugs.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/#survivors",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
+    },
+    {
+      "id": "demo-fails-student-machine",
+      "symptom": "Classroom demo fails on a student machine",
+      "aliases": [
+        "student setup broken",
+        "offline classroom",
+        "lab preflight",
+        "teaching checklist"
+      ],
+      "cause": "Instructor machines hide cached packages, global tools, and pre-existing config files that are missing on a clean student install.",
+      "first_test": "Replay the full lab sheet from an empty directory or fresh offline VM snapshot before class.",
+      "source_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/#preflight",
+      "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/"
     }
   ],
   "interactive_labs": [
@@ -209,15 +343,22 @@
     "audio_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3",
     "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
     "published": "2026-12-13",
+    "updated": "2026-12-14",
     "chapters": 9,
-    "prompt_templates": 55,
-    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six hard limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist, with printable A4 PDF and chaptered English audio guide."
+    "prompt_templates": 65,
+    "chained_prompt_workflows": 7,
+    "multi_agent_patterns": 7,
+    "execution_shapes": 4,
+    "pdf_pages": 61,
+    "pdf_size_mib": 2.3,
+    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six real limits, 65 copy-paste prompt templates (core templates expanded, specialized scenario templates collapsed per chapter on the web), 7 end-to-end chained prompt workflows, 4 execution shapes, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist, with printable A4 PDF and chaptered English audio guide."
   },
   "guides": {
     "title": "Lenny Guides",
     "url": "https://lennertvhoy.github.io/Lenny_Guides/",
     "diagnostics_url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
     "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/",
+    "fr_url": "https://lennertvhoy.github.io/Lenny_Guides/fr/",
     "repo_url": "https://github.com/lennertvhoy/Lenny_Guides",
     "search_index": "https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json",
     "featured_guides": [
@@ -226,7 +367,7 @@
         "title": "Symptom-First Diagnostic Index",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
         "section": "Troubleshooting",
-        "summary": "Match observable AI agent, testing, and Linux failures directly to root cause and the first concrete check."
+        "summary": "Match 19 observable AI agent, testing, Linux, and teaching failures directly to root cause and the first concrete check."
       },
       {
         "id": "agent-failure-modes",
@@ -244,10 +385,10 @@
       },
       {
         "id": "field-prompting-techniques",
-        "title": "13 Short Mid-Flight Prompting Moves",
+        "title": "16 Short Mid-Flight Prompting Moves",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
         "section": "Prompting",
-        "summary": "Thirteen concise mid-session steering habits distilled from 129 real coding sessions (17-word median)."
+        "summary": "Sixteen concise mid-session steering habits mined from 966 real prompts across 4 coding CLIs (16-word median)."
       },
       {
         "id": "classroom-ai-toolkit",
@@ -279,10 +420,10 @@
       },
       {
         "id": "prompt-patterns",
-        "title": "Copy-Paste Prompt Patterns",
+        "title": "34 Copy-Paste Prompt Patterns",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
         "section": "Prompting",
-        "summary": "Reusable copy-paste prompt templates and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims."
+        "summary": "34 reusable copy-paste prompt patterns, 7 chained prompt recipes, and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims."
       },
       {
         "id": "shared-sqlite-memory-mcp",
@@ -296,21 +437,42 @@
         "title": "Parallel Git Merges, Safe Quarantine, and Crash Logs",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/",
         "section": "AI Workflows",
-        "summary": "Merge parallel agent branches inside the Git object store with compare-and-swap safety, quarantine 30-day untouched scripts with auto-restoring tripwires, and capture OOM and crash logs."
+        "summary": "Merge parallel agent branches inside the Git object store with compare-and-swap safety, move 30-day untouched scripts to a 14-day quarantine with auto-restoring tripwires, and capture OOM and crash logs."
       },
       {
         "id": "data-isolation-and-crash-safe-outbox",
-        "title": "Data Isolation, Door Checks, and Crash-Safe Outbox",
+        "title": "Data Isolation, Door Checks, and Crash-Safe Outboxes",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/",
         "section": "Safety",
-        "summary": "Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with a crash-safe SQLite outbox."
+        "summary": "Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with crash-safe SQLite outboxes."
       },
       {
         "id": "queue-scheduling-and-anti-stall",
-        "title": "Queue Scheduling, Quota Bands, and Anti-Stall Monitoring",
+        "title": "Queue Scheduling & Anti-Stall Health",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/",
         "section": "AI Workflows",
         "summary": "Detect stalled agent queues with two honest anti-stall metrics, route work across real provider quota bands instead of arbitrary daily caps, and keep notifications calm."
+      },
+      {
+        "id": "wave-orchestration",
+        "title": "Wave Orchestration & Compute Routing",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/",
+        "section": "AI Workflows",
+        "summary": "Choose among 4 execution shapes, run 7 end-to-end chained prompt workflows, and coordinate multi-agent coding work in bounded specialist waves with Git worktree isolation, real quota holds, and artifact-only verification."
+      },
+      {
+        "id": "headless-agent-desktop",
+        "title": "Headless Hyprland Desktop for GUI Agents",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/",
+        "section": "Safety",
+        "summary": "Run GUI-capable AI agents inside an invisible nested Hyprland compositor on a virtual HEADLESS output so autonomous clicks and screenshots never hijack your live desktop."
+      },
+      {
+        "id": "weighted-dimension-grading",
+        "title": "Weighted Dimension Grading & Alignment Optimization",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/",
+        "section": "AI Workflows",
+        "summary": "Repeatable 5-step quality audit: define measurable dimensions, derive 0.00-1.00 importance weights from real context, grade from objective probes, measure alignment, and fix top-leverage gaps."
       }
     ]
   },

@@ -4,32 +4,36 @@
 
 ## Navigation (3 Sections)
 
-- [Guides](https://lennertvhoy.github.io/Lenny_Guides/): Modular EN & NL guides, symptom-first diagnostics, failure postmortems, Linux/ROCm setups, and classroom teaching toolkits.
+- [Guides](https://lennertvhoy.github.io/Lenny_Guides/): Modular EN, NL & FR guides, symptom-first diagnostics, failure postmortems, Linux/ROCm setups, and classroom teaching toolkits.
 - [Interactive Labs](https://lennertvhoy.github.io/Lenny_Guides/interactive/): Four browser-native engineering simulators and benchmarks (Mutation Testing Lab, Context-Burn Simulator, FSRS-5 Memory Decay Visualizer, 3D Aim Curve Benchmark).
 - [Tools](https://lennertvhoy.github.io/#tools): Eight curated open-source and source-available templates, local AI utilities, Linux tools, and the archived StatePort alpha snapshot.
 
 ## Flagship Long-Form Guides
 
-- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([55 Prompt Templates](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) · [Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio Guide](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)): Nine plain-English chapters on running coding agents daily, shared plain-file memory, independent checks, six real limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist.
+- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([65 Prompt Templates & 7 Chained Workflows](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) · [Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio Guide](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)): Nine plain-English chapters on running coding agents daily, shared plain-file memory, independent checks, six real limits, 65 copy-paste prompt templates (core templates expanded, specialized scenario templates collapsed per chapter on the web), 7 end-to-end chained prompt workflows, 4 execution shapes, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist.
 - [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including a 7-minute automated security audit of a small sample app and failure modes.
 
 ## Key Reference Guides (`Lenny_Guides`)
 
-- [Symptom-First Diagnostic Index](https://lennertvhoy.github.io/Lenny_Guides/diagnostics/): Match observable agent, testing, and Linux failures directly to root cause and the first check.
+- [Symptom-First Diagnostic Index](https://lennertvhoy.github.io/Lenny_Guides/diagnostics/): Match 19 common failures across coding agents, testing, local Linux systems, and teaching directly to root cause and the first check.
 - [Seven Real AI Agent Failure Modes](https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/): Measured failure traces (623-turn token spiral, independent verification log, MCP schema overhead) and concrete guards.
 - [The Correlated Verifier Problem](https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/): Why tests written by the same model miss boundary bugs, and how independent verification catches them.
-- [13 Short Mid-Flight Prompting Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): Concise steering habits mined from 129 real sessions (17-word median) with 5-minute exercises.
-- [Copy-Paste Prompt Patterns](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): Reusable copy-paste prompt templates, before/after prompt diffs, and Turn-0 contracts.
+- [16 Short Mid-Flight Prompting Moves](https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/): 16 concise steering habits mined from 966 real prompts across 4 coding CLIs (16-word median) with 5-minute exercises.
+- [34 Copy-Paste Prompt Patterns](https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/): 34 reusable copy-paste prompt patterns, 7 chained prompt recipes, before/after prompt diffs, and Turn-0 contracts.
 - [Shared SQLite Memory MCP Server](https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/): Zero-dependency Python SQLite FTS5 indexer and stdio MCP server shared across coding agents.
-- [Parallel Git Merges, Safe Quarantine, and Crash Logs](https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/): Compare-and-swap Git object-store merges for parallel branches, 30-day script quarantine with auto-restoring tripwires, and OOM/crash logs.
-- [Data Isolation, Door Checks, and Crash-Safe Outbox](https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/): Strict 0600 SQLite data domain isolation, tool-free untrusted input triage, and crash-safe TTL outboxes.
-- [Queue Scheduling, Quota Bands, and Anti-Stall Monitoring](https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/): Two honest anti-stall queue metrics, real provider quota-band routing, and calm alert design.
+- [Parallel Git Merges, Safe Quarantine, and Crash Logs](https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/): Compare-and-swap Git object-store merges for parallel branches, 14-day quarantine for 30-day untouched scripts with auto-restoring tripwires, and OOM/crash logs.
+- [Data Isolation, Door Checks, and Crash-Safe Outboxes](https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/): Strict 0600 SQLite data domain isolation, tool-free untrusted input triage, and crash-safe TTL outboxes.
+- [Queue Scheduling & Anti-Stall Health](https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/): Two honest anti-stall queue metrics, real provider quota-band routing, and calm alert design.
+- [Wave Orchestration & Compute Routing](https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/): Choose among 4 execution shapes, run 7 end-to-end chained prompt workflows, and coordinate multi-agent coding work in bounded specialist waves with Git worktree isolation, real quota holds, and artifact-only verification.
+- [Headless Hyprland Desktop for GUI Agents](https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/): Isolate GUI agents inside an invisible nested Hyprland compositor on a virtual HEADLESS output so clicks and screenshots never hijack your live desktop.
+- [Weighted Dimension Grading & Alignment Optimization](https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/): Repeatable 5-step quality audit deriving 0.00-1.00 importance weights from real context, grading from objective probes, and fixing top-leverage gaps.
 - [Classroom AI Toolkit](https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/) & [Hands-On Labs](https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/): Classroom exercises, oral drills, rubrics, and AI-use policies.
 - [From Chat Loop to Silicon](https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/): Plain-English walkthrough of how LLMs execute from HTTP requests down to GPU memory bandwidth.
 - [Conscious Delegation](https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/): What to delegate to machines and what stays human judgment.
 - [Secret Hygiene & Clean Exports](https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/): Pre-push audit script and staging workflow.
 - [Mullvad VPN + Tailscale Coexistence](https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/): Policy-routing fixes for keeping Tailscale alive behind a strict VPN kill switch.
-- [Nederlands (NL)](https://lennertvhoy.github.io/Lenny_Guides/nl/): Native Dutch classroom onboarding, Tailscale/Termux setup, ProjectState/StudyState, diagnostics, and safety boundaries.
+- [Nederlands (NL)](https://lennertvhoy.github.io/Lenny_Guides/nl/): All 36 guides, interactive lab pages, symptom-first diagnostics, and classroom checklists in natural Dutch.
+- [Français (FR)](https://lennertvhoy.github.io/Lenny_Guides/fr/): All 36 guides, interactive lab pages, symptom-first diagnostics, and classroom checklists in natural French.
 
 ## Interactive Labs (4 Browser Tools)
 

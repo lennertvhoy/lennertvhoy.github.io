@@ -252,10 +252,10 @@
     },
     {
       kind: "Guide",
-      title: "Governing AI Agents (9 Chapters + 55 Prompts + PDF)",
-      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, and 55 copy-paste prompt templates.",
+      title: "Governing AI Agents (9 Chapters + 65 Prompts + PDF)",
+      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, 65 copy-paste prompt templates, and 7 chained prompt workflows.",
       url: "https://lennertvhoy.github.io/governing-ai-agents/",
-      keywords: "governing ai agents guide pdf memory verification limits checklist prompts prompt templates copy-paste worktree blueprint forge virtual desktop"
+      keywords: "governing ai agents guide pdf memory verification limits checklist prompts 65 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 7 patterns"
     },
     {
       kind: "Guide",
@@ -415,7 +415,7 @@
             title: data.ai_agents_guide.title,
             subtitle: data.ai_agents_guide.summary || "",
             url: data.ai_agents_guide.url,
-            keywords: "governing ai agents guide pdf chapters memory verification limits prompts prompt templates copy-paste worktree blueprint forge virtual desktop"
+            keywords: "governing ai agents guide pdf chapters memory verification limits prompts 65 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 7 patterns"
           });
         }
 
@@ -724,7 +724,8 @@
       });
     }
 
-    filteredItems = scored.slice(0, 14).map(function (entry) {
+    var maxVisible = tokens.length > 0 ? 24 : 24;
+    filteredItems = scored.slice(0, maxVisible).map(function (entry) {
       return entry.item;
     });
 
@@ -941,14 +942,14 @@
 
     try {
       var parsedSaved = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
-      var resumeCeiling = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration - 3 : 120;
+      var resumeCeiling = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration - 3 : 137;
       if (parsedSaved > 2 && parsedSaved < resumeCeiling) {
         savedPos = parsedSaved;
       }
     } catch (e) {}
 
     function clampAudioSeek(sec) {
-      var dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 126;
+      var dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 140.92;
       return Math.max(0, Math.min(dur, sec));
     }
 
@@ -967,7 +968,7 @@
 
     function syncAudioUi() {
       if (playBtn) {
-        playBtn.textContent = audioEl.paused ? "Play (2:06)" : "Pause";
+        playBtn.textContent = audioEl.paused ? "Play (2:21)" : "Pause";
         playBtn.setAttribute("aria-label", audioEl.paused ? "Play audio orientation" : "Pause audio orientation");
       }
       var cur = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);

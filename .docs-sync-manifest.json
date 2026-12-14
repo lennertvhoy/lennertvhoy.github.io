@@ -1,0 +1,21 @@
+{
+  "audio": {
+    "scripts/audio/hub-tour-script.txt": {
+      "chapters_json": "assets/audio/hub-tour-chapters.json",
+      "mp3": "assets/audio/hub-tour-audio.mp3",
+      "mp3_sha256": "153252d2be9319dfd346692660d314a0d5c855e5ed16c7017bdd79fb3931760f",
+      "script_sha256": "ccb305ecdd05c50a8fb27f45c3df877fdd5a85b00fa844930eab291323acfb63",
+      "voice": "en-US-AndrewMultilingualNeural"
+    }
+  },
+  "canonical_locale": "en",
+  "files": {},
+  "locales": [
+    "en",
+    "nl",
+    "fr"
+  ],
+  "repo_kind": "hub_site",
+  "updated_at": "2026-12-14T13:17:20Z",
+  "version": 1
+}
