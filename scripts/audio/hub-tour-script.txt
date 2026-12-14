@@ -1,4 +1,4 @@
-# Hub spoken audio orientation — ear-first, 2:21, 3 chapters.
+# Hub spoken audio orientation — ear-first, 3 chapters.
 # Note: `[hoofdstuk ...]` (Dutch for "chapter") and `[pause ...]` are chapter and timing tags read by the local TTS renderer.
 
 [hoofdstuk 1. Why these guides exist]
@@ -7,7 +7,7 @@ Welcome to lennertvhoy dot github dot io. I teach IT in Belgium, and everything 
 Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.
 
 [hoofdstuk 2. Where to start in two minutes]
-If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It is nine plain-English chapters on the Layer 9 mental model, shared file memory, short steering prompts, four execution shapes, seven multi-agent patterns, sixty-five copy-paste prompt templates, independent verification, and six real limits, with a printable PDF and a full spoken audio guide.
+If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It opens in an executive-friendly Overview mode and switches on demand to Practical and Deep Dive across ten plain-English chapters on the Layer 9 mental model, shared file memory, short steering prompts, four execution shapes, five durable multi-agent patterns, thirty-eight curated copy-paste prompt templates, independent verification, six real limits, and the human role as scaffolding shrinks, with a printable PDF and a full spoken audio guide.
 [pause 400ms]
 If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check.
 [pause 400ms]

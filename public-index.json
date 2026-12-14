@@ -345,13 +345,15 @@
     "published": "2026-12-13",
     "updated": "2026-12-14",
     "chapters": 10,
+    "diagrams": 11,
+    "default_depth": "overview",
     "prompt_templates": 38,
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 62,
-    "pdf_size_mib": 2.8,
-    "summary": "Ten plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six real limits, why less scaffolding is needed as tools mature, the human job at Layer 9 (iterative discovery, connecting parallel streams, and keeping focus), 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, and a starter project checklist, with printable A4 PDF and 10-chapter English audio guide."
+    "pdf_pages": 69,
+    "pdf_size_mib": 3.0,
+    "summary": "Ten plain-English chapters opening in an executive-friendly Overview default (switching on demand to Practical and Deep Dive), covering shared plain-file memory, 2026 harness engineering (Guides & Sensors), OWASP/NIST trust boundaries, independent verification, six real limits, why less scaffolding is needed as tools mature, the human job at Layer 9, 11 inline diagrams, 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, and a starter project checklist, with printable A4 PDF and 10-chapter English audio guide."
   },
   "guides": {
     "title": "Lenny Guides",

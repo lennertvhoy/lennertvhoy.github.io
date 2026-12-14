@@ -1725,6 +1725,10 @@ section[id] {
   gap: 1.1rem;
 }
 
+.principle-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .principle-card {
   position: relative;
   display: flex;
