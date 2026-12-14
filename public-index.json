@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-13T18:45:00Z",
-  "updated_at": "2026-12-13T18:45:00Z",
+  "updated_at": "2026-12-14T13:00:00Z",
   "checked_at": "2026-12-13T18:45:00Z",
   "last_success_at": "2026-12-13T18:45:00Z",
   "site": {
@@ -210,7 +210,8 @@
     "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
     "published": "2026-12-13",
     "chapters": 9,
-    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six hard limits, and a starter project checklist, with printable A4 PDF and chaptered English audio guide."
+    "prompt_templates": 55,
+    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six hard limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist, with printable A4 PDF and chaptered English audio guide."
   },
   "guides": {
     "title": "Lenny Guides",
@@ -275,6 +276,41 @@
         "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/",
         "section": "Safety",
         "summary": "Copy-pasteable pre-push audit script and clean staging workflow to prevent credential and personal-data leaks."
+      },
+      {
+        "id": "prompt-patterns",
+        "title": "Copy-Paste Prompt Patterns",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
+        "section": "Prompting",
+        "summary": "Reusable copy-paste prompt templates and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims."
+      },
+      {
+        "id": "shared-sqlite-memory-mcp",
+        "title": "Shared SQLite Memory MCP Server",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/",
+        "section": "Local AI",
+        "summary": "Build a zero-dependency Python SQLite FTS5 indexer and stdio Model Context Protocol (MCP) server shared across coding agents, with secure deletion and troubleshooting."
+      },
+      {
+        "id": "parallel-git-merges-and-quarantine",
+        "title": "Parallel Git Merges, Safe Quarantine, and Crash Logs",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/",
+        "section": "AI Workflows",
+        "summary": "Merge parallel agent branches inside the Git object store with compare-and-swap safety, quarantine 30-day untouched scripts with auto-restoring tripwires, and capture OOM and crash logs."
+      },
+      {
+        "id": "data-isolation-and-crash-safe-outbox",
+        "title": "Data Isolation, Door Checks, and Crash-Safe Outbox",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/",
+        "section": "Safety",
+        "summary": "Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with a crash-safe SQLite outbox."
+      },
+      {
+        "id": "queue-scheduling-and-anti-stall",
+        "title": "Queue Scheduling, Quota Bands, and Anti-Stall Monitoring",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/",
+        "section": "AI Workflows",
+        "summary": "Detect stalled agent queues with two honest anti-stall metrics, route work across real provider quota bands instead of arbitrary daily caps, and keep notifications calm."
       }
     ]
   },

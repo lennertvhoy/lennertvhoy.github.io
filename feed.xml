@@ -5,7 +5,7 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-13T18:45:00Z</updated>
+  <updated>2026-12-14T13:00:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -14,11 +14,56 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
-    <title>Governing AI Agents — Plain-English Guide &amp; Printable PDF</title>
+    <title>Governing AI Agents: 9 Chapters, 55 Prompt Templates &amp; Printable PDF</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T18:45:00Z</updated>
+    <updated>2026-12-14T13:00:00Z</updated>
     <category term="guides"/>
-    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six hard limits, multi-project safety, and a starter project checklist with printable A4 PDF.</summary>
+    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six hard limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/</id>
+    <title>Copy-Paste Prompt Patterns</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T13:00:00Z</updated>
+    <category term="guides"/>
+    <summary>Reusable copy-paste prompt templates and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/</id>
+    <title>Shared SQLite Memory MCP Server</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T13:00:00Z</updated>
+    <category term="local-ai"/>
+    <summary>Build a zero-dependency Python SQLite FTS5 indexer and stdio Model Context Protocol (MCP) server shared across coding agents, with secure deletion and troubleshooting.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/</id>
+    <title>Parallel Git Merges, Safe Quarantine, and Crash Logs</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T13:00:00Z</updated>
+    <category term="workflows"/>
+    <summary>Merge parallel agent branches inside the Git object store with compare-and-swap safety, quarantine 30-day untouched scripts with auto-restoring tripwires, and capture OOM and crash logs.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/</id>
+    <title>Data Isolation, Door Checks, and Crash-Safe Outbox</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T13:00:00Z</updated>
+    <category term="safety"/>
+    <summary>Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with a crash-safe SQLite outbox.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/</id>
+    <title>Queue Scheduling, Quota Bands, and Anti-Stall Monitoring</title>
+    <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T13:00:00Z</updated>
+    <category term="workflows"/>
+    <summary>Detect stalled agent queues with two honest anti-stall metrics, route work across real provider quota bands instead of arbitrary daily caps, and keep notifications calm.</summary>
   </entry>
 
   <entry>

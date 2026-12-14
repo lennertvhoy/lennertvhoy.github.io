@@ -3,7 +3,7 @@
 I teach IT in Belgium and publish practical engineering guides, browser-native labs, and open-source and source-available tools for people who want to understand what their systems and AI coding agents are actually doing.
 
 - **[Live Hub](https://lennertvhoy.github.io/):** Start-here overview with a 2:06 spoken English audio orientation, symptom search (`⌘K` / `/`), 4 browser labs, and 8 open-source and source-available tools.
-- **[Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/):** Nine plain-English chapters on shared file memory, independent verification, six hard limits, and a starter checklist, with printable A4 PDF and chaptered audio guide.
+- **[Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/):** Nine plain-English chapters on shared file memory, independent verification, six hard limits, 55 copy-paste prompt templates, 7 multi-agent workflow patterns, and a starter checklist, with printable A4 PDF and chaptered audio guide.
 - **[Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/):** Practical guides on AI coding workflows, real failure postmortems, Linux and AMD ROCm setups, Tailscale networking, and classroom teaching toolkits (with English spoken audio companions and a selective Dutch classroom subset).
 - **[Interactive Labs](https://lennertvhoy.github.io/Lenny_Guides/interactive/):** Four runnable browser tools: Mutation Testing Lab, Context-Burn Simulator, FSRS-5 Memory Decay Visualizer, and the 3D Aim Curve Benchmark.
 - **[Tor-Routed Local Agent](https://lennertvhoy.github.io/field-notes/tor-routed-agent/):** Long-form field note (with spoken audio companion) on running a local open-weight model inside a Tor-only VM on a 16 GB AMD GPU.

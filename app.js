@@ -252,10 +252,10 @@
     },
     {
       kind: "Guide",
-      title: "Governing AI Agents (9 Chapters + PDF)",
-      subtitle: "Plain-English guide to shared plain-file memory, independent checks, and six real limits.",
+      title: "Governing AI Agents (9 Chapters + 55 Prompts + PDF)",
+      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, and 55 copy-paste prompt templates.",
       url: "https://lennertvhoy.github.io/governing-ai-agents/",
-      keywords: "governing ai agents guide pdf memory verification limits checklist"
+      keywords: "governing ai agents guide pdf memory verification limits checklist prompts prompt templates copy-paste worktree blueprint forge virtual desktop"
     },
     {
       kind: "Guide",
@@ -415,7 +415,7 @@
             title: data.ai_agents_guide.title,
             subtitle: data.ai_agents_guide.summary || "",
             url: data.ai_agents_guide.url,
-            keywords: "governing ai agents guide pdf chapters memory verification limits"
+            keywords: "governing ai agents guide pdf chapters memory verification limits prompts prompt templates copy-paste worktree blueprint forge virtual desktop"
           });
         }
 
