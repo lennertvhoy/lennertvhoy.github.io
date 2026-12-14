@@ -344,14 +344,14 @@
     "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
     "published": "2026-12-13",
     "updated": "2026-12-14",
-    "chapters": 9,
-    "prompt_templates": 65,
-    "chained_prompt_workflows": 7,
-    "multi_agent_patterns": 7,
+    "chapters": 10,
+    "prompt_templates": 38,
+    "chained_prompt_workflows": 4,
+    "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 61,
+    "pdf_pages": 52,
     "pdf_size_mib": 2.3,
-    "summary": "Nine plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six real limits, 65 copy-paste prompt templates (core templates expanded, specialized scenario templates collapsed per chapter on the web), 7 end-to-end chained prompt workflows, 4 execution shapes, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist, with printable A4 PDF and chaptered English audio guide."
+    "summary": "Ten plain-English chapters on running coding agents daily: shared plain-file memory, independent verification, six real limits, why less scaffolding is needed as tools mature, the human job at Layer 9 (iterative discovery, connecting parallel streams, and keeping focus), 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, and a starter project checklist, with printable A4 PDF and 10-chapter English audio guide."
   },
   "guides": {
     "title": "Lenny Guides",
