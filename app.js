@@ -62,7 +62,7 @@
   var DEPTH_ORDER = ["overview", "practical", "deep"];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
   var DEPTH_STATUS_COPY = {
-    overview: "Overview mode: plain-English starting points, short videos, spoken tour, and browser labs with no install.",
+    overview: "Overview mode: plain-English starting points, spoken audio tour, and browser labs with no install.",
     practical: "Practical mode: copy-paste prompt templates, 19-entry symptom diagnostics, classroom exercises, and extra workflow links across cards.",
     deep: "Deep Dive mode: local GPU isolation, correlated-verifier analysis, zero-dependency Model Context Protocol (MCP), parallel Git quarantine, and all architecture cross-links."
   };
