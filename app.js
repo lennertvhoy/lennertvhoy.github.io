@@ -56,6 +56,99 @@
     });
   }
 
+  /* ---------------- Reading Depth (Overview | Practical | Deep Dive) ---------------- */
+
+  var DEPTH_KEY = "lvh-depth";
+  var DEPTH_ORDER = ["overview", "practical", "deep"];
+  var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
+  var DEPTH_STATUS_COPY = {
+    overview: "Overview mode: plain-English starting points, short videos, spoken tour, and browser labs with no install.",
+    practical: "Practical mode: copy-paste prompt templates, 19-entry symptom diagnostics, classroom exercises, and extra workflow links across cards.",
+    deep: "Deep Dive mode: local GPU isolation, correlated-verifier analysis, zero-dependency Model Context Protocol (MCP), parallel Git quarantine, and all architecture cross-links."
+  };
+  var depthStatusEl = document.getElementById("depth-status");
+
+  function getActiveDepth() {
+    var d = root.getAttribute("data-depth") || "overview";
+    return Object.prototype.hasOwnProperty.call(DEPTH_RANK, d) ? d : "overview";
+  }
+
+  function syncDepthUrl(depth) {
+    try {
+      var u = new URL(window.location.href);
+      if (depth === "overview") {
+        u.searchParams.delete("depth");
+      } else {
+        u.searchParams.set("depth", depth);
+      }
+      window.history.replaceState(null, "", u.toString());
+    } catch (e) {
+      // Ignore history API errors on restricted origins.
+    }
+  }
+
+  function applyDepth(next, persist) {
+    if (!Object.prototype.hasOwnProperty.call(DEPTH_RANK, next)) {
+      return;
+    }
+    root.setAttribute("data-depth", next);
+    Array.prototype.slice.call(document.querySelectorAll('.depth-opt[data-depth-choice]')).forEach(function (btn) {
+      var isActive = btn.getAttribute("data-depth-choice") === next;
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
+    });
+    if (depthStatusEl && DEPTH_STATUS_COPY[next]) {
+      depthStatusEl.textContent = DEPTH_STATUS_COPY[next];
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(DEPTH_KEY, next);
+      } catch (e) {
+        // Ignore storage errors under strict privacy modes.
+      }
+      syncDepthUrl(next);
+    }
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[role="radiogroup"][aria-label="Reading depth"]')).forEach(function (group) {
+    var radios = Array.prototype.slice.call(group.querySelectorAll('.depth-opt[data-depth-choice]'));
+    radios.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyDepth(btn.getAttribute("data-depth-choice"), true);
+      });
+      btn.addEventListener("keydown", function (ev) {
+        var idx = DEPTH_ORDER.indexOf(btn.getAttribute("data-depth-choice"));
+        var nextIdx = -1;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          nextIdx = (idx + 1) % DEPTH_ORDER.length;
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          nextIdx = (idx + DEPTH_ORDER.length - 1) % DEPTH_ORDER.length;
+        } else if (ev.key === "Home") {
+          nextIdx = 0;
+        } else if (ev.key === "End") {
+          nextIdx = DEPTH_ORDER.length - 1;
+        }
+        if (nextIdx >= 0) {
+          ev.preventDefault();
+          applyDepth(DEPTH_ORDER[nextIdx], true);
+          if (radios[nextIdx]) {
+            radios[nextIdx].focus();
+          }
+        }
+      });
+    });
+  });
+
+  applyDepth(getActiveDepth(), false);
+
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === THEME_KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
+      applyTheme(ev.newValue, false);
+    } else if (ev.key === DEPTH_KEY && ev.newValue && Object.prototype.hasOwnProperty.call(DEPTH_RANK, ev.newValue)) {
+      applyDepth(ev.newValue, false);
+    }
+  });
+
   /* ---------------- Mobile Nav Overflow Cue ---------------- */
 
   var mobileNav = document.querySelector(".mobile-nav");
@@ -252,10 +345,10 @@
     },
     {
       kind: "Guide",
-      title: "Governing AI Agents (9 Chapters + 65 Prompts + PDF)",
-      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, 65 copy-paste prompt templates, and 7 chained prompt workflows.",
+      title: "Governing AI Agents (10 Chapters + 38 Prompts + PDF)",
+      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, 38 curated copy-paste prompt templates, and 4 chained prompt workflows.",
       url: "https://lennertvhoy.github.io/governing-ai-agents/",
-      keywords: "governing ai agents guide pdf memory verification limits checklist prompts 65 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 7 patterns"
+      keywords: "governing ai agents guide pdf memory verification limits checklist prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
     },
     {
       kind: "Guide",
@@ -415,7 +508,7 @@
             title: data.ai_agents_guide.title,
             subtitle: data.ai_agents_guide.summary || "",
             url: data.ai_agents_guide.url,
-            keywords: "governing ai agents guide pdf chapters memory verification limits prompts 65 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 7 patterns"
+            keywords: "governing ai agents guide pdf chapters memory verification limits prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
           });
         }
 
@@ -1237,5 +1330,49 @@
     }
     ev.preventDefault();
     openSpotlightFromTrigger(trigger);
+  });
+
+  /* ---------------- 30-Second Video Overview Chapter Seek ---------------- */
+  var videoEls = Array.prototype.slice.call(document.querySelectorAll(".video-player"));
+  videoEls.forEach(function (vid) {
+    vid.addEventListener("play", function () {
+      videoEls.forEach(function (other) {
+        if (other !== vid && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".media-seek[data-video-target]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetId = btn.getAttribute("data-video-target");
+      var video = targetId ? document.getElementById(targetId) : null;
+      if (!video) {
+        return;
+      }
+      var sec = parseFloat(btn.getAttribute("data-seek") || "0");
+      if (!isFinite(sec) || sec < 0) {
+        sec = 0;
+      }
+      function jumpAndPlay() {
+        try {
+          video.currentTime = sec;
+        } catch (e) {}
+        var p = video.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
+        }
+      }
+      if (video.readyState >= 1) {
+        jumpAndPlay();
+      } else {
+        video.addEventListener("loadedmetadata", function onMeta() {
+          video.removeEventListener("loadedmetadata", onMeta);
+          jumpAndPlay();
+        });
+        video.load();
+      }
+    });
   });
 })();

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-depth="overview">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-paB+SfRbo/qZzJkflsHdo1iencXnXoGVd+CN3sDNlAU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NAk49vV7qedINOzPpHJgQ/4zfByU+Q401+4Ec7F/K4c='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lennert Van Hoyweghen — Practical Guides, Labs &amp; Tools</title>
   <meta name="description" content="Practical guides, interactive browser labs, and open-source and source-available tools for AI coding workflows, Linux systems, and IT teaching by Lennert Van Hoyweghen.">
@@ -83,9 +83,24 @@
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
+      try {
+        var depth = "";
+        var m = /[?&]depth=(overview|practical|deep)(?:&|$)/i.exec(window.location.search || "");
+        if (m) {
+          depth = m[1].toLowerCase();
+        } else {
+          var sd = localStorage.getItem("lvh-depth");
+          if (sd === "overview" || sd === "practical" || sd === "deep") {
+            depth = sd;
+          }
+        }
+        if (depth) {
+          document.documentElement.setAttribute("data-depth", depth);
+        }
+      } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261214d">
+  <link rel="stylesheet" href="styles.css?v=20261215d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -106,6 +121,14 @@
       </nav>
 
       <div class="header-controls">
+        <div class="header-depth-wrap">
+          <div class="depth-segmented depth-compact" role="radiogroup" aria-label="Reading depth">
+            <button type="button" role="radio" class="depth-opt" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
+            <button type="button" role="radio" class="depth-opt" data-depth-choice="practical" aria-checked="false" tabindex="-1">Practical</button>
+            <button type="button" role="radio" class="depth-opt" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
+          </div>
+        </div>
+
         <button
           type="button"
           id="cmdk-trigger"
@@ -164,9 +187,140 @@
             Practical guides, browser labs, and tools for coding agents and Linux.
           </h1>
           <p class="hero-lead">
-            Written from daily teaching and real debugging. Everything runs locally or right in your browser, with plain files and zero tracking.
+            Neither AI hype nor bans work: passive use piles up cognitive debt (shipping fluent work you can no longer explain or debug) and hides broken work behind green dashboards, while blanket refusal leaves learners and operators unprepared. Every guide, lab, and tool here is built to keep human judgment in command while automation does real work, using plain files, independent checks, and zero tracking.
           </p>
         </div>
+
+        <div class="hero-depth-panel" aria-label="Choose your reading level">
+          <div class="hero-depth-row">
+            <span class="depth-bar-label">Pick your level:</span>
+            <div class="depth-segmented" role="radiogroup" aria-label="Reading depth">
+              <button type="button" role="radio" class="depth-opt" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
+              <button type="button" role="radio" class="depth-opt" data-depth-choice="practical" aria-checked="false" tabindex="-1">Practical</button>
+              <button type="button" role="radio" class="depth-opt" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
+            </div>
+            <span class="depth-sync-note">Syncs automatically with <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a></span>
+          </div>
+          <p id="depth-status" class="depth-status" aria-live="polite">
+            Overview mode: plain-English starting points, short videos, spoken tour, and browser labs with no install.
+          </p>
+        </div>
+
+        <section id="depth-trails" class="depth-trails" aria-label="Recommended trails for your chosen level">
+          <div class="depth-trails-grid depth-trails-grid--overview" data-depth-only="overview">
+            <article class="trail-card">
+              <span class="trail-tag">Watch or Listen · Under 3 Min</span>
+              <h2 class="trail-title">31-Second Video &amp; 2:20 Spoken Tour</h2>
+              <p class="trail-desc">
+                Get the whole picture in plain English before reading a single technical page: start with the captioned <em>Governing AI Agents</em> clip or the three-chapter spoken orientation.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="#video-overviews">Watch 30s Videos <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="#audio-guide">2:20 Audio Tour</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Plain-English Essay · Any Background</span>
+              <h2 class="trail-title">Conscious Delegation</h2>
+              <p class="trail-desc">
+                Why keeping your own mental model beats blind trust in fluent AI output, and how to decide which tasks to delegate versus keep in your own hands.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Read Essay <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Browser Labs · No Install</span>
+              <h2 class="trail-title">60-Second Interactive Experiments</h2>
+              <p class="trail-desc">
+                Test the core ideas directly in your browser with zero tracking: break a passing test suite, compare cramming against spaced repetition, or simulate chat token burn.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="#labs">Try All 4 Labs <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Lab</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="depth-trails-grid depth-trails-grid--practical" data-depth-only="practical">
+            <article class="trail-card">
+              <span class="trail-tag">Copy-Paste Workflows · Ready to Use</span>
+              <h2 class="trail-title">38 Prompt Templates &amp; 4 Chained Workflows</h2>
+              <p class="trail-desc">
+                Bookmarkable prompt templates and plain-file handoff chains for scoping work, running fresh-eyes reviews, and verifying builds before shipping.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Open Prompt Library <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">34 Prompt Patterns</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Troubleshoot Fast · 19 Symptoms</span>
+              <h2 class="trail-title">Symptom-First Diagnostic Index</h2>
+              <p class="trail-desc">
+                Match a concrete failure (vanishing rules, green tests shipping bugs, runaway token quotas, or stalled queues) straight to the root cause and first check.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Open Diagnostics <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">7 Failure Modes</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Teaching + Starter Repos</span>
+              <h2 class="trail-title">Classroom AI Toolkit &amp; Plain-File Templates</h2>
+              <p class="trail-desc">
+                Seven insight-proof classroom exercises, four oral-check formats, and cloneable <code>ProjectState</code> (project tracker) and <code>StudyState</code> (spaced-repetition study tracker) templates.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="#tools">Cloneable Tools</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="depth-trails-grid depth-trails-grid--deep" data-depth-min="deep">
+            <article class="trail-card">
+              <span class="trail-tag">Local GPU &amp; Isolation · 15 Min</span>
+              <h2 class="trail-title">Tor-Routed Local Agent</h2>
+              <p class="trail-desc">
+                Two-VM Whonix (a privacy OS routed through the Tor onion-routing privacy network) bridge wired to Radiance (an AMD GPU local inference engine), with a 3-minute offline security audit and full benchmarks.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Read Field Note <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Empirical Verification · Live Lab</span>
+              <h2 class="trail-title">Correlated Verifier Problem &amp; Mutation Lab</h2>
+              <p class="trail-desc">
+                Why tests written by the same model share its exact blind spots, how artifact-only verification breaks anchoring, and how to test assertions with deliberate bugs.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Read Analysis <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Lab</a>
+              </div>
+            </article>
+
+            <article class="trail-card">
+              <span class="trail-tag">Zero-Dep Systems &amp; Git Safety</span>
+              <h2 class="trail-title">SQLite Memory MCP &amp; Parallel Git Quarantine</h2>
+              <p class="trail-desc">
+                Build zero-dependency Python Model Context Protocol (MCP) servers with secure-delete SQLite full-text memory, and merge parallel agent branches safely in the Git object store.
+              </p>
+              <div class="trail-links">
+                <a class="trail-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite MCP <span aria-hidden="true">-&gt;</span></a>
+                <a class="trail-sub" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Git Quarantine</a>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <nav id="start" class="directory-grid" aria-label="Start here">
           <article class="dir-card dir-card--half">
@@ -194,7 +348,7 @@
               <span class="dir-card-meta">15 min · Audio</span>
             </div>
             <p class="dir-card-desc">
-              Running an autonomous coding agent on a 16 GB consumer GPU: Tor and Whonix (a Tor-isolated virtual-machine OS) isolation, a 7-minute offline security audit (8 flaws found), failures, and exact local benchmarks.
+              Running an autonomous coding agent on a 16 GB consumer GPU: isolation through the Tor onion-routing privacy network and Whonix (a two-VM privacy OS), a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned), failures, and exact local benchmarks.
             </p>
             <div class="dir-card-links">
               <a class="dir-card-primary" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Read Essay <span aria-hidden="true">-&gt;</span></a>
@@ -216,6 +370,8 @@
             <div class="dir-card-links">
               <a class="dir-card-primary" href="https://lennertvhoy.github.io/Lenny_Guides/">Open Guides <span aria-hidden="true">-&gt;</span></a>
               <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose</a>
+              <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>
+              <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI</a>
               <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a>
               <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/fr/">Français</a>
             </div>
@@ -264,10 +420,26 @@
             <summary>Read full spoken transcript</summary>
             <div class="hub-audio-transcript-body">
               <p><strong>1. Why these guides exist.</strong> Welcome to lennertvhoy.github.io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux. Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.</p>
-              <p><strong>2. Where to start in two minutes.</strong> If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It opens in an executive-friendly Overview mode and switches on demand to Practical and Deep Dive across ten plain-English chapters on the Layer 9 mental model, shared file memory, short steering prompts, four execution shapes, five durable multi-agent patterns, thirty-eight curated copy-paste prompt templates, independent verification, six real limits, and the human role as scaffolding shrinks, with a printable PDF and a full spoken audio guide. If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check. And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.</p>
+              <p><strong>2. Where to start in two minutes.</strong> If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It opens in an executive-friendly Overview mode and switches on demand to Practical and Deep Dive across ten plain-English chapters on the Layer 9 [human governance above AI execution] mental model, shared file memory, short steering prompts, four execution shapes, five durable multi-agent patterns, thirty-eight curated copy-paste prompt templates, independent verification, six real limits, and the human role as scaffolding shrinks, with a printable PDF and a full spoken audio guide. If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check. And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.</p>
               <p><strong>3. Test the ideas yourself.</strong> You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark. When you are ready to apply the habits in your own repositories, grab the plain-file project tracker (ProjectState) or study tracker (StudyState) from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.</p>
             </div>
           </details>
+          <div class="hub-audio-library" aria-label="Spoken audio guides across this site">
+            <span class="hub-audio-library-label">All spoken audio guides across this site:</span>
+            <div class="hub-audio-library-links">
+              <a class="depth-chip" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Governing AI Agents (28:15)</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Tor-Routed Local Agent (15:47)</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/">Lenny Guides Tour (3:00)</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs Tour</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/">Field Prompting</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Correlated Verifier</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">Turtles to Silicon</a>
+              <a class="depth-chip" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a" target="_blank" rel="noopener noreferrer">24:18 AI Podcast Discussion (M4A)</a>
+            </div>
+          </div>
         </section>
 
         <div class="hero-utility">
@@ -306,6 +478,113 @@
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video-overviews" class="section video-overviews-section" aria-labelledby="video-overviews-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">WATCH IN 30 SECONDS</p>
+            <h2 id="video-overviews-heading" class="section-title">30-Second Video Overviews</h2>
+          </div>
+          <p class="section-sub">Closed captions included · Video loads only when you press play</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card" aria-labelledby="video-card-monograph-title">
+            <div class="card-top">
+              <span class="card-tag">0:31 · Governance &amp; Verification</span>
+              <span class="card-badge card-badge--live">Captioned</span>
+            </div>
+            <h3 id="video-card-monograph-title" class="video-card-title">Governing AI Agents (0:31)</h3>
+            <video
+              id="hub-video-monograph"
+              class="video-player"
+              controls
+              preload="none"
+              playsinline
+              width="1280"
+              height="720"
+              poster="/governing-ai-agents/media/explainer-veo-poster-v1.jpg"
+              aria-describedby="hub-video-monograph-caption"
+            >
+              <source src="/governing-ai-agents/media/explainer-veo-v1.mp4" type="video/mp4">
+              <track src="/governing-ai-agents/media/explainer-veo-v1.vtt" kind="captions" srclang="en" label="English" default>
+            </video>
+            <div class="video-cta-row">
+              <a class="btn btn-primary btn-sm video-cta" href="/governing-ai-agents/">
+                Read Governing AI Agents <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+            <p id="hub-video-monograph-caption" class="video-caption">
+              Why calm green dashboards can hide stuck queues, why an agent should never grade its own homework, and how your work moves to Layer 9 (human governance above the 7 technical layers and AI workers). Video loads only when you press play.
+            </p>
+            <details class="video-transcript">
+              <summary>Chapters &amp; full transcript (0:31)</summary>
+              <div class="video-chapters" role="group" aria-label="Governing AI Agents video chapters">
+                <button type="button" class="media-seek" data-video-target="hub-video-monograph" data-seek="0">0:00 · Green dashboards, frozen queues</button>
+                <button type="button" class="media-seek" data-video-target="hub-video-monograph" data-seek="8.5">0:08 · Independent artifact verification</button>
+                <button type="button" class="media-seek" data-video-target="hub-video-monograph" data-seek="18.7">0:19 · Layer 9 human governance</button>
+              </div>
+              <div class="video-transcript-body">
+                <p><strong>0:00</strong> Your agent dashboard can stay calm and green while almost every real task sits frozen behind a quiet queue gate.</p>
+                <p><strong>0:08</strong> An agent should never grade its own homework. A separate verifier checks the actual output artifact before any claim counts as done.</p>
+                <p><strong>0:19</strong> When software handles the execution layers, your job moves up to Layer 9: setting clear intent, boundaries, and verification. Full monograph linked below.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="video-card" aria-labelledby="video-card-field-notes-title">
+            <div class="card-top">
+              <span class="card-tag">0:30 · Local GPU &amp; Isolation</span>
+              <span class="card-badge card-badge--live">Captioned</span>
+            </div>
+            <h3 id="video-card-field-notes-title" class="video-card-title">Tor-Routed Local Agent (0:30)</h3>
+            <video
+              id="hub-video-field-notes"
+              class="video-player"
+              controls
+              preload="none"
+              playsinline
+              width="1280"
+              height="720"
+              poster="/field-notes/tor-routed-agent/media/teaser-veo-poster-v1.jpg"
+              aria-describedby="hub-video-field-notes-caption"
+            >
+              <source src="/field-notes/tor-routed-agent/media/teaser-veo-v1.mp4" type="video/mp4">
+              <track src="/field-notes/tor-routed-agent/media/teaser-veo-v1.vtt" kind="captions" srclang="en" label="English" default>
+            </video>
+            <div class="video-cta-row">
+              <a class="btn btn-primary btn-sm video-cta" href="/field-notes/tor-routed-agent/">
+                Read the full Field Note <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+            <p id="hub-video-field-notes-caption" class="video-caption">
+              Local open-weight inference on a 16 GB consumer GPU wired across a narrow host bridge into two-VM Whonix isolation (<code>Whonix-Workstation</code> for the agent and <code>Whonix-Gateway</code> for Tor routing), paired with a 3-minute offline security audit benchmark. Video loads only when you press play.
+            </p>
+            <details class="video-transcript">
+              <summary>Chapters &amp; full transcript (0:30)</summary>
+              <div class="video-chapters" role="group" aria-label="Tor-Routed Local Agent video chapters">
+                <button type="button" class="media-seek" data-video-target="hub-video-field-notes" data-seek="0">0:00 · Consumer GPU question</button>
+                <button type="button" class="media-seek" data-video-target="hub-video-field-notes" data-seek="8.033">0:08 · Host bridge &amp; Whonix isolation</button>
+                <button type="button" class="media-seek" data-video-target="hub-video-field-notes" data-seek="18.633">0:19 · Three Tor relays &amp; benchmarks</button>
+              </div>
+              <div class="video-transcript-body">
+                <p><strong>0:00</strong> Can an autonomous coding agent run completely on one consumer graphics card, with zero cloud APIs behind it?</p>
+                <p><strong>0:08</strong> I wired the local model across a single narrow host bridge into a hardened Whonix privacy virtual machine so the agent never touches the main system.</p>
+                <p><strong>0:19</strong> Every outbound request routes through three Tor relay hops, peeling one encryption layer at each node. Read the full field note with real benchmarks in the link below.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="video-companions" aria-label="Extended companion downloads for Governing AI Agents">
+          <span class="depth-links-label">Extended companions (Governing AI Agents):</span>
+          <a class="depth-chip" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Compiling_Intent__Architecting_the_Layer_9_Environment.mp4" target="_blank" rel="noopener noreferrer">7:14 Visual Explainer MP4 (55.8 MiB)</a>
+          <a class="depth-chip" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a" target="_blank" rel="noopener noreferrer">24:18 AI Podcast Discussion M4A (17.0 MiB)</a>
+          <a class="depth-chip" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Environment_Engineering_at_Layer_9.pptx" target="_blank" rel="noopener noreferrer">15-Slide Visual Deck PPTX (17.1 MiB)</a>
         </div>
       </div>
     </section>
@@ -416,6 +695,17 @@
             </div>
           </article>
         </div>
+
+        <div class="depth-links-strip" data-depth-min="practical" aria-label="Related practical guides for interactive labs">
+          <span class="depth-links-label">Practical companion guides:</span>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">Context Burn Simulator</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Seven Agent Failure Modes</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/">Field Prompting Techniques</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Correlated Verifier Problem</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/">Parallel Multi-Agent Playbook</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Crash-Safe Outboxes</a>
+        </div>
       </div>
     </section>
 
@@ -425,6 +715,7 @@
           <div>
             <p class="section-index">02 / GUIDES &amp; DEEP DIVES</p>
             <h2 id="knowledge-heading" class="section-title">Start with the problem in front of you</h2>
+            <p class="section-spine">One thread connects these sections: architecting plain-file workflows, independent verification, and classroom habits so AI amplifies human judgment instead of replacing it.</p>
           </div>
           <p class="section-sub">Plain files · Zero tracking · No paywalls</p>
         </div>
@@ -462,7 +753,7 @@
               <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
             </h3>
             <p class="kb-desc">
-              <em>Keeping Long-Running Coding Agents Useful and Safe.</em> Ten plain-English chapters on shared file memory, independent verification, six real limits, why less scaffolding is needed as tools improve, the human job at Layer 9 (iterative discovery, connecting streams, and focus), 38 curated copy-paste prompt templates, 4 chained workflows, 4 execution shapes, 5 durable multi-agent patterns, and a starter checklist, with printable PDF and chaptered audio.
+              <em>Keeping Long-Running Coding Agents Useful and Safe.</em> Ten plain-English chapters on shared file memory, independent verification, six real limits, why less scaffolding is needed as tools improve, human governance above AI execution (Layer 9: iterative discovery, connecting streams, and focus), 38 curated copy-paste prompt templates, 4 chained workflows, 4 execution shapes, 5 durable multi-agent patterns, and a starter checklist, with printable PDF and chaptered audio.
             </p>
             <ul class="kb-links" aria-label="Governing AI Agents entry points">
               <li>
@@ -473,7 +764,7 @@
               </li>
               <li>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">
-                  <span>Ch. 9: Less Scaffolding, Higher Abstraction (Human Role at Layer 9)</span>
+                  <span>Ch. 9: Less Scaffolding, Higher Abstraction (Human Governance Above AI Execution, Layer 9)</span>
                   <span class="kb-link-meta">Read -&gt;</span>
                 </a>
               </li>
@@ -502,6 +793,15 @@
                 </a>
               </li>
             </ul>
+            <div class="depth-links" data-depth-min="practical" aria-label="Governing AI Agents deeper cross-links">
+              <span class="depth-links-label">More at this level:</span>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt Patterns</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/">Field Prompting</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate">Cold-Reader Gate</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Queue Anti-Stall</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Parallel Git Quarantine</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/">Weighted Grading</a>
+            </div>
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/governing-ai-agents/">
                 Open Guide
@@ -549,6 +849,12 @@
                 <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">
                   <span>Classroom AI Toolkit: Exercises, Oral Drills &amp; Policies</span>
                   <span class="kb-link-meta">Teaching -&gt;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">
+                  <span>Conscious Delegation: What Stays Human Judgment</span>
+                  <span class="kb-link-meta">Essay -&gt;</span>
                 </a>
               </li>
               <li>
@@ -606,6 +912,17 @@
                 </a>
               </li>
             </ul>
+            <div class="depth-links" data-depth-min="practical" aria-label="Lenny Guides deeper cross-links">
+              <span class="depth-links-label">More at this level:</span>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Safety Boundaries</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Secret Hygiene</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/reusable-skills/">Reusable Skills</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/getting-started/student-setup/">Student Setup</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/">Headless Agent Desktop</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/">Mullvad VPN + Tailscale</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/linux/backups-and-disk-survival/">Backups &amp; Disk Survival</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/">Zero-Dep MCP</a>
+            </div>
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/Lenny_Guides/">
                 Open Guides
@@ -631,12 +948,12 @@
               <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">An Autonomous, Tor-Routed AI Agent on a Consumer GPU</a>
             </h3>
             <p class="kb-desc">
-              What happened when I wired a local open-weight model into a Tor-only virtual machine on a home desktop GPU: a 7-minute offline security audit (8 flaws found), architecture diagrams, and where local agents still break.
+              What happened when I wired a local open-weight model into a Tor-only virtual machine on a home desktop GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned), architecture diagrams, and where local agents still break.
             </p>
             <ul class="kb-links" aria-label="Tor-Routed Agent sections">
               <li>
                 <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">
-                  <span>01 · What Changed: Local Models &amp; the 7-Minute Audit</span>
+                  <span>01 · What Changed: Local Models on Consumer GPUs</span>
                   <span class="kb-link-meta">Read -&gt;</span>
                 </a>
               </li>
@@ -659,6 +976,15 @@
                 </a>
               </li>
             </ul>
+            <div class="depth-links" data-depth-min="practical" aria-label="Local GPU and isolation deeper cross-links">
+              <span class="depth-links-label">More at this level:</span>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">ROCm Local Text-to-Speech (TTS)</a>
+              <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">Chat Loop to Silicon</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite MCP</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/linux/gaming-coexistence-and-x3d/">Linux Resource-Group (cgroup) Isolation</a>
+              <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Ch. 4: Independent Checks</a>
+            </div>
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
                 Read Essay
@@ -672,6 +998,66 @@
             </div>
           </article>
         </div>
+
+        <section id="proactive-insights" class="insights-block" aria-labelledby="proactive-insights-heading">
+          <div class="insights-head">
+            <div>
+              <p class="insights-kicker">VERIFIED EVIDENCE · WHY PROACTIVE AI MATTERS</p>
+              <h3 id="proactive-insights-heading" class="insights-title">Why proactive AI matters: three verified findings</h3>
+            </div>
+            <p class="insights-sub">Grounded in published studies, live EU rules, and measured benchmarks</p>
+          </div>
+
+          <div class="insights-grid">
+            <article class="insight-card">
+              <span class="insight-num" aria-hidden="true">01</span>
+              <h4 class="insight-card-title">Fluent output hides invisible skill decay</h4>
+              <p class="insight-card-desc">
+                Research on AI-assisted performance (Macnamara et al., 2024) and organizational cognitive automation (Rinta-Kahila et al., 2023) shows skills erode quietly while outputs keep looking smooth, leaving neither performers nor managers aware of the loss until automation fails.
+              </p>
+              <div class="insight-links">
+                <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">
+                  Conscious Delegation <span aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">
+                  Spaced Repetition Lab
+                </a>
+              </div>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-num" aria-hidden="true">02</span>
+              <h4 class="insight-card-title">Accountability prevents AI complacency</h4>
+              <p class="insight-card-desc">
+                Across six experiments with over 1,300 participants (Le &amp; Kunz, 2026), AI complacency came mainly from missing accountability for monitoring outcomes, not from lack of technical skill.
+              </p>
+              <div class="insight-links">
+                <a class="card-link" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">
+                  Ch. 4: Independent Verification <span aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">
+                  Mutation Testing Lab
+                </a>
+              </div>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-num" aria-hidden="true">03</span>
+              <h4 class="insight-card-title">Real rules and real footprint, not hype or myth</h4>
+              <p class="insight-card-desc">
+                Under the European Union AI Act (Regulation (EU) 2024/1689), AI literacy (Article 4, binding from February 2025 with no standalone fine) sits alongside transparency rules (Article 50) and penalties for listed breaches (Article 99). Real water and power use also sits between viral myths and denial: Li et al. (2023/2025) estimated around 500 mL per 10 to 50 medium GPT-3 (OpenAI's 2020 language model) responses rather than per query, modern Gemini text prompts use a median of about 0.26 mL (Google, August 2025), and the International Energy Agency (IEA) projects global data-center electricity rising from 415 terawatt-hours (TWh) in 2024 toward about 1,000 TWh by 2030.
+              </p>
+              <div class="insight-links">
+                <a class="card-link" href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">
+                  Classroom AI Toolkit <span aria-hidden="true">-&gt;</span>
+                </a>
+                <a class="card-link card-link--muted" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
+                  Local GPU Field Note
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -907,6 +1293,18 @@
           <p class="catalog-empty-text">No matching tools found. Clear the search box or switch back to <strong>All</strong>.</p>
           <button type="button" id="catalog-reset" class="btn-inline">Reset filters</button>
         </div>
+
+        <div class="depth-links-strip" data-depth-min="practical" aria-label="Related practical and deep-dive guides for local tools">
+          <span class="depth-links-label">Setup &amp; architecture guides:</span>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState Guide</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">StudyState Guide</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates &amp; Checklists</a>
+          <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate">Cold-Reader Gate</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/">Zero-Dep MCP Servers</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">ROCm Local Text-to-Speech (TTS) &amp; VRAM</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/">Headless Agent Desktop</a>
+          <a class="depth-chip depth-chip--deep" data-depth-min="deep" href="https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/">Mullvad VPN + Tailscale</a>
+        </div>
       </div>
     </section>
 
@@ -1058,6 +1456,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261214e" defer></script>
+  <script src="app.js?v=20261215c" defer></script>
 </body>
 </html>

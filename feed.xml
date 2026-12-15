@@ -14,11 +14,11 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
-    <title>Governing AI Agents: 9 Chapters, 65 Prompt Templates &amp; Printable PDF</title>
+    <title>Governing AI Agents: 10 Chapters, 38 Prompt Templates &amp; Printable PDF</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <updated>2026-12-14T13:15:00Z</updated>
+    <updated>2026-12-15T12:00:00Z</updated>
     <category term="guides"/>
-    <summary>Nine plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six real limits, 65 copy-paste prompt templates (core templates expanded, specialized scenario templates collapsed per chapter on the web), 7 end-to-end chained prompt workflows, 4 execution shapes, 7 multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
+    <summary>Ten plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six real limits, human governance above AI execution (Layer 9), 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
   </entry>
 
   <entry>
@@ -81,7 +81,7 @@
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T17:00:00Z</updated>
     <category term="deep-dive"/>
-    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 7-minute automated security audit of a small sample app, architecture diagrams, and where local agents still fail.</summary>
+    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture diagrams, and where local agents still fail.</summary>
   </entry>
 
   <entry>

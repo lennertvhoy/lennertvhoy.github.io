@@ -490,7 +490,7 @@
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
         "reading_time_minutes": 15,
-        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 7-minute automated security audit of a small sample app, architecture, and where local agents still stall."
+        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture, and where local agents still stall."
       }
     ]
   },
