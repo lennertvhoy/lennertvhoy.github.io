@@ -351,8 +351,11 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 70,
-    "pdf_size_mib": 3.2,
+    "pdf_pages": 73,
+    "pdf_size_mib": 3.4,
+    "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
+    "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
+    "audio_duration": "33:36",
     "summary": "I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs."
   },
   "guides": {
