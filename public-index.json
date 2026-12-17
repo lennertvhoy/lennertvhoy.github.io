@@ -353,7 +353,7 @@
     "execution_shapes": 4,
     "pdf_pages": 70,
     "pdf_size_mib": 3.2,
-    "summary": "My coding agents used up their daily limit by lunchtime. I raised it from six jobs to forty and nearly ran out again that evening. I went back through the logs to see what stopped the queue and what I got wrong when I first wrote about it."
+    "summary": "I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs."
   },
   "guides": {
     "title": "Lenny Guides",
