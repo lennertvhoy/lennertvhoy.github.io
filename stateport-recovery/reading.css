@@ -459,6 +459,55 @@
   .mast { flex-wrap: wrap; }
   .receipt { padding-inline: .9rem; }
 }
+.sample {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: .45rem;
+  padding: clamp(1.2rem, 2.45vw, 2rem);
+  margin: .55rem .45rem .55rem 0;
+  box-shadow: .45rem .45rem 0 var(--bg-tinted), .45rem .45rem 0 1px var(--border);
+}
+.reading .sample h2 { font-size: clamp(1.42rem, 2.05vw, 1.77rem); line-height: 1.13; }
+.sample dl { margin: 1.25rem 0; }
+.sample dl > div + div { border-top: 1px dashed var(--border-strong); margin-top: .9rem; padding-top: .9rem; }
+.sample dt { font: 650 1rem/1.45 var(--font-sans); color: var(--ink); }
+.sample dl > div:last-child dt { color: var(--gold); }
+.sample dd { font-size: 1rem; line-height: 1.5; margin: .2rem 0 0; color: var(--ink-muted); }
+.sample a { color: var(--foam); display: block; width: fit-content; padding-block: .4rem; font-weight: 600; font-size: .965rem; }
+.story .receipt { margin: 1.35rem .45rem 1.85rem 0; padding: 1.05rem 1.5rem 1.25rem; }
+.story .receipt-name { font-size: 1.12rem; }
+.story .jacket { width: 3.4rem; }
+.story .receipt dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.story .receipt dl > div { align-items: flex-start; padding-top: .65rem; }
+.story .receipt dl > div + div { border: 0; margin: 0; }
+.story .receipt dl dt { font-size: 1rem; }
+.story .receipt dl dd { font-size: 1.58rem; }
+.story .split-bar { margin: .9rem 0 .25rem; }
+@media (max-width: 47rem) {
+  .opening { padding-top: 1.45rem; }
+  .opening .premise p:not(.rubric) { font-size: 1.05rem; line-height: 1.52; }
+  .opening .premise p.first { font-size: 1.14rem; }
+  .opening .premise h1 { margin-bottom: 1rem; }
+  .reading .rubric { margin-bottom: .6rem; }
+  .scope { order: 0; }
+  .sample { margin-top: 1.65rem; }
+  .story .receipt { padding-inline: 1.15rem; }
+}
+@media (max-width: 23rem) {
+  .story .receipt { padding-inline: .8rem; }
+  .story .receipt-name { gap: .55rem; }
+  .story .receipt dl { gap: .5rem; }
+}
+@media print {
+  .sample { break-inside: avoid; border: 1pt solid #aaa; box-shadow: none; margin: 10pt 0; padding: 8pt 10pt; }
+  .reading .sample h2 { font-size: 14pt; }
+  .sample dl { margin: 3pt 0; }
+  .sample dt, .sample dd { display: inline; font-size: 10.5pt; line-height: 1.35; }
+  .sample dt { margin-right: .55em; }
+  .sample dl > div, .sample dl > div + div { padding: 0; border-top: 0; margin-block: 4pt; }
+  .sample a { display: none; }
+  .story .practice, .story .practice + p { font-size: 11pt; }
+}
 @media print {
   .rubric span, .rubric time { display: inline; }
   @page { margin: 15mm 16mm; }

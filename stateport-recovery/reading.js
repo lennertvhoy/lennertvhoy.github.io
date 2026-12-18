@@ -66,7 +66,9 @@
           "Check your work",
           "Ten percent of €60 is €6. Subtract €6 from €60 and you pay €54.",
           "",
-          "Sharing permission was withdrawn. The outcome of request r1 for an extra exercise is unknown.",
+          "In this fictional lesson, permission to share was withdrawn.",
+          "The student also asked an online tutor for a train fare exercise. The request was called r1.",
+          "A computer shut down before the reply arrived. Whether the tutor accepted the request is unknown.",
           "This copy cannot authorize sharing or a payment."
         ].join("\n") + "\n";
         if (recordUrl) URL.revokeObjectURL(recordUrl);
@@ -171,6 +173,11 @@
     });
     var active = -1;
     var queued = false;
+    var inputCount = 0;
+    function rememberInput() { inputCount += 1; }
+    ["wheel", "pointerdown", "touchstart", "keydown"].forEach(function (name) {
+      window.addEventListener(name, rememberInput, { passive: true });
+    });
     function locate() {
       queued = false;
       var index = -1;
@@ -194,16 +201,20 @@
     function settleFragment() {
       var target = document.getElementById(window.location.hash.slice(1));
       if (!target || !target.closest("main")) return;
+      var initialInput = inputCount;
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
           var header = document.querySelector(".site-header");
           var boundary = getComputedStyle(header).position === "sticky" ?
             header.getBoundingClientRect().bottom : 0;
           var top = target.getBoundingClientRect().top;
-          if (top < boundary && top > -window.innerHeight / 2) {
+          if (initialInput !== inputCount || window.location.hash !== "#" + target.id) return;
+          var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+          var belowMargin = getComputedStyle(root).scrollBehavior !== "smooth" && top > margin + 2;
+          if ((top < boundary || belowMargin) && Math.abs(top) < window.innerHeight / 2) {
             target.scrollIntoView({ block: "start", behavior: "instant" });
           }
-          schedule();
+          locate();
         });
       });
     }

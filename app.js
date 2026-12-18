@@ -324,15 +324,15 @@
   var FALLBACK_ITEMS = [
     {
       kind: "Essay",
-      title: "What survives when a study app disappears?",
-      subtitle: "A student writes €68 instead of €12 for the discount on a jacket. Five years later, that mistake helps a teacher choose the next question. Try the lesson without installing StatePort, a prototype that keeps study files on your computer.",
+      title: "What can StatePort do that a folder can’t?",
+      subtitle: "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
       url: "stateport-recovery/index.html",
       keywords: "stateport studystate projectstate lesson recover offline backup study app permissions quine self-hosting rebuild verification score discount wrong answer export memory rust"
     },
     {
       kind: "Essay",
       title: "How to test a StatePort replacement",
-      subtitle: "Check memory use, recover a lesson and test whether a failed attempt can disappear from the score.",
+      subtitle: "StatePort runs apps on your computer. Check memory use, recover a lesson and see how a failed test disappeared from the score.",
       url: "stateport-recovery/tests.html",
       keywords: "stateport testing memory windows wsl2 python rust go sqlite quine self-hosting permissions agent governance outbox recovery study experiment upgrade"
     },

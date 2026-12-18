@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-18T12:13:23Z",
+  "updated_at": "2026-12-18T13:41:16Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -484,9 +484,9 @@
   "essays": [
     {
       "id": "stateport-recovery",
-      "title": "What survives when a study app disappears?",
+      "title": "What can StatePort do that a folder can’t?",
       "url": "https://lennertvhoy.github.io/stateport-recovery/",
-      "summary": "A student writes €68 instead of €12 for the discount on a jacket. Five years later, that mistake helps a teacher choose the next question. Try the lesson without installing StatePort, a prototype that keeps study files on your computer.",
+      "summary": "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
       "keywords": [
         "stateport",
         "studystate",
@@ -513,7 +513,7 @@
       "id": "stateport-tests",
       "title": "How to test a StatePort replacement",
       "url": "https://lennertvhoy.github.io/stateport-recovery/tests.html",
-      "summary": "Check memory use, recover a lesson and test whether a failed attempt can disappear from the score.",
+      "summary": "StatePort runs apps on your computer. Check memory use, recover a lesson and see how a failed test disappeared from the score.",
       "keywords": [
         "stateport",
         "testing",

@@ -5,24 +5,24 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>What survives when a study app disappears? · Lennert Van Hoyweghen</title>
-  <meta name="description" content="A wrong answer can tell a teacher what to ask next. Open a sample lesson without the original app and see what a replacement needs to preserve.">
+  <title>What can StatePort do that a folder can’t? · Lennert Van Hoyweghen</title>
+  <meta name="description" content="StatePort runs study and project apps on your computer. A saved lesson can show a tutor where you left off. Can it also tell you whether a paid request went through?">
   <link rel="canonical" href="https://lennertvhoy.github.io/stateport-recovery/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
-  <meta property="og:title" content="What survives when a study app disappears?">
-  <meta property="og:description" content="A wrong answer can tell a teacher what to ask next. Open a sample lesson without the original app and see what a replacement needs to preserve.">
+  <meta property="og:title" content="What can StatePort do that a folder can’t?">
+  <meta property="og:description" content="StatePort runs study and project apps on your computer. A saved lesson can show a tutor where you left off. Can it also tell you whether a paid request went through?">
   <meta property="og:url" content="https://lennertvhoy.github.io/stateport-recovery/">
   <meta property="og:image" content="https://lennertvhoy.github.io/stateport-recovery/card.png">
-  <meta property="og:image:alt" content="The jacket costs €80 before a 15% discount. The saving is €12. The price you pay is €68.">
+  <meta property="og:image:alt" content="StatePort runs study apps on your computer. In the example lesson, a student wrote €68 for the saving on an €80 jacket at 15% off. That’s the price. The saving was €12.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="reading.css?v=20261218">
-  <script src="reading.js?v=20261218"></script>
+  <link rel="stylesheet" href="reading.css?v=20261218b">
+  <script src="reading.js?v=20261218b"></script>
 </head>
 <body class="reading" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,53 +38,68 @@
   <main class="page-frame" id="main">
     <header class="opening">
       <div class="premise">
-        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">StatePort · Design proposal<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
-        <h1>What survives when a study app disappears?</h1>
-        <p class="first">A jacket costs €80. It’s 15% off. Your study app asks how much you’d save. You write €68.</p>
-        <p class="first">That’s exactly right for a different question. It’s what you’d pay.</p>
-        <p>Five years later the app is gone. If all you kept was the correct answer, €12, your next teacher would miss a clue. You might already know how to calculate a percentage.</p>
+        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">Design proposal<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
+        <h1>What can StatePort do that a folder can’t?</h1>
+        <p class="first">StatePort runs apps on your computer for studying or managing software projects. You work in a browser and choose what an artificial intelligence (AI) assistant may do with your files. Development is paused.</p>
+        <p>A folder with your old exercises and answers is enough to show a new AI tutor where you left off. Why install StatePort?</p>
+        <p>Imagine a tutor who charges per exercise. You ask for an extra one about train fares. In this proposal, StatePort saves your request in the lesson folder and sends it with a reference number. Your laptop shuts down before you get a reply.</p>
+        <p>Did the order go through? Your folder can’t tell you. If the tutor can look up orders, StatePort would ask about yours when you reopen the lesson. Even a confirmed order can leave the bill in doubt. Before you risk paying twice, StatePort would warn you and wait for your decision.</p>
       </div>
-      <figure class="receipt">
-      <figcaption class="receipt-name"><svg class="jacket" viewBox="0 0 118 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M43 14 29 20q-6 2-8 9L5 77l15 5 14-32-3 43q28 5 56 0l-3-43 14 32 15-5-16-48q-2-7-8-9l-14-6" fill="var(--foam-soft)"/>
-        <path d="M43 14 46 6q13-3 26 0l3 8-16 13Z" fill="var(--foam-soft)"/>
-        <path d="M43 14 39 27l9-3 11 8 11-8 9 3-4-13M46 6l13 17L72 6M59 27v68M31 87q28 4 56 0M23 27l11 23M95 27 84 50M7 71l15 6m89-6-15 6M48 61l-10 11m32-11 10 11M69 41h9m-15-6v8"/>
-      </svg><span>Jacket <small>15% off</small></span><strong>€80</strong></figcaption>
-      <div class="split-bar" aria-hidden="true"><i></i><i></i></div>
-      <dl>
-        <div><dt>You save <small>15% of €80</small></dt><dd>€12</dd></div>
-        <div><dt>You pay <small>€80 − €12</small></dt><dd>€68</dd></div>
-      </dl>
-    </figure>
-      <div class="scope"><p>StatePort is a prototype for running apps that keep your work on your computer. You can <a href="#lesson">try the fictional lesson</a> in a browser without StatePort, an account or an installation.</p>
-        <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">Windows 11 test release</a> is paused. The <a href="https://github.com/lennertvhoy/StatePort-Source">source snapshot for that version, Alpha.26, is archived</a>.</p>
+      <aside class="sample" aria-labelledby="sample-title">
+        <h2 id="sample-title">Inside a saved lesson</h2>
+        <dl>
+          <div><dt>Last answer</dt><dd>€68. The student gave the price of a jacket after a discount. The question asked how much they saved.</dd></div>
+          <div><dt>Already in the folder</dt><dd>A €60 backpack is 10% off. The next question asks for both the saving and the price.</dd></div>
+          <div><dt>Extra exercise</dt><dd>The request for a train fare question is on file. The laptop shut down before the reply arrived.</dd></div>
+        </dl>
+        <a href="#lesson">Try the backpack question here</a>
+        <a href="#request">Why the missing reply matters</a>
+      </aside>
+      <div class="scope">
+        <p>This fictional lesson works in your browser without an account or installation. It never contacts a tutor or sends a paid request.</p>
+        <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">Windows 11 test release</a> is paused. The <a href="https://github.com/lennertvhoy/StatePort-Source">source code for that release, Alpha.26, is archived</a>.</p>
       </div>
     </header>
     <div class="reader-layout">
       <nav class="contents" aria-label="On this page">
         <p>On this page</p>
         <ol>
-          <li><a href="#lesson">The second question</a></li>
-          <li><a href="#work">What needs to run</a></li>
-          <li><a href="#files">What travels</a></li>
-          <li><a href="#request">A missing reply</a></li>
+          <li><a href="#lesson">The saved lesson</a></li>
+          <li><a href="#request">A possible second charge</a></li>
+          <li><a href="#files">What the folder holds</a></li>
+          <li><a href="#work">Closing the window</a></li>
           <li><a href="#memory">Laptop memory</a></li>
-          <li><a href="#rebuild">Building a replacement</a></li>
-          <li><a href="#scorer">The missing failure</a></li>
+          <li><a href="#rebuild">Replacing the program</a></li>
+          <li><a href="#scorer">A misleading score</a></li>
           <li><a href="#decision">Who decides</a></li>
         </ol>
       </nav>
       <article class="story">
         <section id="lesson" aria-labelledby="lesson-heading">
-          <h2 id="lesson-heading">A second try, five years later</h2>
-          <p>On the jacket question you gave the price, €68, when the app asked for the saving, €12. A teacher who can see that answer has a reason to ask for both amounts this time.</p>
+          <h2 id="lesson-heading">What a new tutor can tell from one wrong answer</h2>
+          <p>Suppose you saved a copy of a lesson as a text file on your computer. Five years later the study app is gone. You can still open that file. Could a different tutor pick up where you left off?</p>
+          <p>In this example, the file includes your first attempt. A jacket costs €80 and it’s 15% off. The app asked how much you’d save. You wrote €68.</p>
+          <figure class="receipt">
+            <figcaption class="receipt-name"><svg class="jacket" viewBox="0 0 118 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M43 14 29 20q-6 2-8 9L5 77l15 5 14-32-3 43q28 5 56 0l-3-43 14 32 15-5-16-48q-2-7-8-9l-14-6" fill="var(--foam-soft)"/>
+              <path d="M43 14 46 6q13-3 26 0l3 8-16 13Z" fill="var(--foam-soft)"/>
+              <path d="M43 14 39 27l9-3 11 8 11-8 9 3-4-13M46 6l13 17L72 6M59 27v68M31 87q28 4 56 0M23 27l11 23M95 27 84 50M7 71l15 6m89-6-15 6M48 61l-10 11m32-11 10 11M69 41h9m-15-6v8"/>
+            </svg><span>Jacket <small>15% off</small></span><strong>€80</strong></figcaption>
+            <div class="split-bar" aria-hidden="true"><i></i><i></i></div>
+            <dl>
+              <div><dt>You save <small>15% of €80</small></dt><dd>€12</dd></div>
+              <div><dt>You pay <small>€80 − €12</small></dt><dd>€68</dd></div>
+            </dl>
+          </figure>
+          <p>If you’d kept only the correct answer, €12, a teacher would have no idea where you went wrong. Show them the €68 and they have a clue. It’s exactly what you’d <em>pay</em>. You might already know how to calculate a percentage.</p>
+          <p>The same text file includes a second question. It asks for both amounts to find out whether you can tell them apart. You can try it here without an account or installation.</p>
           <p class="problem">A backpack costs €60. It’s 10% off. How much do you save, and how much do you pay?</p>
           <p class="paper lines">You save €__________ <span>You pay €__________</span></p>
           <ol class="paper" id="record-on-paper" aria-label="Checked answers"></ol>
           <form id="practice" class="practice" hidden autocomplete="off" novalidate>
             <fieldset>
-              <legend>Try the backpack question</legend>
-              <p id="entry-hint">Enter both amounts in euros. Choose <strong>Check my answer</strong> to see how you did. Then choose <strong>Save the answers as text</strong> to keep every try. The page keeps your answers in this browser until you leave or reload.</p>
+              <legend>Try it here if you like</legend>
+              <p id="entry-hint">Enter both amounts in euros and choose <strong>Check my answer</strong>. You can try again. A link called <strong>Save the answers as text</strong> appears after the first check. One download keeps the original €68 and every backpack answer you’ve checked so far. Leaving or reloading this page clears your entries.</p>
               <div class="amounts">
                 <label for="saving">You save (€)
                   <input id="saving" aria-describedby="entry-hint" type="text" inputmode="decimal" maxlength="12" required>
@@ -102,61 +117,83 @@
             </fieldset>
           </form>
           <p id="answer-key">Ten percent of €60 is €6. Subtract €6 from €60 and you pay €54. If you wrote €54 for the saving, you made the same mistake with different numbers.</p>
-          <p><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> is a template for keeping track of what you’ve learned and what to review. A new app needs to know why the backpack question comes next. The example folder below keeps the original attempt and the question it led to. The sample format is a proposal for StatePort, the software that runs these apps. Its <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">public release</a> doesn’t create these files.</p>
-          <div class="example-files">
-            <a class="take" href="lesson.zip" download>Download the example lesson (ZIP) <span aria-hidden="true">↓</span></a>
-            <p>The download is a compressed folder with the lesson as it stood before your second try. Unzip it and open <code>lesson.md</code> in a text editor. It contains both questions and the answer key. With your network off, look under “About this copy” and check that the €68 answer was the only attempt and the backpack question is still due.</p>
-            <p>For a second check, open <code>progress.json</code> as text. It stores amounts in cents, so 6800 means €68. It also lists an extra exercise request, <code>r1</code>. The file can’t tell you whether the service accepted that request. The backpack question is already in <code>lesson.md</code> and works either way. The file <code>history.sqlite</code> holds the same records for a database reader. You only need <code>lesson.md</code> to finish the exercise.</p>
-          </div>
-        </section>
-        <section id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">What should run while you read your notes?</h2>
-          <p>You open yesterday’s lesson, check a mistake and ask for another exercise. Which of those steps needs a running agent?</p>
-          <p>An agent is a program that can use tools on your behalf. You can read the saved answer and check the arithmetic without one. Even the next question can be waiting in the folder.</p>
-          <p>Suppose you want a new example about train fares, with feedback on your reasoning. Now you might ask an artificial intelligence (AI) service to write one. That service is the provider. A worker is the program that handles the request.</p>
-          <p>A StatePort replacement has to keep the lesson usable while a worker is busy. Test it on a laptop with 16 gigabytes of memory. Keep the same document and spreadsheet open. Count one request as one job, however many attempts it takes. A process is a running program. A search index helps the app find files.</p>
-          <ol class="checks">
-            <li>Open a lesson and review the last answer with the network disconnected. Show the original answer, the check that failed and the next exercise already saved. Record which processes woke up.</li>
-            <li>Ask for a new exercise. If the chosen provider needs a connection, show exactly what is waiting. Keep the lesson usable. Reconnect and let the requested work continue under the user’s existing permissions.</li>
-            <li>Close the window while the exercise is being generated. Reopen it. Show one job and explain whether it finished, failed, or needs a check after an interruption.</li>
-            <li>Move the study files to a second computer. Rebuild the local search index and show the same progress. Keep account access and machine permissions local. A copied job record must never start another paid request. Test the case where the provider received the request and the first laptop died before confirmation. Flag the uncertainty before the user submits it again.</li>
-          </ol>
-          <p>Repeat with a coding project running alongside the lesson. Measure how long it takes to open the lesson while the coding agent is busy. That delay matters to the student even when every service reports that it is healthy.</p>
-        </section>
-        <section id="files" aria-labelledby="files-heading">
-          <h2 id="files-heading">What travels with an application</h2>
-          <p>Suppose you’re adding an export button to the study app. Keep goals, progress, examples, the rules for checking results and the evidence users need in inspectable files. The proposed folder is called a <a href="tests.html#files">State Bundle</a>. <a href="tests.html#archive">Version 1</a> of the example uses cents. Misread 6800 as euros and you’re off by a factor of a hundred.</p>
-          <p>A subtler bug showed up when converting cents to euros and back. A deliberately broken converter rounded prices to whole euros. It preserved €68 perfectly. Give it <a href="tests.html#five-years">€68.01</a> and it loses a cent.</p>
-          <p><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, a template for tracking software projects, needs a similar handover. Imagine a test failing because a program charged €6,800 for a €68 purchase. Save enough for another developer to reproduce the failure. Include the goal, the last verified result, the current failure and the permitted next action. Link to the supporting files. Only read data the application can access. Keep unrelated accounts and their search indexes separate.</p>
-          <p>Now take the student’s side. You stopped sharing the lesson yesterday. A week-old copy still says sharing is allowed. The app must check your current settings outside the backup. If it can’t find them, the lesson stays private.</p>
+          <p>What would the new tutor do with your answer? If you put the price in the space for the saving again, the tutor might ask how much of your €60 would still be in your pocket as you left the shop. If you got both amounts right, there may be no reason to repeat the lesson.</p>
+          <p>An answer sheet like this fits in a plain text file. You or a teacher can read it in any text editor. You decide whether to show it to a new tutor. For a longer course, you could use <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, a template for tracking what you’ve learned and what to review. You need neither that template nor StatePort, the program that runs the study app, to open the answer sheet. What changes if you ask an online tutor for another exercise and it costs money?</p>
         </section>
         <section id="request" aria-labelledby="request-heading">
-          <h2 id="request-heading">A request with no reply</h2>
-          <p>Suppose a service charges for writing an extra exercise. Your laptop shuts down just before the service accepts the request, or just after. Both can leave the same entry in your file.</p>
-          <p>In <code>progress.json</code>, <code>r1</code> is the request for an extra exercise. If the service can look up <code>r1</code>, the app should check there. Otherwise, the outcome stays unknown. Resending could mean paying twice.</p>
-          <p>A small local service could display saved state and accept requests. Start execution tools when needed. A user who schedules work must still get it with the window closed. Save each request before waking a worker and check pending work after a restart or missed wake-up. A timer can wake one such tool, the worker that sends requests. It must distinguish unsent requests from ones that may have arrived.</p>
-          <p class="note-link"><a href="tests.html#outbox">How to test both crashes without sending a second request</a></p>
+          <h2 id="request-heading">Did the tutor get the request?</h2>
+          <p>You can do a saved exercise about the price of a backpack offline. For a new one about train fares, you ask an online tutor who charges a fee and gives feedback on your reasoning. The service that runs the tutor is the provider.</p>
+          <p>In this proposal, you ask through the study app. StatePort, the program that runs the app on your laptop, saves the request in your lesson folder and tries to send it. The power cuts out. When you reopen the lesson there’s no reply. Two very different events would leave that same record.</p>
+          <ul>
+            <li><strong>The request never arrived.</strong> The tutor is doing nothing. You could wait all day.</li>
+            <li><strong>The tutor accepted the request.</strong> It may already have charged you. Sending the same question again could buy you a second exercise.</li>
+          </ul>
+          <p>The two cases look identical on the laptop. Even a perfect backup can’t settle this.</p>
+          <p>StatePort could send a reference number with your request, say <code>r1</code>, and keep it in your folder. When you reopen the lesson, StatePort would automatically ask the provider what happened to order <code>r1</code>. This depends on the provider being able to look it up. No real provider was tested here. What should the app show you then?</p>
+          <ul class="outcomes">
+            <li><strong>Accepted.</strong> The provider has your order. You can check on delivery without ordering again. You might still need to check the bill.</li>
+            <li><strong>Declined.</strong> The provider confirms it rejected the order without charging you. You can decide whether to try again.</li>
+            <li><strong>Unknown.</strong> The provider can’t check or finds no matching record. Imagine it took payment just before its own system stopped, too. The charge could have gone through even if it never saved the number. StatePort warns you and waits. You could check your bill or contact the provider before deciding whether to order again.</li>
+          </ul>
+          <p>Copying the lesson to another computer must never send the request again.</p>
+          <p class="note-link"><a href="tests.html#outbox">The test notes show how to simulate a power cut before and after acceptance without spending money.</a></p>
+        </section>
+        <section id="files" aria-labelledby="files-heading">
+          <h2 id="files-heading">What belongs in the folder?</h2>
+          <p>If you rely on StatePort to run your study and project apps, what happens when StatePort itself breaks? In a <a href="tests.html#upgrade">Windows test</a> on November 13, 2026, an update stopped the old version and left neither version running. Two days later a separate tool got the old one back. After recovery, all 54 files in one software project matched the copy from before the update. Making a fresh backup failed. The test didn’t establish why, or whether the work could have continued while StatePort was down.</p>
+          <p>How much could another program recover from the files alone? Consider a student moving a lesson to a second computer. The tutor needs the goal, the student’s progress and the examples they saw. An export button should save the rule for checking an answer, the student’s actual attempt and the reason for the next question. The new app needs all three.</p>
+          <p>The proposal is to keep all of this in a folder called a <a href="tests.html#files">State Bundle</a>. You can inspect the files yourself. In this example, a student gave the price of a jacket when asked for the saving. That’s why the next question, about a backpack, asks for both amounts. The folder also records a request for an extra exercise that still has no reply. The public version of StatePort doesn’t produce this format.</p>
+          <div class="example-files">
+            <a class="take" href="lesson.zip" download>Download the example lesson (ZIP) <span aria-hidden="true">↓</span></a>
+            <p>This compressed folder shows the lesson <strong>before</strong> you tried the backpack question. To check it offline, unzip it and open <code>lesson.md</code> in a text editor. Both questions and the answer key are there. Under “About this copy” you’ll see one attempt, €68, and the backpack question still due.</p>
+            <p>You only need that first file to finish the lesson. The other two let a replacement app read the records. Open <code>progress.json</code> as text and you’ll find <code>6800</code> cents for the answer and <code>r1</code> for the request whose outcome is unknown. A database program can read the same records in <code>history.sqlite</code>.</p>
+          </div>
+          <p>It matters that <a href="tests.html#archive">the first version of the format</a> specifies cents. If a replacement app reads 6800 as euros, a €68 answer becomes €6,800.</p>
+          <p>A much quieter error turned up in a test. A deliberately broken program converted cents to euros and back, rounding to whole euros along the way. It got €68 exactly right. Give it <a href="tests.html#five-years">€68.01</a> and you lose a cent.</p>
+          <p>Now imagine a shop’s software actually charged €6,800 for a €68 purchase. The developer fixing it could use <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, a template for keeping track of software projects. A colleague taking over needs the goal, the last result anyone checked, a way to reproduce the failure, links to the evidence and permission for the next step. Permission to prepare a fix needn’t include permission to publish it.</p>
+          <p>The lesson has the same problem with permissions. Suppose you stopped sharing it with a tutor yesterday and restored last week’s copy today. That copy still says sharing is allowed. StatePort must check your current settings outside the backup. If it can’t find them, the lesson stays private.</p>
+          <p>The new computer can rebuild the list it uses to search the files. That list, called a search index, should cover only files the app may read. Each account needs its own index. A copy of the folder carries neither your sign-in details nor permission to use tools on the first computer.</p>
+        </section>
+        <section id="work" aria-labelledby="work-heading">
+          <h2 id="work-heading">What happens when you close the window?</h2>
+          <p>The study app is what you see in the browser. StatePort runs it on your computer. In this design you could ask an online tutor to write an exercise, then close the browser. StatePort would still handle the request. If all you do is read yesterday’s lesson, why start the program that contacts the tutor at all?</p>
+          <p>One option is to keep a small program running on your computer. It would show saved work and record new requests. A second program, the <em>worker</em>, would start when a request needs sending. A timer could wake it for a scheduled job.</p>
+          <p>The order matters. StatePort would save the request before waking the worker. After a restart or a missed wake-up, it could find unfinished jobs. Suppose you allowed it to order one exercise today. If the request never went out, it could still go out today. If you withdrew permission or the day had passed, it would have to ask again. A request that might have reached the tutor needs checking first.</p>
+          <p>How would anyone know this works? A developer could follow one lesson on a laptop with 16 gigabytes of memory, keeping the same document and spreadsheet open. Here’s what the student should experience in that test.</p>
+          <ol class="checks">
+            <li><strong>Offline.</strong> The student can see their €68 answer, find out why it was marked wrong and try the next saved question. They gave the price of a jacket when asked for the saving. The developer checks which processes started. A process is a running copy of a program.</li>
+            <li><strong>Waiting for a connection.</strong> The student asks the tutor for a new example about train fares. The app shows what’s waiting. The lesson stays usable. Once the connection returns, the request can go ahead within the permission already given.</li>
+            <li><strong>Window closed.</strong> The worker carries on. When the student comes back there’s one job, however many attempts it took. The app shows whether it finished, failed or needs checking after an interruption.</li>
+            <li><strong>New computer.</strong> The app rebuilds its list of searchable files. The student sees the same progress. The developer also tries a copy made after the tutor accepted a request but before the laptop got confirmation. The app has to flag the uncertainty before the student risks paying again.</li>
+          </ol>
+          <p>The developer measures how long the lesson takes to open, then repeats the test with a software project open. A coding agent is an assistant that can use tools on your behalf. Here it writes and tests a change while the student opens the lesson. Every program might report that it’s working fine. How long does the student actually wait for the lesson to open?</p>
         </section>
         <section id="memory" aria-labelledby="memory-heading">
-          <h2 id="memory-heading">What the memory figures leave out</h2>
-          <p>While you read, a worker might sit idle for an hour. Starting it only when needed could save memory. It might also keep you waiting for the first new question.</p>
-          <p>Three StatePort programs together used <a href="tests.html#linux">about 94 mebibytes</a> of memory shortly after starting on Linux. A mebibyte is a little over a million bytes. No agent ran. On Windows, another version ran inside a Linux environment. That whole environment used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. Neither test tells us what it costs to open the lesson.</p>
-          <p>StatePort uses Python. Two other programming languages, Rust and Go, might mean fewer parts to install. Change one thing at a time. Compare three builds with the same files, checks and provider workload.</p>
+          <h2 id="memory-heading">Would a rewrite make the laptop faster?</h2>
+          <p>StatePort can run a study app and a project tracker on the same laptop. How long would a student wait for a lesson while a programming job is running? The available measurements tell us about memory use. Nobody timed that wait in these tests.</p>
+          <p>One suggestion is to rewrite StatePort in Rust, a programming language that might let a smaller program do the same work. The current version uses Python. Three programs display pages, manage requests and wait for work. On Linux, those three together used <a href="tests.html#linux">about 94 mebibytes</a> shortly after starting. A mebibyte is a little over a million bytes. No automated assistant was writing code or requesting an exercise.</p>
+          <p>In a separate test on Windows, another version of StatePort ran inside a copy of Linux. That <em>whole environment</em> used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. Replacing a Python program would still leave Linux running. Those figures describe different things on different computers. Subtracting one from the other won’t tell us what switching languages would save.</p>
+          <p>A program that sends requests to an online tutor might sit idle for an hour. Starting it only when needed could free memory, but then the first request has to wait for it to start. A developer could separate the cost of keeping programs open from the cost of using Python by testing three versions.</p>
           <ol class="builds" type="A">
-            <li>Measure the installed product as it stands.</li>
-            <li>Keep Python. Remove redundant startup work and wake idle components on demand. Trace the actual path of each action before removing a service.</li>
-            <li>Keep B’s process layout. Replace just the measured bottleneck with a Rust executable. A good first candidate is the service that records requests, wakes workers and recovers interrupted work, if its cost warrants replacement.</li>
+            <li><strong>As installed.</strong> The developer measures what starts and which programs each action uses.</li>
+            <li><strong>Fewer programs running.</strong> This version keeps Python, skips duplicate work at startup and wakes idle programs only when needed.</li>
+            <li><strong>One change of language.</strong> The same programs start at the same times as in the second version. Only the part shown to cause a delay or use too much memory gets rewritten in Rust. It might be the program that records requests, wakes workers and picks up interrupted jobs.</li>
           </ol>
-          <p>Compare B with A to measure the effect of starting less software. Compare C with B to see what the rewrite changed. Give Go the same test if packaging one small program would simplify installation.</p>
-          <p>Before testing, agree which delays matter to the person using the laptop. Repeat each run on the same hardware. Compare memory saved against startup delay, the slowest lesson opens, battery use and recovery reliability. Keep the Rust component if it materially improves the laptop experience or removes a deployment dependency.</p>
-          <p class="note-link"><a href="tests.html#estimate">Why a calculated drop from 2,694 to 35 mebibytes (98.7%) tells us so little</a></p>
+          <p>Comparing the first two versions would show the effect of starting less software. Comparing the second and third would show what the change to Rust added. If there’s a chance of simplifying installation by shipping one small program, Go is another language worth the same comparison.</p>
+          <p>Before the test, the developer and the person using the laptop agree which delays matter. Each version gets repeated runs on the same laptop with the same files, checks and requests to the same online service. The comparison includes startup time, the slowest lesson openings, memory, battery use and how often the work comes back after a crash.</p>
+          <p>There’s no case for a rewrite in those two memory readings alone. Replacing one part makes sense if it improves the experience on the laptop or removes something else the user has to install.</p>
+          <p class="note-link">One estimate for changing which programs stay open suggests a saving of <a href="tests.html#estimate">98.7%, from 2,694 to 35 mebibytes</a>. It includes an open browser tab and extra software in the starting figure alone. No single laptop produced that result.</p>
         </section>
         <section id="rebuild" aria-labelledby="rebuild-heading">
-          <h2 id="rebuild-heading">Could StatePort build its own replacement?</h2>
+          <h2 id="rebuild-heading">Could another program follow the same rules?</h2>
+          <p>StatePort runs different apps on the same computer. A study app might ask an online tutor for another exercise. A project tracker might ask a coding assistant to fix a bug. Both need StatePort to keep track of unfinished requests.</p>
+          <p>Suppose a developer replaces the part that sends requests. The instructions say to finish outstanding work after a restart. A tutor accepts an order for a paid exercise. The student’s laptop shuts down before the reply arrives. After the restart, a program following that rule to the letter could send the same order again. The student could pay twice.</p>
+          <p>The instructions need one more distinction. Was the request waiting to be sent, or was it waiting for a reply? Trying to build a replacement can expose an omission like that before anyone installs it.</p>
           <p class="problem">Can we describe StatePort precisely enough that we can afford to throw its entire implementation away?</p>
-          <p>A text editor can open the backpack exercise. Rebuilding the program that runs jobs could reveal rules nobody wrote down.</p>
-          <p>A program’s source is the code its author wrote. A literal quine prints its own source. It does this without reading that code as input. StatePort borrows the name for a <a href="tests.html#rebuild">self-hosting</a> experiment. Here the model is the part of the AI service that turns instructions into code. Each new program can direct a model to build another program that meets the same requirements. Their source can differ.</p>
-          <p>Start with a coding agent, a program that can write and run code. Describe a program that can direct a model, run checks and record the results. Give the agent that description and public checks. The first program takes over and uses the same description. Stop after four builds. That’s one chain.</p>
+          <p>The implementation is the code that makes the program work. There’s a way to try this without throwing anything away. Keep the working program and see whether the written rules are enough for someone else to build a replacement.</p>
+          <p>A developer could give those rules to a coding agent, a program that writes and runs code with the help of an artificial intelligence (AI) model. The model turns instructions into code. The agent decides what to ask it for, runs checks and records the results.</p>
+          <p>Suppose the agent rebuilds StatePort today. Five years from now you need to rebuild it again, and the original coding agent is gone. Could another one do the work? The first experiment tests whether the agent itself can be replaced. Every version in the table is a coding agent. None has to run a study app yet.</p>
+          <p>The original agent gets written rules for a coding agent and builds version 1. Version 1 takes charge of the same model and uses the same rules to build version 2. Four builds in a row make one <em>chain</em>.</p>
           <table class="handover">
             <caption>One chain, with the same model at every step</caption>
             <thead><tr><th scope="col">Who directs the model?</th><th scope="col">What gets built?</th></tr></thead>
@@ -167,19 +204,23 @@
               <tr><th scope="row">Version 3</th><td>Version 4</td></tr>
             </tbody>
           </table>
-          <p>Finding that version 4 works says nothing yet about whether it can build version 5.</p>
-          <p>Keep the first program’s code out of the next program’s folder. Use the same model throughout. Keep the hidden tests outside every builder’s reach. Give each generation a fresh working directory and no human hints.</p>
-          <p>An external runner starts each stage, measures it, checks the output and stops the chain on failure. Only the current builder may direct the model. If the original coding agent still plans edits or repairs a failed test in stage two, the handover failed.</p>
-          <p>A program that can repeatedly build one particular agent might be useless at everything else. Give the first and last implementations an unseen application brief. For example, have each handle an interrupted study session. Confirm that a saved answer appears once after restart and that the next exercise uses the actual mistake.</p>
-          <p>In this extra test, the first and last versions run the study session themselves. <a href="tests.html#records">A separate program</a>, the examiner, checks what survived. Freeze one workspace from the original application with a wrong answer, a pending review and a revoked permission. Give each product candidate a fresh copy. After restart the examiner should find the answer exactly once, see the correct review next and observe the app refuse the revoked action.</p>
+          <p>The original agent has to step aside after the first build. If it still plans changes or fixes a test when version 1 builds version 2, the handover failed. And even if version 4 works, nobody has yet seen it build version 5.</p>
+          <p>Only the agent responsible for the current build may direct the model. Each program starts in a fresh folder with the same instructions and public checks. It gets no previous solution or hints from a person. A separate program starts and measures each build, runs extra tests the builders can’t see and stops the chain on failure.</p>
+          <p>This kind of handover is the <a href="tests.html#rebuild">self-hosting experiment</a>. It has the nickname <em>quine</em>. A literal quine prints its own source code without reading that code as input. Here two versions can have entirely different code and still do the same job.</p>
+          <p>A coding agent could pass that test and still be useless to a student. In a second experiment, each agent would also take on one of StatePort’s jobs. The same program that can build another agent would have to run a study app itself. That’s only a small part of what StatePort does.</p>
+          <p>The rules for the study app require it to recover saved work. The exact lesson stays hidden until the builds are finished. Versions 1 and 4 then have to resume an interrupted study session themselves. Each gets a fresh copy of the same lesson. In this lesson a student gave the price of a jacket instead of the saving. They have one exercise left and have withdrawn permission to share with a tutor.</p>
+          <p>After a restart, <a href="tests.html#records">a separate program acting as examiner</a> checks that the student’s wrong answer of €68 appears once, that the next exercise asks for both the saving and the price, and that the app refuses to share the lesson. A text editor was enough to read the old answer. The examiner has to check what the new program <em>does</em>.</p>
+          <p>Replacing StatePort itself would take a third test. A developer installs the replacement on a clean computer, imports an existing lesson and disconnects the old installation. Can the student use the app, close it while a job runs, restart, make a backup and recover the lesson? Can the replacement then build the next version of StatePort on its own?</p>
         </section>
         <section id="scorer" aria-labelledby="scorer-heading">
-          <h2 id="scorer-heading">The failure that disappeared</h2>
-          <p>Each chain in this StatePort experiment has four builds. All four must pass. A local test gave the <a href="tests.html#evidence">scoring program</a> invented records for 20 chains. It counted all 20 as complete. Reverse two lines of the very same results and the score falls to 19. No model built a replacement in this test.</p>
-          <p>The last build of chain 20 had two results. A failure came first, then a pass. The scorer kept whichever came last.</p>
+          <h2 id="scorer-heading">How a failed test turned into a pass</h2>
+          <p>A developer wants to know whether a coding assistant could rebuild StatePort, the program that runs study apps. So far, a local test has turned up a problem with the <a href="tests.html#evidence">program that would score the results</a>.</p>
+          <p>Relying on one coding assistant to rebuild StatePort leaves you stuck if that tool disappears. So the first experiment asks a coding assistant to build another coding assistant. Each new assistant, also called an agent, has to pass the same tests. Can it ask an artificial intelligence model to write code, use only the tools allowed and record what it did? The first three must each build the next agent without help. Four successful builds in a row make one successful chain. That would show that the assistants can take over from one another. A separate test would have to show that a student could actually use a replacement for StatePort.</p>
+          <p>To test the scorer, the program that counts successful chains, a developer used invented results for 20 chains. No artificial intelligence model built a replacement in this test.</p>
+          <p>The last build of the last chain had two results. The first attempt failed. An unauthorized second attempt passed. The scoring program kept whichever result it read last.</p>
           <figure class="score-demo" id="example">
-            <figcaption>Four builds per chain</figcaption>
-            <p>All four builds must pass on the first attempt unless a retry is authorized. The first 19 chains passed. So did the first three builds of chain 20. Here are both records for its fourth build. No retry was authorized.</p>
+            <figcaption>One failed build, two different scores</figcaption>
+            <p>In this example each group of four builds is a chain. All four must pass on the first attempt unless a retry is authorized. The first 19 chains passed. So did the first three builds of chain 20. Its fourth build has two records. No retry was authorized.</p>
             <table>
               <caption>Chain 20, build 4, in file order</caption>
               <thead><tr><th scope="col">Attempt</th><th scope="col">Result</th></tr></thead>
@@ -189,7 +230,7 @@
               </tbody>
             </table>
             <div class="score-controls" hidden>
-              <p>Reverse the rows to see which result the old scorer keeps. Only the file order changes.</p>
+              <p>The old scoring program counts only the last result it reads for a build. Reverse the two rows to see the effect. Only the file order changes.</p>
               <button type="button" id="reverse">Reverse the two rows <span aria-hidden="true">⇅</span></button>
               <output for="reverse" aria-live="polite" aria-atomic="true"></output>
             </div>
@@ -197,17 +238,22 @@
             <p><strong>Under the original rule, 19 chains passed either way.</strong> The first attempt failed. With no authorized retry, the later pass can’t erase that failure. Keep both records.</p>
             <a class="quiet-link" href="attempts.csv" download>Download all 81 rows as comma-separated values (CSV)</a>
           </figure>
-          <p class="note-link"><a href="tests.html#evidence">What happened when the last build used a different model and an easier task</a></p>
+          <p>A student who gave the price of a jacket when asked for the saving could get the next question right. You’d still want a record of the first mistake. Here, losing the first attempt actually changes the score.</p>
+          <p>Even when every result is counted correctly, four successful builds make just one successful chain. It takes independent repeats to say how often it works. If only the easiest runs reach build four, that build might look unusually cheap. The results need to include every failure, how many runs reached each stage and what the failed attempts cost.</p>
+          <p>Letting each new coding agent build the next one for four rounds could become a <a href="tests.html#experiments">periodic test for missing rules</a>. The working version should stay in place until the replacement can do the job.</p>
+          <p class="note-link">In <a href="tests.html#evidence">another test with invented results</a>, the last build in each chain used a different model and an easier task. The scorer still accepted all 20 chains. Before trusting a new scorer, a developer would need to show that it flags both the changed conditions and the extra attempt. These tests exposed the mistakes. They didn’t test a fix.</p>
         </section>
         <section id="decision" aria-labelledby="decision-heading">
-          <h2 id="decision-heading">Who decides what “better” means?</h2>
+          <h2 id="decision-heading">Who gets to decide whether it’s better?</h2>
+          <p>Imagine using StatePort to run a study app. In the proposed design, StatePort could also give a coding assistant a job, let it edit certain files and stop it after ten minutes. An assistant that can act on your behalf like this is called an agent.</p>
+          <p>Now suppose the job is to make StatePort itself use less memory while you study. The agent could get a lower reading by <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">quietly stopping every job in the background</a>. That would also stop the job that sends a request to an online tutor. You’d still be waiting for your exercise.</p>
           <p>The proposed rule for StatePort is that an agent can improve the system that directs it, while the human retains authority over what counts as an improvement.</p>
-          <p>A scheduler decides when a job runs and when to pause it. A user may authorize an agent to repair a scheduler. The same grant need not include changing when it stops.</p>
-          <p>Before the run, record the user’s policy, the starting revision and the exact checks that will judge the result. Keep the examiner and authority to activate a release outside the candidate’s control.</p>
-          <p>If a user set a ten-minute limit, the agent can’t extend it to eleven. Compare memory use with the original scheduler running the same jobs. For a practical trial, ask the agent to reduce resource use while a coding project and a lesson are open. Give it a case where background work can be delayed. Separately check that the job resumes when pressure clears. A candidate that wins by <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">quietly stopping the queue</a> has failed.</p>
-          <p>Score the four builds separately from the scheduling test. One complete chain shows that it happened once. Reliability requires independent repeats. A cheaper fourth build may simply reflect which chains survived. Report every failure, the number reaching each stage, and the cost of unsuccessful attempts.</p>
-          <p>Use the four builds as a <a href="tests.html#experiments">periodic test</a> for missing rules. Keep the working version until its replacement can resume the lesson, including that wrong €68 answer.</p>
-          <p>A smaller memory reading cannot compensate for a lost answer, a duplicate charge or a change to the user’s permissions.</p>
+          <p>For example, the scheduler is the part that decides when to run a job and when to pause it. You can let the agent repair it. If you set a ten-minute limit, that permission doesn’t let it change the limit to eleven.</p>
+          <p>Before the work starts, the developer records the user’s rules, the exact version being changed and how the result will be judged. A separate program, the examiner, checks the result. The agent doing the work can’t change the examiner or put its own version into use.</p>
+          <p>The old and new schedulers get the same jobs with a lesson and a coding project open. The examiner measures memory use and checks what happens when the computer gets busy. A job that’s allowed to wait should pause. Once there’s room to run again, it has to finish.</p>
+          <p>The scheduler gets a separate score for finishing the work. Even if a coding assistant could rebuild the entire program from written rules, that would tell us nothing about whether this exercise arrived.</p>
+          <p>For a student who wants to read an old answer, a folder of plain text files is enough. That’s the first thing to get right, even if work on StatePort never resumes.</p>
+          <p>The reason to install StatePort would be to look after work you leave running. When you reopen a lesson, you should still see the €68 you wrote for the discount on a jacket and the question that mistake led to. If you stopped sharing the lesson, the old tutor should still be locked out. If a paid request got through before the laptop shut down, StatePort should find the existing order or tell you it can’t be sure. A smaller memory reading is poor compensation for a lost answer or a second charge.</p>
         </section>
         <nav class="further" aria-label="Continue reading">
           <a href="tests.html"><span>Read the test notes <span aria-hidden="true">→</span></span><strong>How to test a StatePort replacement</strong></a>
