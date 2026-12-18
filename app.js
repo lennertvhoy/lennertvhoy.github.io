@@ -532,7 +532,8 @@
               kind: "Essay",
               title: essay.title,
               subtitle: essay.summary,
-              url: essay.url.replace("https://lennertvhoy.github.io/", ""),
+              // A local Firefox preview can read the index but opens a directory URL as a file listing.
+              url: essay.url.replace("https://lennertvhoy.github.io/", "").replace(/\/$/, "/index.html"),
               keywords: (essay.keywords || []).join(" ")
             });
           });
