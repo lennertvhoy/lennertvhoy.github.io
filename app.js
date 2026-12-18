@@ -323,6 +323,20 @@
 
   var FALLBACK_ITEMS = [
     {
+      kind: "Essay",
+      title: "What survives when a study app disappears?",
+      subtitle: "A student writes €68 instead of €12 for the discount on a jacket. Five years later, that mistake helps a teacher choose the next question. Try the lesson without installing StatePort, a prototype that keeps study files on your computer.",
+      url: "stateport-recovery/index.html",
+      keywords: "stateport studystate projectstate lesson recover offline backup study app permissions quine self-hosting rebuild verification score discount wrong answer export memory rust"
+    },
+    {
+      kind: "Essay",
+      title: "How to test a StatePort replacement",
+      subtitle: "Check memory use, recover a lesson and test whether a failed attempt can disappear from the score.",
+      url: "stateport-recovery/tests.html",
+      keywords: "stateport testing memory windows wsl2 python rust go sqlite quine self-hosting permissions agent governance outbox recovery study experiment upgrade"
+    },
+    {
       kind: "Symptom",
       title: "Rules vanish mid-session",
       subtitle: "Move key rules from prompt text into deterministic git or agent hooks.",
@@ -509,6 +523,18 @@
             subtitle: data.ai_agents_guide.summary || "",
             url: data.ai_agents_guide.url,
             keywords: "governing ai agents guide pdf chapters memory verification limits prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
+          });
+        }
+
+        if (Array.isArray(data.essays)) {
+          data.essays.forEach(function (essay) {
+            pushItem({
+              kind: "Essay",
+              title: essay.title,
+              subtitle: essay.summary,
+              url: essay.url.replace("https://lennertvhoy.github.io/", ""),
+              keywords: (essay.keywords || []).join(" ")
+            });
           });
         }
 

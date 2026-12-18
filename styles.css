@@ -1477,6 +1477,8 @@ section[id] {
 }
 
 .project-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -2494,6 +2496,24 @@ section[id] {
 .directory-grid .dir-card:nth-child(4) {
   --card-accent: var(--gold);
   --card-accent-soft: var(--gold-soft);
+}
+
+.directory-grid .recovery-feature {
+  --card-accent: var(--foam);
+  --card-accent-soft: var(--foam-soft);
+  grid-column: 1 / -1;
+}
+
+.recovery-feature .dir-card-top {
+  flex-wrap: wrap;
+}
+
+.recovery-feature .dir-card-desc {
+  max-width: 82ch;
+}
+
+.recovery-feature .dir-card-sub {
+  white-space: normal;
 }
 
 .dir-card:hover {

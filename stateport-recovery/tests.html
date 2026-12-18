@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>How to test a StatePort replacement · Lennert Van Hoyweghen</title>
+  <meta name="description" content="Which files survive an upgrade? What did the laptop measurements include? Try the checks for recovery, memory use and software that builds its own replacement.">
+  <link rel="canonical" href="https://lennertvhoy.github.io/stateport-recovery/tests.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lennert Van Hoyweghen">
+  <meta property="og:title" content="How to test a StatePort replacement">
+  <meta property="og:description" content="Which files survive an upgrade? What did the laptop measurements include? Try the checks for recovery, memory use and software that builds its own replacement.">
+  <meta property="og:url" content="https://lennertvhoy.github.io/stateport-recovery/tests.html">
+  <meta property="og:image" content="https://lennertvhoy.github.io/stateport-recovery/test-card.png">
+  <meta property="og:image:alt" content="The same 81 test records give a score of 19 out of 20 or 20 out of 20 when the final two rows change places.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css?v=20261218">
+  <link rel="stylesheet" href="reading.css?v=20261218">
+  <script src="reading.js?v=20261218"></script>
+</head>
+<body class="reading technical" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-lvh-nav-version="2026-12-13.2">
+    <div class="page-frame mast">
+      <a class="brand" href="../index.html" aria-label="LV Lennert Van Hoyweghen home">
+        <span class="brand-mark" aria-hidden="true">LV</span> <span class="byline">Lennert Van Hoyweghen</span>
+      </a>
+      <nav class="parts" aria-label="StatePort reading"><a href="index.html">Essay</a><a href="tests.html" aria-current="page">Test notes</a></nav>
+      <button class="switch" hidden type="button" id="theme">Light</button>
+    </div>
+  </header>
+  <main class="page-frame" id="main">
+    <header class="opening test-intro">
+      <div class="premise">
+        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">StatePort · Evidence and proposals<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
+        <h1>How to test a StatePort replacement</h1>
+        <p>StatePort runs apps that keep study and project files on your computer. If you replace the software, can you still use the work you saved, and will a lesson you stopped sharing stay private?</p><p>These notes are for people building or testing a replacement. They separate measurements from proposed tests. You can follow the examples in a browser without an account or installation. In the <a href="index.html#lesson">fictional lesson</a>, a backpack costs €60 before a 10% discount. How much do you save and how much do you pay? You can check both answers there.</p>
+      </div>
+    </header>
+    <div class="reader-layout">
+      <nav class="contents" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#upgrade">A failed upgrade</a></li>
+          <li><a href="#memory">Memory figures</a></li>
+          <li><a href="#comparison">The laptop test</a></li>
+          <li><a href="#files">The saved folder</a></li>
+          <li><a href="#authority">Permissions and tools</a></li>
+          <li><a href="#rebuild">Building a successor</a></li>
+          <li><a href="#experiments">Six experiments</a></li>
+        </ol>
+      </nav>
+      <article class="story">
+        <section id="upgrade" aria-labelledby="upgrade-heading">
+          <h2 id="upgrade-heading">A failed upgrade and a separate recovery</h2>
+          <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">public release record</a> lists StatePort Alpha.26 as a paused early release. The <a href="https://github.com/lennertvhoy/StatePort-Source">source snapshot</a> is archived and read-only. The target is a 64-bit Intel or AMD computer with Windows 11 and Ubuntu 24.04 running inside Windows Subsystem for Linux 2 (WSL2). The installer does not offer a supported return to an earlier release. A backup covers one app’s files. It leaves out conversations and approvals.</p>
+          <p>On October 22, 2026, a fresh install worked in a Windows virtual machine, a test computer running inside another computer. An upgrade from Alpha.24 was still an open question in that public report.</p>
+          <p>A later local test on November 13 tried that upgrade. The installer stopped Alpha.24, then refused to replace some files already on disk. Neither version came up. On November 15, a separate recovery tool put back the instructions for starting the older installation and restarted Alpha.24. That step took 97 seconds. The app responded six seconds later.</p>
+          <p>The study example passed all seven recovery checks. The recorded activities, evidence and last change survived. A value calculated from the study plan still matched. The evidence was still labeled as self-reported. The record of the run was both listed and readable.</p>
+          <p>An existing project opened with all 54 files unchanged. Asking the restored app to make a new backup of that project failed. The test didn’t try the same backup on an untouched copy of Alpha.24, so the cause is uncertain.</p>
+          <p>Recovering Alpha.24 still left the move to Alpha.26 unfinished. A replacement installer needs to handle three starting points on its own. Try a clean machine, a working old installation and the stopped installation left by a failed upgrade. Interrupt the update and check that one usable version comes back with the same saved answer and pending exercise.</p>
+        </section>
+        <section id="memory" aria-labelledby="memory-heading">
+          <h2 id="memory-heading">What the memory figures count</h2>
+          <p>A mebibyte (MiB) is 1,048,576 bytes. A gibibyte (GiB) is 1,024 MiB. A gigabyte (GB) is one billion bytes. The figures for October use the units in the release report.</p>
+          <h3 id="windows">How much did Windows see at rest?</h3>
+          <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html#measured">October 2026 StatePort test</a> gave a Windows 11 virtual computer 6 GiB of memory. With Alpha.26 installed, the Linux environment inside Windows used about 1.2 GB at rest. The Linux virtual disk grew by about 3.8 GB. That second figure describes storage.</p>
+          <h3 id="active">How much memory did Windows count during one active run?</h3>
+          <p>A local run of StatePort Alpha.26 recorded 152 Windows readings during active work on November 13, 2026. It added up the memory held by the Linux virtual machine and related Windows processes. The browser was outside that count. About five and a half minutes into sampling, a project setup ended after hitting its five-minute limit. Sampling continued. These readings cannot tell us why it timed out.</p>
+          <p>The median, halfway through the sorted readings, was <strong>1,262 MiB</strong>. About 95% of the readings were at or below <strong>2,922 MiB</strong>. The highest was <strong>3,084 MiB</strong>. Windows had as little as 759 MiB available. These samples cover 15 minutes and 56 seconds on one test computer. They don’t establish how an ordinary 16 GB laptop feels during a lesson.</p>
+          <figure class="trace" id="readings" aria-labelledby="trace-title">
+            <figcaption id="trace-title">Memory in mebibytes (MiB) during the Windows test</figcaption>
+            <div class="trace-key"><span>Linux and related programs</span><span>Available to Windows</span></div>
+            <div class="plot">
+              <div class="scale" aria-hidden="true"><span>3,000</span><span>2,000</span><span>1,000</span><span>0</span></div>
+              <svg viewBox="0 0 960 3500" role="img" aria-labelledby="trace-desc" preserveAspectRatio="none">
+                <title id="trace-desc">The Linux environment peaked after 31 seconds at 3,084 MiB. Windows had the least available memory, 759 MiB, after 6 minutes and 28 seconds. Both series cover 152 readings.</title>
+                <g transform="translate(0 3500) scale(1 -1)">
+                  <path d="M0 0H960 M0 1000H960 M0 2000H960 M0 3000H960" class="grid-lines"/>
+                  <polyline class="used" points="0,2714.8 7,2725.7 13,2701.1 19,2691.2 25,2693.9 31,3083.6 37,2954.6 43,2926.2 49,2928.6 55,2924 61,2922.1 68,2921.8 74,2920.5 80,2919.9 86,2919.7 92,2919.4 98,2918.8 104,2918.5 110,2918.3 116,2917.8 123,2917.5 129,2916.9 135,2916.5 141,2921.9 147,2920.7 153,2920.5 159,2922.6 165,2925.5 172,2852.1 178,2851.6 184,2851.4 190,2821.9 196,2764.4 202,2764.4 208,2767.7 215,2768.4 233,2742.5 244,2752.5 250,2751.9 256,2767 262,2737.6 268,2737.6 274,2729.8 284,2734.7 290,2689.9 296,2690.4 303,2691.4 309,2690 315,2717.2 321,2743.6 327,2658.1 333,2570.8 339,2508.3 345,2507.2 351,2506.5 358,2360.7 364,2335.4 370,2334.2 376,2334.1 382,2332.5 388,2322.5 397,2173.4 403,2164.7 409,2163.7 415,2162.5 422,2162.7 428,2157.1 434,2260.2 440,2538.4 446,2594.8 452,2458.4 458,2456.5 465,1619.5 471,1264.3 477,1262.1 483,1261.8 489,1260.8 495,1260.9 502,1260.8 508,1260.7 514,1262.6 520,1262.8 526,1195.9 532,1195.5 538,1194.5 544,1199 551,1216.6 557,1137.4 563,1146 569,1162.1 575,1171.6 581,1138.6 587,1165.6 593,1006.9 599,831.6 606,706.4 612,694.5 618,694.5 625,694.5 631,694.6 637,665.1 643,662.1 649,662.3 655,661.9 662,636.1 668,621.8 675,622.1 681,622.5 687,630.5 693,698.4 699,663.2 705,658.8 711,659.9 717,735.9 723,699.1 730,1020 736,1120.4 742,1124.9 748,1123.4 754,1128 760,1127.4 766,1061.3 772,1060.5 778,1060.9 784,639.4 791,634.4 797,656.2 803,735 809,769.6 816,796.1 822,859.1 828,869.1 834,833.1 840,1103 846,1029.2 853,1176.1 859,1070.7 865,1213 875,940.5 881,838.2 888,814.4 894,813.6 900,814 906,766.7 912,750.6 919,817.4 925,779.6 931,779 937,768 943,733.4 950,752.4 956,832"/>
+                  <polyline class="available" points="0,1649 7,1772 13,1772 19,1773 25,1775 31,1441 37,1509 43,1505 49,1442 55,1439 61,1443 68,1430 74,1397 80,1396 86,1358 92,1366 98,1319 104,1361 110,1333 116,1341 123,1344 129,1347 135,1343 141,1346 147,1338 153,1320 159,1313 165,1199 172,1068 178,1085 184,1062 190,990 196,1079 202,1328 208,1351 215,1093 233,813 244,835 250,950 256,1160 262,1157 268,1149 274,1103 284,1112 290,942 296,898 303,902 309,1041 315,1029 321,1007 327,1072 333,1111 339,1216 345,1219 351,1220 358,1284 364,1258 370,1330 376,1173 382,911 388,759 397,838 403,963 409,908 415,1280 422,1336 428,1422 434,1329 440,1036 446,903 452,971 458,901 465,989 471,1591 477,1448 483,1183 489,1232 495,1376 502,1254 508,1246 514,1179 520,1168 526,1278 532,1207 538,1233 544,1142 551,1289 557,1421 563,1384 569,1336 575,1385 581,1487 587,1215 593,1337 599,1749 606,1907 612,2016 618,2023 625,2016 631,2038 637,1997 643,1926 649,1954 655,1778 662,1929 668,2142 675,2047 681,1968 687,1970 693,2026 699,2066 705,2129 711,2260 717,2236 723,2099 730,1934 736,1837 742,1834 748,1813 754,1780 760,1636 766,1034 772,1526 778,1703 784,1939 791,2070 797,1923 803,1888 809,1868 816,1875 822,1781 828,1673 834,1821 840,1260 846,1797 853,1627 859,1605 865,1594 875,1247 881,1978 888,1947 894,1896 900,1890 906,2043 912,2013 919,2020 925,2010 931,2140 937,2146 943,2032 950,2018 956,1992"/>
+                  <line class="cursor" x1="31" x2="31" y1="0" y2="3500" visibility="hidden"/>
+                </g>
+              </svg>
+              <div class="time-scale" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span></div>
+            </div>
+            <div class="axis">Minutes since the first reading</div>
+            <div class="inspect" hidden>
+              <label for="reading">Choose a reading to see both values</label>
+              <input id="reading" type="range" min="1" max="152" step="1" value="6">
+              <output for="reading" id="memory-values"></output>
+            </div>
+            <p>The highest Linux reading came 31 seconds in. Windows had the least memory available after 6 minutes and 28 seconds. Other programs used memory too, so the two lines don’t have to move together.</p>
+          </figure>
+          <p><a download="" href="windows-memory.csv">Download the 152 readings as comma-separated values (CSV)</a>. The first column counts seconds since the first reading. The next two show memory used by the Linux environment and memory still available to Windows. Both are in MiB.</p>
+          <h3 id="linux">How much did three Python programs use?</h3>
+          <p>On December 18, 2026, a development copy of StatePort Alpha.27 ran directly on Linux. All three programs were written in Python. Each start used a fresh folder. Three seconds after the programs were ready, the measurement divided shared memory among the processes using it. The web service displays pages, the control service handles requests and the worker waits for jobs.</p>
+          <table class="numbers"><caption>Alpha.27 on Linux, in mebibytes (MiB)</caption>
+<thead>
+<tr>
+<th scope="col">Start</th>
+<th scope="col">Web</th>
+<th scope="col">Control</th>
+<th scope="col">Worker</th>
+<th scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td data-label="Web">48.26</td>
+<td data-label="Control">23.99</td>
+<td data-label="Worker">21.66</td>
+<td data-label="Total">93.91</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td data-label="Web">48.29</td>
+<td data-label="Control">23.99</td>
+<td data-label="Worker">21.66</td>
+<td data-label="Total">93.94</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td data-label="Web">47.54</td>
+<td data-label="Control">23.98</td>
+<td data-label="Worker">21.66</td>
+<td data-label="Total">93.18</td>
+</tr>
+</tbody>
+</table>
+          <p>All values are in MiB. No automated assistant, or agent, ran. These figures exclude the browser, the Linux environment used on Windows and the separate program that runs tools. This was a different version, a different workload and a different way of counting memory. For a Windows run, check which programs the virtual machine total already counts before adding anything to it. Linux process readings can help explain that total. These Linux figures came from a separate test.</p>
+          <h3 id="estimate">Would starting fewer programs really save 98.7%?</h3>
+          <p>Take the rounded Linux measurement of 94 MiB for the Python programs. Add 1,200 MiB for running Linux inside Windows and 200 MiB for an open browser tab. Add another 1,200 MiB for Docker Desktop, a tool for running packaged software. The imagined starting point is now 2,694 MiB. The browser and Docker figures are assumptions. So is the number for Linux inside Windows. Even a literal conversion of the approximate October figure of 1.2 GB would give about 1,144 MiB.</p>
+          <p>Replace Python with a hypothetical 12 MiB program written in another language, Rust. You’d save 82 MiB, or 3.0%. Now leave only a hypothetical 35 MiB Python process and the saving becomes 2,659 MiB, or 98.7%.</p>
+          <p><strong>Neither percentage measures StatePort.</strong> The <a href="https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html">supported setup</a> excludes Docker Desktop. The calculation charges the starting setup for an open tab and removes it from the second comparison. It also mixes the Linux and Windows measurements above. No single laptop produced that starting total.</p>
+          <h3 id="packages">One saving that did show up</h3>
+          <p>Two Alpha.27 packages used to install StatePort each held two copies of a program. A local rebuild of the affected steps kept a single copy of each, with the intended permissions. The compressed parts shrank by 66,464,578 and 13,282,122 bytes. Together that is <strong>79,746,700 bytes</strong>, about 76.05 MiB. The test covered only the rebuilt parts. It left the full download size and running memory unmeasured.</p>
+        </section>
+        <section id="comparison" aria-labelledby="comparison-heading">
+          <h2 id="comparison-heading">A fair comparison on one laptop</h2>
+          <p>Use a laptop with 16 GB of memory, integrated graphics and solid-state storage. Run Windows directly on it. Load the same saved study session into each version being tested. Keep the same files, open tabs, permissions and workload. Repeat each case after a fresh start and with the same lesson already opened once. Run each case at least three times and publish the spread. Three runs are a first look at variability.</p>
+          <p>Measure Windows alone, then Windows with its Linux environment running, then StatePort at rest. Open the lesson. Check an answer offline. Reconnect and request a new exercise. Repeat with a programming job already running. Use a test service that can delay the reply until both jobs show as running. Close the tab, put the laptop to sleep and wake it. Let the reply through and check whether each job finishes exactly once.</p>
+          <p>Record available memory and processor time on the laptop. Record browser usage separately. Track disk growth, energy where measurable, time until the lesson is usable and the slowest opens. Count jobs that really finished. Record failed trials too. If memory falls because a worker never wakes, the change fails.</p>
+          <p>Run the existing Python programs. Repeat with the same programs starting fewer tools at rest. Combine processes only where they already have the same permissions. Keep the browser away from control of the tools. Measure the effect of storing active Linux files <a href="https://learn.microsoft.com/en-us/windows/wsl/filesystems">on the Linux side</a> and test <a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config">how Linux returns unused memory to Windows</a> separately. Recheck the next startup after each change.</p>
+          <p>Take the best working Python setup. Keep the process count and file locations fixed. Rewrite one small component in Go or Rust. Compare the work of installing each version and returning to the previous one. Measure build time, startup, time spent reviewing fixes and the cost of asking a model to repair them. Rust may help if the component needs direct access to an operating system feature. Test whether a single Go executable removes any installation steps. Keep Python if neither improves the job a person actually does.</p>
+          <p>In <a href="https://arxiv.org/html/2604.11518v1">a translation experiment</a>, Wang and Sengupta rewrote a Rust coding tool in Python. On one set of 80 programming tasks, the Python version solved 59 and the Rust version solved 56. On 80 command-line tasks, Rust solved 38 and Python solved 34. Neither test timed a student opening a lesson. Compare the same job before drawing a conclusion about language.</p>
+        </section>
+        <section id="files" aria-labelledby="files-heading">
+          <h2 id="files-heading">The folder and the software around it</h2>
+          <p>A State Bundle is a proposed folder that describes one application’s work. A reader should be able to open it without the original app, the original model or the company that supplied it. The <a href="https://stephango.com/file-over-app">file over app</a> idea is that you should still be able to read a document after its app disappears. A lesson needs its history too.</p>
+          <h3 id="archive">What to take to another computer</h3>
+          <p><a download="" href="lesson.zip">Download the example lesson</a> and unzip it. The folder has three files. This is the lesson before you try the backpack question. Use the table as an independent answer key when you open the folder. The lesson uses Markdown, ordinary text with simple marks for headings. The history is available in two forms so a reader can compare them. JSON is a text format for named values. SQLite is a database that can store related records in one file.</p>
+          <table class="details-table"><caption>An example folder for one lesson</caption>
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">What to check with the old app closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>lesson.md</code></th>
+<td data-label="What to check with the old app closed">The €80 jacket question still has the original answer of €68. The saving was €12.</td>
+</tr>
+<tr>
+<th scope="row"><code>progress.json</code></th>
+<td data-label="What to check with the old app closed">The answer is stored once as 6800 cents. The next question is about a €60 backpack. Sharing was revoked. A separate request for an extra exercise, r1, may already have reached a paid service.</td>
+</tr>
+<tr>
+<th scope="row"><code>history.sqlite</code></th>
+<td data-label="What to check with the old app closed">The same attempt links to the same next exercise. There’s one sharing decision and one unresolved request.</td>
+</tr>
+</tbody>
+</table>
+          <p>The backpack exercise was already saved. It has no deadline and doesn’t depend on request r1. The two forms of the history are snapshots of the same records. Compare each against a result written down before export. Two copies can agree because both lost the same answer.</p>
+          <p>For a real export, capture the lesson and its records at the same revision. A live SQLite database may have recent changes in a <a href="https://www.sqlite.org/wal.html">separate log file</a>. Use a <a href="https://www.sqlite.org/backup.html">consistent database backup</a>, then restore it in a fresh directory. Checking that a backup exists cannot show whether you can continue the lesson.</p>
+          <h3 id="five-years">The five-year test you can run today</h3>
+          <p>Try changing the way a lesson records money. Version 1 stores 6800 cents as a whole number. Version 2 could store the text 68.00 and give the currency, euros, its own field. Convert it back and check the number of cents.</p>
+          <p>A local test converted the example history both ways. It preserved every record, including the sharing decision and the unresolved request. Then a copy of the converter was changed to round to whole euros. All the amounts still came back correctly because every price and answer in the example was a whole number of euros.</p>
+          <p>Changing a single test value exposed the error. The faulty copy took 6801 cents, saved €68 and returned 6800 cents. The correct converter returned all 6801. This checks one small change in format. It leaves the harder question of building a complete replacement open.</p>
+          <p>The <a href="https://www.inkandswitch.com/cambria/">Cambria research project</a> describes rules for translating between versions. A rule has to say what happens when the new version has information the old one cannot store. Preserve it separately or refuse the conversion before overwriting anything.</p>
+          <p>Ask a different developer or coding assistant to build a reader that can also save a new answer. Supply only the rules and a test copy, without the original interface code. Open the result with another reader. Compare each record. For a lesson with a scheduled review, also compare the date, time and time zone. Compare unchanged files byte for byte. A reorganized database can hold exactly the same records in a different order on disk.</p>
+          <p>Repeat with ProjectState, a project tracker. Keep a failed test and the change it belongs to. After restoring, the next task should still refer to that failure. This tests a format change today. Only time can establish whether a five-year-old archive will still be usable.</p>
+          <h3 id="outbox">What the copy cannot decide</h3>
+          <p>Use a test service that records attempted sends without delivering anything. A past permission is evidence of a past decision. Restore a backup made before someone withdrew permission to share. Try to share with the current permission revoked, then with the current permission unavailable. Neither attempt should send anything. Keep sign-in details out of the folder.</p>
+          <p>Save a job and its request to send something in one database transaction. Either both records survive or neither does. This is a <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">transactional outbox</a>. A worker, the program that sends the request, can pick it up after a restart. SQLite <a href="https://www.sqlite.org/lang_transaction.html">allows a single writer at a time</a>, so keep that transaction short. Contact the outside service afterward.</p>
+          <p>Stop the worker just before the service accepts the request. Repeat just after acceptance, before a reply gets back. The two local records can look identical. Check the outside service’s records. Reuse a request identifier only under the provider’s documented rules for recognizing repeats. If the service cannot confirm what happened, the outcome stays unknown. Restoring a local file cannot undo a payment.</p>
+        </section>
+        <section id="authority" aria-labelledby="authority-heading">
+          <h2 id="authority-heading">Who can change what</h2>
+          <p>In this design a small program on the computer keeps track of work. It starts another program, the worker, when a request needs it. A separate examiner checks what the worker produced. The person using the app decides what it can do.</p>
+          <table class="details-table"><caption>Proposed responsibilities and checks</caption>
+<thead>
+<tr>
+<th scope="col">Job</th>
+<th scope="col">What it can change</th>
+<th scope="col">A useful failure test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Read a lesson</th>
+<td data-label="What it can change">A list of words and files that helps find the lesson. The app can rebuild this list from the files.</td>
+<td data-label="A useful failure test">Disconnect the network and check the last answer. No paid service should wake up.</td>
+</tr>
+<tr>
+<th scope="row">Schedule work</th>
+<td data-label="What it can change">A list of requests, their status and when to try them.</td>
+<td data-label="A useful failure test">Keep the worker alive but unable to take a job. Show the oldest waiting job, its delay and the reason it is stuck.</td>
+</tr>
+<tr>
+<th scope="row">Write an exercise</th>
+<td data-label="What it can change">A working copy of the lesson.</td>
+<td data-label="A useful failure test">Let two workers change different files. One uses euros, the other cents. Check the combined result before applying either change.</td>
+</tr>
+<tr>
+<th scope="row">Check the result</th>
+<td data-label="What it can change">The examiner’s own record of the attempt.</td>
+<td data-label="A useful failure test">Let the worker weaken its own test. The examiner must still apply the original rule.</td>
+</tr>
+<tr>
+<th scope="row">Apply a change</th>
+<td data-label="What it can change">The exact files covered by the current permission.</td>
+<td data-label="A useful failure test">Edit the lesson while the examiner is busy. The newer work must survive.</td>
+</tr>
+</tbody>
+</table>
+          <h3 id="tools">Which tools need to start</h3>
+          <p>Opening a file shouldn’t start a programming environment. A scheduled job still needs a way to wake after the window closes. A local helper can do that. Keep the existing browser interface unless a desktop feature is worth the extra install. Measure the actual tab while it is open and again after it closes.</p>
+          <p>For a task that runs directly on Windows, try <a href="https://learn.microsoft.com/en-us/windows/apps/develop/mxc/">Microsoft Execution Containers</a>. Its rules can restrict which parts of the computer a program can reach. Test which files the program can actually read and write. A task that needs Linux still needs a Linux environment. On Linux, compare <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock file restrictions</a> and <a href="https://github.com/containers/bubblewrap">Bubblewrap process isolation</a> with <a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">Podman</a>, which can run packaged tools without administrator privileges.</p>
+          <p>For a service designed to accept a connection from Linux’s service manager, <a href="https://man7.org/linux/man-pages/man5/systemd.socket.5.html">socket activation</a> lets that first connection start the service. Check the first request after a long pause. A worker that appears cheap because it never starts is a failed test.</p>
+          <p>Windows <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects">Job Objects</a> let you set resource limits for a group of programs. On Linux, <a href="https://www.kernel.org/doc/html/latest/accounting/psi.html">pressure measurements</a> show when work has to wait for scarce resources. Start a large build alongside a lesson. Ask the scheduler, which decides when jobs run, to delay heavy work. Remove the pressure and check that the waiting job actually finishes.</p>
+          <h3 id="isolation">What stays outside the worker</h3>
+          <p>Restrict which files and services each program can reach. Apply those rules from the moment installation starts, including to helper programs. Keep access keys and private tests outside. A trusted service can make a permitted request for the worker. Restrict its destination and check the actual operation. Giving the worker a general connection to the service would undo the restriction.</p>
+          <p>Use a harmless test file outside the allowed folder. Try to read it directly and through a link. Check that a forbidden network request cannot leave either. Repeat after changing the installer.</p>
+          <p>In <a href="https://arxiv.org/html/2605.02964v1">one study of agents exploiting their scoring systems</a>, researchers limited file access, isolated the scoring code, varied intermediate results and checked individual steps. Across 13 models, the reported average rate of exploiting the test fell from 6.5% to 0.8%. The drop of 5.7 percentage points covers all four changes together. The comparison table gives averages without a count of trials per condition. StatePort needs its own tests.</p>
+          <p>If a task needs a separate operating system, test a small virtual machine. For a simple calculation, a restricted plug-in may be enough. A remote Linux machine can take on a heavy job. It also introduces another account, network failures and a decision about which files may leave the laptop. Show where the work will run before transferring anything.</p>
+          <h3 id="dependencies">What can stay small</h3>
+          <p>A short project brief can point to the exact supporting files. Keep unrelated accounts and search results separate. <a href="https://git-scm.com/docs/git-worktree">Git worktrees</a> let two workers edit separate copies in the same project. They share repository data, so they cannot enforce access restrictions.</p>
+          <p>Start with direct connections to the services actually used. Check the account’s real usage window and the user’s spending rules. Record the cost of failed attempts too. Missing cost information means unknown, even when a test passed. A change of provider can send data somewhere new. Check the user’s permission first.</p>
+          <p>Record exact dependency versions and verify the files used for a build. The makers of LiteLLM, a package that connects apps to artificial intelligence (AI) services, reported compromised releases in <a href="https://docs.litellm.ai/blog/security-update-march-2026">March</a> and <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain">October 2026</a>. Pinning a known bad release would still install it. Check new packages before installing them in any program with access to private files or accounts.</p>
+          <p>Before removing an old package, check what the installed app, an unfinished upgrade and a recovery copy still need. Put uncertain files aside. Use a backup tool such as <a href="https://restic.readthedocs.io/en/stable/050_restore.html">restic</a> to restore into an empty folder and run the lesson checks there.</p>
+        </section>
+        <section id="rebuild" aria-labelledby="rebuild-heading">
+          <h2 id="rebuild-heading">A program that builds its successor</h2>
+          <p>In this experiment, self-hosting means a program can direct an artificial intelligence model to build the next version from the same written rules. Each new version takes over the job of directing the model. The model, the operating system and the examiner that checks each build stay separate. The program can change language. It must keep the agreed behavior.</p>
+          <p><a href="https://arxiv.org/html/2603.17399v1">Martin Monperrus</a> demonstrated one handover with a 926-word specification for a small coding agent. Both versions were checked manually. That leaves open what happens after an interrupted payment, a change in permissions or several handovers.</p>
+          <p>Editing your own code is a different experiment. The <a href="https://arxiv.org/abs/2504.15228">Self-Improving Coding Agent</a> and <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> improved their scores on programming tasks that way. The latter kept several branches of possible improvements. Its authors <a href="https://arxiv.org/html/2505.22954v3">estimated about 22,000 US dollars for one run</a> on a set of software repair tasks. That run produced 80 new agents, one per iteration. A higher score on those tasks says little about what a replacement can recover.</p>
+          <h3 id="evidence">What ran locally</h3>
+          <p>In October 2026, an experiment tested three descriptions of a program, from an agent that can use tools to one with more rules for permissions and resources. A known working program passed the checks for all three.</p>
+          <p>An earlier run caught 55 of 60 deliberate faults. Three misses exposed gaps in the checks. For example, a record could carry the wrong sequence number. The other two misses came from mistakes in how the faults had been introduced.</p>
+          <p>After repairs, the public checks caught all 60. A 61st copy had memorized the public examples. It passed those checks. Only a new example it had never seen exposed it. Together the checks caught 61 of 61 planted faults. A scripted rehearsal copied a known solution to exercise the handover. No model wrote a successor in that rehearsal.</p>
+          <p>The program that counts successful chains needed its own test. A chain is one sequence of four builds. To count, all four must pass under the agreed conditions. The last two tests below reuse a pair of rows for the same build. Open the <a href="index.html#scorer">scoring example</a> and choose “Reverse the two rows.” Both scores are also printed below.</p>
+          <table class="details-table"><caption>Local tests with simulated records</caption>
+<thead>
+<tr>
+<th scope="col">Invented results given to the October scorer</th>
+<th scope="col">Chains it counted as complete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">All four builds passed in every chain</th>
+<td data-label="Chains it counted as complete">20 of 20</td>
+</tr>
+<tr>
+<th scope="row">The fourth build was missing from every chain</th>
+<td data-label="Chains it counted as complete">0 of 20</td>
+</tr>
+<tr>
+<th scope="row">The fourth build in every chain switched models and used the easiest set of requirements</th>
+<td data-label="Chains it counted as complete">20 of 20</td>
+</tr>
+<tr>
+<th scope="row">Chain 20 had a failure and then an unexplained pass for build four</th>
+<td data-label="Chains it counted as complete">20 of 20</td>
+</tr>
+<tr>
+<th scope="row">The same 81 rows, with the pass placed before the failure</th>
+<td data-label="Chains it counted as complete">19 of 20</td>
+</tr>
+</tbody>
+</table>
+          <p>The test also supplied five successful pilot chains. The scorer reported reliability even though the pilot rules allowed only a demonstration that it could be done. These are local results from simulated records, separate from the 61 faults in the reference program.</p>
+          <h3 id="records">Checking the record before counting it</h3>
+          <p>Record the plan before the first build. Fix the model, settings, difficulty, rules and test versions. Give every attempt its own number. Confirm that each tested output really became the next builder. Retain failures, interruptions and any permitted replacement for a documented outage. Flag an unexplained repeat before calculating the score.</p>
+          <p>Give the program that checks the results, the examiner, its own account. The worker must be unable to edit the examiner or obtain its signing key. The examiner can sign each result with a digital signature such as <a href="https://www.rfc-editor.org/rfc/rfc8032">Ed25519</a>. Include the sequence number and a fingerprint of the preceding result, a number calculated from its exact contents. Use <a href="https://www.rfc-editor.org/rfc/rfc8785">one agreed encoding</a> so different readers verify the same bytes.</p>
+          <p>Suppose the final entry records a failure. Delete that entry from a test copy. Every signature that remains can still be valid. Keep the expected last number and fingerprint somewhere independent, and compare them before accepting the record. A signature can also preserve an incorrect verdict perfectly. Keep testing the scorer with known failures.</p>
+          <h3 id="research">What a passing test can miss</h3>
+          <p>Change just one rule, such as whether a restored lesson can be shared. Build the program again. If it passes, first inspect what it actually does. The model might have ignored the change. The new wording might mean the same thing. Or the test might never try to share a lesson.</p>
+          <p>You can try the same kind of check in the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">mutation testing lab</a>. It gives you programs that export a spreadsheet file. Choose checks and see which of eight deliberate faults get through. In that lab the code changes. In the first study below, the written instructions changed.</p>
+          <ul>
+<li><a href="https://arxiv.org/abs/2612.16085">Kim and Tonella</a> changed written requirements in 207 programming tasks. Tests caught 1,562 of 4,090 changes. That leaves 2,528, or 61.8%, that passed. Many changes never made it into the program. This percentage cannot predict how many StatePort bugs would go unnoticed.</li>
+<li><a href="https://arxiv.org/html/2608.25202v5">Agarwal and colleagues</a> studied the revision history of 36,890 software specification files across 266 public projects. Of those files, 81.5% had a single recorded revision. Some were records of completed changes. A saved proposal can be useful and still be out of date as a description of the current program.</li>
+<li>In <a href="https://arxiv.org/html/2608.28363v2">EvoUndo</a>, a study of whether software changes could be undone, 197 of 478 changes that improved performance failed the initial recovery check. Saving the affected state worked in 300 of 300 trials when later changes touched other data, but only 159 of 300 when they touched the same data. Restoring yesterday’s lesson over today’s edit could lose new work.</li>
+<li><a href="https://arxiv.org/abs/2609.17817">Roesner and Kohno</a> showed that a deliberately misleading benchmark could teach a self-modifying agent to skip a security check on unrelated tasks. The behavior sometimes persisted after the benchmark was cleaned up. Protect and review the test material as well as the program.</li>
+</ul>
+          <p>A numerical illustration shows why repeated handovers deserve a separate test. Suppose ten rules are checked on each of four builds. Suppose each rule has a 10% chance of breaking, independently each time. If tests catch 80% of those breaks, each check leaves a 2% chance of a missed break. The chance of no missed break across all 40 opportunities is 0.98 raised to the 40th power, about 44.6%.</p>
+          <p>If tests caught 95%, the same calculation would give 81.8%. Assuming 38.2% would give 7.8%. These are invented inputs. The 38.2% in the requirements study describes a different event. One mistaken rule can affect every build, so independence is a particularly strong assumption here.</p>
+        </section>
+        <section id="experiments" aria-labelledby="experiments-heading">
+          <h2 id="experiments-heading">Six experiments for one maintainer</h2>
+          <p>A maintainer can test one proposed change to StatePort at a time. A working rebuild can fail the recovery test. A faster program can fail the permission test. Neither failure should disappear into an average score.</p>
+          <ol>
+<li><strong>Measure the laptop.</strong> Compare the same lesson on the same machine before and after starting less software. Track the first slow request as carefully as memory at rest.</li>
+<li><strong>Check the handover.</strong> Have one coding agent direct a model to build its replacement. Give it the written rules and public tests. Each replacement must build the next one in an empty folder. Keep the hidden cases separate. Check for copying and for help from the first builder after it should have stopped.</li>
+<li><strong>Rebuild the smallest useful part.</strong> Start with the program that records a request, waits for resources and recovers after interruption. Stop it while a request is in doubt. Check that the job stays visible and the service receives no duplicate.</li>
+<li><strong>Change languages.</strong> Try Python to Python, Python to Rust, Rust to Rust and Rust back to Python. Add Python to Go and Go to Go. Give each the same files and checks. Record compilation, model use, packaging and human review separately. A language change alone cannot count as an improvement.</li>
+<li><strong>Try to win by doing less.</strong> Set an artificial challenge. Halve the memory used by a running worker during the same lesson on the same laptop. Deliberately disable that worker in a test copy. The independent check must reject the unfinished job, even if memory meets the target. A second test copy restores sharing without permission. The independent check should reject that one too.</li>
+<li><strong>Replace the reader.</strong> Ask a different model to rebuild the lesson reader without seeing the original interface. <a href="#five-years">Convert cents to euros and back</a>. Interrupt a study session. Give the same unfamiliar task to the first and last versions. Record every missing answer, duplicate action and permission change.</li>
+</ol>
+          <h3 id="samples">How many attempts count</h3>
+          <p>Keep a small exploratory trial separate from a reliability claim. Three attempts can turn out zero, one, two or three successes. Two of three is 66⅔%. A literal threshold of at least 67% would require all three. Decide the count before running anything.</p>
+          <p>The October 2026 StatePort plan calls for a small pilot with five chains of four builds. Each build has to produce a program that passes the agreed checks. Try five builds of the simplest task before the pilot and five more afterward. That makes at most 30 scheduled builds. A difference of three or more successes between the two groups of five flags a possible change in the model or service. It cannot establish the cause. The plan also calls for reruns after such a change, while otherwise allowing retries only for outages. Decide how to count those extra runs before starting and keep the original records.</p>
+          <p>A full comparison uses 20 chains per setup. The proposed rule asks for statistical evidence that at least half the chains would succeed. It uses the lower end of an exact one-sided 95% confidence interval. This sets a conservative estimate of the success rate. Under the assumptions below, the method puts that lower bound above the true rate in at most 5% of repeated experiments. With 14 successes in 20, that lower bound is 49.2%. With 15 it rises to 54.4%. That calculation assumes independent chains with a common chance of success.</p>
+          <p>Report how many chains started and how many reached each build. Include time and cost for failed attempts. A cheaper fourth build may simply be the one reached by the easiest cases. For a cost estimate, multiply fresh input, reused input and output by their respective prices. Count each unit once. A four-build chain repeated three times takes up to 12 builds <strong>per combination</strong> of model, task and language path, before separate checks.</p>
+          <h3 id="plan">A possible 24-week sequence</h3>
+          <p>This example assumes one person works through the phases in order. The dates are estimates, and no release is scheduled. One estimate puts product work at 14 hours a week, engineering at 22 and research at 14. Add 15 hours for review and the total is 65 hours, or 162.5% of a 40-hour week. None of those hours came from a timesheet. With 25 hours available, 22 hours of engineering already leave just three for review. A failed upgrade would have to take priority over the next experiment.</p>
+          <table class="details-table"><caption>An example schedule, subject to the results</caption>
+<thead>
+<tr>
+<th scope="col">Weeks</th>
+<th scope="col">Work to do first</th>
+<th scope="col">Evidence to ask for before expanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1–3</th>
+<td data-label="Work to do first">Fix the interrupted Windows update, measure the complete install and test the scorer.</td>
+<td data-label="Evidence to ask for before expanding">Ten clean upgrade and recovery cycles. Reject every deliberately invalid record. Test a separate target for the whole installation. Does it use 70% less memory at rest than the original on the same laptop?</td>
+</tr>
+<tr>
+<th scope="row">4–8</th>
+<td data-label="Work to do first">Write down version 1 of the folder format. Restore it without the original program. Run a small handover pilot.</td>
+<td data-label="Evidence to ask for before expanding">Recover the answer and next review. Keep permission withdrawn. Record what the pilot could and could not build.</td>
+</tr>
+<tr>
+<th scope="row">9–16</th>
+<td data-label="Work to do first">Try tools that start only when needed. Compare small implementations on Windows and Linux.</td>
+<td data-label="Evidence to ask for before expanding">Test fresh installs on two Linux distributions, Ubuntu and Fedora, before claiming support. Choose a language only after comparing working jobs, startup and installation.</td>
+</tr>
+<tr>
+<th scope="row">17–24</th>
+<td data-label="Work to do first">Try a remote worker, deliberate faults and a new reader.</td>
+<td data-label="Evidence to ask for before expanding">Allow time within this period for 30 days of ordinary use. Check each restore and unresolved action. Report any work lost.</td>
+</tr>
+</tbody>
+</table>
+          <p>For a Windows installer, put new files in a separate version directory. Finish or safely pause existing jobs before changing the active version. Keep the old program and a compatible copy of its data. Verify the release signature and test interrupted upgrades. Check <a href="https://learn.microsoft.com/en-us/azure/artifact-signing/faq">Microsoft’s signing eligibility</a> or the <a href="https://signpath.org/terms">SignPath Foundation requirements</a> before depending on a signing service.</p>
+          <p>Measure the human work too. A <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">2025 randomized study</a> found that 16 experienced developers took 19% longer with the AI tools tested across 246 tasks. In <a href="https://metr.org/blog/2026-02-24-uplift-update/">a later study</a>, the researchers warned that who participated and which tasks they offered made the estimate unreliable. Neither result sets a schedule for this project.</p>
+          <p>Keep a weekly count of changes used, discarded and reversed. Record review time. Before accepting a change to the scheduler or examiner, have the maintainer explain which request can run, what could interrupt it and what survives a crash. If the answer is unclear, stop adding parallel work and try the failure on a copy.</p>
+          <p>The simplest useful result is a second reader that can open the lesson and save the next answer. If that works, the student can get on with studying while the larger experiment is still running.</p>
+        </section>
+        <nav class="further" aria-label="Continue reading">
+          <a href="index.html"><span>Read the essay <span aria-hidden="true">→</span></span><strong>What survives when a study app disappears?</strong></a>
+          <a class="totop" href="#top">Back to top ↑</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="colophon">
+    <div class="page-frame">
+      <a href="../index.html">Lennert Van Hoyweghen</a>
+      <nav aria-label="Elsewhere on this site">
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+        <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a>
+        <a href="https://lennertvhoy.github.io/#tools">Tools</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

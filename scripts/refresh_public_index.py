@@ -71,6 +71,15 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
 )
 
 STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/", ('id="lesson"', 'id="practice"', 'id="scorer"', 'id="attempts"')),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/tests.html", ('id="memory"', 'id="readings"', 'id="rebuild"', 'id="evidence"')),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/lesson.zip", binary_prefix=b"PK\x03\x04"),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/attempts.csv", ("chain,build,attempt,result", "20,4,1,Failed", "20,4,2,Passed")),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/card.png", binary_prefix=PNG_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/test-card.png", binary_prefix=PNG_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/windows-memory.csv", ("elapsed_seconds,linux_environment_mib,windows_available_mib", "956,832,1992")),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/reading.js", ("attempts", "records.appendChild")),
+    SiteCheck("https://lennertvhoy.github.io/stateport-recovery/reading.css", (".receipt", ".contents", "@media print")),
     SiteCheck("https://lennertvhoy.github.io/navigation.json", ('"nav_version"', '"sections"')),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/", ("Context", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/", ("FSRS", "data-lvh-nav-version")),

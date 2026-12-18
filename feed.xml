@@ -5,12 +5,23 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-14T13:15:00Z</updated>
+  <updated>2026-12-18T12:13:23Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/stateport-recovery/</id>
+    <title>What survives when a study app disappears?</title>
+    <link href="https://lennertvhoy.github.io/stateport-recovery/" rel="alternate" type="text/html"/>
+    <link href="https://lennertvhoy.github.io/stateport-recovery/tests.html" rel="related" type="text/html" title="How to test a StatePort replacement"/>
+    <updated>2026-12-18T12:13:23Z</updated>
+    <category term="essays"/>
+    <summary>A student writes €68 instead of €12 for the discount on a jacket. Five years later, that mistake helps a teacher choose the next question. Try the lesson without installing StatePort, a prototype that keeps study files on your computer.</summary>
+    <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>

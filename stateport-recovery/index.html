@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>What survives when a study app disappears? · Lennert Van Hoyweghen</title>
+  <meta name="description" content="A wrong answer can tell a teacher what to ask next. Open a sample lesson without the original app and see what a replacement needs to preserve.">
+  <link rel="canonical" href="https://lennertvhoy.github.io/stateport-recovery/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lennert Van Hoyweghen">
+  <meta property="og:title" content="What survives when a study app disappears?">
+  <meta property="og:description" content="A wrong answer can tell a teacher what to ask next. Open a sample lesson without the original app and see what a replacement needs to preserve.">
+  <meta property="og:url" content="https://lennertvhoy.github.io/stateport-recovery/">
+  <meta property="og:image" content="https://lennertvhoy.github.io/stateport-recovery/card.png">
+  <meta property="og:image:alt" content="The jacket costs €80 before a 15% discount. The saving is €12. The price you pay is €68.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css?v=20261218">
+  <link rel="stylesheet" href="reading.css?v=20261218">
+  <script src="reading.js?v=20261218"></script>
+</head>
+<body class="reading" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-lvh-nav-version="2026-12-13.2">
+    <div class="page-frame mast">
+      <a class="brand" href="../index.html" aria-label="LV Lennert Van Hoyweghen home">
+        <span class="brand-mark" aria-hidden="true">LV</span> <span class="byline">Lennert Van Hoyweghen</span>
+      </a>
+      <nav class="parts" aria-label="StatePort reading"><a href="index.html" aria-current="page">Essay</a><a href="tests.html">Test notes</a></nav>
+      <button class="switch" hidden type="button" id="theme">Light</button>
+    </div>
+  </header>
+  <main class="page-frame" id="main">
+    <header class="opening">
+      <div class="premise">
+        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">StatePort · Design proposal<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
+        <h1>What survives when a study app disappears?</h1>
+        <p class="first">A jacket costs €80. It’s 15% off. Your study app asks how much you’d save. You write €68.</p>
+        <p class="first">That’s exactly right for a different question. It’s what you’d pay.</p>
+        <p>Five years later the app is gone. If all you kept was the correct answer, €12, your next teacher would miss a clue. You might already know how to calculate a percentage.</p>
+      </div>
+      <figure class="receipt">
+      <figcaption class="receipt-name"><svg class="jacket" viewBox="0 0 118 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M43 14 29 20q-6 2-8 9L5 77l15 5 14-32-3 43q28 5 56 0l-3-43 14 32 15-5-16-48q-2-7-8-9l-14-6" fill="var(--foam-soft)"/>
+        <path d="M43 14 46 6q13-3 26 0l3 8-16 13Z" fill="var(--foam-soft)"/>
+        <path d="M43 14 39 27l9-3 11 8 11-8 9 3-4-13M46 6l13 17L72 6M59 27v68M31 87q28 4 56 0M23 27l11 23M95 27 84 50M7 71l15 6m89-6-15 6M48 61l-10 11m32-11 10 11M69 41h9m-15-6v8"/>
+      </svg><span>Jacket <small>15% off</small></span><strong>€80</strong></figcaption>
+      <div class="split-bar" aria-hidden="true"><i></i><i></i></div>
+      <dl>
+        <div><dt>You save <small>15% of €80</small></dt><dd>€12</dd></div>
+        <div><dt>You pay <small>€80 − €12</small></dt><dd>€68</dd></div>
+      </dl>
+    </figure>
+      <div class="scope"><p>StatePort is a prototype for running apps that keep your work on your computer. You can <a href="#lesson">try the fictional lesson</a> in a browser without StatePort, an account or an installation.</p>
+        <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">Windows 11 test release</a> is paused. The <a href="https://github.com/lennertvhoy/StatePort-Source">source snapshot for that version, Alpha.26, is archived</a>.</p>
+      </div>
+    </header>
+    <div class="reader-layout">
+      <nav class="contents" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#lesson">The second question</a></li>
+          <li><a href="#work">What needs to run</a></li>
+          <li><a href="#files">What travels</a></li>
+          <li><a href="#request">A missing reply</a></li>
+          <li><a href="#memory">Laptop memory</a></li>
+          <li><a href="#rebuild">Building a replacement</a></li>
+          <li><a href="#scorer">The missing failure</a></li>
+          <li><a href="#decision">Who decides</a></li>
+        </ol>
+      </nav>
+      <article class="story">
+        <section id="lesson" aria-labelledby="lesson-heading">
+          <h2 id="lesson-heading">A second try, five years later</h2>
+          <p>On the jacket question you gave the price, €68, when the app asked for the saving, €12. A teacher who can see that answer has a reason to ask for both amounts this time.</p>
+          <p class="problem">A backpack costs €60. It’s 10% off. How much do you save, and how much do you pay?</p>
+          <p class="paper lines">You save €__________ <span>You pay €__________</span></p>
+          <ol class="paper" id="record-on-paper" aria-label="Checked answers"></ol>
+          <form id="practice" class="practice" hidden autocomplete="off" novalidate>
+            <fieldset>
+              <legend>Try the backpack question</legend>
+              <p id="entry-hint">Enter both amounts in euros. Choose <strong>Check my answer</strong> to see how you did. Then choose <strong>Save the answers as text</strong> to keep every try. The page keeps your answers in this browser until you leave or reload.</p>
+              <div class="amounts">
+                <label for="saving">You save (€)
+                  <input id="saving" aria-describedby="entry-hint" type="text" inputmode="decimal" maxlength="12" required>
+                </label>
+                <label for="payment">You pay (€)
+                  <input id="payment" aria-describedby="entry-hint" type="text" inputmode="decimal" maxlength="12" required>
+                </label>
+              </div>
+              <div class="practice-actions">
+                <button type="submit" class="take">Check my answer</button>
+                <button id="show-answer" type="button" aria-controls="answer-key" aria-expanded="false">Show the calculation</button>
+              </div>
+              <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+              <p id="save-record" hidden><a download="discounts.txt" id="download-answers">Save the answers as text</a>. Open the file in any text editor. It keeps the original €68 and every backpack answer you checked, even the ones you corrected. Save again after another try.</p>
+            </fieldset>
+          </form>
+          <p id="answer-key">Ten percent of €60 is €6. Subtract €6 from €60 and you pay €54. If you wrote €54 for the saving, you made the same mistake with different numbers.</p>
+          <p><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> is a template for keeping track of what you’ve learned and what to review. A new app needs to know why the backpack question comes next. The example folder below keeps the original attempt and the question it led to. The sample format is a proposal for StatePort, the software that runs these apps. Its <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">public release</a> doesn’t create these files.</p>
+          <div class="example-files">
+            <a class="take" href="lesson.zip" download>Download the example lesson (ZIP) <span aria-hidden="true">↓</span></a>
+            <p>The download is a compressed folder with the lesson as it stood before your second try. Unzip it and open <code>lesson.md</code> in a text editor. It contains both questions and the answer key. With your network off, look under “About this copy” and check that the €68 answer was the only attempt and the backpack question is still due.</p>
+            <p>For a second check, open <code>progress.json</code> as text. It stores amounts in cents, so 6800 means €68. It also lists an extra exercise request, <code>r1</code>. The file can’t tell you whether the service accepted that request. The backpack question is already in <code>lesson.md</code> and works either way. The file <code>history.sqlite</code> holds the same records for a database reader. You only need <code>lesson.md</code> to finish the exercise.</p>
+          </div>
+        </section>
+        <section id="work" aria-labelledby="work-heading">
+          <h2 id="work-heading">What should run while you read your notes?</h2>
+          <p>You open yesterday’s lesson, check a mistake and ask for another exercise. Which of those steps needs a running agent?</p>
+          <p>An agent is a program that can use tools on your behalf. You can read the saved answer and check the arithmetic without one. Even the next question can be waiting in the folder.</p>
+          <p>Suppose you want a new example about train fares, with feedback on your reasoning. Now you might ask an artificial intelligence (AI) service to write one. That service is the provider. A worker is the program that handles the request.</p>
+          <p>A StatePort replacement has to keep the lesson usable while a worker is busy. Test it on a laptop with 16 gigabytes of memory. Keep the same document and spreadsheet open. Count one request as one job, however many attempts it takes. A process is a running program. A search index helps the app find files.</p>
+          <ol class="checks">
+            <li>Open a lesson and review the last answer with the network disconnected. Show the original answer, the check that failed and the next exercise already saved. Record which processes woke up.</li>
+            <li>Ask for a new exercise. If the chosen provider needs a connection, show exactly what is waiting. Keep the lesson usable. Reconnect and let the requested work continue under the user’s existing permissions.</li>
+            <li>Close the window while the exercise is being generated. Reopen it. Show one job and explain whether it finished, failed, or needs a check after an interruption.</li>
+            <li>Move the study files to a second computer. Rebuild the local search index and show the same progress. Keep account access and machine permissions local. A copied job record must never start another paid request. Test the case where the provider received the request and the first laptop died before confirmation. Flag the uncertainty before the user submits it again.</li>
+          </ol>
+          <p>Repeat with a coding project running alongside the lesson. Measure how long it takes to open the lesson while the coding agent is busy. That delay matters to the student even when every service reports that it is healthy.</p>
+        </section>
+        <section id="files" aria-labelledby="files-heading">
+          <h2 id="files-heading">What travels with an application</h2>
+          <p>Suppose you’re adding an export button to the study app. Keep goals, progress, examples, the rules for checking results and the evidence users need in inspectable files. The proposed folder is called a <a href="tests.html#files">State Bundle</a>. <a href="tests.html#archive">Version 1</a> of the example uses cents. Misread 6800 as euros and you’re off by a factor of a hundred.</p>
+          <p>A subtler bug showed up when converting cents to euros and back. A deliberately broken converter rounded prices to whole euros. It preserved €68 perfectly. Give it <a href="tests.html#five-years">€68.01</a> and it loses a cent.</p>
+          <p><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, a template for tracking software projects, needs a similar handover. Imagine a test failing because a program charged €6,800 for a €68 purchase. Save enough for another developer to reproduce the failure. Include the goal, the last verified result, the current failure and the permitted next action. Link to the supporting files. Only read data the application can access. Keep unrelated accounts and their search indexes separate.</p>
+          <p>Now take the student’s side. You stopped sharing the lesson yesterday. A week-old copy still says sharing is allowed. The app must check your current settings outside the backup. If it can’t find them, the lesson stays private.</p>
+        </section>
+        <section id="request" aria-labelledby="request-heading">
+          <h2 id="request-heading">A request with no reply</h2>
+          <p>Suppose a service charges for writing an extra exercise. Your laptop shuts down just before the service accepts the request, or just after. Both can leave the same entry in your file.</p>
+          <p>In <code>progress.json</code>, <code>r1</code> is the request for an extra exercise. If the service can look up <code>r1</code>, the app should check there. Otherwise, the outcome stays unknown. Resending could mean paying twice.</p>
+          <p>A small local service could display saved state and accept requests. Start execution tools when needed. A user who schedules work must still get it with the window closed. Save each request before waking a worker and check pending work after a restart or missed wake-up. A timer can wake one such tool, the worker that sends requests. It must distinguish unsent requests from ones that may have arrived.</p>
+          <p class="note-link"><a href="tests.html#outbox">How to test both crashes without sending a second request</a></p>
+        </section>
+        <section id="memory" aria-labelledby="memory-heading">
+          <h2 id="memory-heading">What the memory figures leave out</h2>
+          <p>While you read, a worker might sit idle for an hour. Starting it only when needed could save memory. It might also keep you waiting for the first new question.</p>
+          <p>Three StatePort programs together used <a href="tests.html#linux">about 94 mebibytes</a> of memory shortly after starting on Linux. A mebibyte is a little over a million bytes. No agent ran. On Windows, another version ran inside a Linux environment. That whole environment used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. Neither test tells us what it costs to open the lesson.</p>
+          <p>StatePort uses Python. Two other programming languages, Rust and Go, might mean fewer parts to install. Change one thing at a time. Compare three builds with the same files, checks and provider workload.</p>
+          <ol class="builds" type="A">
+            <li>Measure the installed product as it stands.</li>
+            <li>Keep Python. Remove redundant startup work and wake idle components on demand. Trace the actual path of each action before removing a service.</li>
+            <li>Keep B’s process layout. Replace just the measured bottleneck with a Rust executable. A good first candidate is the service that records requests, wakes workers and recovers interrupted work, if its cost warrants replacement.</li>
+          </ol>
+          <p>Compare B with A to measure the effect of starting less software. Compare C with B to see what the rewrite changed. Give Go the same test if packaging one small program would simplify installation.</p>
+          <p>Before testing, agree which delays matter to the person using the laptop. Repeat each run on the same hardware. Compare memory saved against startup delay, the slowest lesson opens, battery use and recovery reliability. Keep the Rust component if it materially improves the laptop experience or removes a deployment dependency.</p>
+          <p class="note-link"><a href="tests.html#estimate">Why a calculated drop from 2,694 to 35 mebibytes (98.7%) tells us so little</a></p>
+        </section>
+        <section id="rebuild" aria-labelledby="rebuild-heading">
+          <h2 id="rebuild-heading">Could StatePort build its own replacement?</h2>
+          <p class="problem">Can we describe StatePort precisely enough that we can afford to throw its entire implementation away?</p>
+          <p>A text editor can open the backpack exercise. Rebuilding the program that runs jobs could reveal rules nobody wrote down.</p>
+          <p>A program’s source is the code its author wrote. A literal quine prints its own source. It does this without reading that code as input. StatePort borrows the name for a <a href="tests.html#rebuild">self-hosting</a> experiment. Here the model is the part of the AI service that turns instructions into code. Each new program can direct a model to build another program that meets the same requirements. Their source can differ.</p>
+          <p>Start with a coding agent, a program that can write and run code. Describe a program that can direct a model, run checks and record the results. Give the agent that description and public checks. The first program takes over and uses the same description. Stop after four builds. That’s one chain.</p>
+          <table class="handover">
+            <caption>One chain, with the same model at every step</caption>
+            <thead><tr><th scope="col">Who directs the model?</th><th scope="col">What gets built?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original coding agent</th><td>Version 1</td></tr>
+              <tr><th scope="row">Version 1</th><td>Version 2</td></tr>
+              <tr><th scope="row">Version 2</th><td>Version 3</td></tr>
+              <tr><th scope="row">Version 3</th><td>Version 4</td></tr>
+            </tbody>
+          </table>
+          <p>Finding that version 4 works says nothing yet about whether it can build version 5.</p>
+          <p>Keep the first program’s code out of the next program’s folder. Use the same model throughout. Keep the hidden tests outside every builder’s reach. Give each generation a fresh working directory and no human hints.</p>
+          <p>An external runner starts each stage, measures it, checks the output and stops the chain on failure. Only the current builder may direct the model. If the original coding agent still plans edits or repairs a failed test in stage two, the handover failed.</p>
+          <p>A program that can repeatedly build one particular agent might be useless at everything else. Give the first and last implementations an unseen application brief. For example, have each handle an interrupted study session. Confirm that a saved answer appears once after restart and that the next exercise uses the actual mistake.</p>
+          <p>In this extra test, the first and last versions run the study session themselves. <a href="tests.html#records">A separate program</a>, the examiner, checks what survived. Freeze one workspace from the original application with a wrong answer, a pending review and a revoked permission. Give each product candidate a fresh copy. After restart the examiner should find the answer exactly once, see the correct review next and observe the app refuse the revoked action.</p>
+        </section>
+        <section id="scorer" aria-labelledby="scorer-heading">
+          <h2 id="scorer-heading">The failure that disappeared</h2>
+          <p>Each chain in this StatePort experiment has four builds. All four must pass. A local test gave the <a href="tests.html#evidence">scoring program</a> invented records for 20 chains. It counted all 20 as complete. Reverse two lines of the very same results and the score falls to 19. No model built a replacement in this test.</p>
+          <p>The last build of chain 20 had two results. A failure came first, then a pass. The scorer kept whichever came last.</p>
+          <figure class="score-demo" id="example">
+            <figcaption>Four builds per chain</figcaption>
+            <p>All four builds must pass on the first attempt unless a retry is authorized. The first 19 chains passed. So did the first three builds of chain 20. Here are both records for its fourth build. No retry was authorized.</p>
+            <table>
+              <caption>Chain 20, build 4, in file order</caption>
+              <thead><tr><th scope="col">Attempt</th><th scope="col">Result</th></tr></thead>
+              <tbody id="attempts">
+                <tr><th scope="row">First attempt</th><td data-pass="false">Failed</td></tr>
+                <tr><th scope="row">Retry</th><td data-pass="true">Passed</td></tr>
+              </tbody>
+            </table>
+            <div class="score-controls" hidden>
+              <p>Reverse the rows to see which result the old scorer keeps. Only the file order changes.</p>
+              <button type="button" id="reverse">Reverse the two rows <span aria-hidden="true">⇅</span></button>
+              <output for="reverse" aria-live="polite" aria-atomic="true"></output>
+            </div>
+            <p class="both-orders">With the pass last, the old score is 20 out of 20. With the failure last, it’s 19 out of 20.</p>
+            <p><strong>Under the original rule, 19 chains passed either way.</strong> The first attempt failed. With no authorized retry, the later pass can’t erase that failure. Keep both records.</p>
+            <a class="quiet-link" href="attempts.csv" download>Download all 81 rows as comma-separated values (CSV)</a>
+          </figure>
+          <p class="note-link"><a href="tests.html#evidence">What happened when the last build used a different model and an easier task</a></p>
+        </section>
+        <section id="decision" aria-labelledby="decision-heading">
+          <h2 id="decision-heading">Who decides what “better” means?</h2>
+          <p>The proposed rule for StatePort is that an agent can improve the system that directs it, while the human retains authority over what counts as an improvement.</p>
+          <p>A scheduler decides when a job runs and when to pause it. A user may authorize an agent to repair a scheduler. The same grant need not include changing when it stops.</p>
+          <p>Before the run, record the user’s policy, the starting revision and the exact checks that will judge the result. Keep the examiner and authority to activate a release outside the candidate’s control.</p>
+          <p>If a user set a ten-minute limit, the agent can’t extend it to eleven. Compare memory use with the original scheduler running the same jobs. For a practical trial, ask the agent to reduce resource use while a coding project and a lesson are open. Give it a case where background work can be delayed. Separately check that the job resumes when pressure clears. A candidate that wins by <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">quietly stopping the queue</a> has failed.</p>
+          <p>Score the four builds separately from the scheduling test. One complete chain shows that it happened once. Reliability requires independent repeats. A cheaper fourth build may simply reflect which chains survived. Report every failure, the number reaching each stage, and the cost of unsuccessful attempts.</p>
+          <p>Use the four builds as a <a href="tests.html#experiments">periodic test</a> for missing rules. Keep the working version until its replacement can resume the lesson, including that wrong €68 answer.</p>
+          <p>A smaller memory reading cannot compensate for a lost answer, a duplicate charge or a change to the user’s permissions.</p>
+        </section>
+        <nav class="further" aria-label="Continue reading">
+          <a href="tests.html"><span>Read the test notes <span aria-hidden="true">→</span></span><strong>How to test a StatePort replacement</strong></a>
+          <a class="totop" href="#top">Back to top ↑</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="colophon">
+    <div class="page-frame">
+      <a href="../index.html">Lennert Van Hoyweghen</a>
+      <nav aria-label="Elsewhere on this site">
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+        <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a>
+        <a href="https://lennertvhoy.github.io/#tools">Tools</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
