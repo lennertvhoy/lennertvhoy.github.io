@@ -21,7 +21,8 @@
       "prefixes": [
         "/Lenny_Guides/",
         "/governing-ai-agents/",
-        "/field-notes/"
+        "/field-notes/",
+        "/layer-8-5/"
       ],
       "sublinks": [
         { "label": "Governing AI Agents", "url": "https://lennertvhoy.github.io/governing-ai-agents/" },

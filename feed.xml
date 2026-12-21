@@ -5,12 +5,21 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-14T13:15:00Z</updated>
+  <updated>2026-12-21T12:20:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/layer-8-5/</id>
+    <title>The Layer 8.5 Field Compendium (Teaching Edition): 8 Chapters &amp; 5 Interactive Labs</title>
+    <link href="https://lennertvhoy.github.io/layer-8-5/" rel="alternate" type="text/html"/>
+    <updated>2026-12-21T12:20:00Z</updated>
+    <category term="guides"/>
+    <summary>A plain-English teaching guide to containing AI coding agents below the chat window: December 2026 Model 7 and EIM1 lessons, shrinking capability leases, Proof Cards under 2 KB, check-diff replay, and honest Linux Landlock and WSL kernel limits. Includes 5 interactive browser labs, 5 diagrams, 3 checkpoint quizzes, and a 2-hour classroom workshop plan.</summary>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
@@ -106,7 +115,7 @@
     <id>https://lennertvhoy.github.io/Lenny_Guides/diagnostics/</id>
     <title>Symptom-First Diagnostic Index</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="alternate" type="text/html"/>
-    <updated>2026-12-14T13:15:00Z</updated>
+    <updated>2026-12-21T12:20:00Z</updated>
     <category term="diagnostics"/>
     <summary>Match 19 entries covering observable AI agent, software testing, Linux, and teaching failures directly to root cause, the first concrete check, and a matching guide or browser lab.</summary>
   </entry>
