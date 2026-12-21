@@ -21,7 +21,7 @@
     "nav_sections": 3,
     "interactive_labs": 4,
     "diagnostics": 19,
-    "featured_guides": 16,
+    "featured_guides": 17,
     "featured_tools": 8
   },
   "diagnostics": [
@@ -367,6 +367,13 @@
     "repo_url": "https://github.com/lennertvhoy/Lenny_Guides",
     "search_index": "https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json",
     "featured_guides": [
+      {
+        "id": "layer-8-5-field-compendium",
+        "title": "The Layer 8.5 Field Compendium (Teaching Edition)",
+        "url": "https://lennertvhoy.github.io/layer-8-5/",
+        "section": "AI Governance",
+        "summary": "Eight plain-English chapters with 5 interactive browser labs: monotone capability leases, Proof Cards under 2 KB, check-diff replay, December 2026 Model 7 and EIM1 lessons, and honest Linux Landlock and WSL kernel limits."
+      },
       {
         "id": "symptom-diagnostics",
         "title": "Symptom-First Diagnostic Index",
