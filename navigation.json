@@ -22,7 +22,9 @@
         "/Lenny_Guides/",
         "/governing-ai-agents/",
         "/field-notes/",
-        "/stateport-recovery/"
+        "/stateport-recovery/",
+        "/harness-benchmark/",
+        "/layer-8-5/"
       ],
       "sublinks": [
         { "label": "Governing AI Agents", "url": "https://lennertvhoy.github.io/governing-ai-agents/" },
@@ -57,14 +59,14 @@
       "label": "Tools",
       "nl_label": "Tools",
       "meta": "Local Tools",
-      "summary": "Curated open-source and source-available templates, local AI utilities, Linux tools, and the archived StatePort alpha snapshot.",
+      "summary": "Curated open-source and source-available templates, local AI utilities, Linux tools, and StatePort early-alpha prereleases.",
       "short_summary": "Open-source templates, Linux utilities & local tools",
       "url": "https://lennertvhoy.github.io/#tools",
       "prefixes": [
         "/StatePort-Site/"
       ],
       "sublinks": [
-        { "label": "StatePort (Archived Alpha)", "url": "https://lennertvhoy.github.io/StatePort-Site/" },
+        { "label": "StatePort (Early Alpha)", "url": "https://lennertvhoy.github.io/StatePort-Site/" },
         { "label": "ProjectState", "url": "https://github.com/lennertvhoy/ProjectState_Template" },
         { "label": "GitHub Profile", "url": "https://github.com/lennertvhoy" }
       ]

@@ -71,6 +71,17 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
 )
 
 STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/", ("Misschien remt jouw eigen harness", 'id="tien-gevoelens"', 'id="ab-optimalisatie"', 'id="testprompt"', "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/card.png", binary_prefix=PNG_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart1_scaffolding_crossover.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart2_historical_migration.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart3_bloat_vs_friction.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart4_quantization_sensitivity.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart5_e4_and_failure_modes.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart6_compiler_probes.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart_gut_feelings_scorecard.svg", ("<svg",)),
+    SiteCheck("https://lennertvhoy.github.io/layer-8-5/", ("The Layer 8.5 Field Compendium", 'id="ch4"', 'id="ch5"', "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/layer-8-5/card.png", binary_prefix=PNG_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/stateport-recovery/", ('id="lesson"', 'id="practice"', 'id="scorer"', 'id="attempts"')),
     SiteCheck("https://lennertvhoy.github.io/stateport-recovery/tests.html", ('id="memory"', 'id="readings"', 'id="rebuild"', 'id="evidence"')),
     SiteCheck("https://lennertvhoy.github.io/stateport-recovery/lesson.zip", binary_prefix=b"PK\x03\x04"),

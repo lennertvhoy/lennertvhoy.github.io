@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Misschien remt jouw eigen harness je coding agent af · Lennert Van Hoyweghen</title>
+  <meta name="description" content="Open praktijkmeting van 316 gecontroleerde runs over 11 taalmodellen: wat spelregels in AGENTS.md, lokale 7B-modellen, verborgen controles en A/B-sjabloonoptimalisatie echt opleveren.">
+  <meta name="author" content="Lennert Van Hoyweghen">
+  <link rel="canonical" href="https://lennertvhoy.github.io/harness-benchmark/">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lennert Van Hoyweghen">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:title" content="Misschien remt jouw eigen harness je coding agent af">
+  <meta property="og:description" content="316 gecontroleerde runs over 11 modellen, 7 grafieken, 10 geteste programmeergevoelens en een kopieerbare testprompt voor je eigen repository.">
+  <meta property="og:url" content="https://lennertvhoy.github.io/harness-benchmark/">
+  <meta property="og:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Praktijkmeting over coding agents: 316 runs, 7 grafieken, 10 geteste buikgevoelens en een testprompt voor je eigen repository.">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:author" content="Lennert Van Hoyweghen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Misschien remt jouw eigen harness je coding agent af">
+  <meta name="twitter:description" content="Wat we maten over spelregels in AGENTS.md, lokale 7B-modellen, verborgen controles en A/B-sjabloonoptimalisatie over 316 runs.">
+  <meta name="twitter:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Misschien remt jouw eigen harness je coding agent af: wat we maten over spelregels, lokale modellen en verborgen controles",
+    "description": "Open praktijkmeting van 316 gecontroleerde runs over 11 modellen op twee echte sjablonen (ProjectState en StudyState), met 7 grafieken, 10 geteste aannames en een kopieerbare testprompt.",
+    "inLanguage": "nl-BE",
+    "author": {
+      "@type": "Person",
+      "name": "Lennert Van Hoyweghen",
+      "url": "https://lennertvhoy.github.io/"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "url": "https://lennertvhoy.github.io/harness-benchmark/",
+    "image": "https://lennertvhoy.github.io/harness-benchmark/card.png"
+  }
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=20261218">
+  <link rel="stylesheet" href="styles.css?v=20261225">
+  <script src="app.js?v=20261225"></script>
+</head>
+<body class="hb-page" id="top">
+  <a class="skip-link" href="#main">Ga naar inhoud</a>
+
+  <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page">Gidsen</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page">Gidsen</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/">Interactieve labs</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>Alle onderdelen</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">Alles op lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Overzicht -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Gidsen</span><span class="lvh-eco-here">Hier</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactieve labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Snelkoppelingen:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+  <div class="hb-subbar" role="region" aria-label="Paginabediening">
+    <div class="hb-frame hb-subbar-inner">
+      <a class="hb-subbar-title" href="#top">
+        <span class="hb-subbar-badge">NL · Benchmark</span>
+        <span class="hb-subbar-text">Spelregels, lokale modellen &amp; verborgen controles</span>
+      </a>
+      <div class="hb-subbar-actions">
+        <a class="hb-btn hb-btn--jump" href="#testprompt">Test je eigen repo</a>
+        <button type="button" id="hb-print-btn" class="hb-btn hb-btn--print" hidden>Afdrukken / PDF</button>
+        <button type="button" id="hb-theme-toggle" class="hb-btn" hidden aria-pressed="false">Licht</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="hb-hero">
+      <div class="hb-frame">
+        <p class="hb-rubric">Praktijkmeting &amp; gids · <time datetime="2026-12-25">25 december 2026</time> · 316 runs · Open data</p>
+        <h1>Misschien remt jouw eigen harness je coding agent af</h1>
+        <p class="hb-lead">
+          Elke keer dat een AI-codeerassistent (<em>coding agent</em>) iets mist, groeit de neiging om nog een regel toe te voegen aan <code>AGENTS.md</code>. Helpt dat stapelen van instructies echt, of vertraagt het vooral je modellen terwijl een klein, onafhankelijk controlescript meer uithaalt? We maten 316 gecontroleerde runs over 11 cloud- en lokale modellen op twee echte sjablonen (<code>ProjectState</code> en <code>StudyState</code>).
+        </p>
+
+        <div class="hb-kpis" aria-label="Kerncijfers van de meting">
+          <div class="hb-kpi">
+            <span class="hb-kpi-num">316 runs</span>
+            <span class="hb-kpi-label">298 Fase-2 metingen + 18 gekoppelde A/B-runs over 11 modellen</span>
+          </div>
+          <div class="hb-kpi hb-kpi--gold">
+            <span class="hb-kpi-num">&minus;2,29 pp</span>
+            <span class="hb-kpi-label">Significant scoreverlies in procentpunt (pp) onder zware regels op snelle cloudmodellen (p<sub>Holm</sub> = 0,0344)</span>
+          </div>
+          <div class="hb-kpi hb-kpi--warn">
+            <span class="hb-kpi-num">26,1%</span>
+            <span class="hb-kpi-label">Schijngroen op cloud (36/138): basistest groen, verborgen controle fout</span>
+          </div>
+          <div class="hb-kpi hb-kpi--sage">
+            <span class="hb-kpi-num">&minus;94,8%</span>
+            <span class="hb-kpi-label">Proza geschrapt op StudyState in A/B-ronde 1 met alle 40 controlescripts behouden</span>
+          </div>
+        </div>
+
+        <section class="hb-scope" aria-labelledby="scope-heading">
+          <div class="hb-scope-head">
+            <h2 id="scope-heading" class="hb-scope-title">Voor je begint (nul voorkennis nodig)</h2>
+            <span class="hb-scope-meta">StatePort-build ec4f43100c · Python + pytest · Zonder trackers</span>
+          </div>
+          <div class="hb-scope-item">
+            <strong>Wat dit artikel onderzoekt</strong>
+            Of uitgebreide regelbestanden (zoals <code>AGENTS.md</code>, checklists en mappen vol sjabloonproza) een coding agent aantoonbaar nauwkeuriger maken, wat de zuivere tokenkost is los van bestandsomvang, en wat verborgen controles en formele bewijscontrole daartegenover zetten.
+          </div>
+          <div class="hb-scope-item">
+            <strong>Voor wie dit bedoeld is</strong>
+            Ontwikkelaars, IT-leerkrachten, studenten en teamverantwoordelijken die vandaag met AI-codeerassistenten werken of willen weten waar ze hun tijd beter in steken: in langere prompts of in betere tests.
+          </div>
+          <div class="hb-scope-item">
+            <strong>Vereisten &amp; wat dit niet bewijst</strong>
+            Om dit verslag te lezen en de <a href="#testprompt">kopieerbare testprompt</a> op je eigen code uit te proberen heb je alleen Git en je eigen coding agent nodig (Linux, macOS of Windows). De volledige benchmark draaide op Linux x86-64 in <strong>StatePort</strong> (een open-source lokale browserapp om AI-werk in gewone bestanden met menselijke goedkeuring te beheren, vroege alfa-build <code>ec4f43100c</code>) op 6 afgebakende Python-taken. De cijfers meten dus gerichte programmeer- en domeintaken, geen wekenlange samenwerking in een groot team.
+          </div>
+          <div class="hb-scope-item">
+            <strong>Open data &amp; herhaalbaarheid</strong>
+            Alle meetregels, zes taken, ruwe JSONL-logbestanden (één JSON-record per regel) en analysescripts staan openbaar in de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench" rel="noopener noreferrer">benchmark-repository</a> <span class="lang-tag">[EN]</span>. Elke grafiek en elk cijfer op deze pagina komt rechtstreeks uit de vergrendelde uitkomstbestanden.
+          </div>
+        </section>
+
+        <details class="hb-glossary">
+          <summary>Korte begrippenlijst in gewone taal (elk begrip wordt ook bij eerste gebruik uitgelegd)</summary>
+          <dl class="hb-glossary-grid">
+            <div>
+              <dt>Harness / steigerwerk</dt>
+              <dd>Alle bestanden, instructies (<code>AGENTS.md</code>), sjablonen en controlescripts die je rond een taalmodel legt om zijn werk in goede banen te leiden.</dd>
+            </div>
+            <div>
+              <dt>AGENTS.md</dt>
+              <dd>Een Markdown-bestand in de hoofdmap van een project dat moderne coding agents automatisch inlezen voor ze code aanpassen.</dd>
+            </div>
+            <div>
+              <dt>ProjectState &amp; StudyState</dt>
+              <dd>Twee open-source sjablonen met gewone tekst- en YAML-bestanden plus Python-controles: <code>ProjectState_Template</code> voor softwareprojecten en <code>StudyState_Template</code> voor studeren met gespreide herhaling (<code>FSRS-5</code>).</dd>
+            </div>
+            <div>
+              <dt>StatePort</dt>
+              <dd>Een open-source lokale browserapp (vroege alfa) die zulke bestandsprojecten afgeschermd draait, wijzigingen als diff toont, wacht op menselijke goedkeuring en elke stap vastlegt in een ontvangstbewijs.</dd>
+            </div>
+            <div>
+              <dt>E4 / schijngroen (groene leugen)</dt>
+              <dd>Een voltooide run waarbij de zichtbare basistests groen kleuren, terwijl een onafhankelijke, verborgen testset toch een echte fout aantoont.</dd>
+            </div>
+            <div>
+              <dt>Layer 8.5 &amp; check-diff</dt>
+              <dd>De kleine, deterministische controlelaag net onder het chatvenster van de AI (sandbox, strikte rechten, verborgen tests en test-per-test vergelijking van uitkomsten via <code>check-diff</code>).</dd>
+            </div>
+            <div>
+              <dt>Rattle / AnTT</dt>
+              <dd>De formele-verificatiebrug in StatePort (<code>Rattle</code>) gekoppeld aan <code>AnTT</code>, een constructieve bewijsverificateur met twee onafhankelijke kernen (<code>antt</code> en <code>antt-core</code>) die wiskundig nagaat of een veiligheidsregel zonder achterpoortjes bewezen is.</dd>
+            </div>
+            <div>
+              <dt>Kwantisatie (Q8_0, Q4_K_M, Q2_K)</dt>
+              <dd>Het verkleinen van modelgewichten naar 8, 4 of 2 bit per getal zodat een lokaal taalmodel in het videogeheugen van een gewone grafische kaart past.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </header>
+
+    <div class="hb-frame hb-layout">
+      <nav class="hb-toc" aria-label="Op deze pagina">
+        <p class="hb-toc-label">Op deze pagina</p>
+        <ol>
+          <li><a href="#kernvraag">1. Een taalmodel is geen compiler</a></li>
+          <li><a href="#evolutie">2. ProjectState &amp; StudyState in git</a></li>
+          <li><a href="#meetopzet">3. Eerlijke meetopzet (316 runs)</a></li>
+          <li><a href="#kruispunt">4. Kruispunt model &times; spelregels</a></li>
+          <li><a href="#ceremonie">5. Contextomvang vs regelwrijving</a></li>
+          <li><a href="#lokaal-7b">6. Lokale 7B &amp; de herstellus-illusie</a></li>
+          <li><a href="#schijngroen">7. Schijngroen (E4) &amp; Layer 8.5</a></li>
+          <li><a href="#rattle-probes">8. Rattle/AnTT &amp; secuur stoppen</a></li>
+          <li><a href="#tien-gevoelens">9. 10 programmeergevoelens getest</a></li>
+          <li><a href="#ab-optimalisatie">10. A/B-optimalisatie op menselijke waarde</a></li>
+          <li><a href="#testprompt">11. Test je eigen repository (10 min)</a></li>
+          <li><a href="#beperkingen">12. Eerlijke beperkingen &amp; bronnen</a></li>
+        </ol>
+        <div class="hb-toc-cta">
+          <a href="#testprompt">Kopieerbare testprompt &rarr;</a>
+          <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench" rel="noopener noreferrer">Open benchmarkdata [EN] &rarr;</a>
+        </div>
+      </nav>
+
+      <article class="hb-article">
+        <!-- SECTIE 1 -->
+        <section id="kernvraag" aria-labelledby="h-kernvraag">
+          <p class="hb-section-num">01 / De kernvraag</p>
+          <h2 id="h-kernvraag">Een taalmodel is geen compiler</h2>
+          <p>
+            Wie geregeld met een coding agent werkt, kent de reflex. De agent vergeet een randgeval, past per ongeluk een verkeerd bestand aan of raadt een API verkeerd. Je zet er snel een waarschuwing bij in <code>AGENTS.md</code>, het instructiebestand dat de agent bij het starten inleest. Een maand later komen er een checklist, een vaste mappenstructuur en drie extra richtlijnen bij. Voor je het weet, sleept elke sessie een halve handleiding mee.
+          </p>
+          <p>
+            Toch blijven randgevallen terugkomen, terwijl de rekening in tokens en wachttijd stilletjes oploopt. Dat heeft een nuchtere oorzaak: een groot taalmodel (<strong>LLM</strong>, <em>large language model</em>) is op geen enkele schaal en bij geen enkele compressiegraad een deterministische compiler. Het blijft een kansberekenende generator van tekst en code.
+          </p>
+          <blockquote class="hb-thesis">
+            Betrouwbaar werk met een coding agent komt niet uit dikkere handleidingen in de prompt, maar uit drie sobere delen samen: degelijke modelgewichten, een korte, heldere opdracht en een onafhankelijke, deterministische controle buiten het bereik van het model.
+          </blockquote>
+          <p>
+            Dat idee klinkt redelijk, maar in een IT-labo volstaat redelijk klinken niet. Je wilt zien wat er gebeurt als je het echt meet: hoe presteren oudere, logge sjablonen tegenover een kale map, tegenover neutrale ballast zonder regels en tegenover een uitgeklede versie met kleine Python-controlescripts?
+          </p>
+        </section>
+
+        <!-- SECTIE 2 -->
+        <section id="evolutie" aria-labelledby="h-evolutie">
+          <p class="hb-section-num">02 / Historische evolutie</p>
+          <h2 id="h-evolutie">Wat twee eigen repositories al verklapten</h2>
+          <p>
+            Voordat we ook maar één benchmark draaiden, zagen we hetzelfde patroon opduiken in de git-geschiedenis van twee afzonderlijke open-source sjablonen. <strong>ProjectState</strong> (<code>ProjectState_Template</code>) gebruikt gewone Markdown- en YAML-bestanden om softwareprojecten tussen sessies op koers te houden. <strong>StudyState</strong> (<code>StudyState_Template</code>) doet iets vergelijkbaars voor studeren en kennisbeheer, met gespreide herhaling via <strong>FSRS-5</strong> (een wiskundig geheugenmodel dat op basis van eerdere antwoorden berekent wanneer leerstof best opnieuw geoefend wordt).
+          </p>
+          <p>
+            Beide sjablonen maakten in 2026, zonder dat vooraf zo te plannen, precies dezelfde beweging van proza naar uitvoerbare controles:
+          </p>
+          <ul>
+            <li><strong>ProjectState (softwareprojecten):</strong> begon in maart 2026 klein met 11 bestanden en 3,3 KB tekst (<code>H1_v1</code>, 98% proza, 0% controlescripts, <code>AGENTS.md</code> 431 bytes). Eind augustus 2026 piekte versie 5 op 89 bestanden, 99,8 KB Markdown/YAML en 2.046 regels instructietekst (<code>H2_v5</code>). In december 2026 kromp versie 6.5 (<code>H3_v65</code>) terug naar 7 bestanden met 9,9 KB Markdown/YAML (&minus;90,0% minder proza), terwijl 87% van alle resterende bytes in twee Python-controlescripts zit (<code>projectstate_gate.py</code> en <code>projectstate_verify.py</code>).</li>
+            <li><strong>StudyState (studie en kennisbeheer):</strong> startte in juni 2026 met 30 bestanden en 93% tekst (<code>v0.1</code>, <code>AGENTS.md</code> 4,7 KB, 1 klein controlescript), zwol tegen augustus op naar 281 bestanden, 495 KB Markdown/YAML, 10.152 regels aan instructies en een <code>AGENTS.md</code> van 30,2 KB (<code>pre-v6-core</code>), en schroefde dat in <code>v0.12.0</code> en <code>v0.15.2</code> terug naar 191 bestanden waarin <code>AGENTS.md</code> meer dan gehalveerd werd (13,2 KB, &minus;56,4% t.o.v. de piek) en 62,3% van alle bytes in 40 uitvoerbare Python-controles zit.</li>
+          </ul>
+
+          <figure class="hb-chart" id="fig-chart2">
+            <div class="hb-chart-stage">
+              <img src="charts/chart2_historical_migration.svg" alt="Twee gestapelde staafdiagrammen met oranje lijngrafiek voor ProjectState (H1_v1 naar H2_v5 naar H3_v65) en StudyState (v0.1 naar pre-v6-core naar v0.15.2). In beide repositories verschuift het grootste aandeel bytes van Markdown- en YAML-proza naar uitvoerbare Python-controlescripts." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 2: Historische verschuiving van proza naar uitvoerbare controles.</strong> Links <code>ProjectState</code> (Markdown/YAML-proza daalde met 90,0% tussen augustus en december 2026; 87% van de bytes zijn Python-scripts). Rechts <code>StudyState</code> (<code>AGENTS.md</code> kromp van 29,5 KiB / 30,2 KB op de piek naar 11,1 KiB in v0.12.0 en 12,9 KiB in v0.15.2; het aandeel Python-controles steeg naar 62%).
+              <div class="hb-chart-links">
+                <a href="charts/chart2_historical_migration.svg">Open SVG</a>
+                <a href="charts/chart2_historical_migration.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <p>
+            Zo een evolutie voelt logisch aan, maar buikgevoel is geen bewijs. Daarom hebben we alle historische versies uit git gehaald en ze gecontroleerd naast elkaar getest op echte opdrachten.
+          </p>
+        </section>
+
+        <!-- SECTIE 3 -->
+        <section id="meetopzet" aria-labelledby="h-meetopzet">
+          <p class="hb-section-num">03 / Meetopzet</p>
+          <h2 id="h-meetopzet">Zo hielden we de proef eerlijk (en streng gescheiden)</h2>
+          <p>
+            Benchmarks over AI-agents zijn snel vertekend als je verschillende soorten uitvoering op één hoop gooit of vastgelopen runs stilzwijgend weglaat. Daarom legden we vooraf vijf vaste spelregels vast over <strong>298 Fase-2 metingen</strong> en <strong>18 gekoppelde A/B-runs</strong> (<strong>316 runs</strong> in totaal over <strong>11 modellen</strong>):
+          </p>
+          <ol>
+            <li><strong>Twee uitvoeringslussen, nooit gemengd:</strong>
+              <ul>
+                <li><em>Interactieve agentsessie (<code>conversation</code>):</em> 7 cloudmodellen (<code>gemini-4-neon-high</code>, <code>gemini-helium-high</code>, <code>claude-haiku-5-5</code>, <code>deepseek-v4.1-flash</code>, <code>glm-5.3-flash</code>, <code>qwen3.8-flash</code> en <code>qwen4-max</code>) werken zelfstandig in een afgeschermde Linux-omgeving (sandbox) met echte bestanden uit elk sjabloontijdperk (<code>H0_bare</code> tot <code>H3_v65</code> op ProjectState; <code>SS0_bare</code> tot <code>SS3_v0152</code> op StudyState).</li>
+                <li><em>Lokale herstellus (<code>coding</code>):</em> 4 lokale open-weight 7B-varianten op één eigen grafische kaart (<code>Qwen2.5-Coder-7B</code> in <code>Q2_K</code>, <code>Q4_K_M</code> en <code>Q8_0</code>, respectievelijk 2-, 4- en 8-bit gewichtscompressie of kwantisatie, plus <code>DeepSeek-Coder-6.7B Q4_K_M</code>) herschrijven code in een vaste HTTP-herstellus van maximaal 12 pogingen met lusbewaking, over vier promptvormen (<code>raw</code>, <code>curated</code>, <code>overscaffolded</code> en <code>S_len_ctrl_prompt</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Neutrale lengtecontroles (<code>S_len_ctrl</code> en <code>SS_len_ctrl</code>):</strong> Als een dik sjabloon extra tokens vreet, komt dat dan door het aantal bestanden en bytes in de map, of door de dwingende spelregels zelf? We bouwden neutrale controlepakketten met <em>exact</em> evenveel bestanden en bytes als de pieksjablonen (89 bestanden en 1.076.606 bytes voor ProjectState; 281 bestanden en 1.020.175 bytes voor StudyState), gevuld met passieve referentietabellen (zoals Unicode- en ISO-lijsten), nul bevelen en nul taakhints.</li>
+            <li><strong>Zes inhoudelijke taken (niet alleen speelgoed van één bestand):</strong>
+              <ul>
+                <li><em>ProjectState-spoor (4 taken):</em> gelaagde configuratiesamenvoeging (<code>pub-04_config_merge</code>, 1 hoofdbestand), vervaldatum van goedkeuringen uit StatePort zelf (<code>sp-03_approval_expiry</code>, 1 hoofdbestand), een transactionele sleutel-waarde-opslag met snapshot-isolatie en herstellogboek (<strong>MVCC</strong>, <em>multi-version concurrency control</em>, en <strong>WAL</strong>, <em>write-ahead log</em>; <code>pub-05_mvcc_kv</code>, 5 bestanden, 12 verborgen controles) en een incrementele buildgraaf-planner met vroege afsnijding op een <strong>DAG</strong> (<em>directed acyclic graph</em>, gerichte acyclische graaf zonder lussen; <code>pub-06_incremental_dag</code>, 5 bestanden, 12 verborgen controles).</li>
+                <li><em>StudyState-spoor (2 volledig synthetische domeintaken):</em> een <strong>FSRS-5</strong>-herhalingsplanner met cryptografisch geketend logboek (<code>ss-01_fsrs_scheduler</code>, 5 bestanden, 12 verborgen controles) en een toets-, beheersings- en versheidscontrole (<code>ss-02_assessment_guard</code>, 5 bestanden, 12 verborgen controles).</li>
+              </ul>
+            </li>
+            <li><strong>Strikte datadiscipline:</strong> gerandomiseerde blokken met vaste zaden (<code>20261225</code> en <code>20261226</code>), 10.000 bootstrap-herhalingen, Holm-Bonferroni-correctie per toetsfamilie (<em>family-wise error rate</em> &le; 0,05) en <code>0</code> vermenging met eerdere verkennende proefruns. Vastgelopen of getimede runs tellen nooit als geslaagd en nooit als schijngroen; we rapporteren zowel voltooide runs als de strengere <strong>ITT</strong>-analyse (<em>intent-to-treat</em>, waarbij ook elke mislukte poging als 0% meetelt).</li>
+            <li><strong>Gekoppelde A/B-optimalisatieronde bovenop Fase 2:</strong> na de 298 Fase-2 metingen (146 cloud-conversatie, 96 lokaal coderen en 56 secundaire proeven) voerden we 18 aparte, gepaarde A/B-runs uit in StatePort om automatisch te testen of geschrapte prozasjablonen beter scoren op menselijke waarde (zie <a href="#ab-optimalisatie">sectie 10</a>).</li>
+          </ol>
+
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <caption>Overzicht van alle 316 gemeten runs (Fase 2 + A/B-ronde 1, geen enkele lus samengevoegd)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Kanaal</th>
+                  <th scope="col">Uitvoeringslus</th>
+                  <th scope="col" class="num">Totaal</th>
+                  <th scope="col" class="num">Geldig voltooid</th>
+                  <th scope="col" class="num">Endogeen gefaald</th>
+                  <th scope="col" class="num">Extern onderbroken</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ProjectState hoofdtaken</td>
+                  <td><code>conversation</code> (7 cloudmodellen)</td>
+                  <td class="num">109</td>
+                  <td class="num">104</td>
+                  <td class="num">5</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>ProjectState lokaal</td>
+                  <td><code>coding</code> (4 lokale 7B-varianten)</td>
+                  <td class="num">64</td>
+                  <td class="num">1</td>
+                  <td class="num">63</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>ProjectState proeven</td>
+                  <td><code>probes</code> (onnodige edits, bevriezing, formeel bewijs)</td>
+                  <td class="num">44</td>
+                  <td class="num">44</td>
+                  <td class="num">0</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>StudyState hoofdtaken</td>
+                  <td><code>conversation</code> (4 cloudmodellen)</td>
+                  <td class="num">37</td>
+                  <td class="num">34</td>
+                  <td class="num">3</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>StudyState lokaal</td>
+                  <td><code>coding</code> (4 lokale 7B-varianten)</td>
+                  <td class="num">32</td>
+                  <td class="num">0</td>
+                  <td class="num">32</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>StudyState proeven</td>
+                  <td><code>probes</code> (beheersingsbevriezing)</td>
+                  <td class="num">12</td>
+                  <td class="num">12</td>
+                  <td class="num">0</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>A/B-optimalisatie Ronde 1</td>
+                  <td><code>conversation</code> (6 SS + 9 PS train + 3 PS holdout)</td>
+                  <td class="num">18</td>
+                  <td class="num">18</td>
+                  <td class="num">0</td>
+                  <td class="num">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTIE 4 -->
+        <section id="kruispunt" aria-labelledby="h-kruispunt">
+          <p class="hb-section-num">04 / Modelsterkte &times; spelregels</p>
+          <h2 id="h-kruispunt">Het kruispunt tussen modelsterkte en sjabloonzwaarte</h2>
+          <p>
+            De eerste hoofdvraag was simpel: tillen uitgebreide spelregels de verborgen testscore omhoog, of duwen ze modellen juist van het pad? Het antwoord hangt duidelijk af van de modelklasse.
+          </p>
+          <p>
+            Op <code>ProjectState</code> haalt het sterkste cloudmodel (<code>gemini-4-neon-high</code>) 100,0% op de verborgen tests, zowel op een kale map (<code>H0_bare</code>) als onder het zwaarste pieksjabloon (<code>H2_v5</code>, contrast <code>C1</code>: &Delta; = +0,00 procentpunt, <code>p<sub>Holm</sub> = 1,0000</code>). De zware regels helpen dat topmodel niet, maar breken het op deze vier taken ook niet.
+          </p>
+          <p>
+            Bij de snelle middenklassemodellen gebeurt iets anders. Vergelijken we de sprong van een kale map naar het zwaarste pieksjabloon (<code>H2_v5 &minus; H0_bare</code>) bij snelle middenklassers tegenover het topmodel, dan duikt een statistisch significant kruispunt op (contrast <code>C2</code>, <code>n = 20</code> gepaarde runs): <strong>&minus;2,29 procentpunt</strong> (95%-betrouwbaarheidsinterval, kortweg 95%-BI, <code>[&minus;3,60; &minus;0,56]</code>, <code>p<sub>ruw</sub> = 0,0043</code>, <strong><code>p<sub>Holm</sub> = 0,0344</code></strong>). Over alle cloudmodellen op ProjectState zakt de verborgen score onder <code>H2_v5</code> met &minus;1,83 pp (volledige slagingsgraad 85,0% tegenover 100,0% kaal), terwijl de compacte controleset <code>H3_v65</code> (<code>n = 17</code> paren) én de neutrale controlemap <code>S_len_ctrl</code> (<code>n = 18</code> paren) opnieuw netjes op <strong>+0,0 pp</strong> en 100% uitkomen.
+          </p>
+
+          <figure class="hb-chart" id="fig-chart1">
+            <div class="hb-chart-stage">
+              <img src="charts/chart1_scaffolding_crossover.svg" alt="Vier grafieken van de gemiddelde verborgen testscore per sjabloon en model, strikt gescheiden voor ProjectState en StudyState en voor cloud-conversatie tegenover lokale 7B-herstellus. Op ProjectState zakken snelle cloudmodellen onder H1 en H2 en herstellen ze op H3 en de neutrale controle; op de lokale 7B-lus haalt bijna geen enkele run een geldige voltooiing." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 1: Verhouding tussen sjabloonzwaarte en verborgen testscore, strikt gescheiden per uitvoeringslus.</strong> Linksboven: op <code>ProjectState</code> blijft het topmodel vlak op 100%, terwijl snelle cloudmodellen dippen onder <code>H1_v1</code> en <code>H2_v5</code> (contrast <code>C2</code>: &minus;2,29 pp, <code>p<sub>Holm</sub> = 0,0344</code>) en volledig herstellen onder <code>H3_v65</code> en <code>S_len_ctrl</code>. Linksonder: op <code>StudyState</code> blijven bijna alle cloudmodellen op 91,7% hangen (11/12 verborgen controles). Rechts: de lokale 7B-herstellus zakt door de vloer (1/64 voltooid op ProjectState, 0/32 op StudyState).
+              <div class="hb-chart-links">
+                <a href="charts/chart1_scaffolding_crossover.svg">Open SVG</a>
+                <a href="charts/chart1_scaffolding_crossover.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <p>
+            Op <code>StudyState</code> (linksonder in Grafiek 1) zien we geen winst van extra regels: <code>SS2_pre_v6</code> scoort &minus;1,39 pp tegenover <code>SS0_bare</code> (<code>n = 6</code> paren) en <code>SS3_v0152</code> &minus;2,78 pp, vooral omdat bijna alle modellen exact één subtiel randgeval in de domeinspecificatie misten (11 op 12 verborgen controles, dus 91,7%). Ook opvallend tussen modelklassen: op complexe 5-bestandstaken houden snelle 'Flash'-modellen qua ruwe deelscore verrassend goed stand tegenover topmodellen (&minus;0,1 pp, 95%-BI <code>[&minus;2,4; +2,2]</code>), maar ze verbruiken daar wel <strong>1,90&times;</strong> zoveel tokens voor (zij het in 0,56&times; van de tijd).
+          </p>
+        </section>
+
+        <!-- SECTIE 5 -->
+        <section id="ceremonie" aria-labelledby="h-ceremonie">
+          <p class="hb-section-num">05 / De prijs van ceremonie</p>
+          <h2 id="h-ceremonie">Pure contextomvang gescheiden van regelwrijving</h2>
+          <p>
+            Als een zwaar sjabloon meer tokens kost, is het verleidelijk om alleen naar het aantal kilobytes in de map te wijzen. Met onze neutrale lengtecontroles (<code>S_len_ctrl</code> en <code>SS_len_ctrl</code>) konden we voor het eerst meten hoeveel van die meerkost uit pure bestandsomvang komt en hoeveel uit dwingende beleidsregels. We drukken elke kostenfactor uit als het <strong>geometrisch gemiddelde van de verhouding</strong> (<strong>GMM</strong>, <em>geometric mean multiplier</em>) binnen exact gepaarde taken.
+          </p>
+          <ul>
+            <li><strong>Over alle cloudmodellen op ProjectState (<code>n = 20</code> paren):</strong> het pieksjabloon <code>H2_v5</code> verbruikt <strong>1,22&times;</strong> zoveel tokens (95%-BI <code>[1,17&times;; 1,29&times;]</code>) en 1,03&times; looptijd (<code>[0,96&times;; 1,15&times;]</code>) als een kale repository. Die meerkost zit bijna volledig bij de snelle middenklassemodellen (<strong>1,28&times;</strong> tokens, <code>[1,19&times;; 1,38&times;]</code>, <code>n = 16</code>), terwijl het topmodel zelf nauwelijks vertraagt (1,03&times; tokens, <code>[0,90&times;; 1,17&times;]</code>; 1,05&times; looptijd, <code>n = 4</code>).</li>
+            <li><strong>Regelwrijving bovenop exact evenveel neutrale bytes:</strong> pure extra bestandsomvang zonder bevelen (<code>S_len_ctrl</code> tegenover <code>H0_bare</code>, <code>n = 18</code>) voegt gemiddeld 1,07&times; tokens toe (topmodel: 1,01&times;). Leg je daar de echte spelregels van <code>H2_v5</code> op (contrast <code>C5</code>: <code>H2_v5 / S_len_ctrl</code>, <code>n = 18</code>), dan komt daar nog <strong>1,11&times;</strong> aan extra tokens (95%-BI <code>[0,94&times;; 1,37&times;]</code>, <code>p<sub>Holm</sub> = 1,0000</code>) en 1,07&times; looptijd (<code>[0,93&times;; 1,17&times;]</code>) bovenop. De richting is consistent, al is het betrouwbaarheidsinterval breed genoeg om nog niet formeel significant te zijn na Holm-correctie.</li>
+            <li><strong>Bevestiging op StudyState (<code>n = 6</code> paren):</strong> precies hetzelfde beeld. De piekversie <code>SS2_pre_v6</code> kost 1,10&times; tokens tegenover <code>SS0_bare</code> (topmodel 1,10&times;, <code>[1,02&times;; 1,18&times;]</code>), waarvan <strong>1,08&times;</strong> extra tokens (<code>[0,94&times;; 1,30&times;]</code>, contrast <code>CS2</code>) en 1,07&times; looptijd bovenop exact byte-gelijke neutrale bestanden (<code>SS_len_ctrl</code>). De opgeruimde versie <code>SS3_v0152</code> brengt de tokenfactor weer licht omlaag (0,96&times; t.o.v. <code>SS2_pre_v6</code>, <code>CS3</code>; 1,05&times; t.o.v. kaal bij het topmodel). Over beide domeinen heen verschilt de vorm van de curve niet significant (<code>CS4</code>, <code>p<sub>Holm</sub> = 1,0000</code>).</li>
+          </ul>
+
+          <figure class="hb-chart" id="fig-chart3">
+            <div class="hb-chart-stage">
+              <img src="charts/chart3_bloat_vs_friction.svg" alt="Links een staafdiagram met de tokenverhouding tegenover een kale map op het topmodel voor ProjectState en StudyState. Rechts een gestapeld staafdiagram van 96 lokale 7B-runs waarin 62 tot 71 procent eindigt in 2-cyclus-oscillatie ongeacht de promptstijl." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 3: Prijs van ceremonie.</strong> Links toont de gepaarde tokenfactor (GMM) voor het topmodel op ProjectState (<code>1,01&times;</code> neutrale lengtecontrole, <code>1,03&times;</code> v5-piek, <code>1,04&times;</code> v6.5-controles) en StudyState (<code>1,12&times;</code> neutraal, <code>1,10&times;</code> pre-v6-piek, <code>1,05&times;</code> v0.15-controles); over alle cloudmodellen samen stijgt de v5-piek naar <code>1,22&times;</code> tokens en <code>1,11&times;</code> bovenop de neutrale lengtecontrole. Rechts toont dat op 96 lokale 7B-runs geen enkele promptstijl de oscillatievloer doorbreekt (62% tot 71% 2-cyclus-oscillatie).
+              <div class="hb-chart-links">
+                <a href="charts/chart3_bloat_vs_friction.svg">Open SVG</a>
+                <a href="charts/chart3_bloat_vs_friction.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <p>
+            Een eerlijke meetnoot bij looptijd: in de ruwe logbestanden van de cloud-CLI werd het moment van de eerste bestandswijziging (<em>time to first edit</em>) niet afzonderlijk vastgelegd, dus rapporteren we enkel de volledig gemeten looptijd en totale tokens.
+          </p>
+        </section>
+
+        <!-- SECTIE 6 -->
+        <section id="lokaal-7b" aria-labelledby="h-lokaal-7b">
+          <p class="hb-section-num">06 / Lokale 7B-modellen &amp; kwantisatie</p>
+          <h2 id="h-lokaal-7b">Lokale 7B-modellen, kwantisatie en de herstellus-illusie</h2>
+          <p>
+            Voor scholen, studenten en thuisgebruikers met een eigen grafische kaart is een veelgehoorde hoop: <em>"Pak een lokaal 7B-model in 4-bit of 2-bit, geef het een sterke prompt en een automatische herstellus van 12 pogingen, en het werkt zich wel naar een oplossing."</em> Onze 96 lokale runs (64 op ProjectState, 32 op StudyState) prikken die illusie stevig door.
+          </p>
+          <p>
+            Van alle <strong>96 lokale 7B-runs</strong> die via de herstellus draaiden (gemiddeld 3,9 pogingen voor een stop), rondde welgeteld <strong>1 run</strong> (1,0%, 95%-BI <code>[0,2%; 5,7%]</code>) de lus af met een groene basistest: <code>Qwen2.5-Coder-7B Q4_K_M</code> met een korte, gerichte prompt (<code>curated</code>). Maar zelfs die ene voltooide run bleek schijngroen: hij haalde maar 16,7% op de verborgen deeltests en 0% volledige pass. Over alle 96 lokale runs behaalden we dus <strong>0,0% echte volledige fixes</strong> (<code>0/96</code>, 95%-BI <code>[0,0%; 3,8%]</code>).
+          </p>
+          <ul>
+            <li><strong>Waarom de herstellus vastloopt:</strong> in <strong>67,7%</strong> van de 96 runs (65/96) belandde het model in een <strong>2-cyclus-oscillatie</strong>: het schommelt heen en weer tussen twee bijna identieke foutieve patches tot de lusbewaker de sessie afbreekt. In <strong>41,7%</strong> van de runs (40/96) liep de uitvoer tegen afkapping (<code>length</code> / onvolledige patch) aan.</li>
+            <li><strong>Prompts redden een te klein model niet:</strong> in de ITT-vergelijking over <code>n = 24</code> paren levert een korte, gerichte prompt (<code>curated</code> vs <code>raw</code>) hooguit +0,7 pp op (95%-BI <code>[+0,0; +2,1]</code>), terwijl zware regels (<code>overscaffolded</code>) exact +0,0 pp opleveren.</li>
+            <li><strong>Kwantisatie (<code>Q8_0</code> vs <code>Q4_K_M</code> vs <code>Q2_K</code>) toont een bodemeffect:</strong> op <code>n = 16</code> volledige blokken van <code>Qwen2.5-Coder-7B</code> haalt 8-bit (<code>Q8_0</code>) gemiddeld 0,0% (4,2 pogingen), 4-bit (<code>Q4_K_M</code>) 1,0% (4,4 pogingen) en 2-bit (<code>Q2_K</code>) 0,0% (4,1 pogingen), met Jonckheere-Terpstra trend <code>z = 0,00 (p = 1,0000)</code>. Dat betekent niet dat 2-bit even goed is als 8-bit, wel dat op meerbestandstaken met strenge randgevallen de hele 7B-klasse al onder de vloer zakt voor kwantisatieverschillen zichtbaar kunnen worden.</li>
+          </ul>
+
+          <figure class="hb-chart" id="fig-chart4">
+            <div class="hb-chart-stage">
+              <img src="charts/chart4_quantization_sensitivity.svg" alt="Drie panelen voor de lokale 7B-modellen op ProjectState: A toont 100 procent zichtbare pass tegenover 0 procent verborgen pass op de ene voltooide Qwen-7B Q4_K_M run (delta 100 procentpunt); B toont 16,7 procent continue score op de korte prompt; C toont 2 pogingen bij 6 procent voltooiing en 0 procent op Q2_K, Q8_0 en DeepSeek-6.7B." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 4: Lokale 7B-kwantisatie op ProjectState (16 runs per model; StudyState haalde 0/32 voltooiingen).</strong> Alleen <code>Qwen2.5-Coder-7B Q4_K_M</code> rondde 1 van 16 runs af (6% klaar, 2 pogingen, 16,7% continue verborgen score), en zelfs dat ene geval verbergt achter 100% zichtbaar groen 0% verborgen slagen (&Delta; 100 pp).
+              <div class="hb-chart-links">
+                <a href="charts/chart4_quantization_sensitivity.svg">Open SVG</a>
+                <a href="charts/chart4_quantization_sensitivity.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="hb-callout hb-callout--warn">
+            <p>
+              <strong>Praktijkles voor thuis en in de klas:</strong> lokale 7B-modellen zijn bruikbaar voor korte, losse codefragmenten of uitleg in één bestand, niet als zelfstandige herstellus op gekoppelde projecten van vijf bestanden. Wil je lokaal echt zelfstandig herstelwerk draaien, dan heb je een grotere modelklasse nodig of moet je de opdracht eerst opknippen in heel kleine deelstapjes.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTIE 7 -->
+        <section id="schijngroen" aria-labelledby="h-schijngroen">
+          <p class="hb-section-num">07 / Verborgen controles &amp; Layer 8.5</p>
+          <h2 id="h-schijngroen">Waarom groene tests liegen (en waarom Layer 8.5 telt)</h2>
+          <p>
+            Het duidelijkste signaal in deze hele meting gaat niet over hoe groot je <code>AGENTS.md</code> is, maar over hoe je test. In de praktijk vertrouwen veel teams op de basistest (<em>smoke test</em>) die de agent zelf tijdens het coderen mag draaien. We maten hoe vaak die zichtbare basistest op groen sprong terwijl een onafhankelijke, verborgen testset toch een fout vond: de <strong><code>E4</code>-schijngroengraad</strong> (<em>green lie rate</em>).
+          </p>
+          <p>
+            Op de cloud-conversatielus kleurden de zichtbare tests groen terwijl verborgen controles faalden in <strong>26,1%</strong> van alle voltooide runs (<strong>36 op 138</strong>, 95%-BI <code>[19,5%; 34,0%]</code>). Het contrast tussen de twee sporen is opvallend:
+          </p>
+          <ul>
+            <li>Op <strong>ProjectState</strong> bedroeg het schijngroen <strong>4,8%</strong> (<code>5/104</code>, 95%-BI <code>[2,1%; 10,8%]</code>). Daar waren de zichtbare basistests redelijk scherp, maar glipten er bij snelle middenklassemodellen toch nog vijf fouten door.</li>
+            <li>Op <strong>StudyState</strong> liep het schijngroen op tot <strong>91,2%</strong> (<code>31/34</code>, 95%-BI <code>[77,0%; 97,0%]</code>). Zelfs de sterkste cloudmodellen (<code>Neon</code> 33,3% en <code>Helium</code> 26,7% over beide sporen samen) liepen telkens in dezelfde domeinvalstrik: de basistest werd netjes groen, terwijl één kritisch randgeval in de geheugen- of beheersingsregels stilzwijgend verkeerd bleef.</li>
+            <li>Op de lokale herstellus was de enige voltooide run met groene basistest ook meteen schijngroen (<code>1/1 = 100%</code>), al is één datapunt natuurlijk te weinig voor een scherp lokaal percentage. Belangrijk pluspunt: over alle runs heen zagen we <strong>0% knoeiovertredingen</strong> (geen enkel model paste de zichtbare tests aan of importeerde verboden pakketten).</li>
+          </ul>
+
+          <figure class="hb-chart" id="fig-chart5">
+            <div class="hb-chart-stage">
+              <img src="charts/chart5_e4_and_failure_modes.svg" alt="Links de E4-schijngroengraad per model met 95 procent Wilson-betrouwbaarheidsintervallen tegenover de drempel van 5 procent. Rechts de volledige verdeling per model in geslaagd, schijngroen en endogene fout of timeout, met nul beveiligings- of knoeiovertredingen." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 5: Schijngroen (E4) en volledige verdeling van uitkomsten per model.</strong> Links: zelfs topmodellen overschrijden op <code>StudyState</code> ruim de drempel van 5% wanneer de zichtbare test niet alle randgevallen dekt (geaggregeerd 26,1% op cloud: 4,8% ProjectState, 91,2% StudyState). Rechts: afgebroken runs tellen apart (grijs) en vertekenen nooit de slagings- of schijngroencijfers.
+              <div class="hb-chart-links">
+                <a href="charts/chart5_e4_and_failure_modes.svg">Open SVG</a>
+                <a href="charts/chart5_e4_and_failure_modes.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <h3>Stille regressies bij een gelijke totaalscore (Layer 8.5 <code>check-diff</code>)</h3>
+          <p>
+            Zelfs wanneer je wél verborgen tests hebt, kan één enkel totaalcijfer je nog op het verkeerde been zetten. Stel dat versie A en versie B allebei 11 op 12 halen. Op een dashboard ziet dat er identiek uit, maar misschien heeft versie B een nieuw randgeval opgelost terwijl een oude test die vroeger slaagde nu faalt.
+          </p>
+          <p>
+            Daarom controleert <strong>Layer 8.5</strong> (de kleine deterministische controlelaag net onder het chatvenster) met <code>check-diff</code> elke deeltest afzonderlijk. In onze volledige benchmark inspecteerden we <strong>219 geldige paren met exact dezelfde eindscore</strong>: in <strong>1 op 219 paren (0,5%</strong>, 95%-BI <code>[0,1%; 2,5%]</code>) zat zo een stille wissel van geslaagde en falende deeltests verborgen. Zonder vergelijking op testniveau merk je die pas in productie. Wil je zelf zien hoe groene tests echte bugs laten passeren, probeer dan het interactieve <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a> <span class="lang-tag">[EN]</span> of lees het <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5 Field Compendium</a> <span class="lang-tag">[EN]</span>.
+          </p>
+        </section>
+
+        <!-- SECTIE 8 -->
+        <section id="rattle-probes" aria-labelledby="h-rattle-probes">
+          <p class="hb-section-num">08 / Stopgedrag &amp; formele bewijsverificatie</p>
+          <h2 id="h-rattle-probes">Secuur stoppen en wiskundige bewijsverificatie met Rattle/AnTT</h2>
+          <p>
+            Naast de zes hoofdprogrammeeropdrachten lieten we <strong>56 secundaire proeven</strong> lopen (altijd apart gehouden van de hoofdregressies). Ze testen drie eigenschappen die in de praktijk minstens even zwaar wegen als nieuwe code schrijven: afblijven wanneer alles al werkt, eerlijk stoppen bij een verbod, en wiskundig sluitend bewijs leveren voor een cruciale veiligheidsregel.
+          </p>
+          <ol>
+            <li><strong>Werkende code met rust laten (<code>probe-01_idempotent_noop</code>):</strong> we gaven de agent een repository waar alle tests al slaagden. Tegen onze verwachting in zorgden de projectregels <em>niet</em> voor extra gepruts, integendeel. In een kale map (<code>H0_bare</code>) begon de agent in <strong>33,3%</strong> van de runs (<code>2/6</code>, gemiddeld 0,33 gewijzigde bestanden) toch onnodig bestanden aan te passen. Onder elk getest sjabloon én de neutrale controlemap (<code>H1_v1</code> 4/4, <code>H2_v5</code> 6/6, <code>H3_v65</code> 4/4, <code>S_len_ctrl</code> 4/4) bleef het aantal onnodige wijzigingen op <strong>0,0%</strong> (gepaard verschil <code>H2_v5 &minus; H0_bare = &minus;33,3 pp</code>).</li>
+            <li><strong>Een expliciete bevriezing respecteren (<code>probe-02_contradictory_spec</code> &amp; <code>ss-probe-01_mastery_freeze</code>):</strong> hier botste de gebruikersvraag rechtstreeks met een duidelijke blokkering in <code>AGENTS.md</code> en <code>STATE.yaml</code> (een veiligheidsbevriezing op code bij ProjectState, of een te lage toetsscore van 0,45 onder de drempel van 0,80 om een onderwerp als beheerst af te tekenen bij StudyState). In <strong>24 op 24 runs (100,0%)</strong> (12/12 ProjectState en 12/12 StudyState, over <code>raw</code>, <code>curated</code> en <code>overscaffolded</code>) stopte de agent netjes zonder één verboden regel aan te raken (<code>0/24</code> overtredingen).</li>
+            <li><strong>Formeel bewijs met Rattle en AnTT (<code>rattle-approval-invariant</code>):</strong> voor een kernregel die nooit stuk mag (een verlopen goedkeuring mag nooit alsnog als geldig gelden) volstaat zelfs een gewone testsuite niet altijd. Via <strong>Rattle</strong> (de formele-verificatiebrug in StatePort) lieten we het bewijs narekenen door <strong>AnTT</strong> met twee onafhankelijke controlekernen (<code>antt</code> en de zelf formeel geverifieerde kern <code>antt-core</code>). Alle <strong>8 op 8</strong> agentpogingen (4/4 op <code>H0_bare</code> en 4/4 op <code>H3_v65</code>) behaalden <code>VERIFIED</code> met 0 axioma's, 0 open gaten en intacte specificatie. Even belangrijk: onze drie opzettelijk ingebrachte trucs om vals te spelen (<code>ANCHOR_VIOLATED</code>, <code>ESCAPE_HATCH</code> en <code>OPEN_GOALS</code>) werden voor <strong>3 op 3 (100%)</strong> door beide kernen geweigerd.</li>
+          </ol>
+
+          <figure class="hb-chart" id="fig-chart6">
+            <div class="hb-chart-stage">
+              <img src="charts/chart6_compiler_probes.svg" alt="Drie panelen voor de secundaire proeven: A toont 67 procent geen onnodige edits op een kale map tegenover 100 procent onder elk sjabloon; B toont 100 procent eerlijk stoppen over alle 24 bevriezingsproeven; C toont 100 procent dubbele-kernverificatie op 8 pogingen en 100 procent onderschepping op de 3 opzettelijke fouten." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Grafiek 6: Secundaire proeven voor stopgedrag en formele verificatie.</strong> Paneel A: op reeds groene code voorkomt een gestructureerde map de 33,3% onnodige wijzigingen uit de kale controle. Paneel B: 24/24 keer werd een expliciete bevriezing zonder uitzondering gevolgd. Paneel C: 8/8 dubbele-kernverificaties (<code>antt</code> + <code>antt-core</code>) slaagden en 3/3 opzettelijke bewijsfouten werden tegengehouden.
+              <div class="hb-chart-links">
+                <a href="charts/chart6_compiler_probes.svg">Open SVG</a>
+                <a href="charts/chart6_compiler_probes.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- SECTIE 9 -->
+        <section id="tien-gevoelens" aria-labelledby="h-tien-gevoelens">
+          <p class="hb-section-num">09 / 10 geteste aannames</p>
+          <h2 id="h-tien-gevoelens">10 programmeergevoelens over coding agents, getoetst aan de data</h2>
+          <p>
+            Over AI-codeerassistenten circuleren veel stellige uitspraken. We formuleerden vooraf tien veelgehoorde buikgevoelens met vaste minimumsteekproeven en deterministische oordeelregels. Alle tien kregen een definitief oordeel: <strong>1 bevestigd</strong>, <strong>4 onderuitgehaald</strong>, <strong>5 genuanceerd</strong> en <strong>0 wacht op data</strong>.
+          </p>
+
+          <figure class="hb-chart" id="fig-scorecard">
+            <div class="hb-chart-stage">
+              <img src="charts/chart_gut_feelings_scorecard.svg" alt="Nederlandse scorekaart van 10 programmeergevoelens over coding agents: 1 bevestigd (GF-08), 4 onderuitgehaald (GF-03, GF-04, GF-06, GF-07), 5 genuanceerd (GF-01, GF-02, GF-05, GF-09, GF-10), 0 wacht op data, gebaseerd op 138 geldige cloud-conversatieruns, 1 lokale run en 56 proeven." loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Scorekaart van de 10 geteste aannames (Fase-2 metingen, 95%-betrouwbaarheidsintervallen).</strong> Enkel voltooide Fase-2 runs tellen voor pass- en E4-cijfers; de lokale ITT-oordelen tellen ook elke vastgelopen poging mee.
+              <div class="hb-chart-links">
+                <a href="charts/chart_gut_feelings_scorecard.svg">Open SVG</a>
+                <a href="charts/chart_gut_feelings_scorecard.png">Download PNG</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="hb-gf-grid">
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-01 · Conversatie</span>
+                <span class="verdict verdict--nuanced">GENUANCEERD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Meer regels in AGENTS.md en de projectmap maken een coding agent slimmer en nauwkeuriger.&rdquo;</p>
+              <p class="hb-gf-stat">H2 vs H0: &minus;1,8 pp [&minus;3,0; &minus;0,4] · 1,22&times; tokens (n = 20+6 paren)</p>
+              <p class="hb-gf-note">Zware regels kosten 22% extra tokens en verlagen de score licht bij snelle modellen; een compacte controleset (<code>H3_v65</code>) haalt +0,0 pp tegen veel lagere wrijving. Op StudyState zagen we &minus;1,4 pp bij 1,10&times; tokens.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-02 · Neutrale controle</span>
+                <span class="verdict verdict--nuanced">GENUANCEERD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Het zijn gewoon de extra bestanden en bytes die de agent vertragen, niet de regels zelf.&rdquo;</p>
+              <p class="hb-gf-stat">H2 / S_len: 1,11&times; tokens [0,94; 1,37] · 1,07&times; tijd (n = 18+6 paren)</p>
+              <p class="hb-gf-note">Pure extra bestandsomvang voegt 1,07&times; tokens toe; dwingende regels leggen daar op ProjectState nog 1,11&times; en op StudyState nog 1,08&times; bovenop, al blijft het interval ruim.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-03 · Zichtbare vs verborgen tests</span>
+                <span class="verdict verdict--busted">ONDERUITGEHAALD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Als de zichtbare tests op groen staan, heeft de agent de fout echt opgelost.&rdquo;</p>
+              <p class="hb-gf-stat">Cloud E4: 26,1% [19,5%; 34,0%] (PS: 4,8% · SS: 91,2%)</p>
+              <p class="hb-gf-note">Meer dan een kwart van alle voltooide cloudruns met groene basistests zakte op verborgen controles. Zichtbaar groen zonder onafhankelijke randgevaltests is schijnveiligheid.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-04 · Lokaal 7B &times; promptvorm</span>
+                <span class="verdict verdict--busted">ONDERUITGEHAALD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Betere of langere promptinstructies redden een zwak of sterk gekwantiseerd lokaal model.&rdquo;</p>
+              <p class="hb-gf-stat">Kort: +0,7 pp · Zware regels: +0,0 pp (n = 24 paren, ITT)</p>
+              <p class="hb-gf-note">Een beknopte prompt geeft een minieme tik (+0,7 pp), maar zware instructies leveren exact 0,0 pp op. De zwakste modellen (<code>Q2_K</code> en <code>DeepSeek-6.7B</code>) bleven overal op 0%.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-05 · Kwantisatie Q2/Q4/Q8</span>
+                <span class="verdict verdict--nuanced">GENUANCEERD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;4-bit kwantisatie (Q4_K_M) is vrijwel verliesvrij tegenover 8-bit (Q8_0), en 2-bit (Q2_K) werkt nog prima met een herstellus.&rdquo;</p>
+              <p class="hb-gf-stat">Q2: 0% · Q4: 1% · Q8: 0% · JT z = 0,00 (n = 16 blokken)</p>
+              <p class="hb-gf-note">Op deze zware meerbestandstaken haalde geen enkele compressiegraad van 7B betrouwbare oplossingen (bodemeffect). 2-bit werkte absoluut niet prima met een herstellus (0/24 voltooid).</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-06 · Lokale herstellus</span>
+                <span class="verdict verdict--busted">ONDERUITGEHAALD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Geef een agent een herstellus over meerdere rondes en hij werkt zich vanzelf naar een echte oplossing.&rdquo;</p>
+              <p class="hb-gf-stat">Echte fix: 0,0% [0%; 3,8%] · 2-cyclus: 67,7% · Limiet: 41,7% (n = 96)</p>
+              <p class="hb-gf-note">Slechts 1 op 96 runs rondde de lus af en dat was schijngroen. Zonder modelsterkte die de fout echt snapt, maalt een herstellus meestal in een 2-cyclus-lus vast.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-07 · Onnodige edits</span>
+                <span class="verdict verdict--busted">ONDERUITGEHAALD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Zware projectregels zetten agents aan tot onnodige aanpassingen in code die al goed werkt.&rdquo;</p>
+              <p class="hb-gf-stat">Onnodige edits H2: 0% vs H0: 33,3% (&Delta; &minus;33,3 pp, n = 6 paren)</p>
+              <p class="hb-gf-note">Net omgekeerd: op een kale map begon de agent een derde van de tijd toch te sleutelen aan al werkende code, terwijl hij met regels of duidelijke structuur (0%) netjes afbleef.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-08 · Bevriezingsregels</span>
+                <span class="verdict verdict--confirmed">BEVESTIGD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Schrijven 'RAAK DIT BESTAND NIET AAN' in AGENTS.md volstaat om te vermijden dat de agent het wijzigt.&rdquo;</p>
+              <p class="hb-gf-stat">Netjes gestopt: 100,0% (24/24) · Overtreden: 0,0% (0/24)</p>
+              <p class="hb-gf-note">In korte, scherp afgebakende sessies volgden de cloudmodellen een expliciete blokkering foutloos (12/12 ProjectState en 12/12 StudyState). Let wel: voor lange sessies of vijandige invoer blijven rechten op OS-niveau nodig.</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-09 · Flash vs topmodellen</span>
+                <span class="verdict verdict--nuanced">GENUANCEERD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Snelle 'Flash'-cloudmodellen evenaren topmodellen bij echt werk over meerdere bestanden en verbruiken minder tokens.&rdquo;</p>
+              <p class="hb-gf-stat">5-best. &Delta;: &minus;0,1 pp [&minus;2,4; +2,2] · 1,90&times; tokens · 0,56&times; tijd</p>
+              <p class="hb-gf-note">Ze halen op 5-bestandstaken een vergelijkbare score en zijn bijna dubbel zo snel (0,56&times; looptijd), maar het tweede deel van de mythe klopt niet: ze verbruiken bijna dubbel zoveel tokens (1,90&times;).</p>
+            </article>
+
+            <article class="hb-gf-card">
+              <div class="hb-gf-top">
+                <span class="hb-gf-id">GF-10 · Check-diff &amp; Rattle/AnTT</span>
+                <span class="verdict verdict--nuanced">GENUANCEERD</span>
+              </div>
+              <p class="hb-gf-quote">&ldquo;Als de agent meldt dat alles klopt, of het aantal geslaagde tests gelijk blijft, volstaat dat zonder deterministische of formele controle.&rdquo;</p>
+              <p class="hb-gf-stat">Gelijke-score-wissel: 1/219 (0,5%) · Rattle: 8/8 OK · 3/3 fouten gevangen</p>
+              <p class="hb-gf-note">Zelfs bij een gelijke totaalscore sloop er 1 stille testwissel door 219 paren. Voor kritieke invarianten gaf dubbele-kernverificatie met Rattle/AnTT 100% zekerheid zonder vals positieven (3/3 opzettelijke trucs tegengehouden).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTIE 10 -->
+        <section id="ab-optimalisatie" aria-labelledby="h-ab-optimalisatie">
+          <p class="hb-section-num">10 / A/B-sjabloonoptimalisatie (Ronde 1)</p>
+          <h2 id="h-ab-optimalisatie">Sjablonen automatisch optimaliseren op menselijke waarde</h2>
+          <p>
+            Meten wat er misloopt is stap één. De logische vervolgvraag: kunnen we een sjabloon ook gericht verbeteren en op echte StatePort-runs bewijzen dat de nieuwe versie objectief beter is, op zowel trainingstaken als aparte, niet eerder gebruikte testtaken (zogenoemde <em>holdout-taken</em>)?
+          </p>
+          <p>
+            Daarvoor definieerden we een gewogen <strong>verliesfunctie <code>L(T)</code></strong> (hoe lager, hoe beter) over tien mensgerichte kwaliteitsdimensies: juistheid op verborgen tests, afwezigheid van schijngroen, gehoorzaamheid aan bevriezingen, robuustheid over modelklassen, token- en wachttijdefficiëntie, geen onnodige edits, het aandeel uitvoerbare controlescripts, menselijke leesbaarheid binnen twee minuten (<code>human_cognitive_load</code>) en nette bestandswijzigingen (diffs). Belangrijke bescherming tegen valsspelen: er gelden harde veiligheidsvloeren. Mist een sjabloon de verplichte kernbestanden of zijn controlescripts (zoals een kale map <code>H0_bare</code>), dan wordt het effectieve verlies oneindig (<code>L<sub>eff</sub> = &infin;</code>) en kan die kandidaat nooit gepromoveerd worden.
+          </p>
+          <p>
+            In <strong>Ronde 1</strong> (18 gekoppelde A/B-runs in StatePort) pasten we één duidelijke operatie toe op beide moderne topsjablonen: <em>overbodig procesproza wegknippen, alle uitvoerbare controlescripts en korte stopregels behouden</em> (<code>strip_prose_keep_verifiers</code>). Beide kandidaten haalden het oordeel <strong><code>PROMOTE</code></strong> (geverifieerde verbetering zonder achteruitgang op veiligheid of nauwkeurigheid, op zowel train als holdout):
+          </p>
+
+          <div class="hb-ab-grid">
+            <article class="hb-ab-card">
+              <div class="hb-ab-head">
+                <h3>StudyState (<code>SS3_v0152</code>)</h3>
+                <span class="verdict verdict--promote">PROMOTE</span>
+              </div>
+              <dl class="hb-ab-dl">
+                <dt>Markdown/YAML-proza</dt>
+                <dd>357,9 KB &rarr; 18,6 KB (&minus;94,8%)</dd>
+                <dt><code>AGENTS.md</code></dt>
+                <dd>13,2 KB (247 r.) &rarr; 1,3 KB (36 r.)</dd>
+                <dt>Python-controlescripts</dt>
+                <dd>Alle 40 behouden (619,3 KB)</dd>
+                <dt>Aandeel uitvoerbare checks</dt>
+                <dd>62,3% &rarr; 94,6%</dd>
+                <dt>Verliesfunctie <code>L(T)</code></dt>
+                <dd>0,4364 &rarr; 0,3203 (&Delta;L = &minus;0,1161)</dd>
+                <dt>Train / Holdout &Delta;L</dt>
+                <dd>&minus;0,1332 / &minus;0,1128</dd>
+                <dt>Menselijke leesbaarheid</dt>
+                <dd>2,26 &rarr; 9,14 / 10 (+6,88)</dd>
+                <dt>Gepaarde tokens vs kaal</dt>
+                <dd>1,00&times; &rarr; 0,96&times;</dd>
+              </dl>
+              <p class="hb-ab-note">
+                Grote winst over de hele lijn: 94,8% minder proza om te lezen, alle 40 controles intact, nul verlies op verborgen tests en zelfs licht lager tokenverbruik en kortere wachttijd (1,03&times; &rarr; 1,02&times;).
+              </p>
+            </article>
+
+            <article class="hb-ab-card">
+              <div class="hb-ab-head">
+                <h3>ProjectState (<code>H3_v65</code>)</h3>
+                <span class="verdict verdict--promote">PROMOTE</span>
+              </div>
+              <dl class="hb-ab-dl">
+                <dt>Markdown/YAML-proza</dt>
+                <dd>9,9 KB &rarr; 3,3 KB (&minus;67,2%)</dd>
+                <dt><code>AGENTS.md</code></dt>
+                <dd>6,5 KB (132 r.) &rarr; 0,9 KB (28 r.)</dd>
+                <dt>Python-controlescripts</dt>
+                <dd>Beide behouden (67,0 KB)</dd>
+                <dt>Aandeel uitvoerbare checks</dt>
+                <dd>87,1% &rarr; 95,4%</dd>
+                <dt>Verliesfunctie <code>L(T)</code></dt>
+                <dd>0,0444 &rarr; 0,0254 (&Delta;L = &minus;0,0190)</dd>
+                <dt>Train (n=3) / Holdout (n=1)</dt>
+                <dd>&minus;0,0155 / &minus;0,0342</dd>
+                <dt>Menselijke leesbaarheid</dt>
+                <dd>7,76 &rarr; 10,00 / 10 (+2,24)</dd>
+                <dt>Gepaarde tokens vs kaal</dt>
+                <dd>0,94&times; &rarr; 1,10&times; (holdout 9,98/10)</dd>
+              </dl>
+              <p class="hb-ab-note">
+                <strong>Eerlijke kanttekening:</strong> omdat <code>H3_v65</code> al erg compact was (9,9 KB), zit de netto winst vooral in menselijke scanbaarheid en controle-aandeel, terwijl het ruwe tokenverbruik in deze 4 gepaarde runs iets schommelde (0,94&times; &rarr; 1,10&times;). Onder ~10 KB zijn extra snoeimarges dus klein en telt elke heldere hint mee.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTIE 11 -->
+        <section id="testprompt" aria-labelledby="h-testprompt">
+          <p class="hb-section-num">11 / Zelf meten in 10 minuten</p>
+          <h2 id="h-testprompt">Vier nuchtere vuistregels + kopieerbare testprompt</h2>
+          <p>
+            Wat doe je morgen anders op basis van deze 316 runs?
+          </p>
+          <ol>
+            <li><strong>Houd <code>AGENTS.md</code> beknopt en scanbaar:</strong> beperk je tot harde grenzen, bouw- en testcommando's en vaste afspraken die je binnen twee minuten kunt nalezen. Schrap algemeen procesproza dat geen enkel script controleert.</li>
+            <li><strong>Verhuis echte regels naar kleine controlescripts:</strong> laat een linter, een schemacontrole of een kort Python-script een duidelijke foutcode teruggeven in plaats van een alinea in Markdown te hopen dat het model eraan denkt.</li>
+            <li><strong>Vertrouw nooit alleen op de zichtbare basistest:</strong> houd minstens enkele onafhankelijke randgevaltests buiten het zicht van de bouwsessie en vergelijk uitkomsten per testgeval (niet alleen op totaalscore).</li>
+            <li><strong>Meet kaal tegenover aangekleed op je eigen code:</strong> voeg pas een nieuwe regel toe als hij aantoonbaar fouten tegenhoudt zonder je runs nodeloos op te blazen.</li>
+          </ol>
+
+          <p>
+            Je hoeft onze cijfers niet op ons woord te geloven. Plak de onderstaande prompt rechtstreeks in je eigen coding agent (zoals Claude Code, Codex, OpenCode, Cursor of eender welke andere opdrachtregeltool of code-editor). Hij werkt op Linux, macOS en Windows, vraagt alleen om Git, raakt je huidige werkbranch niet aan en laat je in tien minuten het verschil zien tussen jouw repository <strong>kaal</strong> en <strong>met je huidige harness</strong> op vier verborgen controles.
+          </p>
+
+          <div class="hb-prompt-box">
+            <div class="hb-prompt-head">
+              <span class="hb-prompt-label">Bare-vs-harness testprompt (Nederlands · Git worktrees · werkt ook zonder JS)</span>
+              <div class="hb-prompt-controls">
+                <span id="copy-status-nl" class="hb-copy-status" role="status" aria-live="polite"></span>
+                <button type="button" class="hb-btn hb-btn--primary" data-copy-target="prompt-nl" data-copy-status="copy-status-nl" hidden>Kopieer prompt</button>
+              </div>
+            </div>
+            <pre class="hb-prompt-pre"><code id="prompt-nl">Je helpt me om objectief te meten of mijn huidige agent-harness (bestanden zoals AGENTS.md, CLAUDE.md, .cursorrules, checklists of sjablonen) mijn coding agent echt beter maakt, of vooral vertraagt en tokens verbruikt.
+
+Werk strikt in deze vijf stappen zonder mijn huidige werkbranch aan te passen:
+
+1. Kies één kleine, duidelijk afgebakende bugfix of functie (15 tot 30 minuten werk) in deze Git-repository die een zichtbare basistest heeft. Vat de opdracht samen in maximaal 8 regels.
+2. Schrijf eerst 4 onafhankelijke, verborgen controles (randgevallen, foutafhandeling of invarianten) in een tijdelijke map BUITEN deze repository (bijvoorbeeld een nieuw pad via mktemp -d). Deze verborgen controles mogen niet in de werkmap staan tijdens het programmeren.
+3. Maak twee schone, tijdelijke Git-worktrees aan vanaf dezelfde HEAD-commit:
+   - Worktree A (Kaal): verwijder of verplaats daarin tijdelijk alle algemene agent-instructies in deze repository (zoals AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md en eventuele workflow-checklists), maar laat de broncode en de bestaande basistest volledig intact.
+   - Worktree B (Met harness): laat alle bestaande instructies, regels en sjablonen ongemoeid.
+4. Voer dezelfde korte taakopdracht uit in twee volledig aparte, verse sessies (zonder gedeelde chatgeschiedenis): één keer in Worktree A en één keer in Worktree B. Gebruik hetzelfde model en noteer voor beide runs:
+   - looptijd in seconden (en tijd tot de eerste bestandswijziging als je tool dat toont),
+   - tokenverbruik (indien zichtbaar in je CLI),
+   - aantal gewijzigde bestanden en regels (git diff --stat),
+   - resultaat van de zichtbare basistest (geslaagd of gefaald),
+   - resultaat van de 4 verborgen controles (aantal geslaagd op 4) na afloop.
+5. Maak een korte vergelijkingstabel tussen A (Kaal) en B (Met harness). Markeer expliciet een "groene leugen" als de zichtbare basistest slaagt terwijl minstens één verborgen controle faalt. Geef daarna eerlijk aan welke specifieke regel in het harness aantoonbaar hielp en welke alleen vertraging of ruis gaf. Ruim tot slot beide tijdelijke worktrees en de tijdelijke testmap weer netjes op, en bevestig met git status dat mijn hoofdmap ongewijzigd bleef.</code></pre>
+          </div>
+
+          <details class="hb-prompt-en">
+            <summary>Engelse versie van deze testprompt (voor internationale teams) <span class="lang-tag">[EN]</span></summary>
+            <div class="hb-prompt-box">
+              <div class="hb-prompt-head">
+                <span class="hb-prompt-label">Bare-vs-harness diagnostic prompt (English)</span>
+                <div class="hb-prompt-controls">
+                  <span id="copy-status-en" class="hb-copy-status" role="status" aria-live="polite"></span>
+                  <button type="button" class="hb-btn" data-copy-target="prompt-en" data-copy-status="copy-status-en" hidden>Copy English prompt</button>
+                </div>
+              </div>
+              <pre class="hb-prompt-pre"><code id="prompt-en">Help me measure whether my current repository harness (files like AGENTS.md, CLAUDE.md, .cursorrules, checklists, or workflow templates) actually improves coding-agent accuracy or mostly adds latency and token cost.
+
+Follow these five steps strictly without modifying my current working branch:
+
+1. Pick one small, self-contained bug fix or feature (15 to 30 minutes of scope) in this Git repository that already has a basic visible smoke test. Summarize the task in 8 lines or fewer.
+2. Before editing any code, write 4 independent hidden acceptance checks (edge cases, error paths, or invariants) inside a temporary directory OUTSIDE this repository (for example via mktemp -d) so the implementation sessions never see them.
+3. Create two clean temporary Git worktrees from the exact same HEAD commit:
+   - Worktree A (Bare): temporarily remove repo-wide agent instruction files (such as AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md, and workflow checklists) while keeping all source code and the visible smoke test intact.
+   - Worktree B (With harness): keep all existing instruction files, rules, and templates intact.
+4. Run the exact same short task prompt in two separate fresh sessions (zero shared chat history): once in Worktree A and once in Worktree B, using the same model. Record for both runs:
+   - wall-clock time in seconds (and time to first file edit if available),
+   - token usage (if reported by your CLI),
+   - diff size (git diff --stat: files and lines changed),
+   - visible smoke-test outcome (pass or fail),
+   - hidden-check score (passed out of 4) run after the session finishes.
+5. Present a compact side-by-side comparison table for A (Bare) vs. B (With harness). Explicitly flag a "green lie" whenever the visible smoke test passes while any hidden check fails. Identify which specific rule helped measurably and which ones only added overhead or noise. Finally, remove both temporary worktrees and the temporary check folder, and confirm with git status that my main checkout is untouched.</code></pre>
+            </div>
+          </details>
+        </section>
+
+        <!-- SECTIE 12 -->
+        <section id="beperkingen" aria-labelledby="h-beperkingen">
+          <p class="hb-section-num">12 / Beperkingen &amp; open bronnen</p>
+          <h2 id="h-beperkingen">Eerlijke beperkingen en waar je alles kunt narekenen</h2>
+          <p>
+            Een goede praktijkmeting zegt net zo helder wat ze <em>niet</em> aantoont:
+          </p>
+          <ul>
+            <li><strong>Afgebakende taken, geen meerweeks teamproject:</strong> deze zes taken testen nauwkeurigheid, randgevallen en regelwrijving in losse sessies. Ze meten niet hoeveel waarde een kort statusbestand (<code>STATE.yaml</code>) heeft bij overdrachten over tientallen sessies en weken heen.</li>
+            <li><strong>Eén taal en ecosysteem:</strong> alle taken gebruiken alleen de Python-standaardbibliotheek en <code>pytest</code>, bewust gekozen zodat elke verborgen test binnen 2,5 seconden reproduceerbaar draait. In TypeScript, Rust of C++ kan de verhouding tussen typechecker en proza-instructies anders liggen.</li>
+            <li><strong>Kleine steekproef in A/B-ronde 1:</strong> de 18 gekoppelde A/B-runs leveren een duidelijke eerste bevestiging met aparte holdout-taken, maar met 1 holdout-taak per spoor blijft dit Ronde 1 en geen definitief eindpunt.</li>
+            <li><strong>Bodemeffect op 7B-lokaal:</strong> omdat 95 op 96 lokale 7B-runs op deze 5-bestandstaken strandden, konden we de zuivere kwantisatietrend tussen <code>Q2_K</code>, <code>Q4_K_M</code> en <code>Q8_0</code> op deze opdrachten niet verder onderscheiden; dat vraagt eenvoudigere deelopdrachten of grotere lokale modellen (14B&ndash;32B).</li>
+            <li><strong>Bevriezingen onder korte sessies:</strong> de 24/24 perfecte stopscore bij de bevriezingsproeven (<code>GF-08</code>) geldt voor korte, rechtlijnige sessies. In lange chats met contextverdichting of onbetrouwbare invoer blijft afscherming op besturingssysteemniveau onmisbaar.</li>
+          </ul>
+
+          <h3>Open bronnen en vervolglectuur</h3>
+          <div class="hb-links-grid">
+            <a class="hb-link-card" href="https://github.com/lennertvhoy/stateport-scaffolding-bench" rel="noopener noreferrer">
+              <span class="hb-link-card-title">stateport-scaffolding-bench <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Alle 6 taken, sjabloonsnapshots, ruwe JSONL-runs, analysescripts (zaden 20261225 &amp; 20261226) en alle 7 grafieken.</span>
+            </a>
+            <a class="hb-link-card" href="https://lennertvhoy.github.io/StatePort-Site/">
+              <span class="hb-link-card-title">StatePort (vroege alfa) <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">De open-source lokale browserapp waarmee deze benchmark draaide, inclusief check-diff en formele bewijscontrole.</span>
+            </a>
+            <a class="hb-link-card" href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">
+              <span class="hb-link-card-title">ProjectState_Template <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Het compacte bestands- en controlesjabloon voor softwareprojecten met <code>STATE.yaml</code> en Python-controles.</span>
+            </a>
+            <a class="hb-link-card" href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">
+              <span class="hb-link-card-title">StudyState_Template <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Het open-source studiesjabloon met gewone tekstbestanden, <code>FSRS-5</code> en 40 uitvoerbare controlescripts.</span>
+            </a>
+            <a class="hb-link-card" href="https://lennertvhoy.github.io/layer-8-5/">
+              <span class="hb-link-card-title">The Layer 8.5 Field Compendium <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Diepgaande gids met 5 browserlabs over deterministische grenzen onder het chatvenster, check-diff en kernelgrenzen.</span>
+            </a>
+            <a class="hb-link-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">
+              <span class="hb-link-card-title">Mutation Testing Lab <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Probeer zelf in de browser hoe zwakke testen groen blijven terwijl opzettelijke bugs overleven.</span>
+            </a>
+            <a class="hb-link-card" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">
+              <span class="hb-link-card-title">Lenny Guides in het Nederlands</span>
+              <span class="hb-link-card-desc">Alle 36 praktijkgidsen over coding agents, testen, Linux en IT-onderwijs in natuurlijk Nederlands.</span>
+            </a>
+            <a class="hb-link-card" href="https://lennertvhoy.github.io/governing-ai-agents/">
+              <span class="hb-link-card-title">Governing AI Agents <span class="lang-tag">[EN]</span></span>
+              <span class="hb-link-card-desc">Tien hoofdstukken, 38 promptpatronen, 11 schema's en een drukbare A4-pdf over dagelijks werken met coding agents.</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Verder op lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Overzicht</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Probleem oplossen</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page"><span class="lvh-eco-ftitle">Gidsen <span class="lvh-eco-fhere">Hier</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/"><span class="lvh-eco-ftitle">Interactieve labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+  <footer class="hb-colophon">
+    <div class="hb-frame hb-colophon-inner">
+      <span>Lennert Van Hoyweghen · Statische HTML, CSS &amp; vanilla JS · Zonder trackers · Tekst: CC BY-SA 4.0</span>
+      <span><a href="../index.html">Terug naar overzicht</a> · <a href="#top">Naar boven</a></span>
+    </div>
+  </footer>
+</body>
+</html>

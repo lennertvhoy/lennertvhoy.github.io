@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-18T13:41:16Z",
+  "updated_at": "2026-12-25T21:00:00Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -343,7 +343,7 @@
     "audio_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3",
     "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
     "published": "2026-12-13",
-    "updated": "2026-12-17",
+    "updated": "2026-12-19",
     "chapters": 10,
     "diagrams": 11,
     "default_depth": "overview",
@@ -351,11 +351,11 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 73,
-    "pdf_size_mib": 3.4,
+    "pdf_pages": 72,
+    "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
-    "audio_duration": "33:36",
+    "audio_duration": "27:56",
     "summary": "I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs."
   },
   "guides": {
@@ -482,6 +482,53 @@
     ]
   },
   "essays": [
+    {
+      "id": "harness-benchmark",
+      "title": "Misschien remt jouw eigen harness je coding agent af (NL)",
+      "url": "https://lennertvhoy.github.io/harness-benchmark/",
+      "language": "nl-BE",
+      "published": "2026-12-25",
+      "summary": "Open praktijkmeting van 316 gecontroleerde runs over 11 taalmodellen op ProjectState en StudyState: 7 grafieken, 10 geteste programmeergevoelens, geautomatiseerde A/B-sjabloonoptimalisatie op menselijke waarde en een kopieerbare bare-vs-harness testprompt voor je eigen repository.",
+      "keywords": [
+        "harness",
+        "agents.md",
+        "benchmark",
+        "coding agents",
+        "projectstate",
+        "studystate",
+        "stateport",
+        "e4 green lie",
+        "schijngroen",
+        "layer 8.5",
+        "check-diff",
+        "rattle",
+        "antt",
+        "kwantisatie",
+        "a/b optimization",
+        "nederlands"
+      ]
+    },
+    {
+      "id": "layer-8-5",
+      "title": "The Layer 8.5 Field Compendium: Containing AI Agents Below the Chat Window",
+      "url": "https://lennertvhoy.github.io/layer-8-5/",
+      "language": "en",
+      "published": "2026-12-21",
+      "summary": "Plain-English teaching edition with 8 chapters, 5 interactive browser labs, and 5 diagrams on deterministic runtime containment below the chat window: monotone leases, out-of-band records, split-plane checks, check-diff regression replay, Proof Cards under 2 KB, and honest Linux and Windows kernel limits.",
+      "keywords": [
+        "layer 8.5",
+        "containment",
+        "monotone leases",
+        "proof cards",
+        "check-diff",
+        "landlock",
+        "seccomp",
+        "wsl2",
+        "stateport",
+        "ai agents",
+        "verification"
+      ]
+    },
     {
       "id": "stateport-recovery",
       "title": "What can StatePort do that a folder can’t?",
@@ -735,7 +782,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StatePort-Source",
       "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Read-only Alpha.26 snapshot of a local browser runtime for ProjectState and StudyState with diff review and explicit approvals. Archived; standalone ProjectState and StudyState templates remain active.",
+      "summary": "Archived read-only Alpha.26 source snapshot of StatePort. Active unified early-alpha prereleases for Linux x86-64 and Windows 11 WSL2 are published on StatePort-Site, and standalone ProjectState and StudyState templates remain active.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:51Z",
