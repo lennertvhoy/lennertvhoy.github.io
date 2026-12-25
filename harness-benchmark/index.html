@@ -385,7 +385,7 @@
             Op <code>ProjectState</code> haalt het sterkste cloudmodel (<code>gemini-4-neon-high</code>) 100,0% op de verborgen tests, zowel op een kale map (<code>H0_bare</code>) als onder het zwaarste pieksjabloon (<code>H2_v5</code>, contrast <code>C1</code>: &Delta; = +0,00 procentpunt, <code>p<sub>Holm</sub> = 1,0000</code>). De zware regels helpen dat topmodel niet, maar breken het op deze vier taken ook niet.
           </p>
           <p>
-            Bij de snelle middenklassemodellen gebeurt iets anders. Vergelijken we de sprong van een kale map naar het zwaarste pieksjabloon (<code>H2_v5 &minus; H0_bare</code>) bij snelle middenklassers tegenover het topmodel, dan duikt een statistisch significant kruispunt op (contrast <code>C2</code>, <code>n = 20</code> gepaarde runs): <strong>&minus;2,29 procentpunt</strong> (95%-betrouwbaarheidsinterval, kortweg 95%-BI, <code>[&minus;3,60; &minus;0,56]</code>, <code>p<sub>ruw</sub> = 0,0043</code>, <strong><code>p<sub>Holm</sub> = 0,0344</code></strong>). Over alle cloudmodellen op ProjectState zakt de verborgen score onder <code>H2_v5</code> met &minus;1,83 pp (volledige slagingsgraad 85,0% tegenover 100,0% kaal), terwijl de compacte controleset <code>H3_v65</code> (<code>n = 17</code> paren) én de neutrale controlemap <code>S_len_ctrl</code> (<code>n = 18</code> paren) opnieuw netjes op <strong>+0,0 pp</strong> en 100% uitkomen.
+            Bij de snelle middenklassemodellen gebeurt iets anders. Vergelijken we de sprong van een kale map naar het zwaarste pieksjabloon (<code>H2_v5 &minus; H0_bare</code>) bij snelle middenklassers tegenover het topmodel, dan duikt een statistisch significant kruispunt op (contrast <code>C2</code>, <code>n = 20</code> gepaarde runs): <strong>&minus;2,29 procentpunt</strong> (95%-betrouwbaarheidsinterval, kortweg 95%-BI, <code>[&minus;3,60; &minus;0,56]</code>, <code>p<sub>ruw</sub> = 0,0043</code>, <strong><code>p<sub>Holm</sub> = 0,0344</code></strong>; eerlijke kanttekening: de vooraf geregistreerde taakcluster-bootstrap steunt op <code>K = 4</code> taakclusters, terwijl een strengere tekenwissel-permutatietoets over vier clusters <code>p = 0,2477</code> geeft). Over alle cloudmodellen op ProjectState zakt de verborgen score onder <code>H2_v5</code> met &minus;1,83 pp (volledige slagingsgraad 85,0% tegenover 100,0% kaal), terwijl de compacte controleset <code>H3_v65</code> (<code>n = 17</code> paren) én de neutrale controlemap <code>S_len_ctrl</code> (<code>n = 18</code> paren) opnieuw netjes op <strong>+0,0 pp</strong> en 100% uitkomen.
           </p>
 
           <figure class="hb-chart" id="fig-chart1">
@@ -402,7 +402,7 @@
           </figure>
 
           <p>
-            Op <code>StudyState</code> (linksonder in Grafiek 1) zien we geen winst van extra regels: <code>SS2_pre_v6</code> scoort &minus;1,39 pp tegenover <code>SS0_bare</code> (<code>n = 6</code> paren) en <code>SS3_v0152</code> &minus;2,78 pp, vooral omdat bijna alle modellen exact één subtiel randgeval in de domeinspecificatie misten (11 op 12 verborgen controles, dus 91,7%). Ook opvallend tussen modelklassen: op complexe 5-bestandstaken houden snelle 'Flash'-modellen qua ruwe deelscore verrassend goed stand tegenover topmodellen (&minus;0,1 pp, 95%-BI <code>[&minus;2,4; +2,2]</code>), maar ze verbruiken daar wel <strong>1,90&times;</strong> zoveel tokens voor (zij het in 0,56&times; van de tijd).
+            Op <code>StudyState</code> (linksonder in Grafiek 1) zien we geen winst van extra regels: <code>SS2_pre_v6</code> scoort &minus;1,39 pp tegenover <code>SS0_bare</code> (<code>n = 6</code> paren) en <code>SS3_v0152</code> &minus;2,78 pp, vooral omdat bijna alle modellen exact één subtiel randgeval in de domeinspecificatie misten (11 op 12 verborgen controles, dus 91,7%). Ook opvallend tussen modelklassen: op complexe 5-bestandstaken houden snelle 'Flash'-modellen qua ruwe deelscore verrassend goed stand tegenover topmodellen (+0,4 pp, 95%-BI <code>[&minus;1,9; +2,7]</code>; 61,3% tegenover 50,0% volledig geslaagd), maar ze verbruiken daar wel <strong>2,25&times;</strong> zoveel tokens voor (zij het in 0,57&times; van de tijd).
           </p>
         </section>
 
@@ -646,8 +646,8 @@
                 <span class="verdict verdict--nuanced">GENUANCEERD</span>
               </div>
               <p class="hb-gf-quote">&ldquo;Snelle 'Flash'-cloudmodellen evenaren topmodellen bij echt werk over meerdere bestanden en verbruiken minder tokens.&rdquo;</p>
-              <p class="hb-gf-stat">5-best. &Delta;: &minus;0,1 pp [&minus;2,4; +2,2] · 1,90&times; tokens · 0,56&times; tijd</p>
-              <p class="hb-gf-note">Ze halen op 5-bestandstaken een vergelijkbare score en zijn bijna dubbel zo snel (0,56&times; looptijd), maar het tweede deel van de mythe klopt niet: ze verbruiken bijna dubbel zoveel tokens (1,90&times;).</p>
+              <p class="hb-gf-stat">5-best. &Delta;: +0,4 pp [&minus;1,9; +2,7] · 2,25&times; tokens · 0,57&times; tijd</p>
+              <p class="hb-gf-note">Ze halen op 5-bestandstaken een vergelijkbare score (61,3% tegenover 50,0% volledig geslaagd) en zijn bijna dubbel zo snel (0,57&times; looptijd), maar het tweede deel van de mythe klopt niet: ze verbruiken ruim dubbel zoveel tokens (2,25&times;, 95%-BI [1,79&times;; 2,83&times;]).</p>
             </article>
 
             <article class="hb-gf-card">
