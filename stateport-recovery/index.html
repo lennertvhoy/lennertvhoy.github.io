@@ -22,8 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
   <link rel="stylesheet" href="essays.css?v=20261226">
-  <link rel="stylesheet" href="reading.css?v=20261226">
-  <script src="reading.js?v=20261226"></script>
+  <link rel="stylesheet" href="reading.css?v=20261226.2">
+  <script src="reading.js?v=20261226.2"></script>
 </head>
 <body class="essay reading" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
         <p class="first">You order an extra exercise from an online tutor. Your laptop shuts down before the reply arrives. If you ask again, will you pay twice?</p>
         <p>StatePort runs study and project apps on your computer. You decide what an artificial intelligence (AI) assistant can do with your files. A folder can keep your old answers. It can’t tell you whether the tutor got your order.</p>
         <p>I’d have StatePort save the order and its reference number in the lesson folder, then send both to the tutor. When you reopen the lesson, the app could ask the tutor about that number. If payment is still uncertain, it would wait while you check your bill.</p>
-        <p>Try the <a href="#lesson">fictional lesson</a> in your browser. You need no account or installation. The exercise never contacts a tutor or sends a paid request.</p>
+        <p>Students and teachers can try the <a href="#lesson">fictional lesson</a> and <a href="#request">interrupted order</a> in a browser with JavaScript. No account or installation is needed. The exercise never contacts a tutor or sends a paid request.</p>
       </div>
       <aside class="sample" aria-labelledby="sample-title">
         <h2 id="sample-title">Inside a saved lesson</h2>
@@ -120,6 +120,10 @@
             </fieldset>
           </form>
           <p id="answer-key">Ten percent of €60 is €6. Subtract €6 from €60 and you pay €54. If you wrote €54 for the saving, you made the same mistake with different numbers.</p>
+          <p><strong>Compare two answer sheets.</strong> Try €54 saved and €6 paid, then correct the amounts and save the text. A sheet that shows only the final answer says €6 saved and €54 paid. Which sheet would help a new tutor decide whether to practise the distinction again?</p>
+          <details><summary>What the history adds</summary>
+            <p>The text keeps the jacket answer and both backpack attempts. The first backpack answer repeats the mix-up, and the correction shows that the student could separate the amounts on a second try. A final score alone loses that sequence.</p>
+          </details>
           <p>What would the new tutor do with your answer? If you put the price in the space for the saving again, the tutor might ask how much of your €60 would still be in your pocket as you left the shop. If you got both amounts right, there may be no reason to repeat the lesson.</p>
           <p>An answer sheet like this fits in a plain text file. You or a teacher can read it in any text editor. You decide whether to show it to a new tutor. For a longer course, you could use <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, a template for tracking what you’ve learned and what to review. You need neither that template nor StatePort, the program that runs the study app, to open the answer sheet. What changes if you ask an online tutor for another exercise and it costs money?</p>
         </section>
@@ -139,6 +143,14 @@
             <li><strong>Unknown.</strong> The provider can’t check or finds no matching record. Imagine it took payment just before its own system stopped, too. The charge could have gone through even if it never saved the number. StatePort warns you and waits. You could check your bill or contact the provider before deciding whether to order again.</li>
           </ul>
           <p>Copying the lesson to another computer must never send the request again.</p>
+          <fieldset class="prediction" id="booking" hidden>
+              <legend>A train booking labelled B17 has no confirmation after a restart. What should the app do first?</legend>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="The first booking may already have succeeded. A new reference could mean paying for two tickets.">Create another booking with a new reference.</button>
+              <button type="button" aria-pressed="false" data-answer="true" data-feedback="The saved reference connects the two records. A missing reply leaves acceptance uncertain, so keep the order on hold to avoid a duplicate.">Ask the provider about B17 and wait if it cannot confirm the outcome.</button>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="The provider might have accepted B17 just before the connection failed.">Mark it declined because there is no local ticket.</button>
+              <p role="status" aria-atomic="true"></p>
+            </fieldset>
+          <p>Continue with <a href="#files">the saved lesson</a> or skip to <a href="#decision">what the student needs after a restart</a>. Optional reading for developers covers <a href="#memory">comparing memory use</a> and <a href="#rebuild">rebuilding the software</a>.</p>
           <p class="note-link"><a href="tests.html#outbox">The test notes show how to simulate a power cut before and after acceptance without spending money.</a></p>
         </section>
         <section id="files" aria-labelledby="files-heading">
@@ -152,7 +164,7 @@
             <p>You only need that first file to finish the lesson. The other two let a replacement app read the records. Open <code>progress.json</code> as text and you’ll find <code>6800</code> cents for the answer and <code>r1</code> for the request whose outcome is unknown. A database program can read the same records in <code>history.sqlite</code>.</p>
           </div>
           <p>It matters that <a href="tests.html#archive">the first version of the format</a> specifies cents. If a replacement app reads 6800 as euros, a €68 answer becomes €6,800.</p>
-          <p>A much quieter error turned up in a test. A deliberately broken program converted cents to euros and back, rounding to whole euros along the way. It got €68 exactly right. Give it <a href="tests.html#five-years">€68.01</a> and you lose a cent.</p>
+          <p>A much quieter error turned up in a test. A deliberately broken program converted cents to euros and back, rounding to whole euros along the way. It got €68 exactly right. Give it <a href="tests.html#five-years">€68.01</a> and you lose a cent. Try the <a href="lesson-cent.zip" download>second lesson copy with a 6,801-cent answer (ZIP)</a>.</p>
           <p>Now imagine a shop’s software actually charged €6,800 for a €68 purchase. The developer fixing it could use <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, a template for keeping track of software projects. A colleague taking over needs the goal, the last result anyone checked, a way to reproduce the failure, links to the evidence and permission for the next step. Permission to prepare a fix needn’t include permission to publish it.</p>
           <p>The lesson has the same problem with permissions. Suppose you stopped sharing it with a tutor yesterday and restored last week’s copy today. That copy still says sharing is allowed. StatePort must check your current settings outside the backup. If it can’t find them, the lesson stays private.</p>
           <p>The new computer can rebuild the list it uses to search the files. That list, called a search index, should cover only files the app may read. Each account needs its own index. A copy of the folder carries neither your sign-in details nor permission to use tools on the first computer.</p>
@@ -219,6 +231,7 @@
           <h2 id="scorer-heading">How a failed test turned into a pass</h2>
           <p>A developer wants to know whether a coding assistant could rebuild StatePort, the program that runs study apps. So far, a local test has turned up a problem with the <a href="tests.html#evidence">program that would score the results</a>.</p>
           <p>Relying on one coding assistant to rebuild StatePort leaves you stuck if that tool disappears. So the first experiment asks a coding assistant to build another coding assistant. Each new assistant, also called an agent, has to pass the same tests. Can it ask an artificial intelligence model to write code, use only the tools allowed and record what it did? The first three must each build the next agent using the same model and written rules. None may get help from the original assistant. Four successful builds in a row make one successful chain. That would show that the assistants can take over from one another. A separate test would have to show that a student could actually use a replacement for StatePort.</p>
+          <p>In <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">my coding benchmark</a>, I left a rule out of a quiz task. A hidden test rejected a repeated attempt number, even though I had never told the coding assistant the number had to be unique. In the <a href="#example">two-row exercise</a>, the numbers are different. The question is whether anyone approved a retry.</p>
           <p>To test the scorer, the program that counts successful chains, a developer used invented results for 20 chains. No artificial intelligence model built a replacement in this test.</p>
           <p>The last build of the last chain had two results. The first attempt failed. An unauthorized second attempt passed. The scoring program kept whichever result it read last.</p>
           <figure class="score-demo" id="example">
@@ -228,10 +241,17 @@
               <caption>Chain 20, build 4, in file order</caption>
               <thead><tr><th scope="col">Attempt</th><th scope="col">Result</th></tr></thead>
               <tbody id="attempts">
-                <tr><th scope="row">First attempt</th><td data-pass="false">Failed</td></tr>
-                <tr><th scope="row">Retry</th><td data-pass="true">Passed</td></tr>
+                <tr data-attempt="1"><th scope="row">First attempt</th><td data-pass="false">Failed</td></tr>
+                <tr data-attempt="2"><th scope="row">Retry</th><td data-pass="true">Passed</td></tr>
               </tbody>
             </table>
+            <fieldset class="prediction" id="predict-score" hidden>
+              <legend>Before reversing the rows, how many chains should pass under the agreed rule?</legend>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="That is the old scorer’s shortcut. Changing row order cannot authorize a retry.">20 if the pass comes last</button>
+              <button type="button" aria-pressed="false" data-answer="true" data-feedback="Attempt 1 failed. Attempt 2 has no approval. Keep both as evidence and count only the first.">19 in either order</button>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="A later pass cannot replace a failed attempt without approval.">20 in either order</button>
+              <p role="status" aria-atomic="true"></p>
+            </fieldset>
             <div class="score-controls" hidden>
               <p>The old scoring program counts only the last result it reads for a build. Reverse the two rows to see the effect. Only the file order changes.</p>
               <button type="button" id="reverse">Reverse the two rows <span aria-hidden="true">⇅</span></button>
@@ -240,10 +260,12 @@
             <p class="both-orders">With the pass last, the old score is 20 out of 20. With the failure last, it’s 19 out of 20.</p>
             <p><strong>Under the original rule, 19 chains passed either way.</strong> The first attempt failed. With no authorized retry, the later pass can’t erase that failure. Keep both records.</p>
             <a class="quiet-link" href="attempts.csv" download>Download all 81 rows as comma-separated values (CSV)</a>
+            <p><a href="scoring-examples.zip" download>Download the counting rule and both practice files (ZIP)</a>. The original file has no approval column. Its rule allows no retries. Shuffle the rows, group by chain and build, and select attempt number 1. Which build repeats?</p>
+            <p>In the second example an outage interrupted the first attempt at chain 20, build 4. A separate approval record allows exactly attempt 2 to replace it. The retry passes, so all 20 chains count. Remove that approval on a copy. The count should fall to 19 again.</p>
           </figure>
+          <p>Try <a href="../layer-8-5/#lab-diff">comparing two sets of checks</a>. Can a new scorer catch the repeated quiz number but miss an unauthorized retry and still earn the same total?</p>
           <p>A student who gave the price of a jacket when asked for the saving could get the next question right. You’d still want a record of the first mistake. Here, losing the first attempt actually changes the score.</p>
           <p>Even when every result is counted correctly, four successful builds make just one successful chain. It takes independent repeats to say how often it works. If only the easiest runs reach build four, that build might look unusually cheap. The results need to include every failure, how many runs reached each stage and what the failed attempts cost.</p>
-          <p>I ran into the opposite problem in <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Field Note #02, my coding benchmark</a>. A test correctly rejected a repeated attempt number, but I had never told the coding assistant the number had to be unique.</p>
           <p>Letting each new coding agent build the next one for four rounds could become a <a href="tests.html#experiments">periodic test for missing rules</a>. The working version should stay in place until the replacement can do the job.</p>
           <p class="note-link">In <a href="tests.html#evidence">another test with invented results</a>, the last build in each chain used a different model and an easier task. The scorer still accepted all 20 chains. Before trusting a new scorer, a developer would need to show that it flags both the changed conditions and the extra attempt. These tests exposed the mistakes. They didn’t test a fix.</p>
         </section>

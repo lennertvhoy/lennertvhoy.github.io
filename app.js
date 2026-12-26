@@ -255,6 +255,17 @@
     });
   }
 
+  // A bookmark on a disclosure should show its contents on arrival.
+  function showLinkedDetails() {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === "DETAILS" && !target.open) {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", showLinkedDetails);
+  showLinkedDetails();
+
   // Support old #catalog bookmarks by scrolling to #tools
   if (window.location.hash === "#catalog") {
     var toolsEl = document.getElementById("tools");
@@ -302,6 +313,23 @@
     heroCmdkKbd.textContent = shortcutLabel;
   }
 
+  var testingTerms = "tests green bug shipped passing test passed misses missed bugs missing row browser exercise no installation";
+  var examples = [
+    {
+      kind: "Experiment",
+      title: "Boundary Chess",
+      subtitle: "Why two methods could both pick a best move every time and score 0.374.",
+      url: "#boundary-chess",
+      keywords: "archived chess engine walkthrough tied moves king escape"
+    },
+    {
+      kind: "Experiment",
+      title: "Coding agent benchmark replay",
+      subtitle: "Trace a hidden failure to the duplicate check in the saved results.",
+      url: "#benchmark-replay",
+      keywords: "stateport-scaffolding-bench 316 trials 36 138 studystate assessment"
+    }
+  ];
   var FALLBACK_ITEMS = [
     {
       kind: "Field note",
@@ -341,7 +369,7 @@
     {
       kind: "Symptom",
       title: "Tests green, bug shipped",
-      subtitle: "Tests written by the same model share its blind spots. Inject one deliberate bug to verify.",
+      subtitle: "Compare a one-row test with a case where two rows share a number.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       keywords: "tests green bug shipped mock correlated verifier mutation"
     },
@@ -362,7 +390,7 @@
     {
       kind: "Field note",
       title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
-      subtitle: "15-minute deep dive on running a local coding agent inside a Tor-only VM on a 16 GB AMD GPU.",
+      subtitle: "I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
       keywords: "tor local ai gpu field notes security audit"
     },
@@ -378,7 +406,7 @@
       title: "Would Your Tests Catch This? (Mutation Testing Lab)",
       subtitle: "Inject real bugs into a CSV exporter and watch which assertions actually catch them.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
-      keywords: "mutation testing lab csv exporter assertions bugs"
+      keywords: "mutation testing lab csv exporter assertions " + testingTerms
     },
     {
       kind: "Lab",
@@ -408,7 +436,7 @@
   var CURATED_TIER_BONUS = 1000;
   var DUTCH_QUERY_RE = /\b(nl|nederlands|dutch|gids|gidsen|probleem|diagnosticeren|bewust|delegeren|veiligheidsgrenzen|veiligheid|studenten|studentenopstelling|opstelling|gespreid|herhalen|interactieve|oefeningen|fouten|uitgelichte|onderdelen|werkwijze|stappenplan|handleiding|uitleg|waarom|wanneer|hoeveel|zonder|tussen|omdat|samenvatting|bijhouden|controle|afspraken|zelfstandig)\b/i;
 
-  var curatedItems = FALLBACK_ITEMS.slice();
+  var curatedItems = FALLBACK_ITEMS.concat(examples);
   var curatedPageUrls = Object.create(null);
   var federatedItems = [];
   var federatedState = "idle";
@@ -506,7 +534,7 @@
               title: lab.title,
               subtitle: lab.summary || "",
               url: lab.url,
-              keywords: [lab.title, lab.category, lab.summary].join(" ")
+              keywords: [lab.title, lab.category, lab.summary, lab.id === "mutation-testing-lab" ? testingTerms : ""].join(" ")
             });
           });
         }
@@ -546,12 +574,22 @@
 
         if (Array.isArray(data.active_repositories)) {
           data.active_repositories.forEach(function (repo) {
+            // Search the public tool name as well as the repository slug.
+            var row = toolRows.find(function (tool) {
+              return tool.querySelector("h3 a").href === repo.url;
+            });
+            var label = row ? row.querySelector("h3 a").textContent : "";
+            var summary = repo.summary || repo.description || "";
+            if (row && row.id === "repo-rocm-gpu-tts") {
+              // Keep the online fallback warning visible in search results.
+              summary = row.querySelector("p").textContent;
+            }
             pushItem({
               kind: repo.archived ? "Archived Tool" : "Tool",
-              title: repo.title || repo.name,
-              subtitle: repo.summary || repo.description || "",
+              title: repo.title || label || repo.name,
+              subtitle: summary,
               url: repo.download_url || (/_Template$/.test(repo.name) ? repo.url : (repo.homepage || repo.url)),
-              keywords: [repo.name, repo.category, repo.stack, repo.summary, repo.archived ? "archived" : ""].concat(repo.topics || []).join(" ")
+              keywords: [label, repo.name, repo.category, repo.stack, repo.summary, repo.archived ? "archived" : ""].concat(repo.topics || []).join(" ")
             });
           });
         }
@@ -606,7 +644,7 @@
         }
 
         if (built.length > 0) {
-          curatedItems = built;
+          curatedItems = built.concat(examples);
           rebuildCuratedPageUrls(curatedItems);
           if (cmdkDialog && cmdkDialog.open) {
             renderCmdk(cmdkInput ? cmdkInput.value : "", true);
@@ -1070,21 +1108,22 @@
     var chBtns = Array.prototype.slice.call(document.querySelectorAll(".hub-audio-ch"));
     var SPEEDS = [1, 1.25, 1.5, 2];
     var speedIdx = 0;
-    var AUDIO_KEY = "lvh-audio-hub-tour-v1";
+    var AUDIO_KEY = "lvh-audio-hub-tour-v2";
+    var tourDuration = Number(audioEl.dataset.duration);
     var pendingSeek = null;
     var userSought = false;
     var savedPos = 0;
 
     try {
       var parsedSaved = parseFloat(localStorage.getItem(AUDIO_KEY) || "0");
-      var resumeCeiling = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration - 3 : 137;
+      var resumeCeiling = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration - 3 : tourDuration - 3;
       if (parsedSaved > 2 && parsedSaved < resumeCeiling) {
         savedPos = parsedSaved;
       }
     } catch (e) {}
 
     function clampAudioSeek(sec) {
-      var dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 140.92;
+      var dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : tourDuration;
       return Math.max(0, Math.min(dur, sec));
     }
 

@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261226d">
+  <link rel="stylesheet" href="styles.css?v=20261226e">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,7 +128,10 @@
 
   <main class="wrap" id="main">
     <div id="start">
-      <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. See how models use context and why two tests can miss the same bug. No account needed.</p>
+      <div class="entry-points">
+        <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. No account needed.</p>
+        <p class="find-start"><button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search by symptom <kbd id="hero-cmdk-kbd"></kbd></button> <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Tests missed a bug? Try the lab</a></p>
+      </div>
       <article id="harness-benchmark-feature" class="feature" aria-labelledby="headline">
         <div class="story">
           <p class="eyebrow">Field note 02 <span aria-hidden="true">/</span> Coding agents</p>
@@ -138,38 +141,64 @@
             <a class="read" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note <span aria-hidden="true">→</span></a>
             <a href="harness-benchmark/" lang="nl" hreflang="nl">Samenvatting [NL]</a>
           </div>
+          <details class="trial" id="duplicate-rule">
+            <summary>Ignore or reject a repeat?</summary>
+            <p>Either choice could keep the count at one. Only rejection passes the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden check</a>. Try adding this sentence to the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assignment</a>.</p>
+            <p><em>“If an attempt number repeats, raise a <code>ValidationError</code>.”</em></p>
+            <p>Would that help? Run fresh trials with the same model, settings, task and tests. Change only that sentence and compare how often the duplicate check passes.</p>
+          </details>
         </div>
 
         <figure class="evidence">
-          <svg viewBox="0 0 472 125" role="img" aria-labelledby="plot-title plot-desc">
+          <div class="plot-labels">
+            <span>ProjectState <b>5/104</b></span>
+            <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">StudyState <b>31/34</b></a>
+          </div>
+          <svg viewBox="0 0 500 125" role="img" aria-labelledby="plot-title plot-desc">
             <title id="plot-title">138 completed cloud runs</title>
-            <desc id="plot-desc">Each mark is one run. The 36 crosses passed the visible tests and failed at least one hidden test. Dots represent the other 102 runs.</desc>
+            <desc id="plot-desc">All passed visible tests. Crosses mark hidden failures in 5 of 104 software runs on the left and 31 of 34 study runs on the right. The other 102 passed both sets of tests.</desc>
             <defs>
               <path id="miss-0" d="M-5-5Q-1-2 5 5M5-6Q1-2-5 5"/>
               <path id="miss-1" d="M-5-5Q0 0 5 6M5-5L-5 5"/>
               <path id="miss-2" d="M-5-6Q1 1 5 5M5-5Q1 0-5 6"/>
               <path id="miss-3" d="M-5-5L5 5M6-5Q0 0-5 6"/>
             </defs>
-            <g class="misses" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
-            <use href="#miss-0" x="10" y="10"/><use href="#miss-1" x="30" y="10"/><use href="#miss-2" x="50" y="10"/><use href="#miss-3" x="70" y="10"/><use href="#miss-0" x="90" y="10"/><use href="#miss-1" x="110" y="10"/>
-            <use href="#miss-1" x="10" y="31"/><use href="#miss-2" x="30" y="31"/><use href="#miss-3" x="50" y="31"/><use href="#miss-0" x="70" y="31"/><use href="#miss-1" x="90" y="31"/><use href="#miss-2" x="110" y="31"/>
-            <use href="#miss-2" x="10" y="52"/><use href="#miss-3" x="30" y="52"/><use href="#miss-0" x="50" y="52"/><use href="#miss-1" x="70" y="52"/><use href="#miss-2" x="90" y="52"/><use href="#miss-3" x="110" y="52"/>
-            <use href="#miss-3" x="10" y="73"/><use href="#miss-0" x="30" y="73"/><use href="#miss-1" x="50" y="73"/><use href="#miss-2" x="70" y="73"/><use href="#miss-3" x="90" y="73"/><use href="#miss-0" x="110" y="73"/>
-            <use href="#miss-0" x="10" y="94"/><use href="#miss-1" x="30" y="94"/><use href="#miss-2" x="50" y="94"/><use href="#miss-3" x="70" y="94"/><use href="#miss-0" x="90" y="94"/><use href="#miss-1" x="110" y="94"/>
-            <use href="#miss-1" x="10" y="115"/><use href="#miss-2" x="30" y="115"/><use href="#miss-3" x="50" y="115"/><use href="#miss-0" x="70" y="115"/><use href="#miss-1" x="90" y="115"/><use href="#miss-2" x="110" y="115"/>
+            <g data-project="projectstate">
+              <g class="misses" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+                <use href="#miss-0" x="10" y="10"/><use href="#miss-1" x="30" y="10"/><use href="#miss-2" x="50" y="10"/><use href="#miss-3" x="70" y="10"/><use href="#miss-0" x="90" y="10"/>
+              </g>
+              <g class="others" fill="currentColor">
+                <circle cx="110" cy="10" r="5.6"/><circle cx="130" cy="10" r="5.6"/><circle cx="150" cy="10" r="5.6"/><circle cx="170" cy="10" r="5.6"/><circle cx="190" cy="10" r="5.6"/><circle cx="210" cy="10" r="5.6"/><circle cx="230" cy="10" r="5.6"/><circle cx="250" cy="10" r="5.6"/><circle cx="270" cy="10" r="5.6"/><circle cx="290" cy="10" r="5.6"/><circle cx="310" cy="10" r="5.6"/><circle cx="330" cy="10" r="5.6"/><circle cx="350" cy="10" r="5.6"/>
+                <circle cx="10" cy="31" r="5.6"/><circle cx="30" cy="31" r="5.6"/><circle cx="50" cy="31" r="5.6"/><circle cx="70" cy="31" r="5.6"/><circle cx="90" cy="31" r="5.6"/><circle cx="110" cy="31" r="5.6"/><circle cx="130" cy="31" r="5.6"/><circle cx="150" cy="31" r="5.6"/><circle cx="170" cy="31" r="5.6"/><circle cx="190" cy="31" r="5.6"/><circle cx="210" cy="31" r="5.6"/><circle cx="230" cy="31" r="5.6"/><circle cx="250" cy="31" r="5.6"/><circle cx="270" cy="31" r="5.6"/><circle cx="290" cy="31" r="5.6"/><circle cx="310" cy="31" r="5.6"/><circle cx="330" cy="31" r="5.6"/><circle cx="350" cy="31" r="5.6"/>
+                <circle cx="10" cy="52" r="5.6"/><circle cx="30" cy="52" r="5.6"/><circle cx="50" cy="52" r="5.6"/><circle cx="70" cy="52" r="5.6"/><circle cx="90" cy="52" r="5.6"/><circle cx="110" cy="52" r="5.6"/><circle cx="130" cy="52" r="5.6"/><circle cx="150" cy="52" r="5.6"/><circle cx="170" cy="52" r="5.6"/><circle cx="190" cy="52" r="5.6"/><circle cx="210" cy="52" r="5.6"/><circle cx="230" cy="52" r="5.6"/><circle cx="250" cy="52" r="5.6"/><circle cx="270" cy="52" r="5.6"/><circle cx="290" cy="52" r="5.6"/><circle cx="310" cy="52" r="5.6"/><circle cx="330" cy="52" r="5.6"/><circle cx="350" cy="52" r="5.6"/>
+                <circle cx="10" cy="73" r="5.6"/><circle cx="30" cy="73" r="5.6"/><circle cx="50" cy="73" r="5.6"/><circle cx="70" cy="73" r="5.6"/><circle cx="90" cy="73" r="5.6"/><circle cx="110" cy="73" r="5.6"/><circle cx="130" cy="73" r="5.6"/><circle cx="150" cy="73" r="5.6"/><circle cx="170" cy="73" r="5.6"/><circle cx="190" cy="73" r="5.6"/><circle cx="210" cy="73" r="5.6"/><circle cx="230" cy="73" r="5.6"/><circle cx="250" cy="73" r="5.6"/><circle cx="270" cy="73" r="5.6"/><circle cx="290" cy="73" r="5.6"/><circle cx="310" cy="73" r="5.6"/><circle cx="330" cy="73" r="5.6"/><circle cx="350" cy="73" r="5.6"/>
+                <circle cx="10" cy="94" r="5.6"/><circle cx="30" cy="94" r="5.6"/><circle cx="50" cy="94" r="5.6"/><circle cx="70" cy="94" r="5.6"/><circle cx="90" cy="94" r="5.6"/><circle cx="110" cy="94" r="5.6"/><circle cx="130" cy="94" r="5.6"/><circle cx="150" cy="94" r="5.6"/><circle cx="170" cy="94" r="5.6"/><circle cx="190" cy="94" r="5.6"/><circle cx="210" cy="94" r="5.6"/><circle cx="230" cy="94" r="5.6"/><circle cx="250" cy="94" r="5.6"/><circle cx="270" cy="94" r="5.6"/><circle cx="290" cy="94" r="5.6"/><circle cx="310" cy="94" r="5.6"/><circle cx="330" cy="94" r="5.6"/><circle cx="350" cy="94" r="5.6"/>
+                <circle cx="10" cy="115" r="5.6"/><circle cx="30" cy="115" r="5.6"/><circle cx="50" cy="115" r="5.6"/><circle cx="70" cy="115" r="5.6"/><circle cx="90" cy="115" r="5.6"/><circle cx="110" cy="115" r="5.6"/><circle cx="130" cy="115" r="5.6"/><circle cx="150" cy="115" r="5.6"/><circle cx="170" cy="115" r="5.6"/><circle cx="190" cy="115" r="5.6"/><circle cx="210" cy="115" r="5.6"/><circle cx="230" cy="115" r="5.6"/><circle cx="250" cy="115" r="5.6"/><circle cx="270" cy="115" r="5.6"/>
+              </g>
             </g>
-            <g class="others" fill="currentColor">
-            <circle cx="142" cy="10" r="5.6"/><circle cx="162" cy="10" r="5.6"/><circle cx="182" cy="10" r="5.6"/><circle cx="202" cy="10" r="5.6"/><circle cx="222" cy="10" r="5.6"/><circle cx="242" cy="10" r="5.6"/><circle cx="262" cy="10" r="5.6"/><circle cx="282" cy="10" r="5.6"/><circle cx="302" cy="10" r="5.6"/><circle cx="322" cy="10" r="5.6"/><circle cx="342" cy="10" r="5.6"/><circle cx="362" cy="10" r="5.6"/><circle cx="382" cy="10" r="5.6"/><circle cx="402" cy="10" r="5.6"/><circle cx="422" cy="10" r="5.6"/><circle cx="442" cy="10" r="5.6"/><circle cx="462" cy="10" r="5.6"/>
-            <circle cx="142" cy="31" r="5.6"/><circle cx="162" cy="31" r="5.6"/><circle cx="182" cy="31" r="5.6"/><circle cx="202" cy="31" r="5.6"/><circle cx="222" cy="31" r="5.6"/><circle cx="242" cy="31" r="5.6"/><circle cx="262" cy="31" r="5.6"/><circle cx="282" cy="31" r="5.6"/><circle cx="302" cy="31" r="5.6"/><circle cx="322" cy="31" r="5.6"/><circle cx="342" cy="31" r="5.6"/><circle cx="362" cy="31" r="5.6"/><circle cx="382" cy="31" r="5.6"/><circle cx="402" cy="31" r="5.6"/><circle cx="422" cy="31" r="5.6"/><circle cx="442" cy="31" r="5.6"/><circle cx="462" cy="31" r="5.6"/>
-            <circle cx="142" cy="52" r="5.6"/><circle cx="162" cy="52" r="5.6"/><circle cx="182" cy="52" r="5.6"/><circle cx="202" cy="52" r="5.6"/><circle cx="222" cy="52" r="5.6"/><circle cx="242" cy="52" r="5.6"/><circle cx="262" cy="52" r="5.6"/><circle cx="282" cy="52" r="5.6"/><circle cx="302" cy="52" r="5.6"/><circle cx="322" cy="52" r="5.6"/><circle cx="342" cy="52" r="5.6"/><circle cx="362" cy="52" r="5.6"/><circle cx="382" cy="52" r="5.6"/><circle cx="402" cy="52" r="5.6"/><circle cx="422" cy="52" r="5.6"/><circle cx="442" cy="52" r="5.6"/><circle cx="462" cy="52" r="5.6"/>
-            <circle cx="142" cy="73" r="5.6"/><circle cx="162" cy="73" r="5.6"/><circle cx="182" cy="73" r="5.6"/><circle cx="202" cy="73" r="5.6"/><circle cx="222" cy="73" r="5.6"/><circle cx="242" cy="73" r="5.6"/><circle cx="262" cy="73" r="5.6"/><circle cx="282" cy="73" r="5.6"/><circle cx="302" cy="73" r="5.6"/><circle cx="322" cy="73" r="5.6"/><circle cx="342" cy="73" r="5.6"/><circle cx="362" cy="73" r="5.6"/><circle cx="382" cy="73" r="5.6"/><circle cx="402" cy="73" r="5.6"/><circle cx="422" cy="73" r="5.6"/><circle cx="442" cy="73" r="5.6"/><circle cx="462" cy="73" r="5.6"/>
-            <circle cx="142" cy="94" r="5.6"/><circle cx="162" cy="94" r="5.6"/><circle cx="182" cy="94" r="5.6"/><circle cx="202" cy="94" r="5.6"/><circle cx="222" cy="94" r="5.6"/><circle cx="242" cy="94" r="5.6"/><circle cx="262" cy="94" r="5.6"/><circle cx="282" cy="94" r="5.6"/><circle cx="302" cy="94" r="5.6"/><circle cx="322" cy="94" r="5.6"/><circle cx="342" cy="94" r="5.6"/><circle cx="362" cy="94" r="5.6"/><circle cx="382" cy="94" r="5.6"/><circle cx="402" cy="94" r="5.6"/><circle cx="422" cy="94" r="5.6"/><circle cx="442" cy="94" r="5.6"/><circle cx="462" cy="94" r="5.6"/>
-            <circle cx="142" cy="115" r="5.6"/><circle cx="162" cy="115" r="5.6"/><circle cx="182" cy="115" r="5.6"/><circle cx="202" cy="115" r="5.6"/><circle cx="222" cy="115" r="5.6"/><circle cx="242" cy="115" r="5.6"/><circle cx="262" cy="115" r="5.6"/><circle cx="282" cy="115" r="5.6"/><circle cx="302" cy="115" r="5.6"/><circle cx="322" cy="115" r="5.6"/><circle cx="342" cy="115" r="5.6"/><circle cx="362" cy="115" r="5.6"/><circle cx="382" cy="115" r="5.6"/><circle cx="402" cy="115" r="5.6"/><circle cx="422" cy="115" r="5.6"/><circle cx="442" cy="115" r="5.6"/><circle cx="462" cy="115" r="5.6"/>
+            <g data-project="studystate">
+              <g class="misses" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+                <use href="#miss-0" x="390" y="10"/><use href="#miss-1" x="410" y="10"/><use href="#miss-2" x="430" y="10"/><use href="#miss-3" x="450" y="10"/><use href="#miss-0" x="470" y="10"/><use href="#miss-1" x="490" y="10"/>
+                <use href="#miss-2" x="390" y="31"/><use href="#miss-3" x="410" y="31"/><use href="#miss-0" x="430" y="31"/><use href="#miss-1" x="450" y="31"/><use href="#miss-2" x="470" y="31"/><use href="#miss-3" x="490" y="31"/>
+                <use href="#miss-0" x="390" y="52"/><use href="#miss-1" x="410" y="52"/><use href="#miss-2" x="430" y="52"/><use href="#miss-3" x="450" y="52"/><use href="#miss-0" x="470" y="52"/><use href="#miss-1" x="490" y="52"/>
+                <use href="#miss-2" x="390" y="73"/><use href="#miss-3" x="410" y="73"/><use href="#miss-0" x="430" y="73"/><use href="#miss-1" x="450" y="73"/><use href="#miss-2" x="470" y="73"/><use href="#miss-3" x="490" y="73"/>
+                <use href="#miss-0" x="390" y="94"/><use href="#miss-1" x="410" y="94"/><use href="#miss-2" x="430" y="94"/><use href="#miss-3" x="450" y="94"/><use href="#miss-0" x="470" y="94"/><use href="#miss-1" x="490" y="94"/>
+                <use href="#miss-2" x="390" y="115"/>
+              </g>
+              <g class="others" fill="currentColor">
+                <circle cx="410" cy="115" r="5.6"/><circle cx="430" cy="115" r="5.6"/><circle cx="450" cy="115" r="5.6"/>
+              </g>
             </g>
           </svg>
           <figcaption>
             <p class="stat"><strong>36</strong> <em>of</em> 138 <span>completed cloud runs</span></p>
-            <p>Crosses mark runs that passed all visible tests but failed a hidden check. Dots mark the other 102. <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Methods and results</a></p>
+            <p>Each cross marks a run that passed visible tests but failed a hidden check. The 102 dots passed both sets of tests. The combined rate of 26% hides the gap between software tasks (5%) and study tasks (91%). Of the 31 study failures, <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">15 hit the duplicate check</a>.</p>
+            <details id="benchmark-replay">
+              <summary>Replay the benchmark</summary>
+              <p>In the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl#L2">second study record</a>, 11 of 12 hidden checks passed. Match <code>assessment_failure_line</code> to <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">line 298</a>. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">task</a> requires unique answer options. Where does it require unique attempt numbers?</p>
+              <p>The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">replay script</a> recounts 316 saved trials. It cannot rerun agents, regrade their code or tell you what clearer wording would change. For the replay, use Linux or macOS with Git and Python 3.11 or later.</p>
+              <p><a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Methods and results</a></p>
+            </details>
           </figcaption>
         </figure>
       </article>
@@ -191,24 +220,68 @@
         <li id="card-governing-ai-agents">
           <div><h3><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a></h3>
             <p>I let a coding agent edit the program that assigned its work. By lunchtime, the queue had stopped.</p>
+            <details class="supplements"><summary>Chapters, audio and PDFs</summary>
+              <div class="inline">
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html">Full essay</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.pdf">Overview PDF</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 72 pages · 3.3 MiB</a>
+                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio · 27:56</a>
+                <a href="https://github.com/lennertvhoy/governing-ai-agents">Source</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Keeping a queue moving</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch2">Why long chats forget</a>
+                <a data-skip-depth="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch5">Limits on agent actions</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">Human judgement</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch10">First project</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Prompt library</a>
+                <a href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a">Why coding agents freeze · 24:18</a>
+              </div>
+            </details>
           </div>
           <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Listen · 27:56</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Try a prompt</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a></div>
         </li>
         <li id="card-tor-routed-agent">
           <div><h3><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">A local coding agent on the Tor network</a></h3>
-            <p>I ran a model on my desktop and routed its traffic through Tor for privacy. Could I verify which files it read?</p>
+            <p>I tested Tor routing separately from five offline audits. My agent found all eight planted flaws every time. How many repairs passed every hidden check?</p>
+            <details class="supplements"><summary>Sections and audio</summary>
+              <div class="inline">
+                <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">What changed</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">The setup</a>
+                <a data-skip-depth="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a>
+                <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#implications">Implications</a>
+                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Audio · 8:54</a>
+              </div>
+            </details>
           </div>
-          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Listen · 15:47</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">See the setup</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a></div>
+          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Listen · 8:54</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">See the setup</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a></div>
         </li>
         <li id="card-layer-8-5">
-          <div><h3><a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a></h3>
+          <div><h3><a href="layer-8-5/">Layer 8.5</a></h3>
             <p>Layer 8.5 is my term for permissions and checks enforced by software. Can a chat message override them?</p>
+            <details class="supplements"><summary>Chapters and exercises</summary>
+              <div class="inline">
+                <a href="https://lennertvhoy.github.io/layer-8-5/#ch1">Two case studies</a>
+                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Replay old tests</a>
+                <a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Linux limits</a>
+                <a href="https://lennertvhoy.github.io/layer-8-5/#ch7">Classroom workshop</a>
+                <a data-skip-depth="deep" href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a>
+              </div>
+            </details>
           </div>
           <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions lab</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Replay old tests</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a></div>
         </li>
         <li id="stateport-essay">
           <div><h3><a href="stateport-recovery/index.html">What can StatePort do that a folder can’t?</a></h3>
             <p>My proposal for a local study app starts with a laptop that shuts down halfway through a paid order.</p>
+            <details class="supplements"><summary>Lesson and tests</summary>
+              <div class="inline">
+                <a data-skip-depth="overview" href="stateport-recovery/index.html#lesson">Sample lesson</a>
+                <a data-skip-depth="practical" href="stateport-recovery/index.html#scorer">Scoring exercise</a>
+                <a data-skip-depth="deep" href="stateport-recovery/tests.html">Test notes</a>
+              </div>
+            </details>
           </div>
           <div class="reading-extra"><a data-depth-only="overview" href="stateport-recovery/index.html#lesson">Try the lesson</a><a data-depth-only="practical" href="stateport-recovery/index.html#scorer">Test the scorer</a><a data-depth-only="deep" href="stateport-recovery/tests.html">Test notes</a></div>
         </li>
@@ -220,82 +293,41 @@
       </ol>
       <div class="after-list">
         <a href="https://lennertvhoy.github.io/field-notes/">All field notes →</a>
-        <details>
-          <summary>Chapters, recordings and PDFs</summary>
-          <div class="supplements">
-            <h3>Governing AI Agents</h3>
-            <p class="inline"><a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html">Full essay</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.pdf">Overview PDF</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 70 pages · 3.3 MiB</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio · 27:56</a>
-          <a href="https://github.com/lennertvhoy/governing-ai-agents">Source</a></p>
-            <p class="inline"><a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Keeping a queue moving</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch2">Why long chats forget</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch5">Limits on agent actions</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">Human judgement</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch10">First project</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Prompt library</a></p>
-            <h3>A local coding agent on the Tor network</h3>
-            <p class="inline"><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">What changed</a>
-          <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">The setup</a>
-          <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a>
-          <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#implications">Implications</a>
-          <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Audio · 15:47</a></p>
-            <h3><a href="layer-8-5/">Layer 8.5</a></h3>
-            <p class="inline"><a href="https://lennertvhoy.github.io/layer-8-5/#ch1">Two case studies</a>
-          <a href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions</a>
-          <a href="https://lennertvhoy.github.io/layer-8-5/#ch5">Replay old tests</a>
-          <a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Linux limits</a>
-          <a href="https://lennertvhoy.github.io/layer-8-5/#ch7">Classroom workshop</a>
-          <a href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a></p>
-            <h3>StatePort recovery</h3>
-            <p class="inline"><a href="stateport-recovery/index.html#lesson">Sample lesson</a>
-          <a href="stateport-recovery/index.html#scorer">Scoring exercise</a>
-          <a href="stateport-recovery/tests.html">Test notes</a></p>
-          </div>
-        </details>
       </div>
     </section>
 
     <section id="audio-guide" class="chapter split">
       <div>
         <h2>Listen</h2>
-        <p>I teach IT in Belgium. Here’s a short tour of my guides, <a href="#labs">browser labs</a> and <a href="#tools">tools</a>.</p>
+        <p>I teach IT in Belgium. Take a short tour or go straight to the <a href="#labs">browser labs</a> or <a href="#tools">tools</a>.</p>
       </div>
       <div>
         <div class="playback" role="group" aria-label="Spoken site tour">
-          <button type="button" id="hub-audio-play">Play (2:20)</button>
+          <button type="button" id="hub-audio-play">Play (1:14)</button>
           <button type="button" id="hub-audio-back" aria-label="Rewind 15 seconds">−15s</button>
           <button type="button" id="hub-audio-fwd" aria-label="Forward 30 seconds">+30s</button>
           <button type="button" id="hub-audio-speed" aria-label="Cycle playback speed">1x</button>
         </div>
         <details>
           <summary>Player, chapters and transcript</summary>
-          <audio id="hub-audio-el" aria-label="Spoken site tour" controls preload="none" src="assets/audio/hub-tour-audio.mp3"></audio>
+          <audio id="hub-audio-el" data-duration="74.23" aria-label="Spoken site tour" controls preload="none" src="assets/audio/hub-tour-audio.mp3?v=20261226"></audio>
           <div class="chapters">
-            <button type="button" class="hub-audio-ch is-active" data-seek="0" aria-pressed="true">0:00 · Why these guides exist</button>
-            <button type="button" class="hub-audio-ch" data-seek="29.88" aria-pressed="false">0:30 · Where to start</button>
-            <button type="button" class="hub-audio-ch" data-seek="99.23" aria-pressed="false">1:39 · Test the ideas yourself</button>
+            <button type="button" class="hub-audio-ch is-active" data-seek="0" aria-pressed="true">0:00 · Try the four-step introduction</button>
+            <button type="button" class="hub-audio-ch" data-seek="39.02" aria-pressed="false">0:39 · Search by symptom</button>
+            <button type="button" class="hub-audio-ch" data-seek="55.57" aria-pressed="false">0:56 · Read the essay</button>
           </div>
-          <p class="inline"><a href="assets/audio/hub-tour-audio.mp3" download>Download the tour</a><a href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a">Why coding agents freeze · 24:18</a></p>
+          <p class="inline"><a href="assets/audio/hub-tour-audio.mp3?v=20261226" download>Download the tour</a></p>
           <details class="hub-audio-transcript">
             <summary>Read full spoken transcript</summary>
             <div class="hub-audio-transcript-body">
-              <p><strong>1. Why these guides exist.</strong> Welcome to lennertvhoy.github.io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux. Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.</p>
-              <p><strong>2. Where to start in two minutes.</strong> If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It opens in an executive-friendly Overview mode and switches on demand to Practical and Deep Dive across ten plain-English chapters on the Layer 9 [human governance above AI execution] mental model, shared file memory, short steering prompts, four execution shapes, five durable multi-agent patterns, thirty-eight curated copy-paste prompt templates, independent verification, six real limits, and the human role as scaffolding shrinks, with a printable PDF and a full spoken audio guide. If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check. And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.</p>
-              <p><strong>3. Test the ideas yourself.</strong> You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark. When you are ready to apply the habits in your own repositories, grab the plain-file project tracker (ProjectState) or study tracker (StudyState) from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.</p>
+              <p><strong>1. Try the four-step introduction.</strong> New to AI? Follow the four-step introduction at the top of the page. All you need is a browser with JavaScript turned on. There’s nothing to install and you don’t need an account. First, imagine opening an empty chat and saying “make it shorter”. What’s missing? Then look at a network rule meant for just two computers. How many could actually get in? Step three is the testing lab. Two rows have the same number. The program drops one, but the basic test still passes. Turn on check seven to catch the missing row. Finish by finding out how two reviewers can miss the same bug.</p>
+              <p><strong>2. Search by symptom.</strong> Already stuck? Open Search and choose Missed bugs. Take one failing test and find the sentence in the assignment that says what should happen. If you can’t find it, what do you need to agree on before anyone changes the code?</p>
+              <p><strong>3. Read the essay.</strong> Wondering how much work to hand over? Under Selected writing, open Governing AI Agents. An agent is a program that can act on your instructions. I let one edit the very program that gave it work. When the queue stopped, who could start it again?</p>
             </div>
           </details>
-          <p class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/">Guide collection</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Browser labs</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious delegation</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom exercises</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/">Writing prompts</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Failure modes</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Independent review</a>
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">How language models run</a></p>
+          <p class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Four-step introduction</a>
+          <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Troubleshooting</a>
+          <a href="#card-governing-ai-agents">Governing AI Agents</a></p>
         </details>
       </div>
     </section>
@@ -334,6 +366,7 @@
           <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Keep credentials out of exports</a></div>
         </details>
         <details><summary>Prepare a lesson</summary>
+          <p>Ask the class to record quiz attempts. Give only half the class the <a href="#duplicate-rule">extra sentence about duplicates</a>. Before showing the test, ask each group to predict what happens on the second attempt with the same number. Which words support their answer?</p>
           <div class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/getting-started/student-setup/">Student setup</a>
           <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom exercises</a>
           <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Hands-on networking labs</a>
@@ -344,7 +377,6 @@
         <details id="proactive-insights">
           <summary id="proactive-insights-heading">Questions for a code review</summary>
           <p>Can you solve a similar problem without the chat? Which test would catch a plausible wrong answer? Can you find the lines behind the assistant’s claim?</p>
-          <button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search the guides <kbd id="hero-cmdk-kbd"></kbd></button>
         </details>
       </div>
     </section>
@@ -355,17 +387,17 @@
         <p>Use a modern browser with JavaScript enabled. No account or installation needed.</p>
       </div>
       <ul class="plain labs">
-        <li id="lab-mutation-testing"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a bug?</a> Plant a fault in a file exporter to find out.</li>
-        <li id="lab-context-burn"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">What does a long chat cost?</a> Compare one long thread with fresh starts.</li>
-        <li id="lab-fsrs"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">How much will you remember?</a> Compare cramming with spaced practice.</li>
-        <li id="lab-wayland-benchmark"><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Which mouse setting works better?</a> Track a moving target in 3D at two sensitivities. You’ll need a desktop browser and a mouse.</li>
+        <li id="lab-mutation-testing"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a bug?</a> Two rows in a file share a number. Choose the basic test marked 0/8. Add check 7. Do both rows survive the export?</li>
+        <li id="lab-context-burn"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">What does a long chat cost?</a> Keep the number of turns fixed. How much text does a fresh start save?</li>
+        <li id="lab-fsrs"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">How much will you remember?</a> Keep the number of reviews fixed. What changes if you spread them out?</li>
+        <li id="lab-wayland-benchmark"><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Which mouse setting works better?</a> Follow the same target path at two sensitivities. You’ll need a desktop browser and a mouse.</li>
       </ul>
     </section>
 
     <section class="chapter" id="tools" aria-labelledby="tools-heading">
       <div class="heading">
         <h2 id="tools-heading">Tools</h2>
-        <p>Five plain-file templates and six local tools. Each has its own requirements.</p>
+        <p>Five plain-file templates and six local tools. Select a name for setup instructions.</p>
       </div>
       <div class="catalog-controls">
         <div class="filter-bar" role="group" aria-label="Filter tools by use">
@@ -378,56 +410,75 @@
         <span id="filter-status" class="sr-only" aria-live="polite">Showing 11 of 11 tools</span>
       </div>
       <ul class="plain" id="project-grid" aria-label="Templates and local tools">
-        <li id="repo-projectstate" data-categories="ai-workflows" data-tags="python ai workflow state yaml hooks template" class="tool">
+        <li id="repo-projectstate" data-categories="ai-workflows" data-tags="python ai workflow state yaml hooks template project tracker" class="tool">
           <h3><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a></h3>
-          <p>Keep a project’s goal, last check and next step in plain files. Teaching rights are reserved.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Guide</a></div>
+          <p>The note app saves from source, but its package lacks <code>title.txt</code>. A fresh Python process reads the recorded failure and next step. Whether a new assistant could fix it remains untested. Use Git and Python 3.11–3.14. Teaching rights are reserved. Get written permission first.</p>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Guide</a> <a href="https://github.com/lennertvhoy/ProjectState_Template/blob/main/docs/WORKED_EXAMPLE.md">Package example</a></div>
         </li>
-        <li id="repo-studystate" data-categories="ai-workflows teaching" data-tags="python template fsrs learning teaching spaced repetition markdown yaml" class="tool">
+        <li id="repo-studystate" data-categories="ai-workflows teaching" data-tags="python template fsrs learning teaching spaced repetition markdown yaml benchmark replay" class="tool">
           <h3><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a></h3>
-          <p>Record each attempt and schedule your next review.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">Guide</a></div>
+          <p>Schedule a review after each attempt. Solve a problem with a hint today, then try it unaided. Can you explain the answer? Use a coding assistant that can run local commands, Git, Python 3.10+ and PyYAML.</p>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">Guide</a> <a href="#benchmark-replay">Benchmark</a></div>
         </li>
         <li id="repo-researchstate" data-categories="ai-workflows" data-tags="template plain files research notes" class="tool">
           <h3><a href="https://github.com/lennertvhoy/ResearchState_Template">ResearchState</a></h3>
-          <p>Connect each claim to its sources and flag open questions.</p>
+          <p>Both runs pass 8/10. Compare the saved cases. The new version fixes <code>trace-09</code> but breaks <code>trace-08</code>. Which loss would the total hide? Use Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_summary.json">Baseline</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_tied.json">Tied run</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/state/claims.yaml">Sample claims</a></div>
         </li>
         <li id="repo-coursestate" data-categories="ai-workflows teaching" data-tags="template plain files course planning" class="tool">
           <h3><a href="https://github.com/lennertvhoy/CourseState_Template">CourseState</a></h3>
-          <p>Match lesson goals to exercises and assessments.</p>
+          <p>Match lesson goals to exercises. Run the same tests on a subnet exercise and its solution. If both pass, did you give away the answer? Use Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/CourseState_Template/blob/main/state/labs.yaml">Lab plan</a></div>
         </li>
         <li id="repo-runbookstate" data-categories="ai-workflows" data-tags="template plain files operations" class="tool">
           <h3><a href="https://github.com/lennertvhoy/RunbookState_Template">RunbookState</a></h3>
-          <p>Document how to run a task, verify it and undo it.</p>
+          <p>The billing upgrade plan gets <code>ALLOW</code>. Declare a change to the protected <code>state/services.yaml</code> file and it gets <code>DENY</code>. The checker reads declared paths only. Compare them with the actual patch, confirm approval and test the rollback yourself. Use Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/RunbookState_Template#see-a-refusal-without-changing-a-file">Test a refusal</a></div>
         </li>
         <li id="repo-stateport" data-categories="ai-workflows" data-tags="python agpl stateport local-first runtime approvals alpha early-alpha linux windows wsl2" class="tool">
           <h3><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a></h3>
-          <p>Review changes to local files. Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows. It has no Linux sandbox. For Linux isolation use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).</p>
+          <div class="tool-copy"><p>Review an assistant’s local edits. You asked for a title change from “Resuts” to “Results”. The assistant also removed a paragraph. Which change would you accept?</p>
+            <details><summary>Expected result and system requirements</summary><p>Keep the corrected title and the whole paragraph. Try sample files first. Alpha.41 is an early release. Setup needs internet access and Python 3.11+.</p><p>Linux x86-64 needs Git, the Python package manager uv and a systemd user session for background services. Native Windows 10/11 x64 needs Git for Windows and has no Linux sandbox. For isolation, use Ubuntu 24.04 with systemd in Windows Subsystem for Linux 2 (WSL2).</p></details>
+          </div>
           <div><a href="https://lennertvhoy.github.io/StatePort-Site/download/">Download</a> <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 archive</a></div>
         </li>
         <li id="repo-game-center" data-categories="teaching" data-tags="cisco packet tracer networking router switch subnetting teaching lab" class="tool">
           <h3><a href="https://github.com/lennertvhoy/Game_Center">Game Center</a></h3>
-          <p>Build a small classroom network in Cisco Packet Tracer.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Lesson</a></div>
+          <div class="tool-copy"><p>In Cisco Packet Tracer, build a guest network. <strong>PC A ↔ switch ↔ PC B</strong>. Give A and B the addresses 192.168.20.11 and 192.168.20.12 with mask 255.255.255.0. A should get a reply when it pings B.</p>
+            <details><summary>Add a third computer</summary><p>Connect C to another active port on the switch. Give it the same mask and address 192.168.20.13. Which computers should reply? From C, try <code>ping 192.168.20.11</code>, then <code>ping 192.168.20.12</code>. Expect both to reply. Downloading the simulator requires a Cisco account. You can also read the <a href="https://github.com/lennertvhoy/Game_Center/tree/main/Configuratie">switch settings</a> online.</p></details>
+          </div>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Teaching guide</a></div>
         </li>
         <li id="repo-krita-mcp" data-categories="linux-local-ai" data-tags="python qt6 krita mcp server canvas layers local ai" class="tool">
           <h3><a href="https://github.com/lennertvhoy/krita-mcp">Krita controls</a></h3>
-          <p>Let a local assistant work with layers in Krita 6 on Linux.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/">Setup</a></div>
+          <p>Paint shapes and labels on a fresh layer in Krita 6 on Linux. Ask your assistant to add “North” and “East” in separate calls. Use <code>krita_undo</code> once, then <code>krita_view</code>. Check that “East” is gone and “North” and the original drawing remain before exporting. Requires Python 3.10+ and the Krita Python plugin.</p>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/">How it works</a></div>
         </li>
         <li id="repo-rocm-gpu-tts" data-categories="linux-local-ai" data-tags="python rocm amd gpu tts dutch english vram local ai" class="tool">
           <h3><a href="https://github.com/lennertvhoy/rocm-gpu-tts">Offline speech</a></h3>
-          <p>Read Dutch and English text aloud on an AMD graphics card running Linux.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">Setup</a></div>
+          <div class="tool-copy"><p>Read Dutch or English aloud. <strong>Live speech can send text to online Edge</strong> if local synthesis fails and the optional Edge client is installed.</p>
+            <details><summary>Test local speech only</summary><p>Use Linux, Python 3.11+ and a supported AMD or NVIDIA graphics card with at least 10 gibibytes of free video memory. After setup, try harmless text without playback.</p><pre><code>gpu-tts speak --engine gpu --no-play --json "Hello"</code></pre><p>Check the <code>engine</code> field. Expect <code>gpu</code> on success or <code>none</code> if unavailable. This command never tries Edge. Keep <code>--engine gpu</code> on each local request.</p></details>
+          </div>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">Speech guide</a></div>
         </li>
         <li id="repo-wayland-raw-accel" data-categories="linux-local-ai" data-tags="c js linux wayland hyprland evdev uinput mouse accel" class="tool">
           <h3><a href="https://github.com/lennertvhoy/wayland-raw-accel">Wayland mouse acceleration</a></h3>
-          <p>Adjust pointer speed on a Linux desktop running Wayland. The aim lab requires a desktop browser and a mouse.</p>
+          <div class="tool-copy"><p>Tune pointer speed on a Wayland desktop on Linux. Raise only the <code>classic</code> curve’s speed multiplier limit (<code>cap</code>). Slow tracking should stay the same while fast turns get quicker. The separate aim lab needs a desktop browser and mouse.</p>
+            <details><summary>Compare speed tables before a blind trial</summary><p>On Linux with Git, Make, a C compiler and sed, print both tables without activating the mouse driver.</p><pre><code>git clone https://github.com/lennertvhoy/wayland-raw-accel.git
+cd wayland-raw-accel
+make
+./accel-proxy --config config.default --print-curve
+sed 's/^cap = 1[.]5$/cap = 2.0/' config.default &gt; faster.conf
+./accel-proxy --config faster.conf --print-curve</code></pre><p>Compare the multiplier at 20 and 80 centimetres per second. It should match up to 30 and differ above it. For a blind trial, use the same mouse and task, hide the setting and vary the order.</p></details>
+          </div>
           <div><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Aim lab</a></div>
         </li>
         <li id="repo-cidr-converter" data-categories="teaching" data-tags="powershell teaching ipv4 cidr vlsm subnetting dutch networking" class="tool">
           <h3><a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter">Subnet calculator [NL]</a></h3>
-          <p>Work through network addresses step by step in Dutch with PowerShell 7.</p>
+          <div class="tool-copy"><p>Use PowerShell 7 on Windows, Linux or macOS for this Dutch exercise. <span lang="nl">Bij 192.0.2.70/26 blijven er 6 bits over. Elk blok telt dus 2⁶ = 64 adressen. Het adres ligt in het blok dat begint bij 192.0.2.64. Waar begint het volgende?</span></p>
+            <details lang="nl"><summary>Controleer je antwoord</summary><p lang="nl">Tel 64 bij 64. Het volgende netwerk begint bij 192.0.2.128. Verdeel 192.0.2.0/24 in vier gelijke blokken om dat na te gaan.</p></details>
+          </div>
+          <div><a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter/blob/main/labs/Lab-Subnetten.ps1">Script [NL]</a></div>
         </li>
       </ul>
       <div id="catalog-empty" hidden>No tools match. <button id="catalog-reset" type="button">Reset filters</button></div>
@@ -439,6 +490,16 @@
         <details><summary>How I check a project</summary>
           <p>I keep the next step in a text file, run the actual build and introduce a small fault to see which tests catch it. I want to be able to stop a tool, reopen it and pick up where I left off.</p>
         </details>
+        <details id="boundary-chess"><summary>Boundary Chess · Can the king escape?</summary>
+          <figure class="chess">
+            <a href="assets/boundary-chess.png" data-spotlight><img loading="lazy" src="assets/boundary-chess.png" alt="Chess analysis with safe regions and escape routes outlined in yellow"></a>
+            <figcaption>
+              <p>On a board without edges, a move can narrow the king’s escape routes. The yellow outlines show ways out of the area under study. Fewer exits alone don’t prove checkmate.</p>
+              <p>Suppose four moves tie for best. Choosing one is correct but finds only a quarter of them. In this <a href="https://github.com/lennertvhoy/boundary-chess-engine">archived experiment</a>, both methods chose a best move in all five positions. With 8, 13, 3, 3 and 1 best moves respectively, the highest possible average was 0.374. These five positions can’t tell us which method plays better.</p>
+              <p><a href="https://github.com/lennertvhoy/boundary-chess-engine/blob/main/docs/WALKTHROUGH.md">Follow the chess walkthrough</a></p>
+            </figcaption>
+          </figure>
+        </details>
         <details><summary>From the archive</summary>
           <p><a href="https://lennertvhoy.github.io/sumi-cosmos/">Sumi Cosmos</a> is an archived experiment in combining 3D models with ink washes and gold. Open any image for a closer look.</p>
           <div class="archive">
@@ -449,7 +510,6 @@
             <a href="assets/sumi-passes/04-final-composition.webp" data-spotlight><img loading="lazy" src="assets/sumi-passes/04-final-composition.webp" alt="Final Sumi-Cosmos Composition"></a>
             <a href="assets/sumi-passes/05-detail-sacred-geometry.webp" data-spotlight><img loading="lazy" src="assets/sumi-passes/05-detail-sacred-geometry.webp" alt="Sacred Geometry &amp; Crowns"></a>
             <a href="assets/sumi-passes/06-detail-facade-singularity.webp" data-spotlight><img loading="lazy" src="assets/sumi-passes/06-detail-facade-singularity.webp" alt="Facade &amp; Gold Singularity"></a>
-            <a href="assets/boundary-chess.png" data-spotlight><img loading="lazy" src="assets/boundary-chess.png" alt="Boundary Chess · board and analysis view"></a>
           </div>
         </details>
       </div>
@@ -508,6 +568,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261226c" defer></script>
+  <script src="app.js?v=20261226e" defer></script>
 </body>
 </html>

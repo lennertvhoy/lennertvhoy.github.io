@@ -22,8 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
   <link rel="stylesheet" href="essays.css?v=20261226">
-  <link rel="stylesheet" href="reading.css?v=20261226">
-  <script src="reading.js?v=20261226"></script>
+  <link rel="stylesheet" href="reading.css?v=20261226.2">
+  <script src="reading.js?v=20261226.2"></script>
 </head>
 <body class="essay reading technical" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +47,7 @@
         <p>StatePort runs study and project apps on your computer. You control what an artificial intelligence (AI) assistant may do with your files. I tested two older versions, Alpha.24 and Alpha.26. The Alpha.26 source is archived and read-only.</p>
         <p>These notes explain what I measured and what I’d test before replacing the program. If a student stops sharing a lesson, could restoring an old copy let the tutor back in?</p>
         <p>You can follow the examples in a browser without an account or installation. Start with the <a href="index.html#lesson">sample lesson</a> to see why a student’s wrong answer is worth keeping.</p>
+        <p>Choose a test for your project. <a href="#upgrade">Restore an app that can’t make a backup</a>, <a href="#readings">investigate low available memory</a> or <a href="#evidence">challenge a scorer that accepted an extra attempt</a>.</p>
       </div>
       <details class="scope">
         <summary>Which versions and systems do these tests cover?</summary>
@@ -75,6 +76,14 @@
           <p>A later local test on November 13 tried that upgrade. The installer stopped Alpha.24, then refused to replace some files already on disk. Neither version came up. On November 15, a separate recovery tool put back the instructions for starting the older installation and restarted Alpha.24. That step took 97 seconds. The app responded six seconds later.</p>
           <p>The study example passed all seven recovery checks. The recorded activities, evidence and last change survived. A value calculated from the study plan still matched. The evidence was still labeled as self-reported. The record of the run was both listed and readable.</p>
           <p>An existing project opened with all 54 files unchanged. Asking the restored app to make a new backup of that project failed. The test didn’t try the same backup on an untouched copy of Alpha.24, so the cause is uncertain.</p>
+          <h3 id="paired-backup">Would the backup have failed anyway?</h3>
+          <p>For a new test, start with two identical working copies of Alpha.24 and the same sample project. Leave one installation untouched. Repeat the interrupted upgrade and recovery on the other. Use the same backup command, account permissions and free space, with separate empty destinations. Record both results. Restore each successful backup to a fresh folder and compare all files with the original.</p>
+          <fieldset class="prediction" id="backup" hidden>
+              <legend>Both copies fail to make a new backup. What can you conclude?</legend>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="The untouched installation failed too. Look for a condition common to both copies.">The upgrade caused the failure.</button>
+              <button type="button" aria-pressed="false" data-answer="true" data-feedback="Check shared conditions first. If only the recovered copy fails on repeated paired tests, investigate which step introduced the difference.">The comparison has not isolated a recovery problem.</button>
+              <p role="status" aria-atomic="true"></p>
+            </fieldset>
           <p>Recovering Alpha.24 still left the move to Alpha.26 unfinished. A replacement installer needs to handle three starting points on its own. Try a clean machine, a working old installation and the stopped installation left by a failed upgrade. Interrupt the update and check that one usable version comes back with the same saved answer and pending exercise.</p>
         </section>
         <section id="memory" aria-labelledby="memory-heading">
@@ -87,6 +96,12 @@
           <p>The median, halfway through the sorted readings, was <strong>1,262 MiB</strong>. About 95% of the readings were at or below <strong>2,922 MiB</strong>. The highest was <strong>3,084 MiB</strong>. Windows had as little as 759 MiB available. These samples cover 15 minutes and 56 seconds on one test computer. They don’t establish how an ordinary 16 GB laptop feels during a lesson.</p>
           <figure class="trace" id="readings" aria-labelledby="trace-title">
             <figcaption id="trace-title">Memory in mebibytes (MiB) during the Windows test</figcaption>
+            <fieldset class="prediction" id="predict-memory" hidden>
+              <legend>Will Windows have the least memory available at the same instant the Linux environment uses the most?</legend>
+              <button type="button" aria-pressed="false" data-answer="false" data-feedback="The browser and other programs use memory as well. Compare the readings at 31 and 388 seconds.">Yes, the two readings must move together.</button>
+              <button type="button" aria-pressed="false" data-answer="true" data-feedback="Linux accounts for only part of the total. Compare the two readings to see what happened here.">They can peak and dip at different times.</button>
+              <p role="status" aria-atomic="true"></p>
+            </fieldset>
             <div class="trace-key"><span>Linux and related programs</span><span>Available to Windows</span></div>
             <div class="plot">
               <div class="scale" aria-hidden="true"><span>3,000</span><span>2,000</span><span>1,000</span><span>0</span></div>
@@ -105,11 +120,21 @@
             <div class="inspect" hidden>
               <label for="reading">Choose a reading to see both values</label>
               <input id="reading" type="range" min="1" max="152" step="1" value="6">
-              <output for="reading" id="memory-values"></output>
+              <output for="reading" id="memory-values" aria-atomic="true"></output>
+              <div class="practice-actions">
+                <button type="button" data-seconds="31">Inspect 31 seconds</button>
+                <button type="button" data-seconds="388">Inspect 388 seconds</button>
+              </div>
             </div>
-            <p>The highest Linux reading came 31 seconds in. Windows had the least memory available after 6 minutes and 28 seconds. Other programs used memory too, so the two lines don’t have to move together.</p>
+            <p>At 31 seconds Linux peaked at 3,083.6 MiB and Windows had 1,441 MiB available. At 388 seconds (6 minutes and 28 seconds), Windows had just 759 MiB available. Linux was down to 2,322.5 MiB. Other programs used memory too, so the two lines don’t have to move together.</p>
           </figure>
           <p><a download="" href="windows-memory.csv">Download the 152 readings as comma-separated values (CSV)</a>. The first column counts seconds since the first reading. The next two show memory used by the Linux environment and memory still available to Windows. Both are in MiB.</p>
+          <p><strong>Recalculate the summary.</strong> Sort a copy of the Linux column numerically, smallest first. Average readings 76 and 77. Compare this median with the largest value. Could you tell how long a lesson took to open?</p>
+          <details><summary>Check the median, peak and 95th percentile</summary>
+            <p>The middle values are 1,262.1 and 1,262.6 MiB. Their mean is 1,262.35 MiB. The peak is 3,083.6 MiB. Each reading gets equal weight regardless of the interval between samples.</p>
+            <p>The published 95th percentile uses inclusive linear interpolation. Number the sorted values from 1. The position is 1 + 0.95 × (152 − 1) = 144.45. Move 45% of the way from value 144 (2,921.9) to value 145 (2,922.1). That gives 2,921.99 MiB, rounded to 2,922.</p>
+            <p>The clock starts at the first sample. The file records neither the request to open a lesson nor when the student could use it. Time both events separately to measure the delay.</p>
+          </details>
           <h3 id="linux">How much did three Python programs use?</h3>
           <p>On December 18, 2026, a development copy of StatePort Alpha.27 ran directly on Linux. All three programs were written in Python. Each start used a fresh folder. Three seconds after the programs were ready, the measurement divided shared memory among the processes using it. The web service displays pages, the control service handles requests and the worker waits for jobs.</p>
           <table class="numbers"><caption>Alpha.27 on Linux, in mebibytes (MiB)</caption>
@@ -196,6 +221,7 @@
           <p>Try changing the way a lesson records money. Version 1 stores 6800 cents as a whole number. Version 2 could store the text 68.00 and give the currency, euros, its own field. Convert it back and check the number of cents.</p>
           <p>A local test converted the example history both ways. It preserved every record, including the sharing decision and the unresolved request. Then a copy of the converter was changed to round to whole euros. All the amounts still came back correctly because every price and answer in the example was a whole number of euros.</p>
           <p>Changing a single test value exposed the error. The faulty copy took 6801 cents, saved €68 and returned 6800 cents. The correct converter returned all 6801. This checks one small change in format. It leaves the harder question of building a complete replacement open.</p>
+          <p><a href="lesson-cent.zip" download>Download the 6,801-cent test copy (ZIP)</a>. Open it separately from the original. Only the recorded answer changes in the structured history. Convert it to €68.01 and back, then reopen both records with a fresh reader. Check that the answer is exactly 6,801 cents, the next exercise still refers to attempt <code>a1</code>, sharing remains revoked and <code>r1</code> is still unknown. Use a test service to verify zero sends. A stored status alone cannot prove that.</p>
           <p>The <a href="https://www.inkandswitch.com/cambria/">Cambria research project</a> describes rules for translating between versions. A rule has to say what happens when the new version has information the old one cannot store. Preserve it separately or refuse the conversion before overwriting anything.</p>
           <p>Ask a different developer or coding assistant to build a reader that can also save a new answer. Supply only the rules and a test copy, without the original interface code. Open the result with another reader. Compare each record. For a lesson with a scheduled review, also compare the date, time and time zone. Compare unchanged files byte for byte. A reorganized database can hold exactly the same records in a different order on disk.</p>
           <p>Repeat with <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, a project tracker. Keep a failed test and the change it belongs to. After restoring, the next task should still refer to that failure. This tests a format change today. Only time can establish whether a five-year-old archive will still be usable.</p>
@@ -301,7 +327,7 @@
 </table>
           <p>The test also supplied five successful pilot chains. The scorer reported reliability even though the pilot rules allowed only a demonstration that it could be done. These are local results from simulated records, separate from the 61 faults in the reference program.</p>
           <h3 id="records">Checking the record before counting it</h3>
-          <p>Record the plan before the first build. Fix the model, settings, difficulty, rules and test versions. Give every attempt its own number. Confirm that each tested output really became the next builder. Retain failures, interruptions and any permitted replacement for a documented outage. Flag an unexplained repeat before calculating the score.</p>
+          <p>Record the plan before the first build. Fix the model, settings, difficulty, rules and test versions. Give every attempt its own number. Confirm that each tested output really became the next builder. Retain failures, interruptions and any permitted replacement for a documented outage. Flag an unexplained repeat before calculating the score. <a href="index.html#example">Reverse two rows</a> and <a href="../layer-8-5/#lab-diff">compare the checks case by case</a>.</p>
           <p>Give the program that checks the results, the examiner, its own account. The worker must be unable to edit the examiner or obtain its signing key. The examiner can sign each result with a digital signature such as <a href="https://www.rfc-editor.org/rfc/rfc8032">Ed25519</a>. Include the sequence number and a fingerprint of the preceding result, a number calculated from its exact contents. Use <a href="https://www.rfc-editor.org/rfc/rfc8785">one agreed encoding</a> so different readers verify the same bytes.</p>
           <p>Suppose the final entry records a failure. Delete that entry from a test copy. Every signature that remains can still be valid. Keep the expected last number and fingerprint somewhere independent, and compare them before accepting the record. A signature can also preserve an incorrect verdict perfectly. Keep testing the scorer with known failures.</p>
           <h3 id="research">What a passing test can miss</h3>

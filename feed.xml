@@ -5,7 +5,7 @@
   <subtitle>See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-26T08:30:00Z</updated>
+  <updated>2026-12-26T10:15:38Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -38,7 +38,7 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/layer-8-5/</id>
-    <title>The Layer 8.5 Field Compendium · Five browser labs on agent permissions</title>
+    <title>What can a coding agent change? · Layer 8.5</title>
     <link href="https://lennertvhoy.github.io/layer-8-5/" rel="alternate" type="text/html"/>
     <updated>2026-12-26T07:39:00Z</updated>
     <category term="guides"/>
@@ -60,10 +60,10 @@
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
     <title>Governing AI Agents · Teaching edition</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <link href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf" rel="related" type="application/pdf" title="Teaching PDF · 70 pages · 3.3 MiB"/>
+    <link href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf" rel="related" type="application/pdf" title="Teaching PDF · 72 pages · 3.3 MiB"/>
     <updated>2026-12-26T07:39:00Z</updated>
     <category term="guides"/>
-    <summary>Decide which tasks to delegate, keep project records and check the results independently. The teaching PDF includes ten chapters and 38 prompt templates (70 pages · 3.3 MiB).</summary>
+    <summary>Decide which tasks to delegate, keep project records and check the results independently. The teaching PDF includes ten chapters and 38 prompt templates (72 pages · 3.3 MiB).</summary>
   </entry>
 
   <entry>
@@ -124,9 +124,10 @@
     <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>
     <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T17:00:00Z</updated>
+    <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
+    <updated>2026-12-26T10:15:38Z</updated>
     <category term="deep-dive"/>
-    <summary>Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture diagrams, and where local agents still fail.</summary>
+    <summary>I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.</summary>
   </entry>
 
   <entry>

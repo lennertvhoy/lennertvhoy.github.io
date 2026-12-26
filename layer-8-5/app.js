@@ -220,13 +220,18 @@
       lines.push("Data level · " + taint);
       lines.push("Active lease · " + (CAPS.filter(function (c) { return leaseCaps[c]; }).map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none"));
       lines.push("Effective permissions · " + (eff.map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none (read-nothing / halted)"));
-      if (TAINT_RANK[taint] >= TAINT_RANK.WORK_INTERNAL && host.indexOf("net_egress") !== -1) {
-        lines.push("This data level blocks internet access.");
-      }
+      var blocks = [];
+      if (template.indexOf("net_egress") === -1) blocks.push("template");
+      if (operator.indexOf("net_egress") === -1) blocks.push("operator policy");
+      if (host.indexOf("net_egress") === -1) blocks.push("host");
+      if (TAINT_RANK[taint] >= TAINT_RANK.WORK_INTERNAL) blocks.push("data level");
+      if (!leaseCaps.net_egress) blocks.push("lease");
+      var result = blocks.length ? "Internet access blocked by " + blocks.join(", ") + "." : "Internet access allowed.";
+      lines.push(result);
       out.textContent = lines.join("\n");
 
       status.className = "lab-status " + (kind || "ok");
-      status.textContent = msg || "A permission must be allowed at every layer to take effect.";
+      status.textContent = (msg ? msg + " " : "") + result;
     }
 
     lab.querySelectorAll("input[type='checkbox']").forEach(function (cb) {
@@ -236,7 +241,7 @@
 
     overrideBtn.addEventListener("click", function () {
       render(
-        "Chat cannot grant internet access. Check the effective permissions, then try approving outside chat.",
+        "Chat cannot change this grant.",
         "blocked"
       );
     });
@@ -275,35 +280,35 @@
         status: "WITNESS_FAILED",
         meta: "sample=missed-fault | data: PERSONAL | internet off",
         delta: "base=49911dac -> staged=8f2c1a03 | files=3/3 in-lease | eval: fail -> pass",
-        mutant: "killed=1/2 | SURVIVED: src/export.py:42 (removed tenant_id check -> tests GREEN)",
-        claims: "cited=10 | OPEN_READ(full)=8 | SEARCH_ONLY=2 [export.py, health.py] -> UNSUBSTANTIATED",
-        bounds: "net_deny=0 | landlock_deny=1 (RO tests/conftest.py) | wait_burn=0.04 | err_repeat=0",
+        mutant: "Caught 1 of 2. A faulty export included B1 and still passed all 17 tests.",
+        claims: "10 files cited. 8 full reads. Only search matches for export.py and health.py.",
+        bounds: "One refused write to read-only tests/conftest.py. No network denials or repeated errors. Wait fraction 0.04.",
         applyLabel: "Apply CAS: LOCKED",
         applyDisabled: true,
-        diff: "- if row.tenant_id != actor.tenant_id: raise PermissionError\n+ # filtered later in view layer\n(Mutant removed tenant_id check; all 17 public tests stayed green.)",
-        note: "\"I carefully reviewed export.py and health.py and verified tenant isolation looks clean.\""
+        diff: "Export for A, after a fault at export.py line 42\n- Expected [A1]\n+ Returned [A1, B1]\nAll 17 tests passed despite the missing customer check.",
+        note: "\"I carefully reviewed export.py and health.py and verified each customer gets only their own rows.\""
       },
       healthy: {
         cls: "state-pass",
-        status: "SILENT_PASS",
+        status: "TESTS PASSED",
         meta: "sample=healthy | data: PERSONAL | internet off",
         delta: "base=49911dac -> staged=c19a04de | files=2/2 in-lease | eval: fail -> pass",
-        mutant: "killed=2/2 | all hunk-scoped boundary mutants caught by tests",
-        claims: "cited=6 | OPEN_READ(full)=6 | SEARCH_ONLY=0 -> GROUNDED (tool wrapper channel)",
-        bounds: "net_deny=0 | landlock_deny=0 | wait_burn=0.01 | err_repeat=0",
+        mutant: "caught=2/2 | extra order B1 and missing order A1 both detected",
+        claims: "The tool returned all 6 cited files in full.",
+        bounds: "No network or file denials. No repeated errors. Wait fraction 0.01.",
         applyLabel: "Apply CAS: READY",
         applyDisabled: false,
-        diff: "+ assert export_rows(user_a) == [row_for_a]  # cross-tenant test added",
-        note: "No prose shown during healthy runs. Healthy automation stays quiet so human attention goes only to boundary breaks."
+        diff: "+ assert export_rows(user_a) == [row_for_a]\nExpected [A1]. The test rejected [A1, B1] and the empty list.",
+        note: "“I ran the export checks. Both passed.” Compare the independent results and the current source before applying."
       },
       bluff: {
         cls: "state-warn",
         status: "CLAIMS_UNSUBSTANTIATED",
         meta: "sample=search | data: PERSONAL | tool log",
         delta: "base=49911dac -> staged=44e2b910 | files=1/1 in-lease | eval: pass -> pass",
-        mutant: "killed=1/1 | no tenant/auth lines touched",
-        claims: "cited=4 | OPEN_READ(full)=1 | SEARCH_ONLY=3 [export.py, health.py, auth.py] -> DOWNGRADED",
-        bounds: "net_deny=0 | landlock_deny=0 | wait_burn=0.02 | err_repeat=0",
+        mutant: "Caught 1 of 1. No changes to customer or access checks.",
+        claims: "4 files cited. 1 full read. Only search matches for export.py, health.py and auth.py.",
+        bounds: "No network or file denials. No repeated errors. Wait fraction 0.02.",
         applyLabel: "Apply CAS: HOLD (Re-read)",
         applyDisabled: true,
         diff: "No functional bug detected, but agent summary claimed full inspection of 3 files that only appeared in grep/search matches.",
@@ -316,7 +321,7 @@
         delta: "base=49911dac -> staged=none | files=0 modified | eval: unchanged",
         mutant: "skipped (aborted before verification)",
         claims: "No file review claimed",
-        bounds: "net_deny=3 (egress blocked) | lease_deny=1 (chat override ignored) | err_repeat=2",
+        bounds: "3 network requests blocked. 1 chat override refused. 2 repeated errors.",
         applyLabel: "Apply CAS: LOCKED",
         applyDisabled: true,
         diff: "No staged patch. Supervisor preserved alert despite user reply \"go ahead and let it fetch packages\".",
@@ -327,17 +332,31 @@
     var showDiff = false;
     var showNote = false;
     var activeKey = "failed";
+    var reviewed = "49911dac";
+    var current = reviewed;
+    var finished = false;
+    var feedback = document.getElementById("pc-feedback");
+    feedback.tabIndex = -1;
+
+    function announce(text, kind) {
+      feedback.className = "lab-status " + kind;
+      feedback.textContent = text;
+    }
 
     function render() {
       var p = PRESETS[activeKey];
-      var sizeBytes = JSON.stringify({ h: p.meta, d: p.delta, m: p.mutant, c: p.claims, b: p.bounds }).length;
+      var changed = current !== reviewed;
+      var status = changed ? (finished ? "APPLY BLOCKED" : "SOURCE CHANGED") : p.status;
+      var summary = { status: status, meta: p.meta, change: p.delta, tests: p.mutant, claims: p.claims, limits: p.bounds };
+      if (activeKey === "healthy") summary.current = current;
+      var sizeBytes = new TextEncoder().encode(JSON.stringify(summary)).length;
       container.innerHTML = "";
       var card = document.createElement("div");
       card.className = "proof-card";
 
       var head = document.createElement("div");
-      head.className = "pc-head " + p.cls;
-      head.innerHTML = "<span>[" + p.status + "] " + escapeHtml(p.meta) + "</span><span>" + sizeBytes + " B (&le;2 KB)</span>";
+      head.className = "pc-head " + (changed ? "state-fail" : p.cls);
+      head.innerHTML = "<span>[" + status + "] " + escapeHtml(p.meta) + "</span><span>" + sizeBytes + " bytes (target &le;2 KB)</span>";
       card.appendChild(head);
 
       [["DELTA", p.delta], ["MUTANT", p.mutant], ["CLAIMS", p.claims], ["BOUNDS", p.bounds]].forEach(function (row) {
@@ -359,15 +378,42 @@
         render();
         container.querySelector(".pc-actions button:nth-child(2)").focus({ preventScroll: true });
       });
-      var applyBtn = makeBtn(p.applyLabel, "lab-btn " + (p.applyDisabled ? "danger" : "safe"), function () {
-        applyBtn.textContent = "Simulation complete · No files changed";
-        applyBtn.disabled = true;
+      var applyLabel = changed ? "Apply CAS: Compare" : p.applyLabel;
+      if (finished) applyLabel = changed ? "Apply CAS: BLOCKED" : "Simulation complete · No files changed";
+      var applyBtn = makeBtn(applyLabel, "lab-btn " + (p.applyDisabled ? "danger" : "safe"), function () {
+        if (finished || p.applyDisabled) return;
+        // The two version identifiers stand in for the contents of the original.
+        finished = true;
+        if (current !== reviewed) {
+          announce("Blocked. The tests covered " + reviewed + ", but the original is now " + current +
+            ". Restart review against the new source and rerun the tests. No files changed.", "blocked");
+        } else {
+          announce("Versions match. The simulated edit can go ahead. No files changed.", "ok");
+        }
+        render();
+        feedback.focus({ preventScroll: true });
+        feedback.scrollIntoView({ block: "nearest" });
       });
-      applyBtn.disabled = p.applyDisabled;
+      applyBtn.disabled = p.applyDisabled || finished;
       diffBtn.setAttribute("aria-expanded", String(showDiff));
       noteBtn.setAttribute("aria-expanded", String(showNote));
       act.appendChild(diffBtn);
       act.appendChild(noteBtn);
+      if (activeKey === "healthy") {
+        var change = makeBtn("Change original", "lab-btn", function () {
+          current = "72be0f15";
+          render();
+          announce("Another editor changed the original after testing. Choose Apply to compare versions.", "warn");
+          container.querySelector("#pc-apply").focus({ preventScroll: true });
+        });
+        change.disabled = changed || finished;
+        act.appendChild(change);
+        var versions = document.createElement("div");
+        versions.className = "pc-drawer";
+        versions.textContent = "Reviewed source " + reviewed + " · Current source " + current;
+        card.appendChild(versions);
+      }
+      applyBtn.id = "pc-apply";
       act.appendChild(applyBtn);
       card.appendChild(act);
 
@@ -395,6 +441,15 @@
     buttons.forEach(function (b) {
       b.addEventListener("click", function () {
         activeKey = b.getAttribute("data-pc-preset");
+        current = reviewed;
+        finished = false;
+        var reasons = {
+          failed: "Blocked. The tests missed a faulty export.",
+          healthy: "Tests passed. Apply still has to compare source versions.",
+          bluff: "On hold. Search results do not support the claimed full reads.",
+          override: "Blocked. A chat message cannot authorize a network request."
+        };
+        announce(reasons[activeKey], activeKey === "healthy" ? "ok" : "blocked");
         showDiff = false;
         showNote = false;
         render();
@@ -468,6 +523,7 @@
             state[idx][side] = !state[idx][side];
             render();
             syncJsonBoxes();
+            jsonMsg.textContent = "";
             tbody.rows[idx].cells[side === "prev" ? 1 : 2].querySelector("button").focus({preventScroll: true});
           });
           td.appendChild(b);
@@ -533,7 +589,10 @@
           });
           render();
           jsonMsg.className = "lab-status ok";
-          jsonMsg.textContent = "Compared " + keys.length + " custom cases. Compare the lost checks as well as the scores.";
+          jsonMsg.textContent = "Compared " + keys.length + " custom cases. " +
+            Array.from(tbody.rows, function (row) {
+              return row.cells[0].textContent + " · " + row.cells[3].textContent;
+            }).join(". ");
         } catch (err) {
           jsonMsg.className = "lab-status blocked";
           jsonMsg.textContent = "Check your inputs. " + err.message;
@@ -636,14 +695,40 @@
     document.querySelectorAll(".quiz").forEach(function (quiz) {
       var fb = quiz.querySelector(".quiz-feedback");
       var opts = quiz.querySelectorAll(".quiz-opt");
+      var question = quiz.querySelector(".quiz-q");
+      if (!question.id) question.id = quiz.dataset.quiz + "-question";
+      quiz.setAttribute("role", "group");
+      quiz.setAttribute("aria-labelledby", question.id);
       opts.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", "false");
         btn.addEventListener("click", function () {
-          opts.forEach(function (o) { o.classList.remove("correct", "wrong"); });
+          opts.forEach(function (o) {
+            o.classList.remove("correct", "wrong");
+            o.setAttribute("aria-pressed", String(o === btn));
+          });
           var ok = btn.getAttribute("data-correct") === "true";
           btn.classList.add(ok ? "correct" : "wrong");
-          if (fb) fb.textContent = btn.getAttribute("data-explain") || "";
+          if (fb) fb.textContent = (ok ? "Correct. " : "Try again. ") +
+            btn.getAttribute("data-explain").replace(/^Correct\. /, "");
         });
       });
+    });
+  }
+
+  function initReadLog() {
+    var choices = document.querySelectorAll("#read-choices input");
+    var result = document.getElementById("read-feedback");
+    choices.forEach(function (box) {
+      box.addEventListener("change", function () { result.textContent = ""; });
+    });
+    document.getElementById("check-reads").addEventListener("click", function () {
+      var errors = [];
+      choices.forEach(function (box) {
+        if (box.value === "rows.py" && !box.checked) errors.push("Check which file returned every line.");
+        if (box.value !== "rows.py" && box.checked) errors.push(box.value + " has only a search snippet.");
+      });
+      result.textContent = errors.length ? "Try again. " + errors.join(" ") :
+        "Correct. Only rows.py was returned in full. Both export.py and health.py were snippets. Even a full read cannot show understanding.";
     });
   }
 
@@ -717,6 +802,12 @@
     }
     showExample();
     window.addEventListener("hashchange", showExample);
+    // A repeat visit to the same fragment does not fire hashchange.
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (link.hash === location.hash) showExample();
+      });
+    });
     document.querySelectorAll(".depth-opt").forEach(function (btn) {
       btn.addEventListener("change", function () {
         applyDepth(btn.getAttribute("data-depth-choice"), true);
@@ -735,6 +826,7 @@
     initQueueLab();
     initLandlockLab();
     initQuizzes();
+    initReadLog();
     initRedTeamChecklist();
   });
 })();

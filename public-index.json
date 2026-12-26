@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-26T08:30:00Z",
+  "updated_at": "2026-12-26T10:15:38Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -352,7 +352,7 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 70,
+    "pdf_pages": 72,
     "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
@@ -377,7 +377,7 @@
       },
       {
         "id": "layer-8-5-field-compendium",
-        "title": "The Layer 8.5 Field Compendium (Teaching Edition)",
+        "title": "What can a coding agent change? · Layer 8.5",
         "url": "https://lennertvhoy.github.io/layer-8-5/",
         "section": "AI Governance",
         "summary": "Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work."
@@ -598,7 +598,9 @@
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
         "reading_time_minutes": 15,
-        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture, and where local agents still stall.",
+        "audio_url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3",
+        "audio_duration": "8:54",
+        "summary": "I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.",
         "keywords": [
           "tor",
           "local ai",
@@ -614,7 +616,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "Keep the goal, the last test result and the next step in plain files so a new coding session can pick up where you stopped.",
+      "summary": "The note app saves from source, but the package fails because it lacks title.txt. A fresh Python process reads the saved failure and next step. The example does not test whether a new assistant can solve it. Teaching requires prior written permission.",
       "stars": 1,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:32Z",
@@ -664,7 +666,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/ResearchState_Template",
-      "summary": "Keep a research question, the sources you checked and the evidence for each claim together. Mark what still needs checking.",
+      "summary": "Both runs pass 8/10. Compare the saved cases. The new version fixes trace-09 but breaks trace-08.",
       "archived": false
     },
     {
@@ -680,7 +682,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/RunbookState_Template",
-      "summary": "Write down how to repeat a maintenance task, check the result and undo the change if something goes wrong.",
+      "summary": "The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.",
       "archived": false
     },
     {

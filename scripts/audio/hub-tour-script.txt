@@ -1,19 +1,14 @@
-# Hub spoken audio orientation — ear-first, 3 chapters.
-# Note: `[hoofdstuk ...]` (Dutch for "chapter") and `[pause ...]` are chapter and timing tags read by the local TTS renderer.
+# Spoken site tour. Chapter titles are read aloud.
 
-[hoofdstuk 1. Why these guides exist]
-Welcome to lennertvhoy dot github dot io. I teach IT in Belgium, and everything on this site comes from real classroom sessions and daily debugging on Linux.
-[pause 400ms]
-Most guides about AI coding agents either repeat marketing hype or hide the parts that broke at two in the morning. Here, every guide starts from a concrete failure you can reproduce, and ends with a plain-file habit or script you can inspect yourself.
+[hoofdstuk 1. Try the four-step introduction]
+New to AI? Follow the four-step introduction at the top of the page. All you need is a browser with JavaScript turned on. There’s nothing to install and you don’t need an account.
+[pause 250ms]
+First, imagine opening an empty chat and saying “make it shorter”. What’s missing? Then look at a network rule meant for just two computers. How many could actually get in?
+[pause 250ms]
+Step three is the testing lab. Two rows have the same number. The program drops one, but the basic test still passes. Turn on check seven to catch the missing row. Finish by finding out how two reviewers can miss the same bug.
 
-[hoofdstuk 2. Where to start in two minutes]
-If you have fifteen minutes and want the whole picture in one place, start with Governing AI Agents. It opens in an executive-friendly Overview mode and switches on demand to Practical and Deep Dive across ten plain-English chapters on the Layer 9 mental model, shared file memory, short steering prompts, four execution shapes, five durable multi-agent patterns, thirty-eight curated copy-paste prompt templates, independent verification, six real limits, and the human role as scaffolding shrinks, with a printable PDF and a full spoken audio guide.
-[pause 400ms]
-If something is already broken right now, like an agent forgetting your rules mid-session, green tests still shipping bugs, or your token quota vanishing too fast, open the nineteen-entry Diagnostic Index in Lenny Guides, where every guide is available in English, Dutch, and French. Pick the symptom you are seeing and run the first concrete check.
-[pause 400ms]
-And if you want a deep dive into running an open-weight model locally inside a Tor-only virtual machine on a consumer graphics card, read or listen to the Tor-Routed Local Agent field note.
+[hoofdstuk 2. Search by symptom]
+Already stuck? Open Search and choose Missed bugs. Take one failing test and find the sentence in the assignment that says what should happen. If you can’t find it, what do you need to agree on before anyone changes the code?
 
-[hoofdstuk 3. Test the ideas yourself]
-You do not have to take any claim on faith. Four interactive labs run directly in your browser with zero tracking. You can inject real bugs into a passing CSV exporter to see weak tests stay green, pit cramming against spaced repetition over a full year, simulate quadratic token burn in long coding chats, or run an A-B mouse-curve benchmark.
-[pause 400ms]
-When you are ready to apply the habits in your own repositories, grab the plain-file project tracker (ProjectState) or study tracker (StudyState) from the Tools section below, or explore the Linux and networking utilities built for real classes and workstations.
+[hoofdstuk 3. Read the essay]
+Wondering how much work to hand over? Under Selected writing, open Governing AI Agents. An agent is a program that can act on your instructions. I let one edit the very program that gave it work. When the queue stopped, who could start it again?

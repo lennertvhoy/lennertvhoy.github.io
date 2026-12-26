@@ -37,7 +37,7 @@ BACKOFF_BASE_SECONDS = 0.5
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PDF_SIGNATURE = b"%PDF-"
 TEACHING_PDF_URL = "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf"
-TEACHING_PDF_PAGES = 70
+TEACHING_PDF_PAGES = 72
 TEACHING_PDF_MIB = 3.3
 TEACHING_PDF_LABEL = f"{TEACHING_PDF_PAGES} pages · {TEACHING_PDF_MIB} MiB"
 STATEPORT_DOWNLOAD = "https://lennertvhoy.github.io/StatePort-Site/download/"
@@ -76,8 +76,8 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
                                   "Git for Windows", "WSL2", "Ubuntu 24.04")),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-overview-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "audio-guide", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio.mp3", binary_prefix=ID3_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "audio-guide", "tor-routed-agent-audio-v2.mp3", "8:54", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/assets/sumi-cosmos-audio.mp3", binary_prefix=ID3_SIGNATURE),
 )
@@ -102,7 +102,7 @@ STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart5_e4_and_failure_modes.svg", ("<svg",)),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart6_compiler_probes.svg", ("<svg",)),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart_gut_feelings_scorecard.svg", ("<svg",)),
-    SiteCheck("https://lennertvhoy.github.io/layer-8-5/", ("The Layer 8.5 Field Compendium", 'id="ch4"', 'id="ch5"', "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/layer-8-5/", ("What can a coding agent change? · Layer 8.5", 'id="ch4"', 'id="ch5"', "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/layer-8-5/card.png", binary_prefix=PNG_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/stateport-recovery/", ('id="lesson"', 'id="practice"', 'id="scorer"', 'id="attempts"')),
     SiteCheck("https://lennertvhoy.github.io/stateport-recovery/tests.html", ('id="memory"', 'id="readings"', 'id="rebuild"', 'id="evidence"')),

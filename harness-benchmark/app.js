@@ -102,6 +102,18 @@
       }
     }
 
+    // A link may point to the chart list itself or to a download inside it.
+    function showBookmark() {
+      var target = document.getElementById(location.hash.slice(1));
+      var panel = target && target.closest("details");
+      if (panel && !panel.open) {
+        panel.open = true;
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener("hashchange", showBookmark);
+    showBookmark();
+
     /* 4. Sticky TOC scroll-spy */
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".hb-toc ol a"));
     var sections = tocLinks.map(function (link) {

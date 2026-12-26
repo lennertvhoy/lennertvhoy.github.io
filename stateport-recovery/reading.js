@@ -24,6 +24,21 @@
       try { localStorage.setItem("lvh-theme", root.dataset.theme); } catch (e) {}
     });
 
+    document.querySelectorAll(".prediction").forEach(function (group) {
+      var answers = group.querySelectorAll("button");
+      var feedback = group.querySelector('[role="status"]');
+      answers.forEach(function (answer) {
+        answer.addEventListener("click", function () {
+          answers.forEach(function (other) {
+            other.setAttribute("aria-pressed", String(answer === other));
+          });
+          feedback.textContent = (answer.dataset.answer === "true" ? "Correct. " : "Try again. ") +
+            answer.dataset.feedback;
+        });
+      });
+      group.hidden = false;
+    });
+
     var practice = document.getElementById("practice");
     if (practice) {
       var saving = document.getElementById("saving");
@@ -59,7 +74,7 @@
           "A jacket costs €80. It is 15% off. How much do you save?",
           "The original answer was €68. That is the price you pay. You save €12.",
           "",
-          "The next question asks for both amounts.",
+          "The €68 answer suggests the student mixed up the price and the saving. The next question asks for both amounts.",
           "A backpack costs €60. It is 10% off. How much do you save, and how much do you pay?",
           attempts.join("\n"),
           "",
@@ -141,6 +156,13 @@
       slider.max = used.length;
       slider.value = used.findIndex(function (point) { return point[0] === 31; }) + 1;
       slider.addEventListener("input", inspectReading);
+      document.querySelectorAll("[data-seconds]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var target = Number(button.dataset.seconds);
+          slider.value = used.findIndex(function (point) { return point[0] === target; }) + 1;
+          inspectReading();
+        });
+      });
       inspectReading();
       cursor.setAttribute("visibility", "visible");
       slider.parentElement.hidden = false;
@@ -155,8 +177,12 @@
       function compare() {
         var last = records.lastElementChild.querySelector("td");
         var counted = 19 + Number(last.dataset.pass === "true");
+        var first = records.querySelector('[data-attempt="1"] td');
+        var agreed = 19 + Number(first.dataset.pass === "true");
         outcome.textContent = "The old scorer keeps the " + (counted === 20 ? "pass" : "failure") +
-          ". It counts " + counted + " of 20 chains as complete.";
+          ". It counts " + counted + " of 20 chains as complete." +
+          (records.firstElementChild.dataset.attempt === "2" ?
+            " The agreed rule still counts " + agreed + " of 20. Attempt 1 is now the lower row." : "");
       }
       document.getElementById("reverse").addEventListener("click", function () {
         records.appendChild(records.firstElementChild);

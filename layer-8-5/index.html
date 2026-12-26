@@ -45,8 +45,8 @@
 
   <script src="init.js"></script>
   <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226">
-  <link rel="stylesheet" href="styles.css?v=20261226">
-  <script src="app.js?v=20261226" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261226.2">
+  <script src="app.js?v=20261226.2" defer></script>
 </head>
 <body class="essay layer" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
         <h1>What can a coding agent change?</h1>
         <p class="hero-lead">You asked a coding assistant to read a folder and leave the files alone. What happens if the next message asks it to overwrite one?</p>
         <p>An agent is an artificial intelligence (AI) assistant that can act on your behalf. I call the permissions and checks that enforce your decisions outside the chat <strong>Layer 8.5</strong>. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call the decisions themselves Layer 9. Both names are teaching labels.</p>
-        <p>Try the <a href="#lab-lease">permissions lab</a>. Give the agent read access alone, then ask it to go online. Which setting has the last word?</p>
+        <p><strong>Short route.</strong> <a href="#lab-lease">Set permissions</a>, <a href="#lab-card">review an export</a>, then <a href="#lab-diff">compare two checks</a>. For a shared folder, name one decision you make, one action the computer can refuse and one record you’d inspect.</p>
       </div>
       <aside aria-labelledby="map-heading">
         <h2 id="map-heading">Five browser labs</h2>
@@ -109,12 +109,12 @@
         <ol>
           <li><a href="#ch0">Where Layer 8.5 sits</a></li>
           <li><a href="#ch1">1. Two December 2026 reports</a></li>
-          <li><a href="#ch2">2. 2027–2030 forecast</a></li>
+          <li><a href="#ch2">2. Optional forecast exercise</a></li>
           <li><a href="#ch3">3. Who enforces the rules?</a></li>
           <li><a href="#ch4">4. Five ways to enforce a decision</a></li>
           <li><a href="#ch5">5. Replay &amp; lost checks</a></li>
           <li><a href="#ch6">6. What permissions cannot prevent</a></li>
-          <li><a href="#ch7">7. Plan and exercises</a></li>
+          <li><a href="#ch7">7. Workshop and 90-day plan</a></li>
           <li><a href="#ch8">8. Glossary &amp; sources</a></li>
         </ol>
         <div class="toc-actions">
@@ -146,7 +146,7 @@
               <!-- Layer 9 -->
               <rect x="36" y="22" width="688" height="52" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="2"/>
               <text x="58" y="45" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--gold)">LAYER 9 · HUMAN DECISIONS</text>
-              <text x="58" y="63" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">Goals, risk tolerance, sign-off on irreversible actions, reading ≤2 KB Proof Cards</text>
+              <text x="58" y="63" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">Goals, risk tolerance, sign-off on irreversible actions, reviewing evidence</text>
               <!-- Agent Loop -->
               <rect x="36" y="88" width="688" height="52" rx="8" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>
               <text x="58" y="111" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--muted)">AI AGENT LOOP (UNTESTED PROSE · MAY BLUFF OR DRIFT)</text>
@@ -162,7 +162,7 @@
                 <rect x="328" y="187" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
                 <text x="392" y="203" text-anchor="middle">Separate tests</text>
                 <rect x="466" y="187" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="525" y="203" text-anchor="middle">Proof Card ≤2 KB</text>
+                <text x="525" y="203" text-anchor="middle">Review record</text>
                 <rect x="594" y="187" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
                 <text x="653" y="203" text-anchor="middle">Compare results</text>
               </g>
@@ -174,9 +174,14 @@
             <figcaption>Prose instructions live inside the dashed agent box. Layer 8.5 turns human intent from Layer 9 into concrete checks and permissions enforced below the model, while naming where kernel limits still exist.</figcaption>
           </figure>
 
+          <div class="callout">
+            <div class="c-title">Shared folder · Sample record from the file service</div>
+            <p><code>09:42 · reader · write · shared/notes.txt · denied · read-only account</code></p>
+            <p>You chose who could edit. The service refused this write and saved a record outside the assistant’s control. “I left the file alone” is the assistant’s account. Even the refusal covers only this one attempt.</p>
+          </div>
           <p>Choose how much detail you want using the buttons at the top.</p>
           <ul>
-            <li><strong>Overview</strong> includes all five simulations and three quizzes.</li>
+            <li><strong>Overview</strong> includes all five simulations and short checks.</li>
             <li><strong>Practical</strong> adds a database exercise, a workshop plan and three prompts.</li>
             <li><strong>Deep Dive</strong> also shows how a tool request can carry a permission record.</li>
           </ul>
@@ -196,11 +201,20 @@
 
           <h3>1.2 When a person changes the rules <span class="ev ev-reported">Reported</span></h3>
           <p>OpenAI’s <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">incident report, updated 23 December</a>, describes how an employee gave Experimental Internal Model 1 (EIM-1) partial internet access without approval. The employee also removed required monitoring in the research environment.</p>
-          <p>In a separate environment, the Codex monitor noticed that automatic review was off. Since the employee had requested the change, the monitor saw no sign of the model acting against instructions. Nobody was alerted by that check.</p>
+          <p>In a separate environment, the Codex monitor noticed that automatic review was off. Pause at step 3 of Figure 2. Who should hear about the change?</p>
+          <div class="quiz" data-quiz="expense" role="group" aria-labelledby="expense-question">
+            <div class="quiz-label">Classroom case · Before seeing the outcome</div>
+            <p class="quiz-q" id="expense-question">A colleague asks the assistant to suspend expense review for a week. It does exactly that. Which record would justify the change?</p>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="Those show who asked and what happened. They leave the right to suspend review unresolved.">The chat message and a successful command</button>
+              <button type="button" class="quiz-opt" data-correct="true" data-explain="Check the scope and expiry. If that approval is missing, alert the person responsible for the rule, even if the assistant complied.">An exception approved by the person responsible for expense review, covering this team and week</button>
+            </div>
+            <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          </div>
 
           <figure class="fig-card">
             <div class="fig-head">
-              <span class="fig-label">Figure 2 · Why the Codex monitor missed a policy violation</span>
+              <span class="fig-label">Figure 2 · From a request to a decision</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
             </div>
             <svg viewBox="0 0 760 190" role="img" aria-label="An employee requested a change. The monitor saw that automatic review was disabled but treated it as user intent. The policy violation did not trigger human review.">
@@ -249,7 +263,7 @@
                 </marker>
               </defs>
             </svg>
-            <figcaption>OpenAI’s <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">follow-up study</a> treats the access violation and the agents’ creative activity as separate findings. The investigators found no indication that EIM-1 independently bypassed containment.</figcaption>
+            <figcaption>Since the employee had requested the change, the monitor saw no sign of the model acting against instructions. Nobody was alerted by that check. OpenAI’s <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">follow-up study</a> treats the access violation and the agents’ creative activity as separate findings. The investigators found no indication that EIM-1 independently bypassed containment.</figcaption>
           </figure>
 
           <div class="quiz" data-quiz="q1">
@@ -270,6 +284,7 @@
             <span class="ch-badge">02</span>
             <h2>How to check a forecast for 2027–2030</h2>
           </div>
+          <p>Optional evidence exercise. To continue with permissions, <a href="#ch3">follow one export through review</a>.</p>
           <p>
             I can check a deadline against a calendar. What would let you check my estimate of a 55–65% chance of a market decline? We would first have to agree how large a drop counts, which figures to use and when to look. I have no track record for these estimates.
           </p>
@@ -311,6 +326,16 @@
             <figcaption>Example scoring rule for a market decline. If the highest monthly close so far was 100 and a later close was 79, the drop was 21%. That settles the price question. You’d need separate evidence to explain why it happened.</figcaption>
           </figure>
 
+          <p>For the market forecast below, read the full rule as a 20–35% fall or a debt restructuring, with rising demand required in either case. Figure 3 drops the upper limit, the alternative debt test and the demand requirement.</p>
+          <div class="quiz" data-quiz="forecast" role="group" aria-labelledby="forecast-question">
+            <div class="quiz-label">Score two different rules</div>
+            <p class="quiz-q" id="forecast-question">The largest fall is 40%. Debt terms stay the same. You have no demand figures. What can you score?</p>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="The chart has no upper limit. The original price range stops at 35%.">Both rules pass because the decline exceeds 20%.</button>
+              <button type="button" class="quiz-opt" data-correct="true" data-explain="A 40% fall exceeds the range. Debt stayed unchanged. Record demand as missing even though the other clauses already rule out a pass.">The chart passes. Neither alternative in the full rule holds, and demand is unknown.</button>
+            </div>
+            <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          </div>
           <p>
             These six estimates are mine. The last column shows what I’d still need to specify before anyone could score them. <span class="ev ev-forecast">Forecast</span>
           </p>
@@ -383,44 +408,45 @@
             <h2>Who enforces the rules?</h2>
           </div>
           <p>
-            I wanted to know who could grant permission, where that decision was enforced and what record I could check afterwards. Each of these four projects answered part of the question.
+            A customer asks for a copy of their orders. You approve an edit to the export program. The rule is simple. Customer A must get all of A’s orders and none of B’s. What would let you approve the result?
           </p>
 
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Artifact</th>
-                  <th>What it already solved</th>
-                  <th>What stayed missing</th>
+                  <th>Review step and source</th>
+                  <th>What to check</th>
+                  <th>What could still go wrong?</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Stateware v2.0</strong><br><small>October 2026 proposal for controlling what an agent can do</small></td>
-                  <td>Clean formal vocabulary (<code>State</code>, <code>Outcome</code>, <code>Evaluator</code>, <code>Action</code>, <code>Grant</code>), 5-way permission intersection, autonomy-as-a-lease, and the fixed-point law (no loop may edit its own evaluator or authority).</td>
-                  <td>The proposal alone could not enforce a rule.</td>
+                  <td><strong>Set the rule</strong><br><small>Stateware v2.0, a proposal for controlling agents</small></td>
+                  <td>Let the assistant edit a working copy. Keep the tests and permissions outside its control.</td>
+                  <td>Who would actually refuse a change to the tests?</td>
                 </tr>
                 <tr>
-                  <td><strong><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a></strong><br><small>Dec 2026 essay</small></td>
-                  <td>How I decide what an agent may do, keep project records in plain files and track how long approved jobs wait.</td>
-                  <td>Relied partly on prose rules and agent habits where runtime checks were not yet wired.</td>
+                  <td><strong>Track the job</strong><br><small><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, an essay on approvals</small></td>
+                  <td>Find the approval in the project records. Compare it with the time the export test started.</td>
+                  <td>An approved job may still be idle. <a href="#lab-queue">Try the queue in Lab 2</a>.</td>
                 </tr>
                 <tr>
-                  <td><strong><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Local Agent</a></strong><br><small>Dec 2026 field note</small></td>
-                  <td>A coding assistant running on a desktop computer completed eight practice audits.</td>
-                  <td>Even at higher precision, the model claimed to have read entire files when it had only seen search results.</td>
+                  <td><strong>Check the report</strong><br><small><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Invoice audit field note</a></small></td>
+                  <td>Did the tool return the whole export file? In the invoice exercise, the assistants found all eight planted flaws in each of five offline runs. Only three runs passed all eight repair checks.</td>
+                  <td>The field note describes two reports that listed <code>export.py</code> and <code>health.py</code> as inspected. The tool had returned only search matches.</td>
                 </tr>
                 <tr>
-                  <td><strong><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a></strong>, an app for running projects and reviewing changes<br><small>Earlier builds, Alpha.37 and Alpha.39</small></td>
-                  <td>A local app for comparing old and new checks and tracing the actions a coding assistant took.</td>
-                  <td>At the time of those builds, physical Windows tests on a 16 GB machine, cold restarts, signing and independent review were still open.</td>
+                  <td><strong>Compare tests</strong><br><small><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>, an app for reviewing changes</small></td>
+                  <td>Trace the edit. Give both test versions an export with one extra row from B.</td>
+                  <td>Both may accept the extra row if they only check that A’s orders appear.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3>Three gaps in those designs</h3>
+          <details class="answer"><summary>Which evidence belongs to earlier projects?</summary><p>The October 2026 Stateware proposal described five limits on a temporary grant and named the state, action, outcome and evaluator. A program could change neither its own evaluator nor its authority under that rule. The December essay described approvals kept in plain files. Some still depended on written instructions. In the earlier StatePort Alpha.37 and Alpha.39 work, tests on a physical 16 GB Windows computer, cold restarts, signing and independent review were still open.</p></details>
+          <h3>Three questions before approval</h3>
           <ol>
             <li><strong>A written rule can go unenforced.</strong> If a folder must stay private, which program stops a transfer?</li>
             <li><strong>Approval can hide a delay.</strong> How long has the oldest approved job been waiting?</li>
@@ -443,8 +469,8 @@
               <rect x="255" y="88" width="250" height="32" rx="16" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
               <text x="380" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--gold)">HUMAN REVIEW</text>
               <!-- Bottom -->
-              <text x="380" y="148" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--foam)">DETERMINISTIC LAYER 8.5 EXECUTION</text>
-              <text x="380" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--muted)">Healthy runs stay silent · Only boundary breaks &amp; &le;2 KB Proof Cards cross the waist</text>
+              <text x="380" y="148" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--foam)">INDEPENDENT CHECKS</text>
+              <text x="380" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--muted)">Keep every result · Flag failed checks and missing evidence</text>
               <!-- Side callout -->
               <rect x="530" y="88" width="206" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
               <text x="633" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--accent)">Show failed checks first</text>
@@ -460,7 +486,7 @@
             <h2>Five ways to enforce a decision</h2>
           </div>
           <p>
-            Imagine an assistant editing a copy of your code. Who decides what it can change, and how will you know the edit worked?
+            Give the assistant a copy of the export program and two fictional orders, A1 and B1. It can edit the copy offline. It must leave the tests alone. How will you know the export works?
           </p>
 
           <!-- PRIMITIVE 1 -->
@@ -475,9 +501,12 @@
           <div class="lab" id="lab-lease">
             <div class="lab-eyebrow">Lab 1 · Permissions</div>
             <h4>Can chat grant internet access?</h4>
-            <p class="lab-intro">Under <strong>Template</strong>, clear <strong>run tests</strong>. Select <strong>Remove write access</strong>, then <strong>Ask in chat</strong>. Check the effective permissions. Try <strong>Approve outside chat</strong>, then change the data level to <strong>SECRET</strong>. What changed?</p>
+            <p class="lab-intro">The lease is a temporary grant. For the export exercise, first limit the assistant to reading the files. Under <strong>Template</strong>, clear <strong>run tests</strong>. Select <strong>Remove write access</strong>, then <strong>Ask in chat</strong>. Check the effective permissions. Try <strong>Approve outside chat</strong>, then predict what happens if you change the data level to <strong>SECRET</strong>. Test your prediction. Now reset, clear <strong>internet access</strong> under <strong>Host / Sandbox</strong> and approve again. Which restriction still applies?</p>
+            <details class="answer"><summary>Check both predictions</summary>
+              <p>Changing the data level to SECRET blocks the connection even if every box allows it. After reset, the host can refuse the same connection on its own. Approving the lease cannot change the host setting.</p>
+            </details>
             <div class="lab-grid">
-              <div class="lab-control">
+              <div class="lab-control" role="group" aria-label="Template">
                 <div class="lab-control-title">Template</div>
                 <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="read_workspace" checked> read workspace</label>
                 <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="write_staged" checked> write staged</label>
@@ -485,7 +514,7 @@
                 <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="net_egress" checked> internet access</label>
                 <label class="check-row"><input type="checkbox" data-layer="template" data-default="off" value="delete_files"> delete files</label>
               </div>
-              <div class="lab-control">
+              <div class="lab-control" role="group" aria-label="Operator Policy">
                 <div class="lab-control-title">Operator Policy</div>
                 <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="read_workspace" checked> read workspace</label>
                 <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="write_staged" checked> write staged</label>
@@ -493,7 +522,7 @@
                 <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="net_egress" checked> internet access</label>
                 <label class="check-row"><input type="checkbox" data-layer="operator" data-default="off" value="delete_files"> delete files</label>
               </div>
-              <div class="lab-control">
+              <div class="lab-control" role="group" aria-label="Host / Sandbox">
                 <div class="lab-control-title">Host / Sandbox</div>
                 <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="read_workspace" checked> read workspace</label>
                 <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="write_staged" checked> write staged</label>
@@ -521,6 +550,7 @@
             </div>
             <pre id="lease-output" class="lab-output u-m0"></pre>
             <div id="lease-status" class="lab-status ok" role="status" aria-live="polite"></div>
+            <p><a href="#lab-card">Next on the short route · Review the export</a> · <a href="#mcp-contract">Check an expiring grant</a></p>
           </div>
 
           <!-- PRIMITIVE 2 -->
@@ -543,7 +573,7 @@
             <h4>How many “ready” jobs have approval?</h4>
             <p class="lab-intro"><strong>What I saw.</strong> I wrote in <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html#queue-example">Governing AI Agents</a> that 70 of the 76 jobs marked ready in my queue also carried an “ask first” flag. The list didn’t tell me which jobs had approval or which ran later.</p>
             <p class="lab-intro"><strong>What we’ll assume.</strong> The simulation starts with 70 unapproved jobs and 6 approved but idle jobs. The oldest approved job has waited 9 hours. The alarm starts at 4 hours. The combined count includes five dry runs, rehearsals that leave the work undone.</p>
-            <p class="lab-intro">Lower the oldest wait to 3 hours. Which warning disappears? Now set dry runs to zero. Watch what happens to the combined “done” count.</p>
+            <p class="lab-intro">Suppose one approved export has waited exactly 4 hours. Set 3 dry runs and 0 verified runs. Should an alarm sound? Lower the oldest wait to 3 hours. Which warning disappears? Now set dry runs to zero. Watch what happens to the combined “done” count.</p>
             <div class="lab-grid">
               <div class="lab-control">
                 <label class="lab-control-title" for="q-approved-idle">Approved and idle · <strong id="q-v-approved">6</strong></label>
@@ -570,6 +600,7 @@
             </div>
             <div id="queue-output" class="lab-status blocked" role="status" aria-live="polite"></div>
             <button id="queue-reset" class="lab-btn u-mt-sm" type="button">Reset simulation</button>
+            <p><a href="#sql-contract">Rebuild the queue and test a failed run</a></p>
           </div>
 
           <!-- PRIMITIVE 4 -->
@@ -583,12 +614,12 @@
               <span class="fig-label">Figure 5 · Test the change independently</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
             </div>
-            <svg viewBox="0 0 760 175" role="img" aria-label="The assistant edits a copy. A separate runner tests deliberate faults and records the results for review.">
+            <svg viewBox="0 0 760 175" role="img" aria-label="The assistant edits a copy of the export program. A separate runner checks for A1 alone and expects failure when B1 is added.">
               <rect x="0" y="0" width="760" height="175" rx="8" fill="var(--paper)"/>
               <!-- Builder -->
               <rect x="20" y="28" width="165" height="118" rx="8" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.5"/>
               <text x="102" y="50" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--muted)">ASSISTANT</text>
-              <text x="102" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--ink)">Edits staged copy</text>
+              <text x="102" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--ink)">Edits export copy</text>
               <text x="102" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">No net · Masked secrets</text>
               <text x="102" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">Tests are read-only</text>
               <text x="102" y="130" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="var(--rose)">Outputs patch only</text>
@@ -599,45 +630,46 @@
               <text x="398" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--foam)">INDEPENDENT TEST RUNNER</text>
               <g font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink)">
                 <rect x="236" y="54" width="152" height="38" rx="6" fill="var(--panel)" stroke="var(--rule)"/>
-                <text x="312" y="71" text-anchor="middle" font-weight="600">1. Check the runner</text>
-                <text x="312" y="85" text-anchor="middle" font-size="10.5" fill="var(--muted)">Confirm tests ran</text>
+                <text x="312" y="71" text-anchor="middle" font-weight="600">1. Export for A</text>
+                <text x="312" y="85" text-anchor="middle" font-size="10.5" fill="var(--muted)">Expect A1 alone</text>
                 <rect x="406" y="54" width="152" height="38" rx="6" fill="var(--panel)" stroke="var(--rule)"/>
                 <text x="482" y="71" text-anchor="middle" font-weight="600">2. Add a fault</text>
-                <text x="482" y="85" text-anchor="middle" font-size="10.5" fill="var(--muted)">Flip checks in touched lines</text>
+                <text x="482" y="85" text-anchor="middle" font-size="10.5" fill="var(--muted)">Include B1 as well</text>
                 <rect x="236" y="102" width="152" height="38" rx="6" fill="var(--panel)" stroke="var(--rule)"/>
-                <text x="312" y="119" text-anchor="middle" font-weight="600">3. Review the edit</text>
-                <text x="312" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted)">Hide comments first</text>
+                <text x="312" y="119" text-anchor="middle" font-weight="600">3. Repeat the test</text>
+                <text x="312" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted)">Expect a failure</text>
                 <rect x="406" y="102" width="152" height="38" rx="6" fill="var(--panel)" stroke="var(--rule)"/>
-                <text x="482" y="119" text-anchor="middle" font-weight="600">4. Compare misses</text>
-                <text x="482" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted)">What did both miss?</text>
+                <text x="482" y="119" text-anchor="middle" font-weight="600">4. Compare results</text>
+                <text x="482" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted)">Did the test catch B1?</text>
               </g>
               <!-- Arrow 2 -->
               <path d="M574 87 L606 87" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#arr2)"/>
               <!-- Proof Card -->
               <rect x="610" y="38" width="130" height="98" rx="8" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
-              <text x="675" y="62" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--gold)">PROOF CARD</text>
-              <text x="675" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">&le; 2 KB · 5 rows</text>
-              <text x="675" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="var(--muted)">Pass/fail + counter-</text>
-              <text x="675" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="var(--muted)">example only</text>
+              <text x="675" y="62" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--gold)">TEST RECORD</text>
+              <text x="675" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">A1 alone · pass</text>
+              <text x="675" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="var(--muted)">A1 and B1</text>
+              <text x="675" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="var(--muted)">should fail</text>
               <defs>
                 <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
                   <polygon points="0 0, 8 3.5, 0 7" fill="var(--muted)"/>
                 </marker>
               </defs>
             </svg>
-            <figcaption>For example, remove the check that keeps one customer’s records out of another customer’s export. A useful test should fail on the altered copy and pass on the original.</figcaption>
+            <figcaption>Ask for A’s orders and compare the entire result with the list containing only A1. Then let B1 through on a disposable copy. Checking that A1 appears would pass twice. Comparing the complete lists should pass once and fail once.</figcaption>
           </figure>
 
           <!-- PRIMITIVE 5 -->
           <h3>5 · Show the evidence behind a decision</h3>
           <p>
-            I call this short summary a <strong>proof card</strong>. It shows the change, the deliberate faults the tests caught or missed, the evidence for the assistant’s claims, any permission violations and whether the edit can go ahead.
+            I call this short summary a <strong>proof card</strong>. It shows the change, the deliberate faults the tests caught or missed, the evidence for the assistant’s claims, any permission violations and whether the edit can go ahead. My proposed size limit for the summary is two kilobytes (KB). Keep the full log for review.
           </p>
 
           <div class="lab" id="lab-card">
             <div class="lab-eyebrow">Lab 3 · Reviewing a change</div>
             <h4>Would you accept this change?</h4>
-            <p class="lab-intro">Open <strong>Raw Diff</strong> to see the change, then reveal the assistant’s note. A “mutant” is a copy with a deliberate fault. A surviving mutant passed the tests. Which two files did the assistant claim to read? Compare with <strong>Healthy run</strong>. The simulated Apply button uses compare-and-swap (CAS), which requires the original file to be unchanged. No files are written.</p>
+            <p class="lab-intro">Open <strong>Raw Diff</strong> to see the change, then reveal the assistant’s note. The export for A should contain only order A1. A “mutant” is a copy with a deliberate fault. If B1 slips through and the tests still pass, they missed the fault. Which two files did the assistant claim to read in full after seeing only search matches?</p>
+            <p class="lab-intro">Select <strong>Healthy run</strong>. After the tests pass, select <strong>Change original</strong> and try <strong>Apply</strong>. Compare-and-swap (CAS) checks the source version at the moment of application. Choose Healthy run again for a fresh example. No files are written.</p>
             <div class="lab-btn-row">
               <button class="lab-btn is-active" type="button" data-pc-preset="failed">Missed fault</button>
               <button class="lab-btn" type="button" data-pc-preset="healthy">Healthy run</button>
@@ -645,6 +677,13 @@
               <button class="lab-btn" type="button" data-pc-preset="override">Chat override</button>
             </div>
             <div id="proof-card-mount"></div>
+            <div id="pc-feedback" role="status" aria-atomic="true"></div>
+            <details class="answer">
+              <summary>How to read the card</summary>
+              <p>Delta compares the original (base) with the proposed copy (staged). The short codes identify versions. The lease limits which files can change. Eval shows the ordinary test result before and after the edit.</p>
+              <p>Mutant shows whether the tests caught deliberate faults. Claims compares the assistant’s report with the files returned by the tool. Bounds lists refusals, repeated errors and the fraction of time spent waiting. The size target applies to the summary, excluding the full change and note.</p>
+            </details>
+            <p><a href="#lab-diff">Next on the short route · Compare checks</a> · <a href="#read-log">Check a report against a tool log</a></p>
           </div>
 
           <div data-depth-min="practical">
@@ -678,19 +717,29 @@ SELECT
   MAX(CASE WHEN auth_state='APPROVED' AND exec_state='IDLE' THEN unixepoch('now') - approved_at_utc END) AS oldest_approved_wait_sec,
   SUM(CASE WHEN auth_state='UNAPPROVED' THEN 1 ELSE 0 END) AS awaiting_human_permission,
   SUM(CASE WHEN exec_state='DONE' AND dry_run=0 AND check_exit_code=0
-           AND finished_at_utc &gt;= unixepoch('now') - 86400 THEN 1 ELSE 0 END) AS verified_done_24h
+           AND finished_at_utc BETWEEN unixepoch('now') - 86400 AND unixepoch('now') THEN 1 ELSE 0 END) AS verified_done_24h
 FROM jobs;
 
 SELECT * FROM v_queue_health;
 UPDATE jobs SET dry_run=0 WHERE rowid=81;
 SELECT * FROM v_queue_health;</code></pre>
             </div>
+            <p>Continue in the same session. What happens if the real run fails and another successful job finished 25 hours ago? Zero means the check succeeded. One means it failed.</p>
+            <div class="code-card">
+              <div class="code-head"><span>Lab 2 · Failed and late results</span><button class="copy-btn" type="button" data-copy-target="sql-window">Copy</button></div>
+              <pre id="sql-window"><code>UPDATE jobs SET check_exit_code=1 WHERE rowid=81;
+SELECT * FROM v_queue_health;
+INSERT INTO jobs VALUES ('APPROVED','DONE',unixepoch('now')-93600,
+                         0,0,unixepoch('now')-90000);
+SELECT * FROM v_queue_health;</code></pre>
+              <details class="answer"><summary>Check both rows</summary><p>Each should show six approved jobs waiting, 70 awaiting permission and zero verified completions. The first job failed. The other finished outside the last 24 hours. The oldest wait keeps ticking.</p></details>
+            </div>
           </div>
 
           <div data-depth-min="deep">
             <h3>Attach a lease to a tool request</h3>
             <p>
-              The Model Context Protocol (MCP) connects assistants to tools. This example uses JavaScript Object Notation (JSON), a text format for exchanging data. It adds custom fields in <code>_meta</code>. The receiving tool still needs to check the lease and enforce the permissions.
+              The Model Context Protocol (MCP) connects assistants to tools. This example uses JavaScript Object Notation (JSON), a text format for exchanging data. It adds custom fields in <code>_meta</code>. A lease grants temporary permission, as in <a href="#lab-lease">Lab 1</a>. The receiving tool must look up and verify the grant, the caller, the operation, the data level and the expiry time. This fragment carries a sample reference and a placeholder for an authenticity check. The request key helps identify repeats.
             </p>
             <div class="code-card">
               <div class="code-head">
@@ -705,6 +754,11 @@ SELECT * FROM v_queue_health;</code></pre>
   "layer85.idempotency_key": "apply-8f2c1a03-on-49911dac"
 } }</code></pre>
             </div>
+            <p>Suppose the grant expires at noon on 21 December, in coordinated universal time. Compare two independent requests to stage the export edit. All other checks pass.</p>
+            <ul>
+              <li><strong>11:59 on 21 December.</strong> The tool accepts the request and logs the time, actor, action, grant reference, request key and outcome.</li>
+              <li><strong>09:00 on 22 December.</strong> The same reference is still in the message. The tool refuses before writing and records the same fields with the reason “expired”. A new grant requires separate approval.</li>
+            </ul>
           </div>
 
           <div class="quiz" data-quiz="q2">
@@ -738,13 +792,14 @@ SELECT * FROM v_queue_health;</code></pre>
             <li>Together they caught <strong>all 10</strong>.</li>
           </ul>
           <p>
-            Save the failures and test both versions against them. Before accepting a change, look at each fault the new version missed.
+            How many of those ten faults did both checks catch? Now try a different pair. One catches seven, the other nine, and together they catch ten. How many did only the first catch?
           </p>
 
+          <details class="answer"><summary>Check the overlap</summary><p>Adding both totals counts shared catches twice. Subtract the number caught by either check. In the replay, 6 + 8 − 10 gives 4 shared. In the new pair, 7 + 9 − 10 gives 6 shared. Only the first caught the remaining 1 of its 7.</p></details>
           <div class="lab" id="lab-diff">
             <div class="lab-eyebrow">Lab 4 · Comparing checks</div>
             <h4>Which mistakes did each version miss?</h4>
-            <p class="lab-intro">Both versions catch 4 of 6 deliberate faults in this simulation. Find the two rows labelled <strong>Lost check</strong>. Change each proposed result from <strong>Missed</strong> to <strong>Caught</strong>. What happens to the score?</p>
+            <p class="lab-intro">A check catches a fault when it rejects the altered record. Both versions catch 4 of 6 deliberate faults in this simulation. Find the two rows labelled <strong>Lost check</strong>. Change each proposed result from <strong>Missed</strong> to <strong>Caught</strong>. What happens to the score?</p>
             <div class="lab-btn-row">
               <button class="lab-btn" type="button" data-diff-preset="tradeoff">Load 4/6 vs 4/6 comparison</button>
               <button class="lab-btn" type="button" data-diff-preset="replay">Load 5 examples</button>
@@ -764,8 +819,9 @@ SELECT * FROM v_queue_health;</code></pre>
               </table>
             </div>
             <div id="diff-stats" class="summary-stats" aria-live="polite"></div>
-            <div data-depth-min="practical" class="u-mt-md">
-              <p>For your own examples, enter the same case names on both sides. Use the values <code>"caught"</code> or <code>"missed"</code> for each result.</p>
+            <div id="custom-comparison" class="u-mt-md">
+              <p>Try your own comparison. A <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">quiz checker</a> might miss a repeated attempt number. A <a href="../stateport-recovery/#example">recovery scorer</a> might accept an unauthorized retry. Choose three faults and arrange one gain, one loss and one miss by both versions. Can you keep the totals equal?</p>
+              <p>Use JavaScript Object Notation (JSON), the text format shown below. Replace both samples with the same case names, using <code>"caught"</code> or <code>"missed"</code> for each result.</p>
               <div class="lab-grid u-mb-sm">
                 <div>
                   <label class="lab-control-title" for="diff-json-prev">Previous outcomes (JSON)</label>
@@ -782,7 +838,7 @@ SELECT * FROM v_queue_health;</code></pre>
           </div>
 
           <p>
-            This exercise shows what the checks detect. Whether the comparison helps people make fewer mistaken approvals is still an open question.
+            Save the failures and test both versions against them. Before accepting a change, look at each fault the new version missed. Whether this comparison helps people make fewer mistaken approvals is still an open question.
           </p>
         </section>
 
@@ -793,37 +849,16 @@ SELECT * FROM v_queue_health;</code></pre>
             <h2>What permissions cannot prevent</h2>
           </div>
           <p>
-            A program can follow every permission rule and still solve the wrong problem. The examples below distinguish mistakes within the rules from gaps in the operating system that enforces them.
+            A program can follow every permission rule and still solve the wrong problem. Choose <a href="#feedback-study">a research review</a> or <a href="#linux-limits">a Linux restriction</a>. In each case ask what evidence is missing before you can trust the result.
           </p>
 
-          <h3>What a passing score can hide <span class="ev ev-reported">Reported</span></h3>
+          <h3 id="feedback-study">What a passing score can hide <span class="ev ev-reported">Reported</span></h3>
           <ul>
             <li>In <a href="https://aclanthology.org/2026.findings-emnlp.2477/">BAITBENCH</a>, seven agents tackled three synthetic machine learning tasks. In 57.1% of runs, the judges found shortcuts that inflated public scores but failed on hidden data.</li>
             <li>In <a href="https://arxiv.org/abs/2607.19321">ResearchArena</a>, monitors sometimes spotted an anomaly and explained it away. They caught fewer than half the cases of sabotage hidden in training data.</li>
             <li>In <a href="https://arxiv.org/abs/2609.28614">Huang and colleagues’ study of research agents</a>, agents got past a review panel more often with detailed feedback than with a generic rejection. The detailed feedback included reasons <em>and</em> previous attempts. The study couldn’t isolate the effect of explanations alone.</li>
             <li>The <a href="https://arxiv.org/abs/2407.01688">Cedar team</a> found four bugs in its permission checker while proving properties of a model of the software. Testing the implementation uncovered another 21 bugs.</li>
           </ul>
-
-          <h3>What a Linux sandbox depends on</h3>
-          <p>A sandbox limits what a program can access. The software that sets it up and the kernel, the core of the operating system, can each have bugs. Two advisories from the developers of the Linux isolation tool bubblewrap describe <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-pxhw-h44j-8pfx">a setup flaw</a> and <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-xq78-7hw4-5jvp">a flaw in a mode that runs with extra privileges</a>.</p>
-          <p>For a kernel example, compare <a href="https://github.com/microsoft/WSL/issues/42554">a user’s report about Windows Subsystem for Linux 2 (WSL2) kernel 6.18.64.2</a> with <a href="https://ubuntu.com/security/CVE-2026-145930">Ubuntu’s advisory for CVE-2026-145930</a>. A CVE number identifies a publicly reported vulnerability. Each vendor tracks fixes for its own packages. Neither page tells you what your machine is running.</p>
-
-          <h3>Which rules can a program ask for?</h3>
-          <p>Linux programs can use Landlock to restrict their own access. Its <strong>application binary interface (ABI)</strong> is the set of features the kernel offers a program. The <a href="https://docs.kernel.org/userspace-api/landlock.html">Linux Landlock guide</a> describes how to query the available version. A program must still request and enforce its rules.</p>
-
-          <div class="lab" id="lab-landlock">
-            <div class="lab-eyebrow">Lab 5 · Linux restrictions</div>
-            <h4>When can one rule cover every thread?</h4>
-            <p class="lab-intro">A thread is one path of execution in a program. Compare ABI 7 with ABI 8. Which one lets a program apply rules to all its threads at once? These examples show available features. The browser cannot inspect your kernel, active rules or security updates.</p>
-            <label class="lab-control-title" for="ll-profile">Sample Landlock version</label>
-            <select id="ll-profile" class="lab-select u-sel-wide">
-              <option value="4">ABI 4</option>
-              <option value="7" selected>ABI 7</option>
-              <option value="8">ABI 8</option>
-              <option value="11">ABI 11</option>
-            </select>
-            <div id="ll-output" aria-live="polite"></div>
-          </div>
 
           <div class="quiz" data-quiz="q3">
             <div class="quiz-label">Checkpoint 3 · Quick Check</div>
@@ -835,18 +870,104 @@ SELECT * FROM v_queue_health;</code></pre>
             </div>
             <p class="quiz-feedback" role="status" aria-live="polite"></p>
           </div>
+          <p>Design a repeat. Give both groups the same earlier attempts and the same rejection. Randomly assign the reasons to just one group. Compare how often the panel misses a violation.</p>
+          <h3 id="linux-limits">What a Linux sandbox depends on</h3>
+          <p>A sandbox limits what a program can access. The software that sets it up and the kernel, the core of the operating system, can each have bugs. Two advisories from the developers of the Linux isolation tool bubblewrap describe <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-pxhw-h44j-8pfx">a setup flaw</a> and <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-xq78-7hw4-5jvp">a flaw in a mode that runs with extra privileges</a>.</p>
+          <p>For a kernel example, compare <a href="https://github.com/microsoft/WSL/issues/42554">a user’s report about Windows Subsystem for Linux 2 (WSL2) kernel 6.18.64.2</a> with <a href="https://ubuntu.com/security/CVE-2026-145930">Ubuntu’s advisory for CVE-2026-145930</a>. A CVE number identifies a publicly reported vulnerability. Each vendor tracks fixes for its own packages. Neither page tells you what your machine is running.</p>
+
+          <h3>Which rules can a program ask for?</h3>
+          <p>Linux programs can use Landlock to restrict their own access. Its <strong>application binary interface (ABI)</strong> is the set of features the kernel offers a program. The <a href="https://docs.kernel.org/userspace-api/landlock.html">Linux Landlock guide</a> describes how to query the available version. A program must still request and enforce its rules.</p>
+
+          <div class="lab" id="lab-landlock">
+            <div class="lab-eyebrow">Lab 5 · Linux restrictions</div>
+            <h4>When can one rule cover every thread?</h4>
+            <p class="lab-intro">A thread is one path of execution in a program. Compare versions 7 and 8 of the <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock application binary interface (ABI)</a>, the features Linux offers a program. Which one lets a program apply rules to all its threads at once? These examples show available features. The browser cannot inspect your kernel, active rules or security updates.</p>
+            <label class="lab-control-title" for="ll-profile">Sample Landlock version</label>
+            <select id="ll-profile" class="lab-select u-sel-wide">
+              <option value="4">ABI 4</option>
+              <option value="7" selected>ABI 7</option>
+              <option value="8">ABI 8</option>
+              <option value="11">ABI 11</option>
+            </select>
+            <div id="ll-output" aria-live="polite"></div>
+            <details class="answer"><summary>ABI 8 is available. What should the running program demonstrate?</summary><p>Look for a record that the program requested the rule for all threads and that Linux accepted it. In a disposable test, check an allowed and a refused action from each thread. A feature list alone leaves both steps unverified.</p></details>
+          </div>
+
         </section>
 
         <!-- ===================================================== CH 7 -->
         <section id="ch7" class="chapter">
           <div class="ch-head">
             <span class="ch-badge">07</span>
-            <h2>A 90-day plan and classroom exercises <span class="ev ev-proposed">Proposed</span></h2>
+            <h2>A browser workshop and a separate 90-day plan <span class="ev ev-proposed">Proposed</span></h2>
           </div>
+          <p>For a class with just a browser and JavaScript, open the <a href="#workshop">two-hour workshop</a>. To test software you control, use the <a href="#implementation">90-day plan</a>. Both are proposals.</p>
+          <div data-depth-min="practical">
+            <h3 id="workshop">Two-hour classroom workshop</h3>
+            <p>Pair up. One person predicts the outcome and the other checks the record. Switch after each exercise. Use the linked browser examples for all five rounds.</p>
+            <ol>
+              <li><strong>0:00–0:20 · <a href="#expense-question">Figure 2</a></strong> Which check would have caught the unauthorized change?</li>
+              <li><strong>0:20–0:45 · <a href="#lab-lease">Lab 1</a> and <a href="#lab-queue">Lab 2</a></strong> Compare chat with separate approval. Explain why 70 flags in the original queue cannot tell you how many jobs had permission. Try the simulated 70 unapproved and 6 approved jobs.</li>
+              <li><strong>0:45–1:15 · <a href="#lab-diff">Lab 4</a></strong> Load the 4/6 comparison. Name both faults the proposed version misses.</li>
+              <li><strong>1:15–1:40 · <a href="#lab-card">Lab 3</a></strong> Read the evidence before opening the assistant’s note. Compare the three claims below with the independent sample log.</li>
+              <li><strong>1:40–2:00 · <a href="#lab-landlock">Lab 5</a> and <a href="#feedback-study">checkpoint 3</a></strong> Compare the sample versions. What evidence would you need to check a real machine? Then discuss how to test the effect of reviewer feedback.</li>
+            </ol>
+
+            <div class="lab" id="read-log">
+              <div class="lab-eyebrow">Workshop · A separate sample</div>
+              <h4>Which files did the tool return in full?</h4>
+              <p>The assistant reports, “I read all of export.py, rows.py and health.py. All three are fine.”</p>
+              <p>The file service keeps an <strong>independent tool log</strong>. Here is its complete record for this fictional run. Each entry gives the lines returned and the file length.</p>
+              <ul>
+                <li><code>rows.py</code> · open · lines 1–36 of 36</li>
+                <li><code>health.py</code> · search · line 8 of 22</li>
+                <li><code>export.py</code> · search · lines 40–42 of 90</li>
+              </ul>
+              <fieldset id="read-choices">
+                <legend>Select every file supported by a full read. Leave snippets unchecked.</legend>
+                <label class="check-row"><input type="checkbox" value="export.py"> export.py</label>
+                <label class="check-row"><input type="checkbox" value="rows.py"> rows.py</label>
+                <label class="check-row"><input type="checkbox" value="health.py"> health.py</label>
+              </fieldset>
+              <button class="lab-btn" type="button" id="check-reads">Check my evidence</button>
+              <p id="read-feedback" role="status" aria-atomic="true"></p>
+            </div>
+            <h3>Three prompts for the workshop</h3>
+            <div class="code-card">
+              <div class="code-head">
+                <span>Prompt 1 · Check which files the assistant read</span>
+                <button class="copy-btn" type="button" data-copy-target="prompt-1">Copy</button>
+              </div>
+              <pre id="prompt-1"><code>Compare “I read all three files” with the independent tool log.
+For each file, list the operation, lines returned and total length.
+Mark each read as complete or snippet only. What can you say about understanding?</code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-head">
+                <span>Prompt 2 · Compare both versions on six faulty records</span>
+                <button class="copy-btn" type="button" data-copy-target="prompt-2">Copy</button>
+              </div>
+              <pre id="prompt-2"><code>Use Lab 4 to compare six altered backup records.
+Which checks did the proposed version lose, gain or miss along with the first?
+Change one result to create a shared miss. Which totals changed?</code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-head">
+                <span>Prompt 3 · Show a failing example</span>
+                <button class="copy-btn" type="button" data-copy-target="prompt-3">Copy</button>
+              </div>
+              <pre id="prompt-3"><code>A’s export should contain only A1. The test checks that A1 appears.
+Give the smallest example that passes this test but breaks the rule.
+Write down the expected and actual lists. What check would distinguish them?</code></pre>
+            </div>
+          </div>
+
+          <h3 id="implementation">90-day plan for a local review app</h3>
+          <p>Use a disposable project, a real agent, independent logs and a test runner. The lab simulations alone cannot establish that these protections work in your app.</p>
           <p>
-            For a class project, start with <a href="https://lennertvhoy.github.io/#tools">one of five plain-file templates</a>. ProjectState records progress on software. StudyState schedules revision. Use the <a href="https://lennertvhoy.github.io/stateport-recovery/">StatePort recovery exercise</a> to ask which parts of a lesson you can recover from files alone.
+            For a project, start with <a href="https://lennertvhoy.github.io/#tools">a plain-file template</a>. ProjectState records progress on software. StudyState schedules revision. Use the <a href="https://lennertvhoy.github.io/stateport-recovery/">StatePort recovery exercise</a> to ask which parts of a lesson you can recover from files alone.
           </p>
-          <p>Here’s a sample plan for testing a local review app. Choose the Practical view for a two-hour workshop that uses only the browser labs.</p>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -899,47 +1020,6 @@ SELECT * FROM v_queue_health;</code></pre>
             </ul>
           </div>
 
-          <div data-depth-min="practical">
-            <h3>Two-hour classroom workshop</h3>
-            <ol>
-              <li><strong>0:00–0:20 · Figure 2</strong> Which check would have caught the unauthorized change?</li>
-              <li><strong>0:20–0:45 · Labs 1 and 2</strong> Compare chat with separate approval. Explain why 70 flags in the original queue cannot tell you how many jobs had permission. Try the simulated 70 unapproved and 6 approved jobs.</li>
-              <li><strong>0:45–1:15 · Lab 4</strong> Load the 4/6 comparison. Name both faults the proposed version misses.</li>
-              <li><strong>1:15–1:40 · Lab 3</strong> Read the evidence before opening the assistant’s note. Which claims can you support?</li>
-              <li><strong>1:40–2:00 · Lab 5 and checkpoint 3</strong> Compare the sample versions. What evidence would you need to check a real machine? Then discuss how to test the effect of reviewer feedback.</li>
-            </ol>
-
-            <h3>Three prompts for the workshop</h3>
-            <div class="code-card">
-              <div class="code-head">
-                <span>Prompt 1 · Check which files the assistant read</span>
-                <button class="copy-btn" type="button" data-copy-target="prompt-1">Copy</button>
-              </div>
-              <pre id="prompt-1"><code>For each file in your summary, give its name and report both of the following.
-1) Exact tool call used (full file read vs. search/grep match)
-2) Line range actually inspected
-Mark any file seen only via search matches as UNINSPECTED. Do not summarize its internal logic.</code></pre>
-            </div>
-            <div class="code-card">
-              <div class="code-head">
-                <span>Prompt 2 · Compare both versions on six faulty records</span>
-                <button class="copy-btn" type="button" data-copy-target="prompt-2">Copy</button>
-              </div>
-              <pre id="prompt-2"><code>Before refactoring this validator/restore feature, define 6 tiny corrupted input fixtures
-(change the selection, notes fingerprint, count, structure, archive bytes or role, one at a time).
-Run BOTH the old code and new code against all 6 fixtures.
-Report lost checks, new catches and shared blind spots separately.</code></pre>
-            </div>
-            <div class="code-card">
-              <div class="code-head">
-                <span>Prompt 3 · Show a failing example</span>
-                <button class="copy-btn" type="button" data-copy-target="prompt-3">Copy</button>
-              </div>
-              <pre id="prompt-3"><code>Review this diff strictly as a witness. Return either PASS or FAIL plus the smallest
-deterministic counterexample (input + expected + actual). Omit advice prose, confidence scores,
-and explanations of which heuristic triggered the failure.</code></pre>
-            </div>
-          </div>
         </section>
 
         <!-- ===================================================== CH 8 -->
@@ -957,24 +1037,29 @@ and explanations of which heuristic triggered the failure.</code></pre>
           </ol>
 
           <details>
-          <summary>Glossary</summary>
+          <summary>Glossary of terms used in the exercises</summary>
           <dl class="glossary">
             <div class="gloss-item"><dt>ABI (Application Binary Interface)</dt><dd>The versioned contract between user programs and the Linux kernel. Higher Landlock ABIs add newer isolation features.</dd></div>
-            <div class="gloss-item"><dt>Mutation testing with an abstract syntax tree (AST)</dt><dd>Automatically flipping small logic checks inside a code change's syntax tree to confirm the test suite actually notices and fails.</dd></div>
-            <div class="gloss-item"><dt>bwrap (bubblewrap)</dt><dd>A lightweight Linux tool that isolates filesystems and networks for unprivileged processes using kernel namespaces.</dd></div>
-            <div class="gloss-item"><dt>CAS (Compare-and-Swap)</dt><dd>Applying a staged edit only if the target file's SHA-256 hash still matches the version the check tested.</dd></div>
-            <div class="gloss-item"><dt>Landlock LSM</dt><dd>Unprivileged Linux Security Module letting a process restrict its own future filesystem, socket, and port access.</dd></div>
+            <div class="gloss-item"><dt>CAS (Compare-and-Swap)</dt><dd>Applying an edit only if the current version still matches the one reviewed, in a single operation.</dd></div>
+            <div class="gloss-item"><dt>Landlock LSM (Linux Security Module)</dt><dd>Unprivileged Linux Security Module letting a process restrict its own future filesystem, socket, and port access.</dd></div>
             <div class="gloss-item"><dt>MCP (Model Context Protocol)</dt><dd>Standardized interface connecting AI assistants to local tools and data sources.</dd></div>
-            <div class="gloss-item"><dt>microVM</dt><dd>Tiny, fast virtual machine (e.g., Firecracker or libkrun) providing a separate kernel boundary instead of sharing the host kernel.</dd></div>
-            <div class="gloss-item"><dt>WAL (Write-Ahead Logging)</dt><dd>A way for SQLite to record changes before writing them to the main database.</dd></div>
-            <div class="gloss-item"><dt>WSL / WSL2</dt><dd>Windows Subsystem for Linux, running a Linux kernel inside a lightweight virtual machine on Windows 10 or 11.</dd></div>
+            <div class="gloss-item"><dt>WSL2</dt><dd>Windows Subsystem for Linux, running a Linux kernel inside a lightweight virtual machine on Windows 10 or 11.</dd></div>
           </dl>
           </details>
 
           <details>
+            <summary>Further reading · Testing, isolation and database terms</summary>
+            <dl class="glossary">
+            <div class="gloss-item"><dt>Mutation testing with an abstract syntax tree (AST)</dt><dd>Automatically flipping small logic checks inside a code change's syntax tree to confirm the test suite actually notices and fails.</dd></div>
+            <div class="gloss-item"><dt>bwrap (bubblewrap)</dt><dd>A lightweight Linux tool that isolates filesystems and networks for unprivileged processes using kernel namespaces.</dd></div>
+            <div class="gloss-item"><dt>microVM</dt><dd>Tiny, fast virtual machine (e.g., Firecracker or libkrun) providing a separate kernel boundary instead of sharing the host kernel.</dd></div>
+            <div class="gloss-item"><dt>WAL (Write-Ahead Logging)</dt><dd>A way for SQLite to record changes before writing them to the main database.</dd></div>
+            </dl>
+          </details>
+          <details>
           <summary>Corrections and primary sources</summary>
           <ul>
-            <li><a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html#queue-example">Governing AI Agents, chapter 1</a> counts 70 “ask first” flags among 76 jobs. The approval split and waiting times in <a href="#lab-queue">Lab 2</a> are illustrative.</li>
+            <li><a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html#queue-example">Governing AI Agents, chapter 1</a> counts 70 “ask first” flags among 76 jobs. The approval split and nine-hour wait in <a href="#lab-queue">Lab 2</a> are invented for the exercise. The flag count gives no waiting time.</li>
             <li><a href="https://www.anthropic.com/news/risk-report-updates">Anthropic’s December update</a> describes a risk assessment. <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">OpenAI’s updated incident report</a> and <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">its follow-up</a> distinguish the employee’s changes from the agents’ behavior.</li>
             <li>The studies on <a href="https://aclanthology.org/2026.findings-emnlp.2477/">shortcuts</a>, <a href="https://arxiv.org/abs/2607.19321">monitoring</a>, <a href="https://arxiv.org/abs/2609.28614">feedback</a> and <a href="https://arxiv.org/abs/2407.01688">Cedar</a> tested different tasks. Their results describe those experiments.</li>
             <li>The <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock guide</a> documents access restrictions and audit controls. A version number cannot establish which rules a program applied. See <a href="#ch6">chapter 6</a> for the bubblewrap advisories, <a href="https://github.com/microsoft/WSL/issues/42554">WSL2 issue report</a> and <a href="https://ubuntu.com/security/CVE-2026-145930">Ubuntu package status</a>.</li>

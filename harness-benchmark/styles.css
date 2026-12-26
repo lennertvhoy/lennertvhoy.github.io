@@ -89,3 +89,11 @@
 @media (max-width: 32rem) {
   .hb-page .hb-rubric time { display: block; margin-inline-start: 0; }
 }
+.hb-page #tien-gevoelens h3 {
+  margin: 1.4rem 0 .4rem;
+  font: 600 1.08rem/1.45 var(--sans);
+}
+.hb-page #tien-gevoelens ul { margin-block: 0; }
+.hb-page #tien-gevoelens a { white-space: nowrap; }
+.hb-page #tien-gevoelens li:target::marker { content: "→ "; }
+.hb-page .hb-formats { display: block; font-size: .96rem; margin-block: .2rem .95rem; }

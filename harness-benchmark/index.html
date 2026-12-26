@@ -52,8 +52,8 @@
 
   <link rel="stylesheet" href="../styles.css?v=20261218">
   <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226">
-  <link rel="stylesheet" href="styles.css?v=20261226">
-  <script src="app.js?v=20261226b"></script>
+  <link rel="stylesheet" href="styles.css?v=20261226b">
+  <script src="app.js?v=20261226c"></script>
 </head>
 <body class="essay hb-page" id="top">
   <a class="skip-link" href="#main">Ga naar inhoud</a>
@@ -75,9 +75,10 @@
         <p class="hb-rubric">Nederlandse samenvatting <time datetime="2026-12-26">26 december 2026</time></p>
         <h1 id="h-kernvraag">Programmeert een AI-assistent beter met meer instructies?</h1>
         <p class="hb-lead">Mag een studieprogramma dezelfde poging twee keer meetellen? Mijn test zei van niet. In de opdracht aan de AI-assistent was ik die regel vergeten.</p>
-        <p id="scope-heading">Ik vergeleek korte en lange instructies bij zes programmeertaken in Python, met elf modelconfiguraties. In de twintig vergelijkingen voor één sjabloon leverde extra uitleg gemiddeld geen betere score op.</p>
+        <p id="scope-heading">Ik testte elf modelconfiguraties op zes programmeertaken in Python. Bij twintig vergelijkingen voor één sjabloon hielp extra uitleg gemiddeld niet. Leg zelf de opdracht naast de test. Je hebt enkel een browser nodig.</p>
         <p class="hb-actions">
-          <a href="#testprompt">Zelf proberen</a>
+          <a href="#testprompt">Controleer de opdracht</a>
+          <a href="#tien-gevoelens">Kies een grafiek</a>
           <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" hreflang="en">Lees Field Note #02 [EN]</a>
           <button type="button" id="hb-print-btn" hidden>Afdrukken / PDF</button>
         </p>
@@ -99,37 +100,37 @@
       <article class="hb-article">
         <section id="schijngroen">
           <h2 id="h-schijngroen">Wat misten de zichtbare tests?</h2>
-          <p>In <strong>36 van de 138</strong> voltooide proeven in de cloud (26,1%) slaagde de code voor alle tests die de assistent kon zien. Toch mislukte er minstens één test die ik apart had gehouden.</p>
-          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon om softwareprojecten op te volgen, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon dat bijhoudt wanneer je leerstof best herhaalt, was dat <strong>31 keer op 34</strong>. Bij 29 van die 31 proeven ging het om twee controles.</p>
+          <p>In <strong>36 van de 138</strong> voltooide proeven in de cloud (26,1%) slaagde de code voor alle zichtbare tests, maar mislukte minstens één verborgen test.</p>
+          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. Twee controles verklaren 29 van die 31 gevallen.</p>
           <ul>
-            <li><strong>Twee pogingen met hetzelfde nummer.</strong> Bij de beoordeling van antwoorden (<code>ss-02</code>) liepen 15 van de 18 geldige proeven stuk op dezelfde test. De code aanvaardde twee pogingen met hetzelfde nummer. De test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
-            <li><strong>Een beoordeling verandert achteraf.</strong> Bij het plannen van herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een eerdere beoordeling zonder de bijbehorende controlewaarde (hash) opnieuw te berekenen. De code merkte die wijziging niet op.</li>
+            <li><strong>Twee pogingen met hetzelfde nummer.</strong> Bij de beoordeling (<code>ss-02</code>) aanvaardde de code in 15 van de 18 proeven een dubbel nummer. De test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
+            <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
           </ul>
-          <p>Zo’n test toont waar de code afwijkt van wat ik verwachtte. Wie wil weten of de assistent een instructie negeerde, moet eerst nagaan of die instructie er wel stond.</p>
+          <p>Vergelijk de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> met de test. Welke nummers moeten uniek zijn? De opdracht zegt dat alleen over de antwoordopties.</p>
         </section>
 
         <section id="meetopzet">
           <h2 id="h-meetopzet">Hoe ik de instructies vergeleek</h2>
-          <p>Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Daarnaast deed ik 56 verkennende proeven en 18 aparte proeven waarin ik twee versies van een sjabloon vergeleek (A/B).</p>
-          <p id="kruispunt"><strong id="h-kruispunt">In de cloud</strong> voerde ik 146 proeven uit via de grafische interface. Acht proeven raakten niet af.</p>
-          <p>Bij ProjectState vergeleek ik telkens dezelfde taak met hetzelfde model, één keer zonder sjabloon en één keer met de uitgebreidste instructies. In die 20 gepaarde vergelijkingen verwerkten de modellen met de extra instructies gemiddeld 22% meer teksteenheden (tokens).</p>
-          <p>De score is het aandeel geslaagde verborgen tests. In de 4 paren met Gemini 4 Neon High bleef de score op 100%. In de 16 andere paren, waaronder die met Gemini Helium, lag de score met extra instructies gemiddeld 2,29 procentpunt lager. Met zo weinig vergelijkingen kan ik daaruit geen algemene regel afleiden.</p>
-          <p id="lokaal-7b"><strong id="h-lokaal-7b">Op mijn eigen computer</strong> stuurde een programma de code en de foutmeldingen via het webprotocol HTTP heen en weer. Geen van de 96 lokale proeven slaagde voor alle verborgen tests. Omdat ook de werkwijze verschilde, kan ik daaruit niet afleiden hoeveel beter of slechter die modellen op zich waren.</p>
+          <p>Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Er waren ook 56 verkennende proeven en 18 aparte proeven met verschillende sjablonen (A/B).</p>
+          <p id="kruispunt"><strong id="h-kruispunt">In de cloud</strong> verliepen 146 proeven via de grafische interface. Acht raakten niet af.</p>
+          <p>Bij ProjectState hield ik taak en model gelijk. Ik vergeleek de versie zonder sjabloon met de uitgebreidste instructies. In die 20 paren verwerkten de modellen met extra instructies gemiddeld 22% meer teksteenheden (tokens).</p>
+          <p>De score is het aandeel geslaagde verborgen tests. In de 4 paren met Gemini 4 Neon High bleef die op 100%. In de 16 andere paren, ook die met Gemini Helium, daalde de score gemiddeld met 2,29 procentpunt. Met zo weinig vergelijkingen blijft dat resultaat onzeker.</p>
+          <p id="lokaal-7b"><strong id="h-lokaal-7b">Lokaal</strong> wisselde een programma code en foutmeldingen uit via het webprotocol HTTP. Geen van de 96 lokale proeven slaagde voor alle verborgen tests. Door de andere werkwijze kan ik de modellen niet rechtstreeks vergelijken.</p>
         </section>
 
         <section id="ab-optimalisatie">
           <h2 id="h-ab-optimalisatie">Wat bracht schrappen op?</h2>
-          <p id="evolutie"><span id="h-evolutie">Ik kortte de instructies voor beide sjablonen in en behield de controlescripts.</span> In de A/B-proef gebruikte ik één model. Per sjabloon hield ik maar één vergelijking apart om het resultaat achteraf te toetsen.</p>
-          <p>Met de kortere instructies slaagde de code <strong>niet voor meer tests</strong>. Bij de beoordeling misten alle drie de geteste varianten het dubbele nummer. Bij de herhalingen merkten ze alle drie de gewijzigde beoordeling niet op.</p>
+          <p id="evolutie"><span id="h-evolutie">Ik schrapte uitleg uit beide sjablonen en behield de controlescripts.</span> Voor de A/B-proef gebruikte ik één model. Per sjabloon hield ik één vergelijking apart als eindcontrole.</p>
+          <p>Met kortere instructies slaagde de code <strong>niet voor meer tests</strong>. Bij de beoordeling misten alle drie de geteste varianten het dubbele nummer. Bij de herhalingen misten ze alle drie de gewijzigde beoordeling.</p>
           <details class="hb-glossary">
-            <summary>Waar vind je die twee controles in de testcode?</summary>
-            <p>In <code>test_hidden.py</code> controleert regel 298 of elke poging een uniek nummer heeft. Regel 293 gaat na of het programma de gewijzigde beoordeling opmerkt.</p>
+            <summary>Waar staan de controles?</summary>
+            <p>In de beoordelingstest op <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">regel 298 [EN]</a> moet een dubbel nummer een foutmelding opleveren. Regel 293 van de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L293">herhalingstest [EN]</a> controleert de gewijzigde beoordeling.</p>
           </details>
         </section>
 
         <section id="testprompt">
           <h2 id="h-testprompt">Controleer je eigen opdracht</h2>
-          <p>Neem een opdracht en een test die mislukt is. Je kan ze zelf vergelijken of de volgende vraag aan je AI-assistent stellen.</p>
+          <p>Vergelijk zelf of vraag je assistent om hulp.</p>
           <div class="hb-prompt-box">
             <div class="hb-prompt-head">
               <span class="hb-prompt-label">Vraag voor je assistent</span>
@@ -138,7 +139,7 @@
                 <button type="button" data-copy-target="prompt-nl" data-copy-status="copy-status-nl" hidden>Kopieer vraag</button>
               </div>
             </div>
-            <pre class="hb-prompt-pre"><code id="prompt-nl">Leg de mislukte test naast mijn opdracht. Wat verwacht de test precies? Citeer de zin die dat gedrag voorschrijft. Ontbreekt die zin, zeg dan welke afspraak we nog moeten maken. Laat de code en de tests ongemoeid.</code></pre>
+            <pre class="hb-prompt-pre"><code id="prompt-nl">Leg de mislukte test naast mijn opdracht. Wat verwacht de test precies? Citeer de zin die dat gedrag voorschrijft. Ontbreekt die zin of kan je ze op twee manieren lezen? Welke afspraak ontbreekt dan? Laat de code en de tests ongemoeid.</code></pre>
           </div>
           <details class="hb-prompt-en">
             <summary>Dezelfde vraag in het Engels [EN]</summary>
@@ -147,26 +148,37 @@
                 <span id="copy-status-en" class="hb-copy-status" role="status" aria-live="polite"></span>
                 <button type="button" data-copy-target="prompt-en" data-copy-status="copy-status-en" hidden>Copy question</button>
               </div>
-              <pre class="hb-prompt-pre"><code id="prompt-en">Compare the failing test with my task description. What exactly does the test expect? Quote the sentence that requires that behaviour. If there is none, tell me what we still need to decide. Leave the code and tests unchanged.</code></pre>
+              <pre class="hb-prompt-pre"><code id="prompt-en">Compare the failing test with my task description. What exactly does the test expect? Quote the sentence that requires that behaviour. If it is missing or ambiguous, what do we still need to decide? Leave the code and tests unchanged.</code></pre>
             </div>
           </details>
-          <p>In het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">Nederlandstalige testlabo</a> kan je zelf een fout in de code aanbrengen en nagaan of de tests ze vinden. Je hebt enkel een browser nodig.</p>
+          <p>“Lever vrijdag voor 17 uur in.” De leerling zit in Montréal, de school in Brussel. Om 17 uur in Brussel weigert de test de taak. Terecht?</p>
+          <details>
+            <summary>Welke vraag lost dit op?</summary>
+            <p>Beide tijdzones zijn verdedigbaar. Geldt 17 uur in Brussel of in Montréal?</p>
+          </details>
+          <p>Probeer het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">Nederlandstalige testlabo</a> met JavaScript. Twee rijen mogen hetzelfde nummer hebben. Kies “Alleen de basistest” en vink controle 7 aan. Welke rij ging verloren?</p>
         </section>
 
         <section id="beperkingen">
           <h2 id="h-beperkingen">Zelf de cijfers nakijken</h2>
-          <p>Het <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technisch verslag [EN]</a> beschrijft de meetmethode. De <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">testcode en meetgegevens [EN]</a> staan op GitHub.</p>
+          <p><a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Technisch verslag [EN]</a> · <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">Testcode en meetgegevens [EN]</a></p>
           <details class="hb-glossary" id="tien-gevoelens">
-            <summary id="h-tien-gevoelens">Zeven oorspronkelijke grafieken [EN]</summary>
-            <p>In de grafieken betekent “E4” dat de zichtbare tests slaagden en minstens één verborgen test mislukte.</p>
+            <summary id="h-tien-gevoelens">Zeven grafieken bij het onderzoek</summary>
+            <h3>Wat misten de tests?</h3>
             <ul>
-              <li id="fig-chart1">Scores per model en sjabloon · <a href="charts/chart1_scaffolding_crossover.svg">Vergrootbaar [EN]</a> · <a href="charts/chart1_scaffolding_crossover.png">PNG [EN]</a></li>
-              <li id="fig-chart2">Evolutie van beide sjablonen · <a href="charts/chart2_historical_migration.svg">Vergrootbaar [EN]</a> · <a href="charts/chart2_historical_migration.png">PNG [EN]</a></li>
-              <li id="fig-chart3"><span id="ceremonie"><span id="h-ceremonie">Hoeveel tekst de modellen verwerkten</span></span> · <a href="charts/chart3_bloat_vs_friction.svg">Vergrootbaar [EN]</a> · <a href="charts/chart3_bloat_vs_friction.png">PNG [EN]</a></li>
-              <li id="fig-chart4">Lokale modellen met verschillende compressie · <a href="charts/chart4_quantization_sensitivity.svg">Vergrootbaar [EN]</a> · <a href="charts/chart4_quantization_sensitivity.png">PNG [EN]</a></li>
-              <li id="fig-chart5">Zichtbare en verborgen tests · <a href="charts/chart5_e4_and_failure_modes.svg">Vergrootbaar [EN]</a> · <a href="charts/chart5_e4_and_failure_modes.png">PNG [EN]</a></li>
-              <li id="fig-chart6"><span id="rattle-probes"><span id="h-rattle-probes">Extra controles op de code</span></span> · <a href="charts/chart6_compiler_probes.svg">Vergrootbaar [EN]</a> · <a href="charts/chart6_compiler_probes.png">PNG [EN]</a></li>
-              <li id="fig-scorecard">Tien veronderstellingen over AI-assistenten · <a href="charts/chart_gut_feelings_scorecard.svg">Vergrootbaar [EN]</a> · <a href="charts/chart_gut_feelings_scorecard.png">PNG [EN]</a></li>
+              <li id="fig-chart5">Bij E4 slagen de zichtbare tests en mislukt een verborgen test. Bekijk de 138 voltooide cloudproeven en de enige voltooide lokale proef apart. Bij n = 0 ontbreken gegevens.<span class="hb-formats"><a href="charts/chart5_e4_and_failure_modes.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Verborgen fouten">Vergrootbaar [EN]</a> · <a href="charts/chart5_e4_and_failure_modes.png" hreflang="en" aria-label="PNG [EN] · Verborgen fouten">PNG [EN]</a></span></li>
+              <li id="fig-chart6"><span id="rattle-probes"><span id="h-rattle-probes">56 verkennende proeven</span></span>. Liet de assistent correcte code ongemoeid? Stopte hij bij tegenstrijdige instructies? Daarnaast testte ik de bewijscontrole met drie opzettelijke fouten.<span class="hb-formats"><a href="charts/chart6_compiler_probes.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Verkennende proeven">Vergrootbaar [EN]</a> · <a href="charts/chart6_compiler_probes.png" hreflang="en" aria-label="PNG [EN] · Verkennende proeven">PNG [EN]</a></span></li>
+            </ul>
+            <h3>Wat veranderde er aan de sjablonen?</h3>
+            <ul>
+              <li id="fig-chart2">Hoeveel ruimte nemen Python-scripts in? Vergelijk drie versies van ProjectState en vijf van StudyState. Een groter aandeel bewijst niet dat de code meer tests doorstaat.<span class="hb-formats"><a href="charts/chart2_historical_migration.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Samenstelling van de sjablonen">Vergrootbaar [EN]</a> · <a href="charts/chart2_historical_migration.png" hreflang="en" aria-label="PNG [EN] · Samenstelling van de sjablonen">PNG [EN]</a></span></li>
+              <li id="fig-chart3"><span id="ceremonie"><span id="h-ceremonie">Aantal tokens met en zonder sjabloon</span></span> bij Gemini 4 Neon High. Per variant vier paren voor ProjectState en twee voor StudyState. Daarnaast de 96 lokale proeven.<span class="hb-formats"><a href="charts/chart3_bloat_vs_friction.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Aantal tokens">Vergrootbaar [EN]</a> · <a href="charts/chart3_bloat_vs_friction.png" hreflang="en" aria-label="PNG [EN] · Aantal tokens">PNG [EN]</a></span></li>
+            </ul>
+            <h3>Welke rol speelde het model?</h3>
+            <ul>
+              <li id="fig-chart1">Scores per model voor zes taken. H0 en SS0 zijn de versies zonder sjabloon, 1 tot 3 de opeenvolgende versies.<span class="hb-formats"><a href="charts/chart1_scaffolding_crossover.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Scores per model">Vergrootbaar [EN]</a> · <a href="charts/chart1_scaffolding_crossover.png" hreflang="en" aria-label="PNG [EN] · Scores per model">PNG [EN]</a></span></li>
+              <li id="fig-chart4">Vier lokale modelvarianten, 64 ProjectState-proeven. Vergelijk de compressie bij Qwen. Slechts één proef raakte af.<span class="hb-formats"><a href="charts/chart4_quantization_sensitivity.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Lokale modellen">Vergrootbaar [EN]</a> · <a href="charts/chart4_quantization_sensitivity.png" hreflang="en" aria-label="PNG [EN] · Lokale modellen">PNG [EN]</a></span></li>
+              <li id="fig-scorecard">Tien veronderstellingen. In rijen 4 tot 6 tellen onvoltooide proeven als nul. Het <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench#reproduce-the-results">script [EN]</a> maakt ook een Nederlands verslag.<span class="hb-formats"><a href="charts/chart_gut_feelings_scorecard.svg" hreflang="en" aria-label="Vergrootbaar [EN] · Tien veronderstellingen">Vergrootbaar [EN]</a> · <a href="charts/chart_gut_feelings_scorecard.png" hreflang="en" aria-label="PNG [EN] · Tien veronderstellingen">PNG [EN]</a></span></li>
             </ul>
           </details>
         </section>

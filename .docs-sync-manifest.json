@@ -3,9 +3,9 @@
     "scripts/audio/hub-tour-script.txt": {
       "chapters_json": "assets/audio/hub-tour-chapters.json",
       "mp3": "assets/audio/hub-tour-audio.mp3",
-      "mp3_sha256": "7f5cbba61b3a700b35e49a9ad07c0820892abe58cda72b305a25003a49ca1462",
-      "script_sha256": "b7527f5adf78d12c59ea6efd1af75c9497e3d01a5565f575a3446bfaa94a96af",
-      "voice": "en-US-BrianMultilingualNeural"
+      "mp3_sha256": "281767e2ff659586be42e2c707de3eb50905bb9ce7d241665ed06ca5d6f401fe",
+      "script_sha256": "24a849ef609c2b124d99ee6d65a44f631ff3abdd2995345b005c5b39902ea7f4",
+      "voice": "en_US-lessac-medium"
     }
   },
   "canonical_locale": "en",
@@ -16,6 +16,6 @@
     "fr"
   ],
   "repo_kind": "hub_site",
-  "updated_at": "2026-12-14T20:40:17Z",
+  "updated_at": "2026-12-26T10:17:15Z",
   "version": 1
 }

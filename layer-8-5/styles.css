@@ -829,3 +829,10 @@ dialog.fig-spotlight::backdrop { background: rgba(15, 16, 26, 0.8); }
   }
   .diff-table .diff-badge { padding: .2rem .25rem; line-height: 1.35; }
 }
+
+#read-choices { min-width: 0; margin-bottom: .8rem; padding: .5rem 1rem; border: 1px solid var(--rule); }
+#read-choices legend { font-weight: 600; font-size: .96rem; }
+#read-feedback:not(:empty), .chapter .quiz-feedback:not(:empty) { margin-top: .75rem; border-left: .2rem solid var(--accent); padding-left: .8rem; color: var(--ink); }
+.answer { margin-block: 1rem; }
+.code-card .answer { padding-inline: 1rem; }
+.pc-actions button:disabled { cursor: default; opacity: .7; }
