@@ -64,6 +64,9 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/", ("StatePort", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-overview-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/", ("I Tested My Own Coding-Agent Rules Across 316 Live Runs", "audio-guide", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png", binary_prefix=PNG_SIGNATURE),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/harness-benchmark-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "audio-guide", "data-lvh-nav-version")),
@@ -71,7 +74,7 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
 )
 
 STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
-    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/", ("Misschien remt jouw eigen harness", 'id="tien-gevoelens"', 'id="ab-optimalisatie"', 'id="testprompt"', "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/", ("Misschien remt jouw eigen harness", 'id="kernpunten"', 'id="sjablonen"', 'id="bronnen"', "field-notes/harness-benchmark/", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/card.png", binary_prefix=PNG_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart1_scaffolding_crossover.svg", ("<svg",)),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart2_historical_migration.svg", ("<svg",)),

@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-25T21:00:00Z",
+  "updated_at": "2026-12-26T09:00:00Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -22,7 +22,7 @@
     "interactive_labs": 4,
     "diagnostics": 19,
     "featured_guides": 17,
-    "featured_tools": 8
+    "featured_tools": 11
   },
   "diagnostics": [
     {
@@ -491,11 +491,12 @@
   "essays": [
     {
       "id": "harness-benchmark",
-      "title": "Misschien remt jouw eigen harness je coding agent af (NL)",
+      "title": "Misschien remt jouw eigen harness je coding agent af (NL-overzicht)",
       "url": "https://lennertvhoy.github.io/harness-benchmark/",
       "language": "nl-BE",
       "published": "2026-12-25",
-      "summary": "Open praktijkmeting van 316 gecontroleerde runs over 11 taalmodellen op ProjectState en StudyState: 7 grafieken, 10 geteste programmeergevoelens, geautomatiseerde A/B-sjabloonoptimalisatie op menselijke waarde en een kopieerbare bare-vs-harness testprompt voor je eigen repository.",
+      "updated": "2026-12-26",
+      "summary": "Nederlandstalige samenvatting van Field Note #02 (316 live runs + 48 A/B-runs) met vier kernlessen, links naar alle vijf live A/B-geteste open-source sjablonen, het volledige Engelstalige PDF-rapport en de open benchmarkdata.",
       "keywords": [
         "harness",
         "agents.md",
@@ -503,15 +504,12 @@
         "coding agents",
         "projectstate",
         "studystate",
+        "runbookstate",
+        "coursestate",
+        "researchstate",
         "stateport",
         "e4 green lie",
-        "schijngroen",
-        "layer 8.5",
-        "check-diff",
-        "rattle",
-        "antt",
-        "kwantisatie",
-        "a/b optimization",
+        "groene leugens",
         "nederlands"
       ]
     },
@@ -576,6 +574,14 @@
     "description": "Standalone static HTML investigations on local AI and autonomous agents. Zero tracking.",
     "articles": [
       {
+        "id": "harness-benchmark",
+        "title": "I Tested My Own Coding-Agent Rules Across 316 Live Runs",
+        "url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+        "published": "2026-12-26",
+        "reading_time_minutes": 12,
+        "summary": "316 live runs across 11 models testing AGENTS.md rulebooks against bare repos, byte-matched neutral files, and hidden test suites, plus 48 live A/B runs promoting 5 open-source templates, with a 12-minute audio companion and 10-minute worktree test."
+      },
+      {
         "id": "tor-routed-agent",
         "title": "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
@@ -633,6 +639,76 @@
         "repository-template",
         "spaced-repetition",
         "studystate"
+      ],
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "name": "RunbookState_Template",
+      "category": "ai-workflows",
+      "stack": "Python",
+      "url": "https://github.com/lennertvhoy/RunbookState_Template",
+      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "summary": "Plain-file operational runbook scaffolding with a 28-line AGENTS.md and deterministic Python change-safety verifiers for service inventories, change plans, and incident timelines.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T08:46:26Z",
+      "description": "Plain-file operational runbook scaffolding with a 28-line AGENTS.md and deterministic Python change-safety verifiers.",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "topics": [
+        "ai-agents",
+        "coding-agents",
+        "devops",
+        "ops",
+        "repository-template",
+        "runbooks",
+        "sre"
+      ],
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "name": "CourseState_Template",
+      "category": "ai-workflows",
+      "stack": "Python",
+      "url": "https://github.com/lennertvhoy/CourseState_Template",
+      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "summary": "Plain-file IT course and coding-lab authoring template with a 27-line AGENTS.md and Python verifiers checking starter/solution parity, prerequisites, and answer-key leaks.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T08:46:26Z",
+      "description": "Plain-file IT teaching and coding-lab authoring scaffolding with a 27-line AGENTS.md and deterministic lab-parity and leak verifiers.",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "topics": [
+        "ai-agents",
+        "coding-agents",
+        "course-authoring",
+        "education",
+        "repository-template",
+        "teaching"
+      ],
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "name": "ResearchState_Template",
+      "category": "ai-workflows",
+      "stack": "Python",
+      "url": "https://github.com/lennertvhoy/ResearchState_Template",
+      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "summary": "Plain-file template for reproducible benchmarks and technical investigations with a 27-line AGENTS.md, SHA-256 preregistration locks, and case-level diff verifiers.",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T08:46:26Z",
+      "description": "Plain-file scaffolding for reproducible benchmarks and investigations with SHA-256 preregistration locks and case-diff verifiers.",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
+      "topics": [
+        "ai-agents",
+        "benchmarks",
+        "coding-agents",
+        "reproducibility",
+        "repository-template",
+        "research"
       ],
       "license": "MIT",
       "archived": false

@@ -5,7 +5,7 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-25T21:00:00Z</updated>
+  <updated>2026-12-26T09:00:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -13,13 +13,23 @@
   <rights>MIT License</rights>
 
   <entry>
+    <id>https://lennertvhoy.github.io/field-notes/harness-benchmark/</id>
+    <title>I Tested My Own Coding-Agent Rules Across 316 Live Runs (Field Note #02)</title>
+    <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T09:00:00Z</updated>
+    <category term="deep-dive"/>
+    <category term="benchmarks"/>
+    <summary>316 live runs across 11 models testing AGENTS.md rulebooks against bare repos, byte-matched neutral files, and hidden test suites, plus 48 live A/B runs promoting 5 open-source templates (ProjectState, StudyState, RunbookState, CourseState, ResearchState), with interactive figures, a 12-minute audio companion, and a 10-minute git worktree test.</summary>
+  </entry>
+
+  <entry>
     <id>https://lennertvhoy.github.io/harness-benchmark/</id>
-    <title>Misschien remt jouw eigen harness je coding agent af (NL · 316 runs)</title>
+    <title>Misschien remt jouw eigen harness je coding agent af (NL-overzicht)</title>
     <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="alternate" type="text/html"/>
-    <updated>2026-12-25T21:00:00Z</updated>
+    <updated>2026-12-26T09:00:00Z</updated>
     <category term="essays"/>
     <category term="benchmarks"/>
-    <summary>Open Nederlandstalige praktijkmeting over 316 gecontroleerde runs en 11 modellen op ProjectState en StudyState: 7 grafieken, 10 geteste programmeergevoelens (1 bevestigd, 4 onderuitgehaald, 5 genuanceerd), geautomatiseerde A/B-sjabloonoptimalisatie op menselijke waarde en een kopieerbare bare-vs-harness testprompt voor je eigen repository.</summary>
+    <summary>Nederlandstalige samenvatting van Field Note #02 (316 live runs + 48 A/B-runs) met vier kernlessen, directe links naar alle vijf live A/B-geteste open-source sjablonen, het volledige Engelstalige PDF-rapport en de open benchmarkdata.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 

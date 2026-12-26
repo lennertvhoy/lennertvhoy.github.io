@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Stdlib verifier for lennertvhoy.github.io/harness-benchmark/ and hub discovery indexes.
+"""Stdlib verifier for lennertvhoy.github.io/harness-benchmark/ (NL gateway) and hub discovery indexes.
 
 Checks:
   1. Zero {{STAT:...}} placeholders left in harness-benchmark/.
-  2. All 7 locked charts present as both SVG and PNG with valid headers.
-  3. card.png present with valid PNG signature and exact 1200x630 dimensions.
-  4. Strict CSP, lang="nl", og:locale="nl_BE", zero executable inline <script> tags.
-  5. Zero broken internal links or #anchor targets inside harness-benchmark/index.html.
-  6. Zero banned Dutch calques/false friends, zero private workstation tools/paths, zero internal IDs.
-  7. Em-dash density <= 5.0 per 1,000 visible words.
-  8. Cross-surface discovery JSON/XML syntax validity (navigation.json, public-index.json, sitemap.xml, feed.xml).
+  2. Archived chart assets (7 SVGs + 7 PNGs) remain valid on disk for existing direct links.
+  3. Required gateway links present: Field Note #02, all 5 A/B-promoted templates, PDF paper, benchmark repo.
+  4. card.png present with valid PNG signature and exact 1200x627 dimensions.
+  5. Strict CSP, lang="nl", og:locale="nl_BE", zero executable inline <script> tags.
+  6. Zero broken internal links or #anchor targets inside harness-benchmark/index.html.
+  7. Zero banned Dutch calques/false friends, zero private workstation tools/paths, zero internal IDs.
+  8. Em-dash density <= 5.0 per 1,000 visible words.
+  9. Cross-surface discovery JSON/XML syntax validity (navigation.json, public-index.json, sitemap.xml, feed.xml).
 """
 
 from __future__ import annotations
@@ -196,17 +197,28 @@ def main() -> int:
         if "{{STAT:" in txt:
             errors.append(f"Unresolved {{{{STAT:...}}}} placeholder in {p.relative_to(ROOT)}")
 
-    # 2. Charts (7 SVGs + 7 PNGs)
+    # 2. Archived chart assets remain valid on disk for direct links
     for stem in EXPECTED_CHARTS:
         errors.extend(check_svg(CHARTS_DIR / f"{stem}.svg"))
         errors.extend(check_png(CHARTS_DIR / f"{stem}.png"))
-        if f"charts/{stem}.svg" not in html_text:
-            errors.append(f"Chart SVG not referenced in index.html: charts/{stem}.svg")
-        if f"charts/{stem}.png" not in html_text:
-            errors.append(f"Chart PNG not referenced in index.html: charts/{stem}.png")
 
-    # 3. OG card.png (1200x630)
-    errors.extend(check_png(CARD_PNG, expected_dims=(1200, 630)))
+    # 2b. Required gateway links (Field Note #02, 5 templates, PDF paper, benchmark repo)
+    required_gateway_urls = (
+        "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+        "https://github.com/lennertvhoy/ProjectState_Template",
+        "https://github.com/lennertvhoy/StudyState_Template",
+        "https://github.com/lennertvhoy/RunbookState_Template",
+        "https://github.com/lennertvhoy/CourseState_Template",
+        "https://github.com/lennertvhoy/ResearchState_Template",
+        "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf",
+        "https://github.com/lennertvhoy/stateport-scaffolding-bench",
+    )
+    for req_url in required_gateway_urls:
+        if req_url not in html_text:
+            errors.append(f"Gateway index.html missing required URL: {req_url}")
+
+    # 3. OG card.png (1200x627)
+    errors.extend(check_png(CARD_PNG, expected_dims=(1200, 627)))
 
     # 4. Parse HTML for CSP, locale, inline scripts, anchors, relative links, visible text
     parser = PageAuditParser()
@@ -296,6 +308,7 @@ def main() -> int:
                 _walk_urls(data)
                 for expected_url in (
                     "https://lennertvhoy.github.io/harness-benchmark/",
+                    "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
                     "https://lennertvhoy.github.io/layer-8-5/",
                 ):
                     if expected_url not in all_urls:
@@ -307,7 +320,11 @@ def main() -> int:
         try:
             xtxt = (ROOT / xname).read_text(encoding="utf-8")
             ET.fromstring(xtxt)
-            for url in ("https://lennertvhoy.github.io/harness-benchmark/", "https://lennertvhoy.github.io/layer-8-5/"):
+            for url in (
+                "https://lennertvhoy.github.io/harness-benchmark/",
+                "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+                "https://lennertvhoy.github.io/layer-8-5/",
+            ):
                 if url not in xtxt:
                     errors.append(f"{xname} missing {url}")
         except Exception as exc:
