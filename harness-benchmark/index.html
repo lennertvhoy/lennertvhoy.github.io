@@ -51,9 +51,9 @@
   </script>
 
   <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226">
-  <link rel="stylesheet" href="styles.css?v=20261226b">
-  <script src="app.js?v=20261226c"></script>
+  <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226.3">
+  <link rel="stylesheet" href="styles.css?v=20261226.3">
+  <script src="app.js?v=20261226.3"></script>
 </head>
 <body class="essay hb-page" id="top">
   <a class="skip-link" href="#main">Ga naar inhoud</a>
@@ -76,11 +76,26 @@
         <h1 id="h-kernvraag">Programmeert een AI-assistent beter met meer instructies?</h1>
         <p class="hb-lead">Mag een studieprogramma dezelfde poging twee keer meetellen? Mijn test zei van niet. In de opdracht aan de AI-assistent was ik die regel vergeten.</p>
         <p id="scope-heading">Ik testte elf modelconfiguraties op zes programmeertaken in Python. Bij twintig vergelijkingen voor één sjabloon hielp extra uitleg gemiddeld niet. Leg zelf de opdracht naast de test. Je hebt enkel een browser nodig.</p>
+        <figure class="hb-count">
+          <svg viewBox="0 0 322 84" aria-hidden="true">
+            <defs>
+              <pattern id="trial" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="7" cy="7" r="4" fill="none" stroke="var(--subtle)" stroke-width="1.25"/>
+              </pattern>
+              <pattern id="failure" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="7" cy="7" r="5" fill="var(--accent)"/>
+              </pattern>
+            </defs>
+            <!-- Six rows of 23 trials. The first 23 + 13 missed a hidden test. -->
+            <path fill="url(#trial)" d="M182 14H322V84H0V28H182Z"/>
+            <path fill="url(#failure)" d="M0 0H322V14H182V28H0Z"/>
+          </svg>
+          <figcaption><strong>36 van de 138</strong> voltooide cloudproeven<br>Alle zichtbare tests geslaagd, minstens één verborgen test mislukt.</figcaption>
+        </figure>
         <p class="hb-actions">
           <a href="#testprompt">Controleer de opdracht</a>
           <a href="#tien-gevoelens">Kies een grafiek</a>
           <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" hreflang="en">Lees Field Note #02 [EN]</a>
-          <button type="button" id="hb-print-btn" hidden>Afdrukken / PDF</button>
         </p>
       </div>
     </header>
@@ -95,6 +110,7 @@
           <li><a href="#testprompt">Zelf proberen</a></li>
           <li><a href="#beperkingen">Bronnen en grafieken</a></li>
         </ol>
+        <button type="button" id="hb-print-btn" hidden>Afdrukken / PDF</button>
       </nav>
 
       <article class="hb-article">
@@ -107,6 +123,7 @@
             <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
           </ul>
           <p>Vergelijk de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> met de test. Welke nummers moeten uniek zijn? De opdracht zegt dat alleen over de antwoordopties.</p>
+          <p class="continue"><a href="#testprompt">Controleer de opdracht →</a></p>
         </section>
 
         <section id="meetopzet">
@@ -130,6 +147,11 @@
 
         <section id="testprompt">
           <h2 id="h-testprompt">Controleer je eigen opdracht</h2>
+          <p class="hb-question">“Lever vrijdag voor 17 uur in.” De leerling zit in Montréal, de school in Brussel. Om 17 uur in Brussel weigert de test de taak. Terecht?</p>
+          <details>
+            <summary>Welke vraag lost dit op?</summary>
+            <p>Beide tijdzones zijn verdedigbaar. Geldt 17 uur in Brussel of in Montréal?</p>
+          </details>
           <p>Vergelijk zelf of vraag je assistent om hulp.</p>
           <div class="hb-prompt-box">
             <div class="hb-prompt-head">
@@ -150,11 +172,6 @@
               </div>
               <pre class="hb-prompt-pre"><code id="prompt-en">Compare the failing test with my task description. What exactly does the test expect? Quote the sentence that requires that behaviour. If it is missing or ambiguous, what do we still need to decide? Leave the code and tests unchanged.</code></pre>
             </div>
-          </details>
-          <p>“Lever vrijdag voor 17 uur in.” De leerling zit in Montréal, de school in Brussel. Om 17 uur in Brussel weigert de test de taak. Terecht?</p>
-          <details>
-            <summary>Welke vraag lost dit op?</summary>
-            <p>Beide tijdzones zijn verdedigbaar. Geldt 17 uur in Brussel of in Montréal?</p>
           </details>
           <p>Probeer het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">Nederlandstalige testlabo</a> met JavaScript. Twee rijen mogen hetzelfde nummer hebben. Kies “Alleen de basistest” en vink controle 7 aan. Welke rij ging verloren?</p>
         </section>
@@ -182,7 +199,7 @@
             </ul>
           </details>
         </section>
-        <p>Kunnen twee programma’s evenveel tests doorstaan en toch andere fouten missen? <a href="https://lennertvhoy.github.io/layer-8-5/#lab-diff">Vergelijk zelf twee versies [EN]</a> in je browser.</p>
+        <p class="hb-next">Kunnen twee programma’s evenveel tests doorstaan en toch andere fouten missen? <a href="https://lennertvhoy.github.io/layer-8-5/#lab-diff">Vergelijk zelf twee versies [EN]</a> in je browser.</p>
         <details>
           <summary>Meer over controles op AI-assistenten [EN]</summary>
           <p>In <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Field Note #01 [EN]</a> ging ik na welke bestanden een assistent echt gelezen had. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents [EN]</a> leg ik uit wanneer ik zelf een wijziging wil goedkeuren.</p>

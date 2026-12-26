@@ -44,9 +44,9 @@
   </script>
 
   <script src="init.js"></script>
-  <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226">
-  <link rel="stylesheet" href="styles.css?v=20261226.2">
-  <script src="app.js?v=20261226.2" defer></script>
+  <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226.3">
+  <link rel="stylesheet" href="styles.css?v=20261226.3">
+  <script src="app.js?v=20261226.3" defer></script>
 </head>
 <body class="essay layer" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,12 +70,12 @@
         <h1>What can a coding agent change?</h1>
         <p class="hero-lead">You asked a coding assistant to read a folder and leave the files alone. What happens if the next message asks it to overwrite one?</p>
         <p>An agent is an artificial intelligence (AI) assistant that can act on your behalf. I call the permissions and checks that enforce your decisions outside the chat <strong>Layer 8.5</strong>. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call the decisions themselves Layer 9. Both names are teaching labels.</p>
-        <p><strong>Short route.</strong> <a href="#lab-lease">Set permissions</a>, <a href="#lab-card">review an export</a>, then <a href="#lab-diff">compare two checks</a>. For a shared folder, name one decision you make, one action the computer can refuse and one record you’d inspect.</p>
+        <p class="short-route"><strong>Short route.</strong> <a href="#lab-lease">Set permissions</a>, <a href="#lab-card">review an export</a>, then <a href="#lab-diff">compare two checks</a>. For a shared folder, name one decision you make, one action the computer can refuse and one record you’d inspect.</p>
       </div>
-      <aside aria-labelledby="map-heading">
+      <aside id="lab-index" aria-labelledby="map-heading">
         <h2 id="map-heading">Five browser labs</h2>
         <p>For developers, teachers and students. All five simulations need JavaScript. No installation or account required.</p>
-        <ol>
+        <ol class="route-list" role="list">
           <li><a href="#lab-lease">Limit an agent’s permissions</a></li>
           <li><a href="#lab-queue">Find stalled jobs</a></li>
           <li><a href="#lab-card">Review a change</a></li>
@@ -343,48 +343,48 @@
             <table>
               <thead>
                 <tr>
-                  <th>Domain</th>
-                  <th>Forecast statement</th>
-                  <th>Original range</th>
-                  <th>How to make it testable</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Forecast statement</th>
+                  <th scope="col">Original range</th>
+                  <th scope="col">How to make it testable</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Self-improvement (2027)</strong></td>
-                  <td>AI systems still need human help to build better successors reliably by December 2027.</td>
-                  <td>75–85%</td>
-                  <td>Define "reliable," cost ceiling, and independent replication before scoring.</td>
+                  <td data-label="Domain"><strong>Self-improvement (2027)</strong></td>
+                  <td data-label="Forecast statement">AI systems still need human help to build better successors reliably by December 2027.</td>
+                  <td data-label="Original range">75–85%</td>
+                  <td data-label="How to make it testable">Define "reliable," cost ceiling, and independent replication before scoring.</td>
                 </tr>
                 <tr>
-                  <td><strong>AI-assisted research (2027)</strong></td>
-                  <td>Researchers using AI finish experiments faster than before.</td>
-                  <td>80–90%</td>
-                  <td>Track wall-clock time to reproduced improvements, <em>including</em> human review.</td>
+                  <td data-label="Domain"><strong>AI-assisted research (2027)</strong></td>
+                  <td data-label="Forecast statement">Researchers using AI finish experiments faster than before.</td>
+                  <td data-label="Original range">80–90%</td>
+                  <td data-label="How to make it testable">Track wall-clock time to reproduced improvements, <em>including</em> human review.</td>
                 </tr>
                 <tr>
-                  <td><strong>Security incidents (2027)</strong></td>
-                  <td>Automated attacks on previously unknown flaws increase while the system that authenticates websites holds up.</td>
-                  <td>70–80%</td>
-                  <td>Separate incident counts from claims about core cryptographic primitives breaking.</td>
+                  <td data-label="Domain"><strong>Security incidents (2027)</strong></td>
+                  <td data-label="Forecast statement">Automated attacks on previously unknown flaws increase while the system that authenticates websites holds up.</td>
+                  <td data-label="Original range">70–80%</td>
+                  <td data-label="How to make it testable">Separate incident counts from claims about core cryptographic primitives breaking.</td>
                 </tr>
                 <tr>
-                  <td><strong>Market decline (2027)</strong></td>
-                  <td>Prices fall 20–35% or cloud providers restructure their debts while demand for AI keeps climbing.</td>
-                  <td>55–65%</td>
-                  <td>Specify the index, peak-to-trough window, and definition of restructuring.</td>
+                  <td data-label="Domain"><strong>Market decline (2027)</strong></td>
+                  <td data-label="Forecast statement">Prices fall 20–35% or cloud providers restructure their debts while demand for AI keeps climbing.</td>
+                  <td data-label="Original range">55–65%</td>
+                  <td data-label="How to make it testable">Specify the index, peak-to-trough window, and definition of restructuring.</td>
                 </tr>
                 <tr>
-                  <td><strong>Training scale (2028–2030)</strong></td>
-                  <td>At least one distributed run reaches ~10<sup>28</sup>–10<sup>29</sup> FLOP (floating-point operations) across sites.</td>
-                  <td>65–75%</td>
-                  <td>Require an independently documented training run rather than vendor teasers.</td>
+                  <td data-label="Domain"><strong>Training scale (2028–2030)</strong></td>
+                  <td data-label="Forecast statement">At least one distributed run reaches ~10<sup>28</sup>–10<sup>29</sup> FLOP (floating-point operations) across sites.</td>
+                  <td data-label="Original range">65–75%</td>
+                  <td data-label="How to make it testable">Require an independently documented training run rather than vendor teasers.</td>
                 </tr>
                 <tr>
-                  <td><strong>Energy reality (2028–2030)</strong></td>
-                  <td>Gas, grid upgrades, existing nuclear plants and renewables supply most new power. Small modular reactors and fusion play a smaller role.</td>
-                  <td>85–90%</td>
-                  <td>Fix the region, time span, and generation mix before comparing sources.</td>
+                  <td data-label="Domain"><strong>Energy reality (2028–2030)</strong></td>
+                  <td data-label="Forecast statement">Gas, grid upgrades, existing nuclear plants and renewables supply most new power. Small modular reactors and fusion play a smaller role.</td>
+                  <td data-label="Original range">85–90%</td>
+                  <td data-label="How to make it testable">Fix the region, time span, and generation mix before comparing sources.</td>
                 </tr>
               </tbody>
             </table>
@@ -415,31 +415,31 @@
             <table>
               <thead>
                 <tr>
-                  <th>Review step and source</th>
-                  <th>What to check</th>
-                  <th>What could still go wrong?</th>
+                  <th scope="col">Review step and source</th>
+                  <th scope="col">What to check</th>
+                  <th scope="col">What could still go wrong?</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Set the rule</strong><br><small>Stateware v2.0, a proposal for controlling agents</small></td>
-                  <td>Let the assistant edit a working copy. Keep the tests and permissions outside its control.</td>
-                  <td>Who would actually refuse a change to the tests?</td>
+                  <td data-label="Review step and source"><strong>Set the rule</strong><br><small>Stateware v2.0, a proposal for controlling agents</small></td>
+                  <td data-label="What to check">Let the assistant edit a working copy. Keep the tests and permissions outside its control.</td>
+                  <td data-label="What could still go wrong?">Who would actually refuse a change to the tests?</td>
                 </tr>
                 <tr>
-                  <td><strong>Track the job</strong><br><small><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, an essay on approvals</small></td>
-                  <td>Find the approval in the project records. Compare it with the time the export test started.</td>
-                  <td>An approved job may still be idle. <a href="#lab-queue">Try the queue in Lab 2</a>.</td>
+                  <td data-label="Review step and source"><strong>Track the job</strong><br><small><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, an essay on approvals</small></td>
+                  <td data-label="What to check">Find the approval in the project records. Compare it with the time the export test started.</td>
+                  <td data-label="What could still go wrong?">An approved job may still be idle. <a href="#lab-queue">Try the queue in Lab 2</a>.</td>
                 </tr>
                 <tr>
-                  <td><strong>Check the report</strong><br><small><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Invoice audit field note</a></small></td>
-                  <td>Did the tool return the whole export file? In the invoice exercise, the assistants found all eight planted flaws in each of five offline runs. Only three runs passed all eight repair checks.</td>
-                  <td>The field note describes two reports that listed <code>export.py</code> and <code>health.py</code> as inspected. The tool had returned only search matches.</td>
+                  <td data-label="Review step and source"><strong>Check the report</strong><br><small><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Invoice audit field note</a></small></td>
+                  <td data-label="What to check">Did the tool return the whole export file? In the invoice exercise, the assistants found all eight planted flaws in each of five offline runs. Only three runs passed all eight repair checks.</td>
+                  <td data-label="What could still go wrong?">The field note describes two reports that listed <code>export.py</code> and <code>health.py</code> as inspected. The tool had returned only search matches.</td>
                 </tr>
                 <tr>
-                  <td><strong>Compare tests</strong><br><small><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>, an app for reviewing changes</small></td>
-                  <td>Trace the edit. Give both test versions an export with one extra row from B.</td>
-                  <td>Both may accept the extra row if they only check that A’s orders appear.</td>
+                  <td data-label="Review step and source"><strong>Compare tests</strong><br><small><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>, an app for reviewing changes</small></td>
+                  <td data-label="What to check">Trace the edit. Give both test versions an export with one extra row from B.</td>
+                  <td data-label="What could still go wrong?">Both may accept the extra row if they only check that A’s orders appear.</td>
                 </tr>
               </tbody>
             </table>
@@ -501,56 +501,70 @@
           <div class="lab" id="lab-lease">
             <div class="lab-eyebrow">Lab 1 · Permissions</div>
             <h4>Can chat grant internet access?</h4>
-            <p class="lab-intro">The lease is a temporary grant. For the export exercise, first limit the assistant to reading the files. Under <strong>Template</strong>, clear <strong>run tests</strong>. Select <strong>Remove write access</strong>, then <strong>Ask in chat</strong>. Check the effective permissions. Try <strong>Approve outside chat</strong>, then predict what happens if you change the data level to <strong>SECRET</strong>. Test your prediction. Now reset, clear <strong>internet access</strong> under <strong>Host / Sandbox</strong> and approve again. Which restriction still applies?</p>
-            <details class="answer"><summary>Check both predictions</summary>
-              <p>Changing the data level to SECRET blocks the connection even if every box allows it. After reset, the host can refuse the same connection on its own. Approving the lease cannot change the host setting.</p>
-            </details>
-            <div class="lab-grid">
+            <p class="lab-intro">The lease is a temporary grant. For the export exercise, first limit the assistant to reading the files.</p>
+            <ol class="lab-steps">
+              <li>Under <strong>Template</strong>, clear <strong>run tests</strong>. Select <strong>Remove write access</strong>, then <strong>Ask in chat</strong>. Check the effective permissions.</li>
+              <li>Try <strong>Approve outside chat</strong>, then predict what happens if you change the data level to <strong>SECRET</strong>. Test your prediction.</li>
+              <li>Now reset, clear <strong>internet access</strong> under <strong>Host / Sandbox</strong> and approve again. Which restriction still applies?</li>
+            </ol>
+            <div class="lab-grid permissions">
+              <div class="permission-rows" aria-hidden="true">
+                <span>Action</span>
+                <span>read workspace</span>
+                <span>write staged</span>
+                <span>run tests</span>
+                <span>internet access</span>
+                <span>delete files</span>
+              </div>
               <div class="lab-control" role="group" aria-label="Template">
                 <div class="lab-control-title">Template</div>
-                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="read_workspace" checked> read workspace</label>
-                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="write_staged" checked> write staged</label>
-                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="run_tests" checked> run tests</label>
-                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="net_egress" checked> internet access</label>
-                <label class="check-row"><input type="checkbox" data-layer="template" data-default="off" value="delete_files"> delete files</label>
+                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="read_workspace" checked> <span>read workspace</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="write_staged" checked> <span>write staged</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="run_tests" checked> <span>run tests</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="template" data-default="on" value="net_egress" checked> <span>internet access</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="template" data-default="off" value="delete_files"> <span>delete files</span></label>
               </div>
               <div class="lab-control" role="group" aria-label="Operator Policy">
                 <div class="lab-control-title">Operator Policy</div>
-                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="read_workspace" checked> read workspace</label>
-                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="write_staged" checked> write staged</label>
-                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="run_tests" checked> run tests</label>
-                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="net_egress" checked> internet access</label>
-                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="off" value="delete_files"> delete files</label>
+                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="read_workspace" checked> <span>read workspace</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="write_staged" checked> <span>write staged</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="run_tests" checked> <span>run tests</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="on" value="net_egress" checked> <span>internet access</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="operator" data-default="off" value="delete_files"> <span>delete files</span></label>
               </div>
               <div class="lab-control" role="group" aria-label="Host / Sandbox">
                 <div class="lab-control-title">Host / Sandbox</div>
-                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="read_workspace" checked> read workspace</label>
-                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="write_staged" checked> write staged</label>
-                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="run_tests" checked> run tests</label>
-                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="net_egress" checked> internet access</label>
-                <label class="check-row"><input type="checkbox" data-layer="host" data-default="off" value="delete_files"> delete files</label>
+                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="read_workspace" checked> <span>read workspace</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="write_staged" checked> <span>write staged</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="run_tests" checked> <span>run tests</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="host" data-default="on" value="net_egress" checked> <span>internet access</span></label>
+                <label class="check-row"><input type="checkbox" data-layer="host" data-default="off" value="delete_files"> <span>delete files</span></label>
               </div>
-              <div class="lab-control">
-                <div class="lab-control-title">Data level</div>
-                <select id="lease-taint" class="lab-select" aria-label="Data level">
+              <div class="lab-control data-level">
+                <label class="lab-control-title" for="lease-taint">Data level</label>
+                <select id="lease-taint" class="lab-select" aria-label="Data level" aria-describedby="data-rule">
                   <option value="PUBLIC">PUBLIC</option>
                   <option value="UNTRUSTED">UNTRUSTED</option>
                   <option value="PERSONAL" selected>PERSONAL</option>
-                  <option value="WORK_INTERNAL">WORK_INTERNAL (blocks internet access)</option>
-                  <option value="SECRET">SECRET (blocks internet access)</option>
+                  <option value="WORK_INTERNAL">WORK_INTERNAL</option>
+                  <option value="SECRET">SECRET</option>
                 </select>
-                <p class="u-note-xs">The lease always blocks deletion. Change the data level to try a different scenario. Reset restores the starting settings.</p>
+                <p class="u-note-xs" id="data-rule">WORK_INTERNAL and SECRET block internet access. The lease always blocks deletion. Change the data level to try a different scenario. Reset restores the starting settings.</p>
               </div>
             </div>
             <div class="lab-btn-row">
-              <button id="lease-chat-override" class="lab-btn danger" type="button">Ask in chat</button>
               <button id="lease-narrow-btn" class="lab-btn" type="button">Remove write access</button>
+              <button id="lease-chat-override" class="lab-btn danger" type="button">Ask in chat</button>
               <button id="lease-resign-btn" class="lab-btn safe" type="button">Approve outside chat</button>
               <button id="lease-reset-btn" class="lab-btn" type="button">Reset</button>
             </div>
             <pre id="lease-output" class="lab-output u-m0"></pre>
+            <span id="effective-permissions" class="visually-hidden" role="status"></span>
             <div id="lease-status" class="lab-status ok" role="status" aria-live="polite"></div>
-            <p><a href="#lab-card">Next on the short route · Review the export</a> · <a href="#mcp-contract">Check an expiring grant</a></p>
+            <details class="answer"><summary>Check both predictions</summary>
+              <p>Changing the data level to SECRET blocks the connection even if every box allows it. After reset, the host can refuse the same connection on its own. Approving the lease cannot change the host setting.</p>
+            </details>
+            <p class="continue"><a href="#lab-card">Next on the short route · Review the export →</a><a href="#lab-queue">Lab 2 · Stalled jobs</a><a href="#mcp-contract">Check an expiring grant</a></p>
           </div>
 
           <!-- PRIMITIVE 2 -->
@@ -600,7 +614,7 @@
             </div>
             <div id="queue-output" class="lab-status blocked" role="status" aria-live="polite"></div>
             <button id="queue-reset" class="lab-btn u-mt-sm" type="button">Reset simulation</button>
-            <p><a href="#sql-contract">Rebuild the queue and test a failed run</a></p>
+            <p class="continue"><a href="#lab-card">Lab 3 · Review a change →</a><a href="#sql-contract">Rebuild the queue and test a failed run</a></p>
           </div>
 
           <!-- PRIMITIVE 4 -->
@@ -683,7 +697,7 @@
               <p>Delta compares the original (base) with the proposed copy (staged). The short codes identify versions. The lease limits which files can change. Eval shows the ordinary test result before and after the edit.</p>
               <p>Mutant shows whether the tests caught deliberate faults. Claims compares the assistant’s report with the files returned by the tool. Bounds lists refusals, repeated errors and the fraction of time spent waiting. The size target applies to the summary, excluding the full change and note.</p>
             </details>
-            <p><a href="#lab-diff">Next on the short route · Compare checks</a> · <a href="#read-log">Check a report against a tool log</a></p>
+            <p class="continue"><a href="#lab-diff">Next on the short route · Compare checks →</a><a href="#read-log">Check a report against a tool log</a></p>
           </div>
 
           <div data-depth-min="practical">
@@ -805,7 +819,8 @@ SELECT * FROM v_queue_health;</code></pre>
               <button class="lab-btn" type="button" data-diff-preset="replay">Load 5 examples</button>
               <button class="lab-btn" type="button" data-diff-preset="union">Fix all (6/6)</button>
             </div>
-            <div class="table-wrap tight">
+            <p class="continue"><a href="#diff-stats">Jump to scores ↓</a></p>
+            <div class="table-wrap tight" id="diff-cases">
               <table class="diff-table">
                 <thead>
                   <tr>
@@ -818,7 +833,8 @@ SELECT * FROM v_queue_health;</code></pre>
                 <tbody id="diff-tbody"></tbody>
               </table>
             </div>
-            <div id="diff-stats" class="summary-stats" aria-live="polite"></div>
+            <div id="diff-stats" class="summary-stats" aria-live="polite" aria-atomic="true"></div>
+            <p class="continue"><a href="#diff-cases">Review the rows ↑</a><a href="#lab-landlock">Lab 5 · Linux restrictions</a></p>
             <div id="custom-comparison" class="u-mt-md">
               <p>Try your own comparison. A <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">quiz checker</a> might miss a repeated attempt number. A <a href="../stateport-recovery/#example">recovery scorer</a> might accept an unauthorized retry. Choose three faults and arrange one gain, one loss and one miss by both versions. Can you keep the totals equal?</p>
               <p>Use JavaScript Object Notation (JSON), the text format shown below. Replace both samples with the same case names, using <code>"caught"</code> or <code>"missed"</code> for each result.</p>
@@ -834,6 +850,7 @@ SELECT * FROM v_queue_health;</code></pre>
               </div>
               <button id="diff-apply-json" class="lab-btn primary" type="button">Run custom comparison</button>
               <div id="diff-json-msg" class="u-mt-sm" role="status" aria-live="polite"></div>
+              <p class="continue"><a href="#diff-stats">See the scores ↑</a><a href="#lab-index">All five labs</a></p>
             </div>
           </div>
 
@@ -891,6 +908,7 @@ SELECT * FROM v_queue_health;</code></pre>
             </select>
             <div id="ll-output" aria-live="polite"></div>
             <details class="answer"><summary>ABI 8 is available. What should the running program demonstrate?</summary><p>Look for a record that the program requested the rule for all threads and that Linux accepted it. In a disposable test, check an allowed and a refused action from each thread. A feature list alone leaves both steps unverified.</p></details>
+            <p class="continue"><a href="#workshop">Try the classroom workshop →</a><a href="#lab-index">All five labs</a></p>
           </div>
 
         </section>
@@ -929,7 +947,7 @@ SELECT * FROM v_queue_health;</code></pre>
                 <label class="check-row"><input type="checkbox" value="rows.py"> rows.py</label>
                 <label class="check-row"><input type="checkbox" value="health.py"> health.py</label>
               </fieldset>
-              <button class="lab-btn" type="button" id="check-reads">Check my evidence</button>
+              <button class="lab-btn primary" type="button" id="check-reads">Check my evidence</button>
               <p id="read-feedback" role="status" aria-atomic="true"></p>
             </div>
             <h3>Three prompts for the workshop</h3>
@@ -972,36 +990,36 @@ Write down the expected and actual lists. What check would distinguish them?</co
             <table>
               <thead>
                 <tr>
-                  <th>Window</th>
-                  <th>Focus</th>
-                  <th>Concrete deliverables</th>
-                  <th>Stop / gate condition</th>
+                  <th scope="col">Window</th>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Concrete deliverables</th>
+                  <th scope="col">Stop / gate condition</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Days 1–3</strong></td>
-                  <td>Check the build</td>
-                  <td>Record which source revision produced the test build.</td>
-                  <td>A second person can verify where the build came from.</td>
+                  <td data-label="Window"><strong>Days 1–3</strong></td>
+                  <td data-label="Focus">Check the build</td>
+                  <td data-label="Concrete deliverables">Record which source revision produced the test build.</td>
+                  <td data-label="Stop / gate condition">A second person can verify where the build came from.</td>
                 </tr>
                 <tr>
-                  <td><strong>Days 4–12</strong></td>
-                  <td>Try the review screen</td>
-                  <td>Ask five people to review the same change with a planted error.</td>
-                  <td>If three or more miss it, revise the screen and repeat with a fresh example.</td>
+                  <td data-label="Window"><strong>Days 4–12</strong></td>
+                  <td data-label="Focus">Try the review screen</td>
+                  <td data-label="Concrete deliverables">Ask five people to review the same change with a planted error.</td>
+                  <td data-label="Stop / gate condition">If three or more miss it, revise the screen and repeat with a fresh example.</td>
                 </tr>
                 <tr>
-                  <td><strong>Days 13–45</strong></td>
-                  <td>Enforce permissions</td>
-                  <td>Protect the tests, limit network access and keep a record of tool actions.</td>
-                  <td>All five checks below give the expected result.</td>
+                  <td data-label="Window"><strong>Days 13–45</strong></td>
+                  <td data-label="Focus">Enforce permissions</td>
+                  <td data-label="Concrete deliverables">Protect the tests, limit network access and keep a record of tool actions.</td>
+                  <td data-label="Stop / gate condition">All five checks below give the expected result.</td>
                 </tr>
                 <tr>
-                  <td><strong>Days 46–90</strong></td>
-                  <td>Repeat independently</td>
-                  <td>Ask another team to run the checks on a clean installation.</td>
-                  <td>Investigate any result they cannot reproduce.</td>
+                  <td data-label="Window"><strong>Days 46–90</strong></td>
+                  <td data-label="Focus">Repeat independently</td>
+                  <td data-label="Concrete deliverables">Ask another team to run the checks on a clean installation.</td>
+                  <td data-label="Stop / gate condition">Investigate any result they cannot reproduce.</td>
                 </tr>
               </tbody>
             </table>

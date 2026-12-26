@@ -21,9 +21,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="essays.css?v=20261226">
-  <link rel="stylesheet" href="reading.css?v=20261226.2">
-  <script src="reading.js?v=20261226.2"></script>
+  <link rel="stylesheet" href="essays.css?v=20261226.3">
+  <link rel="stylesheet" href="reading.css?v=20261226.3">
+  <script src="reading.js?v=20261226.3"></script>
 </head>
 <body class="essay reading technical" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,15 +47,22 @@
         <p>StatePort runs study and project apps on your computer. You control what an artificial intelligence (AI) assistant may do with your files. I tested two older versions, Alpha.24 and Alpha.26. The Alpha.26 source is archived and read-only.</p>
         <p>These notes explain what I measured and what I’d test before replacing the program. If a student stops sharing a lesson, could restoring an old copy let the tutor back in?</p>
         <p>You can follow the examples in a browser without an account or installation. Start with the <a href="index.html#lesson">sample lesson</a> to see why a student’s wrong answer is worth keeping.</p>
-        <p>Choose a test for your project. <a href="#upgrade">Restore an app that can’t make a backup</a>, <a href="#readings">investigate low available memory</a> or <a href="#evidence">challenge a scorer that accepted an extra attempt</a>.</p>
       </div>
+      <nav class="sample" aria-labelledby="test-choices">
+        <h2 id="test-choices">Choose a test for your project</h2>
+        <ol class="route-list" role="list">
+          <li><a href="#upgrade">Restore an app that can’t make a backup</a></li>
+          <li><a href="#readings">Investigate low available memory</a></li>
+          <li><a href="#evidence">Challenge a scorer that accepted an extra attempt</a></li>
+        </ol>
+      </nav>
       <details class="scope">
         <summary>Which versions and systems do these tests cover?</summary>
         <p>The Windows tests used Alpha.24 and Alpha.26. The <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 source</a> is archived and read-only. The recovery features described here are proposals.</p>
         <p><a href="https://lennertvhoy.github.io/StatePort-Site/download/">StatePort Alpha.41</a> runs on Linux x86-64 or directly on Windows 10/11 x64 with Python 3.11+ and Git for Windows. Native Windows has no Linux sandbox. For Linux isolation, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).</p>
       </details>
     </header>
-    <div class="reader-layout">
+    <div class="reader-layout" id="contents">
       <nav class="contents" aria-label="On this page">
         <p>On this page</p>
         <ol>
@@ -85,6 +92,7 @@
               <p role="status" aria-atomic="true"></p>
             </fieldset>
           <p>Recovering Alpha.24 still left the move to Alpha.26 unfinished. A replacement installer needs to handle three starting points on its own. Try a clean machine, a working old installation and the stopped installation left by a failed upgrade. Interrupt the update and check that one usable version comes back with the same saved answer and pending exercise.</p>
+          <p class="continue"><a href="#readings">Explore the memory readings →</a><a href="#contents">All test notes ↑</a></p>
         </section>
         <section id="memory" aria-labelledby="memory-heading">
           <h2 id="memory-heading">What the memory figures count</h2>
@@ -135,6 +143,7 @@
             <p>The published 95th percentile uses inclusive linear interpolation. Number the sorted values from 1. The position is 1 + 0.95 × (152 − 1) = 144.45. Move 45% of the way from value 144 (2,921.9) to value 145 (2,922.1). That gives 2,921.99 MiB, rounded to 2,922.</p>
             <p>The clock starts at the first sample. The file records neither the request to open a lesson nor when the student could use it. Time both events separately to measure the delay.</p>
           </details>
+          <p class="continue"><a href="#comparison">Plan a fair comparison →</a><a href="#evidence">Check the scorer</a></p>
           <h3 id="linux">How much did three Python programs use?</h3>
           <p>On December 18, 2026, a development copy of StatePort Alpha.27 ran directly on Linux. All three programs were written in Python. Each start used a fresh folder. Three seconds after the programs were ready, the measurement divided shared memory among the processes using it. The web service displays pages, the control service handles requests and the worker waits for jobs.</p>
           <table class="numbers"><caption>Alpha.27 on Linux, in mebibytes (MiB)</caption>
@@ -326,6 +335,7 @@
 </tbody>
 </table>
           <p>The test also supplied five successful pilot chains. The scorer reported reliability even though the pilot rules allowed only a demonstration that it could be done. These are local results from simulated records, separate from the 61 faults in the reference program.</p>
+          <p class="continue"><a href="index.html#example">Try reversing the rows →</a><a href="#experiments">Plan your own tests</a></p>
           <h3 id="records">Checking the record before counting it</h3>
           <p>Record the plan before the first build. Fix the model, settings, difficulty, rules and test versions. Give every attempt its own number. Confirm that each tested output really became the next builder. Retain failures, interruptions and any permitted replacement for a documented outage. Flag an unexplained repeat before calculating the score. <a href="index.html#example">Reverse two rows</a> and <a href="../layer-8-5/#lab-diff">compare the checks case by case</a>.</p>
           <p>Give the program that checks the results, the examiner, its own account. The worker must be unable to edit the examiner or obtain its signing key. The examiner can sign each result with a digital signature such as <a href="https://www.rfc-editor.org/rfc/rfc8032">Ed25519</a>. Include the sequence number and a fingerprint of the preceding result, a number calculated from its exact contents. Use <a href="https://www.rfc-editor.org/rfc/rfc8785">one agreed encoding</a> so different readers verify the same bytes.</p>

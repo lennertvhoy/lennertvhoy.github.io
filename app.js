@@ -631,6 +631,10 @@
           });
         }
 
+        if (Array.isArray(data.stateport_pages)) {
+          data.stateport_pages.forEach(pushItem);
+        }
+
         if (Array.isArray(data.archived_repositories)) {
           data.archived_repositories.forEach(function (repo) {
             pushItem({
@@ -750,11 +754,19 @@
       if (hay.indexOf(tok) === -1) {
         return 0;
       }
+      if (titleLow.indexOf(tok) === -1 && item.url.startsWith("https://lennertvhoy.github.io/StatePort-Site/") &&
+          item.url.split("/").pop().split(/[.\-]/).includes(tok)) {
+        score += 2;
+      }
       if (titleLow.indexOf(tok) !== -1) {
         score += 4;
       } else {
         score += 1;
       }
+    }
+    // A project name should take readers to its homepage before secondary resources.
+    if (item.kind === "StatePort" && item.url.endsWith("/StatePort-Site/")) {
+      score += 1;
     }
     return CURATED_TIER_BONUS + score;
   }
@@ -891,7 +903,7 @@
       });
     }
 
-    var maxVisible = 24;
+    var maxVisible = tokens.length ? 48 : 24;
     filteredItems = scored.slice(0, maxVisible).map(function (entry) {
       return entry.item;
     });

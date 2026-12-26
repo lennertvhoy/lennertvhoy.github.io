@@ -1,11 +1,11 @@
 /* Shared by the recovery essay, its test notes, Layer 8.5 and the Dutch summary. */
 .essay {
   color-scheme: light;
-  --paper: #faf8f2;
-  --ink: #23221f;
+  --paper: #fbf9f3;
+  --ink: #1e202b;
   --muted: #50515d;
   --subtle: #63616a;
-  --accent: #91304d;
+  --accent: #982344;
   --rule: #cec9bf;
   --rule-strong: #afa6a1;
   --panel: #f3efe9;
@@ -32,11 +32,11 @@
 @media screen {
   [data-theme="dark"] .essay { color-scheme: dark; }
   .essay {
-    --paper: light-dark(#faf8f2, #141d2a);
-    --ink: light-dark(#23221f, #f2efe7);
+    --paper: light-dark(#fbf9f3, #141d2a);
+    --ink: light-dark(#1e202b, #f2efe7);
     --muted: light-dark(#50515d, #c2c7d4);
     --subtle: light-dark(#63616a, #afb6c5);
-    --accent: light-dark(#91304d, #ed9db1);
+    --accent: light-dark(#982344, #ed9db1);
     --rule: light-dark(#cec9bf, #414b58);
     --rule-strong: light-dark(#afa6a1, #667088);
     --panel: light-dark(#f3efe9, #1d273d);
@@ -46,7 +46,9 @@
 .essay a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .essay a:hover { text-decoration-thickness: 2px; }
 .essay :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.essay summary { cursor: pointer; color: var(--accent); font: 600 .96rem/1.5 var(--sans); padding: .6rem 0; }
+.essay .skip-link { color: var(--accent-ink); }
+.essay summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.essay summary { min-height: 2.75rem; cursor: pointer; color: var(--accent); font: 600 .96rem/1.5 var(--sans); padding: .6rem 0; }
 .essay details[open] > summary { margin-bottom: .35rem; }
 .essay .essay-mast, .essay .essay-end {
   display: flex;
@@ -57,12 +59,14 @@
   font: 500 .96rem/1.4 var(--sans);
 }
 .essay .essay-mast {
+  width: 100%;
+  padding-inline: calc((100% - var(--frame)) / 2);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: 5.25rem;
+  min-height: 4.75rem;
   column-gap: 1rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .essay-mast nav { display: flex; gap: clamp(1.6rem, 3vw, 2.85rem); }
 .essay .essay-mast a, .essay .essay-mast button {
@@ -70,7 +74,7 @@
   background: transparent;
   color: var(--ink);
   border: none;
-  padding: .72rem 0;
+  padding: .65rem 0;
   min-height: 2.75rem;
   font: inherit;
   text-decoration: none;
@@ -78,10 +82,10 @@
 }
 .essay .essay-mast .essay-home {
   margin-right: auto;
-  font: 600 1.55rem/1.1 "Times New Roman", Times, "Liberation Serif", serif;
+  font: 700 1.375rem/1.1 "Times New Roman", Times, "Liberation Serif", serif;
   letter-spacing: -.035em;
 }
-.essay .essay-mast button { justify-self: end; font-size: .92rem; color: var(--muted); }
+.essay .essay-mast button { justify-self: end; font-size: .92rem; min-width: 2.75rem; color: var(--muted); }
 .essay .essay-mast [hidden] { display: none; }
 .essay .essay-mast :is([aria-current], a:hover, button:hover) {
   color: var(--accent);
@@ -98,25 +102,60 @@
 }
 .essay-end > :first-child { margin-right: auto; }
 .essay .essay-end a { display: inline-block; padding-block: .6rem; }
-@media (max-width: 65.625rem) {
+@media (max-width: 58rem) {
   .essay .essay-mast { grid-template-columns: 1fr auto auto; column-gap: 2rem; }
 }
 @media (max-width: 52.5rem) {
-  .essay .essay-mast .essay-home { font-size: clamp(1.15rem, 5.5vw, 1.5rem); }
-  .essay .essay-mast { display: flex; flex-wrap: wrap; padding-block: .32rem .15rem; column-gap: .4rem; }
+  .essay .essay-mast .essay-home { font-size: 1.175rem; }
+  .essay .essay-mast { display: flex; flex-wrap: wrap; padding-block: .1rem; column-gap: .4rem; }
   .essay-mast nav {
     order: 1;
     flex: 0 0 100%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
-    font-size: .92rem;
+    font-size: .9375rem;
     text-align: center;
   }
   .essay .essay-mast nav a { white-space: nowrap; }
   .essay .essay-end > :first-child { flex-basis: 100%; }
 }
+/* Shared routes in the article margins and at the end of exercises. */
+.essay .route-list { margin: 0; padding: 0; list-style: none; counter-reset: route; }
+.essay .route-list li { counter-increment: route; }
+.essay .route-list a {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: baseline;
+  padding: .65rem 0;
+  min-height: 2.75rem;
+  font: 550 1rem/1.45 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+}
+.essay .route-list a::before {
+  content: counter(route, decimal-leading-zero);
+  color: var(--accent);
+  font: .85rem var(--mono);
+}
+.essay .route-list a:hover, .essay .route-list a:focus-visible { color: var(--accent); text-decoration: underline; }
+.essay .continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  margin: 1.1rem 0 0;
+  font: 500 .96rem/1.5 var(--sans);
+}
+.essay .continue a { display: inline-block; padding-block: .65rem; min-height: 2.75rem; }
+.essay .continue a:first-child { font-weight: 650; }
+.essay .continue a + a { color: var(--muted); }
+.essay :is(.contents, .hb-toc, .toc) a:hover { color: var(--accent); text-decoration: underline; }
+@media screen and (prefers-reduced-motion: reduce) {
+  .essay * { transition: none !important; }
+}
 @media print {
+  .essay .continue { display: none; }
   .essay .essay-mast, .essay .essay-end { display: none; }
   .essay details::details-content { content-visibility: visible; }
 }

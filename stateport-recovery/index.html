@@ -21,9 +21,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="essays.css?v=20261226">
-  <link rel="stylesheet" href="reading.css?v=20261226.2">
-  <script src="reading.js?v=20261226.2"></script>
+  <link rel="stylesheet" href="essays.css?v=20261226.3">
+  <link rel="stylesheet" href="reading.css?v=20261226.3">
+  <script src="reading.js?v=20261226.3"></script>
 </head>
 <body class="essay reading" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,8 +45,9 @@
         <h1>What can StatePort do that a folder can’t?</h1>
         <p class="first">You order an extra exercise from an online tutor. Your laptop shuts down before the reply arrives. If you ask again, will you pay twice?</p>
         <p>StatePort runs study and project apps on your computer. You decide what an artificial intelligence (AI) assistant can do with your files. A folder can keep your old answers. It can’t tell you whether the tutor got your order.</p>
-        <p>I’d have StatePort save the order and its reference number in the lesson folder, then send both to the tutor. When you reopen the lesson, the app could ask the tutor about that number. If payment is still uncertain, it would wait while you check your bill.</p>
         <p>Students and teachers can try the <a href="#lesson">fictional lesson</a> and <a href="#request">interrupted order</a> in a browser with JavaScript. No account or installation is needed. The exercise never contacts a tutor or sends a paid request.</p>
+        <p class="continue"><a href="#backpack">Try the backpack question →</a><a href="#example">Test the scorer</a></p>
+        <p>I’d have StatePort save the order and its reference number in the lesson folder, then send both to the tutor. When you reopen the lesson, the app could ask the tutor about that number. If payment is still uncertain, it would wait while you check your bill.</p>
       </div>
       <aside class="sample" aria-labelledby="sample-title">
         <h2 id="sample-title">Inside a saved lesson</h2>
@@ -96,13 +97,13 @@
           </figure>
           <p>If you’d kept only the correct answer, €12, a teacher would have no idea where you went wrong. Show them the €68 and they have a clue. It’s exactly what you’d <em>pay</em>. You might already know how to calculate a percentage.</p>
           <p>The same text file includes a second question. It asks for both amounts to find out whether you can tell them apart. You can try it here without an account or installation.</p>
-          <p class="problem">A backpack costs €60. It’s 10% off. How much do you save, and how much do you pay?</p>
+          <p class="problem" id="backpack">A backpack costs €60. It’s 10% off. How much do you save, and how much do you pay?</p>
           <p class="paper lines">You save €__________ <span>You pay €__________</span></p>
           <ol class="paper" id="record-on-paper" aria-label="Checked answers"></ol>
           <form id="practice" class="practice" hidden autocomplete="off" novalidate>
             <fieldset>
               <legend>Try it here if you like</legend>
-              <p id="entry-hint">Enter both amounts in euros and choose <strong>Check my answer</strong>. You can try again. A link called <strong>Save the answers as text</strong> appears after the first check. One download keeps the original €68 and every backpack answer you’ve checked so far. Leaving or reloading this page clears your entries.</p>
+              <p id="entry-hint">Enter both amounts in euros and choose <strong>Check my answer</strong>. You can try again.</p>
               <div class="amounts">
                 <label for="saving">You save (€)
                   <input id="saving" aria-describedby="entry-hint" type="text" inputmode="decimal" maxlength="12" required>
@@ -116,6 +117,8 @@
                 <button id="show-answer" type="button" aria-controls="answer-key" aria-expanded="false">Show the calculation</button>
               </div>
               <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+              <p class="record-hint">A link called <strong>Save the answers as text</strong> appears after the first check. One download keeps the original €68 and every backpack answer you’ve checked so far.</p>
+              <p class="record-warning">Leaving or reloading this page clears your entries.</p>
               <p id="save-record" hidden><a download="discounts.txt" id="download-answers">Save the answers as text</a>. Open the file in any text editor. It keeps the original €68 and every backpack answer you checked, even the ones you corrected. Save again after another try.</p>
             </fieldset>
           </form>
@@ -124,6 +127,7 @@
           <details><summary>What the history adds</summary>
             <p>The text keeps the jacket answer and both backpack attempts. The first backpack answer repeats the mix-up, and the correction shows that the student could separate the amounts on a second try. A final score alone loses that sequence.</p>
           </details>
+          <p class="continue"><a href="#request">Follow the interrupted order →</a><a href="#lesson">Review the jacket example</a></p>
           <p>What would the new tutor do with your answer? If you put the price in the space for the saving again, the tutor might ask how much of your €60 would still be in your pocket as you left the shop. If you got both amounts right, there may be no reason to repeat the lesson.</p>
           <p>An answer sheet like this fits in a plain text file. You or a teacher can read it in any text editor. You decide whether to show it to a new tutor. For a longer course, you could use <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, a template for tracking what you’ve learned and what to review. You need neither that template nor StatePort, the program that runs the study app, to open the answer sheet. What changes if you ask an online tutor for another exercise and it costs money?</p>
         </section>
@@ -263,7 +267,7 @@
             <p><a href="scoring-examples.zip" download>Download the counting rule and both practice files (ZIP)</a>. The original file has no approval column. Its rule allows no retries. Shuffle the rows, group by chain and build, and select attempt number 1. Which build repeats?</p>
             <p>In the second example an outage interrupted the first attempt at chain 20, build 4. A separate approval record allows exactly attempt 2 to replace it. The retry passes, so all 20 chains count. Remove that approval on a copy. The count should fall to 19 again.</p>
           </figure>
-          <p>Try <a href="../layer-8-5/#lab-diff">comparing two sets of checks</a>. Can a new scorer catch the repeated quiz number but miss an unauthorized retry and still earn the same total?</p>
+          <p class="note-link">Try <a href="../layer-8-5/#lab-diff">comparing two sets of checks</a>. Can a new scorer catch the repeated quiz number but miss an unauthorized retry and still earn the same total?</p>
           <p>A student who gave the price of a jacket when asked for the saving could get the next question right. You’d still want a record of the first mistake. Here, losing the first attempt actually changes the score.</p>
           <p>Even when every result is counted correctly, four successful builds make just one successful chain. It takes independent repeats to say how often it works. If only the easiest runs reach build four, that build might look unusually cheap. The results need to include every failure, how many runs reached each stage and what the failed attempts cost.</p>
           <p>Letting each new coding agent build the next one for four rounds could become a <a href="tests.html#experiments">periodic test for missing rules</a>. The working version should stay in place until the replacement can do the job.</p>

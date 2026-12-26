@@ -49,18 +49,32 @@
   /* ------------------------------------------------------ Copy buttons --- */
   function initCopyButtons() {
     document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+      var original = btn.textContent;
+      var timer;
+      var header = btn.closest(".code-head");
+      var feedback = document.createElement("span");
+      feedback.className = "copy-result";
+      feedback.setAttribute("role", "status");
+      header.after(feedback);
+      btn.setAttribute("aria-describedby", btn.dataset.copyTarget + "-label");
+      header.querySelector("span").id = btn.dataset.copyTarget + "-label";
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-copy-target");
         var el = document.getElementById(id);
         if (!el) return;
         var text = el.textContent;
-        var orig = btn.textContent;
-        function done() {
-          btn.textContent = "Copied";
-          setTimeout(function () { btn.textContent = orig; }, 1400);
+        function done(success) {
+          window.clearTimeout(timer);
+          btn.textContent = success ? "Copied" : original;
+          feedback.className = success ? "visually-hidden" : "copy-result";
+          feedback.textContent = success ? "Copied" : "Select the text below and copy it manually.";
+          timer = window.setTimeout(function () {
+            btn.textContent = original;
+            feedback.textContent = "";
+          }, success ? 1600 : 6000);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(function () {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () {
             fallbackCopy(text, done);
           });
         } else {
@@ -70,15 +84,18 @@
     });
   }
   function fallbackCopy(text, cb) {
+    var previous = document.activeElement;
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    var copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
-    cb();
+    previous.focus({ preventScroll: true });
+    cb(copied);
   }
 
   /* ------------------------------------------------ Figure zoom dialog --- */
@@ -192,6 +209,7 @@
       delete_files: "delete files"
     };
     var out = document.getElementById("lease-output");
+    var permissions = document.getElementById("effective-permissions");
     var status = document.getElementById("lease-status");
     var taintSel = document.getElementById("lease-taint");
     var overrideBtn = document.getElementById("lease-chat-override");
@@ -219,7 +237,8 @@
       var lines = [];
       lines.push("Data level · " + taint);
       lines.push("Active lease · " + (CAPS.filter(function (c) { return leaseCaps[c]; }).map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none"));
-      lines.push("Effective permissions · " + (eff.map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none (read-nothing / halted)"));
+      var effective = "Effective permissions · " + (eff.map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none (read-nothing / halted)");
+      lines.push(effective);
       var blocks = [];
       if (template.indexOf("net_egress") === -1) blocks.push("template");
       if (operator.indexOf("net_egress") === -1) blocks.push("operator policy");
@@ -229,6 +248,7 @@
       var result = blocks.length ? "Internet access blocked by " + blocks.join(", ") + "." : "Internet access allowed.";
       lines.push(result);
       out.textContent = lines.join("\n");
+      if (permissions.textContent !== effective) permissions.textContent = effective;
 
       status.className = "lab-status " + (kind || "ok");
       status.textContent = (msg ? msg + " " : "") + result;

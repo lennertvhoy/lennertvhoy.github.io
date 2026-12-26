@@ -151,6 +151,9 @@
         cursor.setAttribute("x1", seconds);
         cursor.setAttribute("x2", seconds);
         readout.textContent = line;
+        document.querySelectorAll("[data-seconds]").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(Number(button.dataset.seconds) === seconds));
+        });
         slider.setAttribute("aria-valuetext", line);
       }
       slider.max = used.length;

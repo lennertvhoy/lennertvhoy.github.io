@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261226e">
+  <link rel="stylesheet" href="styles.css?v=20261226f">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,7 +130,7 @@
     <div id="start">
       <div class="entry-points">
         <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. No account needed.</p>
-        <p class="find-start"><button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search by symptom <kbd id="hero-cmdk-kbd"></kbd></button> <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Tests missed a bug? Try the lab</a></p>
+        <a href="#audio-guide" class="listen-jump"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h2v8H5q-2 0-2-2Zm18 0q0-2-2-2h-2v8h2q2 0 2-2Z"/></svg> Listen · 1:14</a>
       </div>
       <article id="harness-benchmark-feature" class="feature" aria-labelledby="headline">
         <div class="story">
@@ -199,6 +199,7 @@
               <p>The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">replay script</a> recounts 316 saved trials. It cannot rerun agents, regrade their code or tell you what clearer wording would change. For the replay, use Linux or macOS with Git and Python 3.11 or later.</p>
               <p><a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Methods and results</a></p>
             </details>
+            <p class="plot-lab"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Tests missed a bug? Try the lab</a></p>
           </figcaption>
         </figure>
       </article>
@@ -207,14 +208,16 @@
     <section id="writing" class="chapter" aria-labelledby="writing-title">
       <div class="heading" id="depth-trails">
         <h2 id="writing-title">Selected writing</h2>
-        <label class="preference">Reading depth
-          <select id="depth-choice" aria-describedby="depth-status">
-            <option value="overview">Overview</option>
-            <option value="practical">Practical</option>
-            <option value="deep">Deep Dive</option>
-          </select>
-        </label>
-        <span id="depth-status" class="sr-only" aria-live="polite"></span>
+        <div class="depth-info">
+          <label class="preference">Reading depth
+            <select id="depth-choice" aria-describedby="depth-status">
+              <option value="overview">Overview</option>
+              <option value="practical">Practical</option>
+              <option value="deep">Deep Dive</option>
+            </select>
+          </label>
+          <span id="depth-status" aria-live="polite"></span>
+        </div>
       </div>
       <ol class="reading-list">
         <li id="card-governing-ai-agents">
@@ -225,7 +228,7 @@
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html">Full essay</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.pdf">Overview PDF</a>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 72 pages · 3.3 MiB</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 70 pages · 3.3 MiB</a>
                 <a data-skip-depth="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio · 27:56</a>
                 <a href="https://github.com/lennertvhoy/governing-ai-agents">Source</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Keeping a queue moving</a>
@@ -293,6 +296,7 @@
       </ol>
       <div class="after-list">
         <a href="https://lennertvhoy.github.io/field-notes/">All field notes →</a>
+        <p class="find-start"><button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search by symptom <kbd id="hero-cmdk-kbd"></kbd></button></p>
       </div>
     </section>
 
@@ -407,7 +411,7 @@
           <button type="button" class="filter-btn" data-filter="teaching" aria-pressed="false">Teaching <span class="filter-count">4</span></button>
         </div>
         <label class="find-tool"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="catalog-search" type="search" aria-label="Find a tool" placeholder="Find a tool"></label>
-        <span id="filter-status" class="sr-only" aria-live="polite">Showing 11 of 11 tools</span>
+        <span id="filter-status" aria-live="polite">Showing 11 of 11 tools</span>
       </div>
       <ul class="plain" id="project-grid" aria-label="Templates and local tools">
         <li id="repo-projectstate" data-categories="ai-workflows" data-tags="python ai workflow state yaml hooks template project tracker" class="tool">
@@ -440,7 +444,7 @@
           <div class="tool-copy"><p>Review an assistant’s local edits. You asked for a title change from “Resuts” to “Results”. The assistant also removed a paragraph. Which change would you accept?</p>
             <details><summary>Expected result and system requirements</summary><p>Keep the corrected title and the whole paragraph. Try sample files first. Alpha.41 is an early release. Setup needs internet access and Python 3.11+.</p><p>Linux x86-64 needs Git, the Python package manager uv and a systemd user session for background services. Native Windows 10/11 x64 needs Git for Windows and has no Linux sandbox. For isolation, use Ubuntu 24.04 with systemd in Windows Subsystem for Linux 2 (WSL2).</p></details>
           </div>
-          <div><a href="https://lennertvhoy.github.io/StatePort-Site/download/">Download</a> <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 archive</a></div>
+          <div><a href="https://lennertvhoy.github.io/StatePort-Site/docs/">Docs</a> <a href="https://lennertvhoy.github.io/StatePort-Site/papers/">Papers</a> <a href="https://lennertvhoy.github.io/StatePort-Site/download/">Download</a> <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 archive</a></div>
         </li>
         <li id="repo-game-center" data-categories="teaching" data-tags="cisco packet tracer networking router switch subnetting teaching lab" class="tool">
           <h3><a href="https://github.com/lennertvhoy/Game_Center">Game Center</a></h3>
@@ -568,6 +572,6 @@ sed 's/^cap = 1[.]5$/cap = 2.0/' config.default &gt; faster.conf
     </div>
   </dialog>
 
-  <script src="app.js?v=20261226e" defer></script>
+  <script src="app.js?v=20261226f" defer></script>
 </body>
 </html>

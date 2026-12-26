@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-26T10:15:38Z",
+  "updated_at": "2026-12-26T10:48:11Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -352,7 +352,7 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 72,
+    "pdf_pages": 70,
     "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
@@ -852,6 +852,218 @@
       "category": "generative-art",
       "archived": true,
       "summary": "Completed, archived generative art experiment with an interactive visual pass explorer and 4K lightbox gallery: Blender 3D relief passes transformed into Japanese sumi-e ink, sacred geometry, and molten gold."
+    }
+  ],
+  "stateport_pages": [
+    {
+      "kind": "StatePort",
+      "title": "Review AI edits to local files with StatePort",
+      "subtitle": "See how to check proposed changes in your browser and keep a record on your computer.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/",
+      "keywords": "StatePort home overview open source local apps plain files coding assistant early alpha Linux Windows"
+    },
+    {
+      "kind": "StatePort",
+      "title": "StatePort catalog of ten offline starter apps",
+      "subtitle": "After setup, plan lessons or track expenses offline without an account.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/catalog/",
+      "keywords": "StatePort catalog starters offline apps audience lab lesson prep expenses receipts project handoff incident postmortem"
+    },
+    {
+      "kind": "Docs",
+      "title": "StatePort docs for setup and everyday use",
+      "subtitle": "Find a guide to installing the app, trying the study sample or recovering your files.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/",
+      "keywords": "StatePort docs documentation guides help getting started tutorials examples approvals backups troubleshooting"
+    },
+    {
+      "kind": "Docs",
+      "title": "Install and open StatePort on Linux or Windows",
+      "subtitle": "Verify Alpha.41 and open it locally, or find the older Alpha.26 Ubuntu walkthrough.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/getting-started.html",
+      "keywords": "StatePort setup install windows ubuntu verify getting started Linux x64 native Windows 10 11 WSL2 download Python Git PowerShell cosign signature checksum"
+    },
+    {
+      "kind": "Docs",
+      "title": "Review your first AI file change in StatePort",
+      "subtitle": "Run an app check, request a small edit and decide whether to apply it.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/everyday-work.html",
+      "keywords": "StatePort first session everyday work chat agent actions proposal approval reject receipts cancel recover check-diff"
+    },
+    {
+      "kind": "Docs",
+      "title": "Import a reusable template from Git into StatePort",
+      "subtitle": "Compare three templates and review what gets copied before you import one.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/templates.html",
+      "keywords": "StatePort templates Git repository import plain files ProjectState StudyState decision log starter prompts"
+    },
+    {
+      "kind": "Docs",
+      "title": "Track project goals and progress with ProjectState",
+      "subtitle": "Use a plain-file template to record the current task, working rules and test evidence.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/project-state.html",
+      "keywords": "StatePort ProjectState project state template import development operations actions evidence acceptance recovery"
+    },
+    {
+      "kind": "Docs",
+      "title": "Plan your next study activity with StudyState",
+      "subtitle": "Follow a sample study plan from a learning goal through reflection to the next task.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/study-state.html",
+      "keywords": "StatePort StudyState study state template learning plan targets sources evidence reflection sample video walkthrough"
+    },
+    {
+      "kind": "Docs",
+      "title": "Choose an AI model and provider for StatePort",
+      "subtitle": "Check what data a free model receives and learn how to keep a model you prefer.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/models.html",
+      "keywords": "StatePort AI models provider setup free automatic selection pin model availability privacy data sharing"
+    },
+    {
+      "kind": "Docs",
+      "title": "Update StatePort and back up or restore your apps",
+      "subtitle": "Find steps to move your files, recover a backup or remove a specific version.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/updates.html",
+      "keywords": "StatePort updates upgrade backup restore recovery transfer migrate reinstall uninstall remove command line Alpha.41 historical Alpha.26"
+    },
+    {
+      "kind": "Docs",
+      "title": "StatePort security, privacy and sandbox limits",
+      "subtitle": "Check what leaves your computer and which protections native Windows lacks.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/security-and-privacy.html",
+      "keywords": "StatePort security privacy risks data sharing sandbox Linux Windows WSL2 network permissions diagnostics report vulnerability"
+    },
+    {
+      "kind": "Docs",
+      "title": "Known issues and limits of the StatePort alpha",
+      "subtitle": "Check which features work, which tests are still open and where to use sample data.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html",
+      "keywords": "StatePort limitations early alpha supported platforms known issues bugs untested hardware requirements restart security Windows Linux"
+    },
+    {
+      "kind": "Docs",
+      "title": "Troubleshoot StatePort setup and model errors",
+      "subtitle": "Check a native installation or look up an error from the older Alpha.26 installer.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/troubleshooting.html",
+      "keywords": "StatePort troubleshooting fix errors installer failed startup service status port 21780 checksum Ubuntu models agent actions report bug"
+    },
+    {
+      "kind": "Docs",
+      "title": "StatePort FAQ on accounts, storage and offline use",
+      "subtitle": "Find out when you need internet access and where your work is saved.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/faq.html",
+      "keywords": "StatePort FAQ frequently asked questions help account safety local data files offline internet bug reports"
+    },
+    {
+      "kind": "Docs",
+      "title": "StatePort glossary of app state and change records",
+      "subtitle": "Look up terms such as instances and receipts and see how they fit together.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/reference.html",
+      "keywords": "StatePort glossary reference concepts definitions terminology Stateware StateSpec application state instances receipts"
+    },
+    {
+      "kind": "Docs",
+      "title": "StatePort interface history and Layer 9 previews",
+      "subtitle": "Find backup and removal steps for the old Preview 1 and 1.1 installations.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/docs/layer9-preview.html",
+      "keywords": "StatePort historical Layer 9 cockpit preview 1.1 archive ports restart backup transfer recovery removal"
+    },
+    {
+      "kind": "Demo",
+      "title": "Five short video walkthroughs of StatePort",
+      "subtitle": "Explore the Alpha.40 Linux interface in silent clips with captions.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/",
+      "keywords": "StatePort demos videos walkthroughs captions Alpha.40 Linux catalog models approvals recovery settings mobile"
+    },
+    {
+      "kind": "Demo",
+      "title": "Browse StatePort apps and check an installed app",
+      "subtitle": "Find Audience lab in the Alpha.40 catalog and see which actions it offers.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/catalog-and-overview.html",
+      "keywords": "StatePort demo video walkthrough Alpha.40 offline catalog starters Audience lab overview status installed package runs actions"
+    },
+    {
+      "kind": "Demo",
+      "title": "Switch AI models in a StatePort conversation",
+      "subtitle": "See where Alpha.40 shows the working copy, sandbox controls and budget settings.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/conversation-and-models.html",
+      "keywords": "StatePort demo video walkthrough Alpha.40 conversation chat model switcher staged copy budget sandbox runs composer shortcut"
+    },
+    {
+      "kind": "Demo",
+      "title": "Find pending approvals and receipts in StatePort",
+      "subtitle": "See where Alpha.40 lists pending edits, completed checks and import receipts.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/approvals-and-receipts.html",
+      "keywords": "StatePort demo video walkthrough Alpha.40 approvals queue pending proposals runs read-only check import receipts history"
+    },
+    {
+      "kind": "Demo",
+      "title": "Inspect an interrupted change in StatePort",
+      "subtitle": "See how to check host health and open the read-only repair view in Alpha.40.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/recovery-and-governance.html",
+      "keywords": "StatePort demo video walkthrough Alpha.40 recovery governance standing authority pause execution host Podman interrupted apply repair agent"
+    },
+    {
+      "kind": "Demo",
+      "title": "StatePort shortcuts, focus mode and mobile layout",
+      "subtitle": "Find keyboard settings, exit focus mode and see how Alpha.40 fits a phone screen.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/demos/settings-shortcuts-mobile.html",
+      "keywords": "StatePort demo video walkthrough Alpha.40 settings keyboard shortcuts build version updater focus Escape mobile phone"
+    },
+    {
+      "kind": "Paper",
+      "title": "StatePort papers on coding agents and app design",
+      "subtitle": "Choose the benchmark, a design paper or a historical guide and find citation details.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/papers/",
+      "keywords": "StatePort papers research publications benchmark roadmap implementation Stateware whitepaper editions citations PDF Markdown"
+    },
+    {
+      "kind": "Paper",
+      "title": "What passing tests missed in 316 StatePort runs",
+      "subtitle": "Reproduce the analysis and see how identical scores hid different database bugs.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html",
+      "keywords": "StatePort benchmark paper results tests empirical coding agents hidden checks regression 316 runs database quiz local cloud charts reproducibility"
+    },
+    {
+      "kind": "Paper",
+      "title": "StatePort architecture and the 90-day roadmap",
+      "subtitle": "See which laptop tests could have delayed features under the Alpha.40 plan.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html",
+      "keywords": "StatePort paper direction architecture roadmap historical plan Alpha.40 Windows memory performance signing sandbox approvals"
+    },
+    {
+      "kind": "Paper",
+      "title": "How StatePort Alpha.40 ran apps locally",
+      "subtitle": "Trace the local workflow in unsigned Alpha.40 and compare observations from older builds.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html",
+      "keywords": "StatePort paper local implementation execution Stateware historical evidence Alpha.40 Alpha.26 Layer 9 preview templates runtime"
+    },
+    {
+      "kind": "Paper",
+      "title": "How the Stateware design keeps app data portable",
+      "subtitle": "Explore the proposal for keeping work intact as AI models change.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v2.0.html",
+      "keywords": "StatePort Stateware whitepaper paper v2.0 historical design application boundary state outcomes evaluation portability recovery audio"
+    },
+    {
+      "kind": "StatePort",
+      "title": "StatePort release history and test results",
+      "subtitle": "Check what was tested on Alpha.41 and which findings come from earlier builds.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/releases/",
+      "keywords": "StatePort releases status Alpha.41 signed prerelease test results evidence history archive Linux Windows virtual machine reboot"
+    },
+    {
+      "kind": "StatePort",
+      "title": "StatePort release files, signatures and archives",
+      "subtitle": "Inspect Alpha.41 build details or look up checksums and records for older releases.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/download/technical-release-files.html",
+      "keywords": "StatePort technical release files download archives metadata verify checksums SHA256SUMS signatures cosign manifests historical builds"
+    },
+    {
+      "kind": "StatePort",
+      "title": "Why you should avoid installing StatePort Alpha.3",
+      "subtitle": "Learn why the installer was disabled and how to preserve data from an old installation.",
+      "url": "https://lennertvhoy.github.io/StatePort-Site/download/erratum-alpha3.html",
+      "keywords": "StatePort Alpha.3 erratum historical release warning do not install disabled installer runtime bugs backup recovery"
     }
   ]
 }
