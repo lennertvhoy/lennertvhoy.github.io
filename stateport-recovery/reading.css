@@ -399,6 +399,8 @@
   }
   .story .numbers { font-size: clamp(.84rem, 3.9vw, .98rem); }
   .story .numbers :is(th,td) { padding: .63rem .14rem; }
+  .story .numbers :is(th,td):first-child { padding-left: .55rem; }
+  .story .numbers :is(th,td):last-child { padding-right: .55rem; }
 }
 @media (max-width: 23rem) {
   .reading { --edge: 1rem; }
