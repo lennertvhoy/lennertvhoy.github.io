@@ -305,11 +305,11 @@
   "interactive_labs": [
     {
       "id": "mutation-testing-lab",
-      "title": "Would Your Tests Catch This? (Mutation Testing Lab)",
+      "title": "Would your tests catch a missing order?",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
       "category": "software-testing",
-      "summary": "Inject real bugs into a passing CSV exporter and see which assertions catch them and which weak tests stay green."
+      "summary": "Two orders share a customer number. In this mutation testing lab, choose the basic test (0/8) and add check #7. Does the export keep both orders?"
     },
     {
       "id": "context-burn-simulator",

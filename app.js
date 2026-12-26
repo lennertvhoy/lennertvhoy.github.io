@@ -403,8 +403,8 @@
     },
     {
       kind: "Lab",
-      title: "Would Your Tests Catch This? (Mutation Testing Lab)",
-      subtitle: "Inject real bugs into a CSV exporter and watch which assertions actually catch them.",
+      title: "Would your tests catch a missing order?",
+      subtitle: "Two orders share a customer number. In this mutation testing lab, choose the basic test (0/8) and add check #7. Does the export keep both orders?",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       keywords: "mutation testing lab csv exporter assertions " + testingTerms
     },
@@ -768,6 +768,12 @@
     if (item.kind === "StatePort" && item.url.endsWith("/StatePort-Site/")) {
       score += 1;
     }
+    // A passing test that missed a fault is different from rejecting a valid file.
+    if (item.kind === "Lab" && item.url.endsWith("/mutation-testing-lab/") &&
+        (tokens.includes("mutation") || (tokens.includes("green") && tokens.includes("bug")) ||
+         (tokens.includes("missed") && tokens.includes("bugs")))) {
+      score += 12;
+    }
     return CURATED_TIER_BONUS + score;
   }
 
@@ -857,7 +863,7 @@
     var prevIdx = preserveSelection ? activeIdx : 0;
 
     var q = (rawQuery || "").toLowerCase().trim();
-    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var tokens = q ? q.split(/[\s,?!]+/).filter(Boolean) : [];
     var allowNl = isDutchQuery(q);
 
     var activeFederated = [];
