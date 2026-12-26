@@ -5,12 +5,23 @@
   <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-21T12:20:00Z</updated>
+  <updated>2026-12-25T21:00:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
   <rights>MIT License</rights>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/harness-benchmark/</id>
+    <title>Misschien remt jouw eigen harness je coding agent af (NL · 316 runs)</title>
+    <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T21:00:00Z</updated>
+    <category term="essays"/>
+    <category term="benchmarks"/>
+    <summary>Open Nederlandstalige praktijkmeting over 316 gecontroleerde runs en 11 modellen op ProjectState en StudyState: 7 grafieken, 10 geteste programmeergevoelens (1 bevestigd, 4 onderuitgehaald, 5 genuanceerd), geautomatiseerde A/B-sjabloonoptimalisatie op menselijke waarde en een kopieerbare bare-vs-harness testprompt voor je eigen repository.</summary>
+    <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
+  </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/layer-8-5/</id>
@@ -19,6 +30,17 @@
     <updated>2026-12-21T12:20:00Z</updated>
     <category term="guides"/>
     <summary>A plain-English teaching guide to containing AI coding agents below the chat window: December 2026 Model 7 and EIM1 lessons, shrinking capability leases, Proof Cards under 2 KB, check-diff replay, and honest Linux Landlock and WSL kernel limits. Includes 5 interactive browser labs, 5 diagrams, 3 checkpoint quizzes, and a 2-hour classroom workshop plan.</summary>
+  </entry>
+
+  <entry>
+    <id>https://lennertvhoy.github.io/stateport-recovery/</id>
+    <title>What can StatePort do that a folder can’t?</title>
+    <link href="https://lennertvhoy.github.io/stateport-recovery/" rel="alternate" type="text/html"/>
+    <link href="https://lennertvhoy.github.io/stateport-recovery/tests.html" rel="related" type="text/html" title="How to test a StatePort replacement"/>
+    <updated>2026-12-18T13:41:16Z</updated>
+    <category term="essays"/>
+    <summary>StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.</summary>
+    <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 
   <entry>

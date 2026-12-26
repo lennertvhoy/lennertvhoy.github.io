@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261221">
+  <link rel="stylesheet" href="styles.css?v=20261225">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -422,6 +422,37 @@
               <a class="dir-card-sub" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">Context Burn</a>
             </div>
           </article>
+
+          <article id="harness-benchmark-feature" class="dir-card dir-card--full">
+            <div class="dir-card-top">
+              <h2 class="dir-card-title">
+                <a href="harness-benchmark/">Misschien remt jouw eigen harness je coding agent af</a>
+              </h2>
+              <span class="dir-card-meta">NL · Benchmark &amp; gids · 316 runs</span>
+            </div>
+            <p class="dir-card-desc">
+              Nederlandstalig praktijkverslag met 7 grafieken, 10 geteste programmeergevoelens, geautomatiseerde A/B-sjabloonoptimalisatie op <code>ProjectState</code> en <code>StudyState</code>, en een kopieerbare testprompt voor je eigen repository.
+            </p>
+            <div class="dir-card-links">
+              <a class="dir-card-primary" href="harness-benchmark/">Lees verslag (NL) <span aria-hidden="true">-&gt;</span></a>
+              <a class="dir-card-sub" href="harness-benchmark/#tien-gevoelens">10 aannames</a>
+              <a class="dir-card-sub" href="harness-benchmark/#testprompt">Testprompt</a>
+            </div>
+          </article>
+
+          <article id="stateport-essay" class="dir-card recovery-feature">
+            <div class="dir-card-top">
+              <h2 class="dir-card-title"><a href="stateport-recovery/index.html">What can StatePort do that a folder can’t?</a></h2>
+              <span class="dir-card-meta">StatePort · Design proposal</span>
+            </div>
+            <p class="dir-card-desc">StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.</p>
+            <div class="dir-card-links">
+              <a class="dir-card-primary" href="stateport-recovery/index.html">Read the essay <span aria-hidden="true">→</span></a>
+              <a class="dir-card-sub" href="stateport-recovery/index.html#lesson">Open the lesson</a>
+              <a class="dir-card-sub" href="stateport-recovery/index.html#scorer">Try the scoring test</a>
+              <a class="dir-card-sub" href="stateport-recovery/tests.html">Evidence and test notes</a>
+            </div>
+          </article>
         </nav>
 
         <section id="audio-guide" class="hub-audio" aria-label="Two-minute spoken audio orientation">
@@ -723,6 +754,8 @@
             </ul>
             <div class="depth-links" data-depth-min="practical" aria-label="Governing AI Agents deeper cross-links">
               <span class="depth-links-label">More at this level:</span>
+              <a class="depth-chip" href="harness-benchmark/">Harness Benchmark (NL)</a>
+              <a class="depth-chip" href="layer-8-5/">Layer 8.5 Compendium</a>
               <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt Patterns</a>
               <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/">Field Prompting</a>
               <a class="depth-chip" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate">Cold-Reader Gate</a>
@@ -1131,10 +1164,10 @@
             </div>
           </article>
 
-          <article id="repo-stateport" class="project-card project-card--archived" data-categories="ai-workflows" data-tags="python agpl stateport local-first runtime approvals alpha archived wsl2">
+          <article id="repo-stateport" class="project-card" data-categories="ai-workflows" data-tags="python agpl stateport local-first runtime approvals alpha early-alpha linux wsl2">
             <div class="card-top">
-              <span class="card-tag">Python · AGPL-3.0 · Windows/WSL2 (Windows Subsystem for Linux 2)</span>
-              <span class="card-badge card-badge--archived">Archived Alpha</span>
+              <span class="card-tag">Python · AGPL-3.0 · Linux x86-64 &amp; Windows 11 WSL2</span>
+              <span class="card-badge card-badge--live">Early Alpha</span>
             </div>
             <h3 class="card-title">
               <a href="https://lennertvhoy.github.io/StatePort-Site/">
@@ -1142,14 +1175,16 @@
               </a>
             </h3>
             <p class="card-desc">
-              Read-only Alpha.26 snapshot of a local browser runtime for ProjectState and StudyState with diff review and explicit human approvals. The source repo is archived; the standalone ProjectState and StudyState templates remain active.
+              Local browser runtime for ProjectState and StudyState with diff review, explicit human approvals, check-diff regression comparison, and formal verification. Unified early-alpha prereleases are actively published on StatePort-Site; only the older <code>StatePort-Source</code> Alpha.26 snapshot repository remains archived read-only.
             </p>
             <div class="card-footer">
               <a class="card-link" href="https://lennertvhoy.github.io/StatePort-Site/">
                 Docs &amp; Releases <span aria-hidden="true">-&gt;</span>
               </a>
+              <a class="card-link" href="harness-benchmark/">Benchmark (NL)</a>
+              <a class="card-link" href="stateport-recovery/index.html">Recovery essay</a>
               <a class="card-link card-link--muted" href="https://github.com/lennertvhoy/StatePort-Source" rel="noopener noreferrer">
-                GitHub
+                Archived Alpha.26 Source
               </a>
             </div>
           </article>
@@ -1437,6 +1472,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261215d" defer></script>
+  <script src="app.js?v=20261218b" defer></script>
 </body>
 </html>

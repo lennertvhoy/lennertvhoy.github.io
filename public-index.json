@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-15T00:28:33Z",
+  "updated_at": "2026-12-25T21:00:00Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
@@ -488,6 +488,87 @@
       }
     ]
   },
+  "essays": [
+    {
+      "id": "harness-benchmark",
+      "title": "Misschien remt jouw eigen harness je coding agent af (NL)",
+      "url": "https://lennertvhoy.github.io/harness-benchmark/",
+      "language": "nl-BE",
+      "published": "2026-12-25",
+      "summary": "Open praktijkmeting van 316 gecontroleerde runs over 11 taalmodellen op ProjectState en StudyState: 7 grafieken, 10 geteste programmeergevoelens, geautomatiseerde A/B-sjabloonoptimalisatie op menselijke waarde en een kopieerbare bare-vs-harness testprompt voor je eigen repository.",
+      "keywords": [
+        "harness",
+        "agents.md",
+        "benchmark",
+        "coding agents",
+        "projectstate",
+        "studystate",
+        "stateport",
+        "e4 green lie",
+        "schijngroen",
+        "layer 8.5",
+        "check-diff",
+        "rattle",
+        "antt",
+        "kwantisatie",
+        "a/b optimization",
+        "nederlands"
+      ]
+    },
+    {
+      "id": "stateport-recovery",
+      "title": "What can StatePort do that a folder can’t?",
+      "url": "https://lennertvhoy.github.io/stateport-recovery/",
+      "summary": "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
+      "keywords": [
+        "stateport",
+        "studystate",
+        "projectstate",
+        "lesson",
+        "recover",
+        "offline",
+        "backup",
+        "study app",
+        "permissions",
+        "quine",
+        "self-hosting",
+        "rebuild",
+        "verification",
+        "score",
+        "discount",
+        "wrong answer",
+        "export",
+        "memory",
+        "rust"
+      ]
+    },
+    {
+      "id": "stateport-tests",
+      "title": "How to test a StatePort replacement",
+      "url": "https://lennertvhoy.github.io/stateport-recovery/tests.html",
+      "summary": "StatePort runs apps on your computer. Check memory use, recover a lesson and see how a failed test disappeared from the score.",
+      "keywords": [
+        "stateport",
+        "testing",
+        "memory",
+        "windows",
+        "wsl2",
+        "python",
+        "rust",
+        "go",
+        "sqlite",
+        "quine",
+        "self-hosting",
+        "permissions",
+        "agent governance",
+        "outbox",
+        "recovery",
+        "study",
+        "experiment",
+        "upgrade"
+      ]
+    }
+  ],
   "field_notes": {
     "title": "Field Notes · Lennert Van Hoyweghen",
     "url": "https://lennertvhoy.github.io/field-notes/",
@@ -687,7 +768,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StatePort-Source",
       "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Read-only Alpha.26 snapshot of a local browser runtime for ProjectState and StudyState with diff review and explicit approvals. Archived; standalone ProjectState and StudyState templates remain active.",
+      "summary": "Archived read-only Alpha.26 source snapshot of StatePort. Active unified early-alpha prereleases for Linux x86-64 and Windows 11 WSL2 are published on StatePort-Site, and standalone ProjectState and StudyState templates remain active.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:51Z",

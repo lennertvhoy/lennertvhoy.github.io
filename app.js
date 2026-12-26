@@ -323,6 +323,20 @@
 
   var FALLBACK_ITEMS = [
     {
+      kind: "Essay",
+      title: "What can StatePort do that a folder can’t?",
+      subtitle: "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
+      url: "stateport-recovery/index.html",
+      keywords: "stateport studystate projectstate lesson recover offline backup study app permissions quine self-hosting rebuild verification score discount wrong answer export memory rust"
+    },
+    {
+      kind: "Essay",
+      title: "How to test a StatePort replacement",
+      subtitle: "StatePort runs apps on your computer. Check memory use, recover a lesson and see how a failed test disappeared from the score.",
+      url: "stateport-recovery/tests.html",
+      keywords: "stateport testing memory windows wsl2 python rust go sqlite quine self-hosting permissions agent governance outbox recovery study experiment upgrade"
+    },
+    {
       kind: "Symptom",
       title: "Rules vanish mid-session",
       subtitle: "Move key rules from prompt text into deterministic git or agent hooks.",
@@ -509,6 +523,19 @@
             subtitle: data.ai_agents_guide.summary || "",
             url: data.ai_agents_guide.url,
             keywords: "governing ai agents guide pdf chapters memory verification limits prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
+          });
+        }
+
+        if (Array.isArray(data.essays)) {
+          data.essays.forEach(function (essay) {
+            pushItem({
+              kind: "Essay",
+              title: essay.title,
+              subtitle: essay.summary,
+              // A local Firefox preview can read the index but opens a directory URL as a file listing.
+              url: essay.url.replace("https://lennertvhoy.github.io/", "").replace(/\/$/, "/index.html"),
+              keywords: (essay.keywords || []).join(" ")
+            });
           });
         }
 
