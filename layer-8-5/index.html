@@ -133,7 +133,7 @@
             You decide who may edit a shared folder. The operating system can deny write access to the account the assistant uses. A sentence in the chat alone leaves that account’s permissions unchanged.
           </p>
           <p>
-            I use two teaching labels. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call your decisions Layer 9. The permissions and checks that enforce them outside the chat are <strong>Layer 8.5</strong>.
+            In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call your decisions Layer 9. The permissions and checks that enforce them outside the chat are <strong>Layer 8.5</strong>. The agent works at Layer 8. I use these numbers to explain oversight. They aren’t part of a networking standard.
           </p>
           <p>
             Even a refused write raises questions. Which file did the assistant try to change? Who recorded the attempt? Could the assistant alter that record before you saw it?
@@ -141,40 +141,40 @@
 
           <figure class="fig-card">
             <div class="fig-head">
-              <span class="fig-label">Figure 1 · The Governance Stack</span>
+              <span class="fig-label">Figure 1 · Who can change a file?</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
             </div>
-            <svg viewBox="0 0 760 295" role="img" aria-label="Layered diagram showing Layer 9 Human Authority at top, AI Agent Loop below it, Layer 8.5 Deterministic Boundary highlighted in the middle, and Operating System and Kernel at the bottom.">
+            <svg viewBox="0 0 760 295" role="img" aria-label="Layer 9 sets the rules. Layer 8.5 applies permissions and independently checks the Layer 8 agent’s actions. Layers 1 to 7 represent the machine, where the operating system enforces access limits.">
               <rect x="0" y="0" width="760" height="295" rx="8" fill="var(--paper)"/>
               <!-- Layer 9 -->
               <rect x="36" y="22" width="688" height="52" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="2"/>
               <text x="58" y="45" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--gold)">LAYER 9 · HUMAN DECISIONS</text>
               <text x="58" y="63" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">Goals, risk tolerance, sign-off on irreversible actions, reviewing evidence</text>
-              <!-- Agent Loop -->
-              <rect x="36" y="88" width="688" height="52" rx="8" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <text x="58" y="111" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--muted)">AI AGENT LOOP (UNTESTED PROSE · MAY BLUFF OR DRIFT)</text>
-              <text x="58" y="129" font-family="system-ui, sans-serif" font-size="13" fill="var(--muted)">Plans, edits staged files, runs searches, proposes patches, writes summaries</text>
               <!-- Layer 8.5 -->
-              <rect x="28" y="154" width="704" height="66" rx="9" fill="var(--foam-soft)" stroke="var(--foam)" stroke-width="2.5"/>
-              <text x="52" y="177" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--foam)">LAYER 8.5 · EVIDENCE &amp; AUTHORITY BOUNDARY (THIS GUIDE)</text>
+              <rect x="28" y="88" width="704" height="66" rx="9" fill="var(--foam-soft)" stroke="var(--foam)" stroke-width="2.5"/>
+              <text x="52" y="111" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--foam)">LAYER 8.5 · INDEPENDENT CHECKS AND PERMISSIONS</text>
               <g font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">
-                <rect x="52" y="187" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="116" y="203" text-anchor="middle">Permissions</text>
-                <rect x="190" y="187" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="254" y="203" text-anchor="middle">Action log</text>
-                <rect x="328" y="187" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="392" y="203" text-anchor="middle">Separate tests</text>
-                <rect x="466" y="187" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="525" y="203" text-anchor="middle">Review record</text>
-                <rect x="594" y="187" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
-                <text x="653" y="203" text-anchor="middle">Compare results</text>
+                <rect x="52" y="121" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
+                <text x="116" y="137" text-anchor="middle">Permissions</text>
+                <rect x="190" y="121" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
+                <text x="254" y="137" text-anchor="middle">Action log</text>
+                <rect x="328" y="121" width="128" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
+                <text x="392" y="137" text-anchor="middle">Separate tests</text>
+                <rect x="466" y="121" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
+                <text x="525" y="137" text-anchor="middle">Review record</text>
+                <rect x="594" y="121" width="118" height="24" rx="5" fill="var(--panel)" stroke="var(--foam)" stroke-width="1"/>
+                <text x="653" y="137" text-anchor="middle">Compare results</text>
               </g>
+              <!-- Agent Loop -->
+              <rect x="36" y="168" width="688" height="52" rx="8" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="58" y="191" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--muted)">LAYER 8 · AI AGENT (ITS REPORTS CAN BE WRONG)</text>
+              <text x="58" y="209" font-family="system-ui, sans-serif" font-size="13" fill="var(--muted)">Plans, edits staged files, runs searches, proposes patches, writes summaries</text>
               <!-- OS Kernel -->
               <rect x="36" y="234" width="688" height="44" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="58" y="253" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--accent)">OPERATING SYSTEM</text>
+              <text x="58" y="253" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--accent)">LAYERS 1–7 · MACHINE AND OPERATING SYSTEM</text>
               <text x="58" y="269" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--muted)">Enforces file permissions and limits which network connections the agent can make</text>
             </svg>
-            <figcaption>Prose instructions live inside the dashed agent box. Layer 8.5 turns human intent from Layer 9 into concrete checks and permissions enforced below the model, while naming where kernel limits still exist.</figcaption>
+            Read from the top to see who has authority. You decide which files the agent may edit. Layer 8.5 can check the record of an attempted edit later. The operating system can block the write even if the agent ignores the instructions in the dashed box.</figcaption>
           </figure>
 
           <div class="callout">
