@@ -162,9 +162,16 @@ code {
   --bg: #fbf8f2;
   --ink: #222126;
   --muted: #605e57;
-  --accent: #902c50;
+  --accent: #922f50;
+  --foam: #17636c;
+  --iris: #694494;
+  --gold: #884c0c;
+  --rose: #99264c;
+  --terminal: #eeebe9;
+  --heading: #211e2c;
+  --selection: #ded8ee;
   --rule: #d3cec5;
-  --dot: #928f88;
+  --dot: #8e8a9b;
   --wash: #f1e7e5;
   --serif: Georgia, Charter, "Times New Roman", serif;
   --display: "Times New Roman", Times, "Liberation Serif", serif;
@@ -173,13 +180,20 @@ code {
   scroll-padding-top: calc(var(--mast-height) + 1.25rem);
 }
 .journal[data-theme="dark"] {
-  --bg: #151d30;
-  --ink: #f2efe7;
-  --muted: #bbc1cb;
-  --accent: #f5acbf;
-  --rule: #414b58;
-  --dot: #74839b;
-  --wash: #362d39;
+  --bg: #191724;
+  --ink: #e0def4;
+  --heading: #f1edfc;
+  --muted: #bbb7d1;
+  --accent: #ebbcba;
+  --rose: #eba0ac;
+  --iris: #c4a7e7;
+  --foam: #9ccfd8;
+  --gold: #f6c177;
+  --rule: #49455d;
+  --dot: #85809e;
+  --terminal: #26233a;
+  --selection: #524f67;
+  --wash: #302939;
   color-scheme: dark;
 }
 .journal :is(p,h1,h2,h3,figure,ol,ul) { margin: 0; }
@@ -195,7 +209,11 @@ code {
 .journal :is(a,button,summary,select):hover { color: var(--accent); }
 .journal a { text-decoration-color: var(--rule); text-underline-offset: .21em; }
 .journal a:hover { text-decoration-color: currentColor; }
-.journal :focus-visible { outline-offset: 4px; }
+.journal :focus-visible { outline-color: var(--foam); outline-offset: 4px; }
+.journal ::selection { background: var(--selection); color: var(--heading); }
+.journal :is(h1,h2,h3) { color: var(--heading); }
+.journal h1 em { color: var(--accent); }
+.journal h1 a:hover em { color: var(--rose); }
 .journal a, .journal button, .journal summary { -webkit-tap-highlight-color: var(--wash); }
 .journal [hidden] { display: none !important; }
 .journal:not(.interactive) :is(.utilities,.preference,.catalog-controls,.playback,.chapters,#hero-search-trigger) { display:none; }
@@ -259,7 +277,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: .42rem;
-  color: var(--muted);
+  color: var(--gold);
   font-size: .9rem;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
@@ -283,7 +301,7 @@ code {
   text-wrap: pretty;
 }
 .first-step a {
-  color: var(--accent);
+  color: var(--foam);
   text-decoration-color: currentColor;
 }
 .feature {
@@ -294,11 +312,22 @@ code {
   padding: clamp(2.3rem, 3.1vw, 3.2rem) 0 clamp(2.85rem, 4.3vw, 4.3rem);
 }
 .eyebrow {
-  color: var(--accent);
+  color: var(--iris);
+  font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 680;
   letter-spacing: .14em;
   text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -.1em;
+  width: .66em;
+  height: 1em;
+  margin-right: .64em;
+  background: var(--accent);
+  clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%, 58% 50%);
 }
 .eyebrow span { margin-inline: .5rem; font-weight: 400; }
 .journal h1 {
@@ -333,14 +362,14 @@ code {
 }
 .read span { font-size: 1.23em; margin-left: .2em; }
 .evidence svg { display: block; width: 100%; height: auto; }
-.misses { color: var(--accent); }
+.misses { color: var(--rose); }
 .others { color: var(--dot); }
 .evidence figcaption { margin-top: 1.3rem; }
 .stat {
   font: 400 clamp(2.4rem,4vw,3.55rem)/1.1 var(--display);
   letter-spacing: -.037em;
 }
-.stat strong { font-weight: inherit; color: var(--accent); }
+.stat strong { font-weight: inherit; color: var(--rose); }
 .stat em { font-size: .64em; }
 .stat span {
   font: 500 .9rem/1.3 var(--font-sans);
@@ -362,20 +391,30 @@ code {
   margin-bottom: .65rem;
   font-variant-numeric: tabular-nums;
 }
-.plot-labels b { margin-left: .24rem; color: var(--accent); }
-.plot-labels a, .evidence a, .trial a { color: var(--accent); }
+.plot-labels b { margin-left: .24rem; color: var(--rose); }
+.plot-labels a, .evidence a, .trial a { color: var(--foam); }
 .feature details, .tool details { margin-top: .75rem; color: var(--muted); font-size: .92rem; }
 .feature summary, .tool summary, .supplements summary { color: var(--accent); width: fit-content; }
 .feature details p, .tool details p { margin-top: .55rem; }
 .journal code {
-  color: var(--ink);
+  color: var(--foam);
   padding: 0;
   background: none;
   border: none;
   overflow-wrap: anywhere;
 }
-.journal pre { white-space: pre-wrap; margin: .55rem 0; line-height: 1.55; }
-.journal pre code { display: block; padding-left: 1em; text-indent: -1em; }
+.journal pre {
+  padding: .85rem 1rem;
+  background: var(--terminal);
+  white-space: pre-wrap;
+  margin: .8rem 0;
+  line-height: 1.65;
+}
+.journal pre code { display: block; color: var(--ink); }
+.command { color: var(--foam); font-weight: 600; }
+.option { color: var(--iris); white-space: nowrap; }
+.argument { color: var(--gold); }
+.journal pre .command::before { content: "❯ " / ""; color: var(--accent); }
 .journal[data-depth="overview"] [data-skip-depth="overview"],
 .journal[data-depth="practical"] [data-skip-depth="practical"],
 .journal[data-depth="deep"] [data-skip-depth="deep"] { display: none; }
@@ -418,12 +457,13 @@ code {
 .reading-list li::before {
   content: counter(article, decimal-leading-zero);
   font: italic 1.45rem var(--display);
-  color: var(--accent);
+  color: var(--iris);
 }
 .journal h3 { font: 400 1.45rem/1.2 var(--display); letter-spacing: -.024em; }
 .journal .reading-list h3 { font-size: clamp(1.5rem, 2.45vw, 2.05rem); text-wrap: balance; }
 .reading-list p { color: var(--muted); margin-top: .35rem; max-width: 62ch; text-wrap: pretty; }
-.reading-extra { text-align: right; font-size: .9rem; color: var(--accent); }
+.reading-extra { text-align: right; font-size: .9rem; color: var(--foam); }
+.reading-extra a[href$="#audio-guide"] { color: var(--gold); }
 .journal [data-depth-only] { display: none; }
 .journal[data-depth="overview"] [data-depth-only="overview"],
 .journal[data-depth="practical"] [data-depth-only="practical"],
@@ -445,7 +485,7 @@ code {
 .split { display: grid; grid-template-columns: 30% 1fr; gap: 6%; }
 .split p, .heading p, .labs { color: var(--muted); }
 .split p, .supplements .inline { margin-top: .7rem; }
-.split a, .supplements a, .tool div a { color: var(--accent); }
+.split a, .supplements a, .tool div a { color: var(--foam); }
 .topics details + details { margin-top: .75rem; }
 .journal summary { list-style: none; }
 .journal summary::-webkit-details-marker { display: none; }
@@ -457,12 +497,12 @@ code {
 .labs a { font-weight: 570; margin-right: .3em; }
 .playback, .chapters { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.55rem; }
 .playback button { min-height: 2.75rem; font-variant-numeric: tabular-nums; }
-#hub-audio-play { color: var(--accent); font-weight: 650; min-width: 7rem; text-align: left; }
+#hub-audio-play { color: var(--gold); font-weight: 650; min-width: 7rem; text-align: left; }
 #hub-audio-play::before { content: "▶"; font-size: .76em; margin-right: .6rem; }
 #hub-audio-play[aria-label^="Pause"]::before { content: "Ⅱ"; }
 #audio-guide details { margin-top: .65rem; }
 .chapters { margin-top: .9rem; align-items: start; flex-direction: column; font-size: .92rem; }
-.chapters .is-active { color: var(--accent); }
+.chapters .is-active { color: var(--gold); }
 .journal .hub-audio-transcript-body { max-width: 65ch; }
 
 /* Tool finder */
@@ -543,7 +583,8 @@ code {
   text-decoration: none;
 }
 .cmdk-item.is-active { background: var(--wash); }
-.cmdk-item-kind { font-size: .85rem; color: var(--accent); }
+.cmdk-item-kind { font-size: .85rem; color: var(--iris); }
+.cmdk-item.is-active .cmdk-item-title { color: var(--foam); }
 .cmdk-item-main { overflow-wrap: anywhere; }
 .cmdk-item-title { display: block; font-weight: 600; }
 .cmdk-item-sub { display: block; color: var(--muted); font-size: .92rem; }
@@ -630,7 +671,7 @@ code {
   .stat { font-size: 2rem; }
 }
 @media print {
-  .journal { --ink: #111; --muted: #333; --bg: white; }
+  .journal[data-theme] { --ink: #111; --heading: #111; --muted: #333; --bg: white; --terminal: white; --accent: #63283c; --foam: #16565c; --iris: #553875; --gold: #673809; --rose: #762442; }
   .masthead { position: static; }
   .utilities, .catalog-controls, .preference, .playback { display: none; }
   .feature, .reading-list li, .tool { break-inside: avoid; }

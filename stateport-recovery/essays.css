@@ -6,6 +6,8 @@
   --muted: #50515d;
   --subtle: #63616a;
   --accent: #982344;
+  --link: var(--accent);
+  --marker: var(--accent);
   --rule: #cec9bf;
   --rule-strong: #afa6a1;
   --panel: #f3efe9;
@@ -32,21 +34,35 @@
 @media screen {
   [data-theme="dark"] .essay { color-scheme: dark; }
   .essay {
-    --paper: light-dark(#fbf9f3, #141d2a);
-    --ink: light-dark(#1e202b, #f2efe7);
-    --muted: light-dark(#50515d, #c2c7d4);
-    --subtle: light-dark(#63616a, #afb6c5);
-    --accent: light-dark(#982344, #ed9db1);
-    --rule: light-dark(#cec9bf, #414b58);
-    --rule-strong: light-dark(#afa6a1, #667088);
-    --panel: light-dark(#f3efe9, #1d273d);
-    --panel-alt: light-dark(#ebe6df, #27324a);
+    --paper: light-dark(#fbf9f3, #191724);
+    --ink: light-dark(#1e202b, #e0def4);
+    --heading: light-dark(#1e202b, #f1edfc);
+    --muted: light-dark(#50515d, #bbb7d1);
+    --subtle: light-dark(#63616a, #ada8c4);
+    --rule: light-dark(#cec9bf, #403d52);
+    --rule-strong: light-dark(#867f78, #79758e);
+    --panel: light-dark(#f3efe9, #211f32);
+    --panel-alt: light-dark(#ebe6df, #26233a);
+    --accent: light-dark(#922f50, #ebbcba);
+    --rose: light-dark(#922f50, #eba0ac);
+    --foam: light-dark(#17636c, #9ccfd8);
+    --iris: light-dark(#694494, #c4a7e7);
+    --gold: light-dark(#884c0c, #f6c177);
+    --sage: light-dark(#24683b, #a6e3a1);
+    --link: var(--foam);
+    --marker: var(--iris);
+    --rose-soft: color-mix(in srgb, var(--rose) 9%, var(--paper));
+    --foam-soft: color-mix(in srgb, var(--foam) 9%, var(--paper));
+    --gold-soft: color-mix(in srgb, var(--gold) 9%, var(--paper));
+    --sage-soft: color-mix(in srgb, var(--sage) 9%, var(--paper));
   }
+  .essay ::selection, .essay::selection { background: #524f67; color: #fff; }
+  .essay :is(h1, h2) { color: var(--heading); }
 }
-.essay a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.essay a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .essay a:hover { text-decoration-thickness: 2px; }
 .essay :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.essay .skip-link { color: var(--accent-ink); }
+.essay .skip-link, .essay .skip-link:hover { color: var(--accent-ink); }
 .essay summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .essay summary { min-height: 2.75rem; cursor: pointer; color: var(--accent); font: 600 .96rem/1.5 var(--sans); padding: .6rem 0; }
 .essay details[open] > summary { margin-bottom: .35rem; }
@@ -135,7 +151,7 @@
 }
 .essay .route-list a::before {
   content: counter(route, decimal-leading-zero);
-  color: var(--accent);
+  color: var(--marker);
   font: .85rem var(--mono);
 }
 .essay .route-list a:hover, .essay .route-list a:focus-visible { color: var(--accent); text-decoration: underline; }

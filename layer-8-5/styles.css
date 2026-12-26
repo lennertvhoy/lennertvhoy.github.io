@@ -3,21 +3,6 @@
   --toc-w: 14.5rem;
   --nav-offset: 4.75rem;
   --accent-hover: var(--ink);
-  --rose: var(--accent);
-  --foam: var(--accent);
-  --iris: var(--accent);
-  --gold: var(--accent);
-  --sky: var(--ink);
-  --sage: var(--ink);
-  --amber: var(--accent);
-  --rose-soft: var(--accent-soft);
-  --foam-soft: var(--accent-soft);
-  --iris-soft: var(--accent-soft);
-  --gold-soft: var(--accent-soft);
-  --sky-soft: var(--panel-alt);
-  --sage-soft: var(--panel-alt);
-  --amber-soft: var(--accent-soft);
-  --mark-bg: var(--accent-soft);
   font: 1.13rem/1.68 var(--serif);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -80,7 +65,7 @@ progress.progress::-moz-progress-bar { background: var(--accent); }
 }
 .hero .kicker, .hero aside h2 {
   margin: 0 0 1rem;
-  color: var(--accent);
+  color: var(--iris);
   font: 600 .8rem/1.55 var(--sans);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -210,7 +195,7 @@ progress.progress::-moz-progress-bar { background: var(--accent); }
   gap: 0.55rem 0.75rem;
   margin-bottom: 0.9rem;
 }
-.ch-badge { color: var(--accent); font: 600 .95rem var(--mono); }
+.ch-badge { color: var(--iris); font: 600 .95rem var(--mono); }
 .ch-head h2 { flex: 1; }
 .chapter h2 {
   font-family: var(--serif);
@@ -240,7 +225,7 @@ progress.progress::-moz-progress-bar { background: var(--accent); }
   max-width: 66ch;
 }
 .chapter li { margin-bottom: 0.42rem; }
-.chapter a { color: var(--accent); text-underline-offset: 0.18em; }
+.chapter a { color: var(--foam); text-underline-offset: 0.18em; }
 .chapter a:hover { color: var(--accent-hover); }
 .chapter code {
   font-family: var(--mono);
@@ -257,7 +242,7 @@ progress.progress::-moz-progress-bar { background: var(--accent); }
   margin-bottom: 0.38rem;
   color: var(--foam);
 }
-.callout.warn .c-title { color: var(--rose); }
+.callout.warn .c-title { color: var(--gold); }
 .callout.gold .c-title { color: var(--gold); }
 .callout.deep .c-title { color: var(--iris); }
 .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
@@ -762,7 +747,7 @@ dialog.fig-spotlight::backdrop { background: rgba(15, 16, 26, 0.8); }
 .lab input[type="range"] { height: 2.75rem; display: block; cursor: pointer; }
 .lab input[type="range"]:disabled { cursor: default; }
 .lab .lab-steps { font: 1rem/1.55 var(--sans); margin-bottom: 1.5rem; }
-.lab-steps li::marker { color: var(--accent); font-weight: 650; }
+.lab-steps li::marker { color: var(--iris); font-weight: 650; }
 .permissions { column-gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .permission-rows { display: none; }
 .visually-hidden {
@@ -846,6 +831,17 @@ dialog.fig-spotlight::backdrop { background: rgba(15, 16, 26, 0.8); }
 
 /* Print stylesheet (A4 classroom handout) */
 @media print {
+  .layer {
+    --rose: var(--accent);
+    --foam: var(--accent);
+    --iris: var(--accent);
+    --gold: var(--accent);
+    --sage: var(--ink);
+    --rose-soft: var(--accent-soft);
+    --foam-soft: var(--accent-soft);
+    --gold-soft: var(--accent-soft);
+    --sage-soft: var(--panel-alt);
+  }
   @page { size: A4; margin: 14mm 14mm 16mm; }
   .hero, .reader-layout { display: block; }
   .page { width: 100%; }
@@ -904,6 +900,13 @@ dialog.fig-spotlight::backdrop { background: rgba(15, 16, 26, 0.8); }
 .pc-actions button:disabled { cursor: default; opacity: .7; }
 
 @media screen {
+  .depth-sticky-time { color: var(--gold); }
+  .rt-item.is-done { opacity: 1; color: var(--muted); }
+  .chapter code { color: var(--foam); }
+  .lab-eyebrow, .fig-label { color: var(--iris); }
+  .code-card pre[id^="prompt-"] code { color: var(--accent); }
+  .lab .hit-toggle.caught { background: var(--sage); }
+  .chapter .quiz:has(.correct) .quiz-feedback:not(:empty) { border-color: var(--sage); }
   .chapter > .lab, .chapter > .quiz {
     padding-block: 1.5rem .3rem;
     border-top: 2px solid var(--accent);

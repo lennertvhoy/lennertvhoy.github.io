@@ -7,11 +7,6 @@
   --border-strong: var(--rule);
   --surface: var(--panel);
   --surface-hover: var(--panel-alt);
-  --foam: var(--accent);
-  --rose: var(--ink);
-  --gold: var(--accent);
-  --foam-soft: var(--accent-soft);
-  --gold-soft: var(--accent-soft);
   overflow-wrap: anywhere;
 }
 .reading [hidden] { display: none !important; }
@@ -53,7 +48,7 @@
 .rubric time { color: var(--ink-subtle); letter-spacing: .01em; white-space: nowrap; }
 .reading :is(h1,h2) {
   font-family: var(--serif);
-  color: var(--ink);
+  color: var(--heading, var(--ink));
   font-weight: 650;
   letter-spacing: -.038em;
   line-height: 1.13;
@@ -468,6 +463,8 @@
     --bg-tinted: white;
     --surface-hover: #f0eff0;
     --foam: #125753;
+    --foam-soft: var(--accent-soft);
+    --gold-soft: var(--accent-soft);
     --rose: #7d324a;
     --gold: #714010;
     --border: #ccc;
@@ -525,6 +522,12 @@
 @media print { .prediction { display: none; } }
 
 @media screen {
+  .reading .rubric, .contents p, .story li::marker, .further a > span { color: var(--iris); }
+  .reading code { color: var(--foam); }
+  .reading .take { background-color: var(--accent); }
+  .story .practice .record-warning { color: var(--gold); }
+  [data-pass="true"] { color: var(--sage); }
+  .prediction:has([data-answer="true"][aria-pressed="true"]) [role="status"]:not(:empty) { border-color: var(--sage); }
   .opening { align-items: start; }
   .opening .sample { padding-top: 2.15rem; }
   .opening .sample h2 { text-wrap: balance; line-height: 1.23; }

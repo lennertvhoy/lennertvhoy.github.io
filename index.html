@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261226f">
+  <link rel="stylesheet" href="styles.css?v=20261226p">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -461,19 +461,19 @@
         <li id="repo-rocm-gpu-tts" data-categories="linux-local-ai" data-tags="python rocm amd gpu tts dutch english vram local ai" class="tool">
           <h3><a href="https://github.com/lennertvhoy/rocm-gpu-tts">Offline speech</a></h3>
           <div class="tool-copy"><p>Read Dutch or English aloud. <strong>Live speech can send text to online Edge</strong> if local synthesis fails and the optional Edge client is installed.</p>
-            <details><summary>Test local speech only</summary><p>Use Linux, Python 3.11+ and a supported AMD or NVIDIA graphics card with at least 10 gibibytes of free video memory. After setup, try harmless text without playback.</p><pre><code>gpu-tts speak --engine gpu --no-play --json "Hello"</code></pre><p>Check the <code>engine</code> field. Expect <code>gpu</code> on success or <code>none</code> if unavailable. This command never tries Edge. Keep <code>--engine gpu</code> on each local request.</p></details>
+            <details><summary>Test local speech only</summary><p>Use Linux, Python 3.11+ and a supported AMD or NVIDIA graphics card with at least 10 gibibytes of free video memory. After setup, try harmless text without playback.</p><pre><code><span class="command">gpu-tts</span> speak <span class="option">--engine</span> gpu <span class="option">--no-play</span> <span class="option">--json</span> <span class="argument">"Hello"</span></code></pre><p>Check the <code>engine</code> field. Expect <code>gpu</code> on success or <code>none</code> if unavailable. This command never tries Edge. Keep <code>--engine gpu</code> on each local request.</p></details>
           </div>
           <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">Speech guide</a></div>
         </li>
         <li id="repo-wayland-raw-accel" data-categories="linux-local-ai" data-tags="c js linux wayland hyprland evdev uinput mouse accel" class="tool">
           <h3><a href="https://github.com/lennertvhoy/wayland-raw-accel">Wayland mouse acceleration</a></h3>
           <div class="tool-copy"><p>Tune pointer speed on a Wayland desktop on Linux. Raise only the <code>classic</code> curve’s speed multiplier limit (<code>cap</code>). Slow tracking should stay the same while fast turns get quicker. The separate aim lab needs a desktop browser and mouse.</p>
-            <details><summary>Compare speed tables before a blind trial</summary><p>On Linux with Git, Make, a C compiler and sed, print both tables without activating the mouse driver.</p><pre><code>git clone https://github.com/lennertvhoy/wayland-raw-accel.git
-cd wayland-raw-accel
-make
-./accel-proxy --config config.default --print-curve
-sed 's/^cap = 1[.]5$/cap = 2.0/' config.default &gt; faster.conf
-./accel-proxy --config faster.conf --print-curve</code></pre><p>Compare the multiplier at 20 and 80 centimetres per second. It should match up to 30 and differ above it. For a blind trial, use the same mouse and task, hide the setting and vary the order.</p></details>
+            <details><summary>Compare speed tables before a blind trial</summary><p>On Linux with Git, Make, a C compiler and sed, print both tables without activating the mouse driver.</p><pre><code><span class="command">git</span> clone https://github.com/lennertvhoy/wayland-raw-accel.git
+<span class="command">cd</span> wayland-raw-accel
+<span class="command">make</span>
+<span class="command">./accel-proxy</span> <span class="option">--config</span> config.default <span class="option">--print-curve</span>
+<span class="command">sed</span> <span class="argument">'s/^cap = 1[.]5$/cap = 2.0/'</span> config.default &gt; faster.conf
+<span class="command">./accel-proxy</span> <span class="option">--config</span> faster.conf <span class="option">--print-curve</span></code></pre><p>Compare the multiplier at 20 and 80 centimetres per second. It should match up to 30 and differ above it. For a blind trial, use the same mouse and task, hide the setting and vary the order.</p></details>
           </div>
           <div><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Aim lab</a></div>
         </li>
