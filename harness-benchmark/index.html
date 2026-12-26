@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Programmeert een AI-assistent beter met meer instructies? · Lennert Van Hoyweghen</title>
-  <meta name="description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
+  <meta name="description" content="Geef dezelfde AI-assistent dezelfde taak met en zonder extra uitleg. Vergelijk de resultaten per taak en ga na of elke test een eis uit de opdracht controleert.">
   <meta name="author" content="Lennert Van Hoyweghen">
   <link rel="canonical" href="https://lennertvhoy.github.io/harness-benchmark/">
 
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:title" content="Programmeert een AI-assistent beter met meer instructies?">
-  <meta property="og:description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
+  <meta property="og:description" content="Geef dezelfde AI-assistent dezelfde taak met en zonder extra uitleg. Vergelijk de resultaten per taak en ga na of elke test een eis uit de opdracht controleert.">
   <meta property="og:url" content="https://lennertvhoy.github.io/harness-benchmark/">
   <meta property="og:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <meta property="article:author" content="Lennert Van Hoyweghen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Programmeert een AI-assistent beter met meer instructies?">
-  <meta name="twitter:description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
+  <meta name="twitter:description" content="Geef dezelfde AI-assistent dezelfde taak met en zonder extra uitleg. Vergelijk de resultaten per taak en ga na of elke test een eis uit de opdracht controleert.">
   <meta name="twitter:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
 
   <script type="application/ld+json">
@@ -35,7 +35,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Programmeert een AI-assistent beter met meer instructies?",
-    "description": "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
+    "description": "Geef dezelfde AI-assistent dezelfde taak met en zonder extra uitleg. Vergelijk de resultaten per taak en ga na of elke test een eis uit de opdracht controleert.",
     "inLanguage": "nl-BE",
     "author": {
       "@type": "Person",
@@ -74,8 +74,8 @@
       <div class="hb-frame">
         <p class="hb-rubric">Nederlandse samenvatting <time datetime="2026-12-26">26 december 2026</time></p>
         <h1 id="h-kernvraag">Programmeert een AI-assistent beter met meer instructies?</h1>
-        <p class="hb-lead">Mag een studieprogramma dezelfde poging twee keer meetellen? Mijn test zei van niet. In de opdracht aan de AI-assistent was ik die regel vergeten.</p>
-        <p id="scope-heading">Ik testte elf modelconfiguraties op zes programmeertaken in Python. Bij twintig vergelijkingen voor één sjabloon hielp extra uitleg gemiddeld niet. Leg zelf de opdracht naast de test. Je hebt enkel een browser nodig.</p>
+        <p class="hb-lead">Laat een assistent met artificiële intelligentie (AI) twee keer dezelfde taak uitvoeren. Geef één keer extra uitleg. Beoordeel beide oplossingen met dezelfde tests. Zo’n vaste proef heet een benchmark.</p>
+        <p id="scope-heading">De assistent ziet sommige tests meteen. Andere blijven verborgen tot de beoordeling. Staat alles wat je test ook in de opdracht? Kijk zelf mee in je browser.</p>
         <figure class="hb-count">
           <svg viewBox="0 0 322 84" aria-hidden="true">
             <defs>
@@ -116,22 +116,22 @@
       <article class="hb-article">
         <section id="schijngroen">
           <h2 id="h-schijngroen">Wat misten de zichtbare tests?</h2>
-          <p>In <strong>36 van de 138</strong> voltooide proeven in de cloud (26,1%) slaagde de code voor alle zichtbare tests, maar mislukte minstens één verborgen test.</p>
-          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. Twee controles verklaren 29 van die 31 gevallen.</p>
+          <p>In 26,1% van de voltooide cloudproeven ging het pas mis bij de verborgen tests. Hoe vaak per groep?</p>
+          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. Ook de taken verschilden. Daardoor weten we niet hoeveel het sjabloon uitmaakte. Twee controles verklaren 29 van die 31 gevallen.</p>
           <ul>
-            <li><strong>Twee pogingen met hetzelfde nummer.</strong> Bij de beoordeling (<code>ss-02</code>) aanvaardde de code in 15 van de 18 proeven een dubbel nummer. De test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
+            <li><strong>Mag een studieprogramma dezelfde poging twee keer meetellen?</strong> Bij <code>ss-02</code> (beoordeling) aanvaardde de code 15 van de 18 keer een dubbel nummer. Mijn test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
             <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
           </ul>
-          <p>Vergelijk de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> met de test. Welke nummers moeten uniek zijn? De opdracht zegt dat alleen over de antwoordopties.</p>
+          <p>In mijn <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> moesten alleen de antwoordopties een uniek nummer hebben.</p>
           <p class="continue"><a href="#testprompt">Controleer de opdracht →</a></p>
         </section>
 
         <section id="meetopzet">
           <h2 id="h-meetopzet">Hoe ik de instructies vergeleek</h2>
-          <p>Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Er waren ook 56 verkennende proeven en 18 aparte proeven met verschillende sjablonen (A/B).</p>
+          <p>Ik testte elf modelconfiguraties op zes programmeertaken in Python. Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Daarnaast waren er 56 verkennende en 18 aparte vergelijkende proeven (A/B).</p>
           <p id="kruispunt"><strong id="h-kruispunt">In de cloud</strong> verliepen 146 proeven via de grafische interface. Acht raakten niet af.</p>
-          <p>Bij ProjectState hield ik taak en model gelijk. Ik vergeleek de versie zonder sjabloon met de uitgebreidste instructies. In die 20 paren verwerkten de modellen met extra instructies gemiddeld 22% meer teksteenheden (tokens).</p>
-          <p>De score is het aandeel geslaagde verborgen tests. In de 4 paren met Gemini 4 Neon High bleef die op 100%. In de 16 andere paren, ook die met Gemini Helium, daalde de score gemiddeld met 2,29 procentpunt. Met zo weinig vergelijkingen blijft dat resultaat onzeker.</p>
+          <p>Bij ProjectState hield ik taak en model gelijk. Ik vergeleek de versie zonder sjabloon met de uitgebreidste instructies. In die 20 paren verwerkten de modellen met extra uitleg gemiddeld 22% meer teksteenheden (tokens).</p>
+          <p>De score is het aandeel geslaagde verborgen tests. Gemiddeld steeg die niet. In de 4 paren met Gemini 4 Neon High bleef die op 100%. In de 16 andere paren, ook die met Gemini Helium, daalde de score gemiddeld met 2,29 procentpunt. Met zo weinig vergelijkingen blijft dat resultaat onzeker.</p>
           <p id="lokaal-7b"><strong id="h-lokaal-7b">Lokaal</strong> wisselde een programma code en foutmeldingen uit via het webprotocol HTTP. Geen van de 96 lokale proeven slaagde voor alle verborgen tests. Door de andere werkwijze kan ik de modellen niet rechtstreeks vergelijken.</p>
         </section>
 
@@ -152,7 +152,7 @@
             <summary>Welke vraag lost dit op?</summary>
             <p>Beide tijdzones zijn verdedigbaar. Geldt 17 uur in Brussel of in Montréal?</p>
           </details>
-          <p>Vergelijk zelf of vraag je assistent om hulp.</p>
+          <p>Vergelijk zelf of vraag hulp.</p>
           <div class="hb-prompt-box">
             <div class="hb-prompt-head">
               <span class="hb-prompt-label">Vraag voor je assistent</span>
@@ -199,7 +199,7 @@
             </ul>
           </details>
         </section>
-        <p class="hb-next">Kunnen twee programma’s evenveel tests doorstaan en toch andere fouten missen? <a href="https://lennertvhoy.github.io/layer-8-5/#lab-diff">Vergelijk zelf twee versies [EN]</a> in je browser.</p>
+        <p class="hb-next">Zelfde score, andere fouten? <a href="https://lennertvhoy.github.io/layer-8-5/#lab-diff">Vergelijk zelf twee versies [EN]</a> in je browser.</p>
         <details>
           <summary>Meer over controles op AI-assistenten [EN]</summary>
           <p>In <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Field Note #01 [EN]</a> ging ik na welke bestanden een assistent echt gelezen had. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents [EN]</a> leg ik uit wanneer ik zelf een wijziging wil goedkeuren.</p>

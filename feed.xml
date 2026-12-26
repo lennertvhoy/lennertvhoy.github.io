@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://lennertvhoy.github.io/feed.xml</id>
   <title>Learn how AI works by testing it · Lennert Van Hoyweghen</title>
-  <subtitle>See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug.</subtitle>
+  <subtitle>See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
   <updated>2026-12-26T10:15:38Z</updated>
@@ -14,14 +14,14 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/field-notes/harness-benchmark/</id>
-    <title>Field Note #02 · I tested my AI on a rule I’d left out.</title>
+    <title>Why Passing Tests Can Miss a Bug</title>
     <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="related" hreflang="nl"/>
     <link href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html" rel="related" title="Methods and results"/>
     <updated>2026-12-26T08:27:00Z</updated>
     <category term="field-notes"/>
     <category term="benchmarks"/>
-    <summary>In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.</summary>
+    <summary>Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.</summary>
   </entry>
 
   <entry>
@@ -32,7 +32,7 @@
     <updated>2026-12-26T07:39:00Z</updated>
     <category term="essays"/>
     <category term="benchmarks"/>
-    <summary xml:lang="nl-BE">Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.</summary>
+    <summary xml:lang="nl-BE">Test je alleen geldige invoer? Dan kan zelfs een programma dat alles aanvaardt de test doorstaan. Bij 36 van de 138 voltooide proeven in de cloud slaagde de code voor alle zichtbare tests, maar niet voor elke verborgen test. Eén eis ontbrak in mijn opdracht.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 
@@ -52,7 +52,7 @@
     <link href="https://lennertvhoy.github.io/stateport-recovery/tests.html" rel="related" type="text/html" title="How to test a StatePort replacement"/>
     <updated>2026-12-26T07:39:00Z</updated>
     <category term="essays"/>
-    <summary>StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.</summary>
+    <summary>After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 
@@ -72,7 +72,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="guides"/>
-    <summary>34 reusable copy-paste prompt patterns, 7 chained prompt recipes, and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims.</summary>
+    <summary>Keep a coding assistant on task and ask for evidence before accepting its work. Compare prompts before and after revision, then try 34 reusable patterns and seven sequences.</summary>
   </entry>
 
   <entry>
@@ -81,7 +81,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="local-ai"/>
-    <summary>Build a zero-dependency Python SQLite FTS5 indexer and stdio Model Context Protocol (MCP) server shared across coding agents, with secure deletion and troubleshooting.</summary>
+    <summary>Let coding assistants search the same project notes. Build a full-text index with Python and SQLite, connect it through the Model Context Protocol and practise secure deletion and troubleshooting.</summary>
   </entry>
 
   <entry>
@@ -90,7 +90,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="workflows"/>
-    <summary>Merge parallel agent branches inside the Git object store with compare-and-swap safety, move 30-day untouched scripts into a 14-day quarantine with auto-restoring tripwires, and capture OOM and crash logs.</summary>
+    <summary>Merge work from several Git branches while checking that the target has not moved. Set aside scripts untouched for 30 days, restore them automatically if needed during the next 14 days and trace crashes or memory shortages.</summary>
   </entry>
 
   <entry>
@@ -99,7 +99,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="safety"/>
-    <summary>Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with crash-safe SQLite outboxes.</summary>
+    <summary>Keep personal, work and public data separate. Restrict access to each SQLite file to its owner, inspect untrusted input without tools and track outgoing messages to avoid sending twice after a crash.</summary>
   </entry>
 
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/" rel="alternate" type="text/html"/>
     <updated>2026-12-14T13:00:00Z</updated>
     <category term="workflows"/>
-    <summary>Detect stalled agent queues with two honest anti-stall metrics, route work across real provider quota bands instead of arbitrary daily caps, and keep notifications calm.</summary>
+    <summary>Spot a stalled queue with two measures of progress. Schedule jobs around the provider’s actual usage limits and decide when a delay warrants an alert.</summary>
   </entry>
 
   <entry>
@@ -117,26 +117,26 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T18:40:00Z</updated>
     <category term="teaching"/>
-    <summary>Seven practical classroom exercises, four oral verification drills, a 6-criterion grading rubric, and three copy-paste AI disclosure policy templates for teachers.</summary>
+    <summary>Check what students can explain unaided. Choose from seven exercises, four oral checks, a rubric with six criteria and three templates for disclosing AI use.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>
-    <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
+    <title>What Can a Local AI Agent See and Send?</title>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
     <updated>2026-12-26T10:15:38Z</updated>
     <category term="deep-dive"/>
-    <summary>I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.</summary>
+    <summary>Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/</id>
-    <title>Interactive Lab: Would Your Tests Catch This? (Mutation Testing Lab)</title>
+    <title>Would your tests catch a missing order?</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T08:15:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Inject real bugs into a passing CSV exporter to see weak assertions stay green, then tighten checks or swap in an independent verifier to catch surviving bugs.</summary>
+    <summary>Catch a missing row when two orders share a customer number. Plant bugs in a program that exports comma-separated values, then add stronger tests or try an independent check.</summary>
   </entry>
 
   <entry>
@@ -145,7 +145,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T08:10:00Z</updated>
     <category term="testing"/>
-    <summary>Why tests authored in the same model context as the implementation miss boundary bugs, and how independent checks and mutation testing catch them.</summary>
+    <summary>A test and the code it checks can share the same wrong assumption. Plant a bug and see whether an independent test catches it.</summary>
   </entry>
 
   <entry>
@@ -154,7 +154,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" rel="alternate" type="text/html"/>
     <updated>2026-12-21T12:20:00Z</updated>
     <category term="diagnostics"/>
-    <summary>Match 19 entries covering observable AI agent, software testing, Linux, and teaching failures directly to root cause, the first concrete check, and a matching guide or browser lab.</summary>
+    <summary>Find the first check to run when something goes wrong. Match one of 19 symptoms in coding, testing, Linux or teaching to a likely cause and a guide or browser lab.</summary>
   </entry>
 
   <entry>
@@ -163,33 +163,33 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/" rel="alternate" type="text/html"/>
     <updated>2026-12-13T07:45:00Z</updated>
     <category term="guides"/>
-    <summary>Mined from 966 real prompts across 4 coding CLIs (16-word median steering turn): 16 concise mid-session steering habits with a 5-minute exercise for each.</summary>
+    <summary>Steer a coding assistant back on task with 16 short prompts, each with a five-minute exercise. The examples draw on 966 prompts across four command-line tools. The median steering message was 16 words.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/</id>
-    <title>Interactive Lab: Context-Burn &amp; Token-Cost Simulator</title>
+    <title>What does a long chat cost?</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T18:00:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Model quadratic token growth in long coding chats, compare 120-turn plain-file checkpoints, and estimate API cost and parallel sub-agent quota spikes.</summary>
+    <summary>Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/</id>
-    <title>Interactive Lab: Spaced-Repetition Memory Decay Visualizer (FSRS-5)</title>
+    <title>When should you review what you learned?</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T17:30:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Compare cramming against spaced repetition over 365 days using the 19-parameter FSRS-5 memory model.</summary>
+    <summary>Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/wayland-raw-accel/</id>
-    <title>wayland-raw-accel — Wayland Raw Mouse Acceleration &amp; 3D Aim Benchmark</title>
+    <title>Which mouse setting works better?</title>
     <link href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T15:30:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Custom mouse-sensitivity curve proxy for Wayland and Hyprland paired with an interactive 3D Pointer-Lock aim tracking benchmark.</summary>
+    <summary>Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard.</summary>
   </entry>
 </feed>

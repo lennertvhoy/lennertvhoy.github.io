@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>How to test a StatePort replacement · Lennert Van Hoyweghen</title>
-  <meta name="description" content="Which files survive an upgrade? What did the laptop measurements include? Try the checks for recovery, memory use and software that builds its own replacement.">
+  <title>How to compare two versions of an app · Lennert Van Hoyweghen</title>
+  <meta name="description" content="Give both versions the same saved work. Check what each can restore, which jobs finish and how much memory they use. Try the comparison with a sample lesson.">
   <link rel="canonical" href="https://lennertvhoy.github.io/stateport-recovery/tests.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
-  <meta property="og:title" content="How to test a StatePort replacement">
-  <meta property="og:description" content="Which files survive an upgrade? What did the laptop measurements include? Try the checks for recovery, memory use and software that builds its own replacement.">
+  <meta property="og:title" content="How to compare two versions of an app">
+  <meta property="og:description" content="Give both versions the same saved work. Check what each can restore, which jobs finish and how much memory they use. Try the comparison with a sample lesson.">
   <meta property="og:url" content="https://lennertvhoy.github.io/stateport-recovery/tests.html">
   <meta property="og:image" content="https://lennertvhoy.github.io/stateport-recovery/test-card.png">
   <meta property="og:image:alt" content="The same 81 test records give a score of 19 out of 20 or 20 out of 20 when the final two rows change places.">
@@ -42,11 +42,11 @@
     <header class="opening test-intro">
       <div class="premise">
         <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric"><a href="index.html">StatePort essay</a> · Test notes<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
-        <h1>How to test a StatePort replacement</h1>
-        <p class="first">After a StatePort upgrade on Windows, neither version would start. A separate tool got the old one running again. All 54 project files were intact, but making a new backup failed.</p>
-        <p>StatePort runs study and project apps on your computer. You control what an artificial intelligence (AI) assistant may do with your files. I tested two older versions, Alpha.24 and Alpha.26. The Alpha.26 source is archived and read-only.</p>
-        <p>These notes explain what I measured and what I’d test before replacing the program. If a student stops sharing a lesson, could restoring an old copy let the tutor back in?</p>
-        <p>You can follow the examples in a browser without an account or installation. Start with the <a href="index.html#lesson">sample lesson</a> to see why a student’s wrong answer is worth keeping.</p>
+        <h1>How to compare two versions of an app</h1>
+        <p class="first">A backup fails after you recover from an interrupted upgrade. What went wrong? Try the same backup on an untouched copy of the old app. If both fail, look for a problem they share.</p>
+        <p>Give both versions the same saved lesson. Before comparing speed or memory use, check what the new version restores. If a student stopped sharing it, could restoring an old copy let the tutor back in?</p>
+        <p>Try the checks in a browser with JavaScript. No account or installation needed. The <a href="index.html#lesson">sample lesson</a> shows why a student’s wrong answer is worth keeping.</p>
+        <p>StatePort runs study and project apps on your computer. You control what an artificial intelligence (AI) assistant may do with your files. I tested Alpha.24 and Alpha.26. The Alpha.26 source is archived and read-only.</p>
       </div>
       <nav class="sample" aria-labelledby="test-choices">
         <h2 id="test-choices">Choose a test for your project</h2>
@@ -78,6 +78,7 @@
       <article class="story">
         <section id="upgrade" aria-labelledby="upgrade-heading">
           <h2 id="upgrade-heading">A failed upgrade and a separate recovery</h2>
+          <p>Check recovery in stages. Can you start the app, open the same work and make a fresh backup?</p>
           <p>The Windows tests covered Alpha.24 and Alpha.26. The Alpha.26 <a href="https://github.com/lennertvhoy/StatePort-Source">source snapshot</a> is archived and read-only. The test setup used a 64-bit Intel or AMD computer with Windows 11 and Ubuntu 24.04 running inside Windows Subsystem for Linux 2 (WSL2). That installer offered no supported way back. A backup covered one app’s files and left out conversations and approvals.</p>
           <p>On October 22, 2026, a fresh install worked in a Windows virtual machine, a test computer running inside another computer. An upgrade from Alpha.24 was still an open question in that public report.</p>
           <p>A later local test on November 13 tried that upgrade. The installer stopped Alpha.24, then refused to replace some files already on disk. Neither version came up. On November 15, a separate recovery tool put back the instructions for starting the older installation and restarted Alpha.24. That step took 97 seconds. The app responded six seconds later.</p>
@@ -96,6 +97,7 @@
         </section>
         <section id="memory" aria-labelledby="memory-heading">
           <h2 id="memory-heading">What the memory figures count</h2>
+          <p>Before comparing memory use, check which programs each figure includes. Counting a whole Linux environment in one test and just three programs in another tells you little about the effect of an upgrade.</p>
           <p>A mebibyte (MiB) is 1,048,576 bytes. A gibibyte (GiB) is 1,024 MiB. A gigabyte (GB) is one billion bytes. The figures for October use the units in the release report.</p>
           <h3 id="windows">How much did Windows see at rest?</h3>
           <p>The <a href="https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html#measured">October 2026 StatePort test</a> gave a Windows 11 virtual computer 6 GiB of memory. With Alpha.26 installed, the Linux environment inside Windows used about 1.2 GB at rest. The Linux virtual disk grew by about 3.8 GB. That second figure describes storage.</p>
@@ -190,6 +192,7 @@
         </section>
         <section id="comparison" aria-labelledby="comparison-heading">
           <h2 id="comparison-heading">A fair comparison on one laptop</h2>
+          <p>A version that skips a job might use less memory. Check that both versions finish the same work before you compare the readings.</p>
           <p>Use a laptop with 16 GB of memory, integrated graphics and solid-state storage. Run Windows directly on it. Load the same saved study session into each version being tested. Keep the same files, open tabs, permissions and workload. Repeat each case after a fresh start and with the same lesson already opened once. Run each case at least three times and publish the spread. Three runs are a first look at variability.</p>
           <p>Measure Windows alone, then StatePort at rest. For the optional WSL2 setup, also measure Windows with Linux running before you launch StatePort. Report native Windows and WSL2 separately. Open the lesson. Check an answer offline. Reconnect and request a new exercise. Repeat with a programming job already running. Use a test service that can delay the reply until both jobs show as running. Close the tab, put the laptop to sleep and wake it. Let the reply through and check whether each job finishes exactly once.</p>
           <p>Record available memory and processor time on the laptop. Record browser usage separately. Track disk growth, energy where measurable, time until the lesson is usable and the slowest opens. Count jobs that really finished. Record failed trials too. If memory falls because a worker never wakes, the change fails.</p>
@@ -300,6 +303,7 @@
           <p><a href="https://arxiv.org/html/2603.17399v1">Martin Monperrus</a> demonstrated one handover with a 926-word specification for a small coding agent. Both versions were checked manually. That leaves open what happens after an interrupted payment, a change in permissions or several handovers.</p>
           <p>Editing your own code is a different experiment. The <a href="https://arxiv.org/abs/2504.15228">Self-Improving Coding Agent</a> and <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> improved their scores on programming tasks that way. The latter kept several branches of possible improvements. Its authors <a href="https://arxiv.org/html/2505.22954v3">estimated about 22,000 US dollars for one run</a> on a set of software repair tasks. That run produced 80 new agents, one per iteration. A higher score on those tasks says little about what a replacement can recover.</p>
           <h3 id="evidence">What ran locally</h3>
+          <p>To see whether a test can tell good work from bad, give it a working program and copies with known faults. Which faults get through?</p>
           <p>In October 2026, an experiment tested three descriptions of a program, from an agent that can use tools to one with more rules for permissions and resources. A known working program passed the checks for all three.</p>
           <p>An earlier run caught 55 of 60 deliberate faults. Three misses exposed gaps in the checks. For example, a record could carry the wrong sequence number. The other two misses came from mistakes in how the faults had been introduced.</p>
           <p>After repairs, the public checks caught all 60. A 61st copy had memorized the public examples. It passed those checks. Only a new example it had never seen exposed it. Together the checks caught 61 of 61 planted faults. A scripted rehearsal copied a known solution to exercise the handover. No model wrote a successor in that rehearsal.</p>

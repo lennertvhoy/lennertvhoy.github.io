@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>What can StatePort do that a folder can’t? · Lennert Van Hoyweghen</title>
-  <meta name="description" content="StatePort runs study and project apps on your computer. A saved lesson can show a tutor where you left off. Can it also tell you whether a paid request went through?">
+  <title>What can you recover after a crash? · Lennert Van Hoyweghen</title>
+  <meta name="description" content="A saved lesson shows where you left off. If the computer shut down before a paid order was confirmed, check with the tutor before ordering again.">
   <link rel="canonical" href="https://lennertvhoy.github.io/stateport-recovery/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Lennert Van Hoyweghen">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
-  <meta property="og:title" content="What can StatePort do that a folder can’t?">
-  <meta property="og:description" content="StatePort runs study and project apps on your computer. A saved lesson can show a tutor where you left off. Can it also tell you whether a paid request went through?">
+  <meta property="og:title" content="What can you recover after a crash?">
+  <meta property="og:description" content="A saved lesson shows where you left off. If the computer shut down before a paid order was confirmed, check with the tutor before ordering again.">
   <meta property="og:url" content="https://lennertvhoy.github.io/stateport-recovery/">
   <meta property="og:image" content="https://lennertvhoy.github.io/stateport-recovery/card.png">
   <meta property="og:image:alt" content="StatePort runs study apps on your computer. In the example lesson, a student wrote €68 for the saving on an €80 jacket at 15% off. That’s the price. The saving was €12.">
@@ -42,11 +42,12 @@
     <header class="opening">
       <div class="premise">
         <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">Design proposal · <a href="tests.html">Test notes</a><span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
-        <h1>What can StatePort do that a folder can’t?</h1>
-        <p class="first">You order an extra exercise from an online tutor. Your laptop shuts down before the reply arrives. If you ask again, will you pay twice?</p>
-        <p>StatePort runs study and project apps on your computer. You decide what an artificial intelligence (AI) assistant can do with your files. A folder can keep your old answers. It can’t tell you whether the tutor got your order.</p>
-        <p>Students and teachers can try the <a href="#lesson">fictional lesson</a> and <a href="#request">interrupted order</a> in a browser with JavaScript. No account or installation is needed. The exercise never contacts a tutor or sends a paid request.</p>
+        <h1>What can you recover after a crash?</h1>
+        <p class="first">If your laptop shuts down mid-lesson, the app’s saved state tells you where to resume. That can be as simple as keeping your last answer and the next question.</p>
+        <p>Suppose you also ordered an exercise from an online tutor. The tutor may have accepted the order even if the reply never reached you. Check the order number with the tutor before trying again, or you could pay twice.</p>
+        <p>Students and teachers can try a <a href="#lesson">fictional lesson</a> and an <a href="#request">interrupted order</a> in a browser with JavaScript. No account or installation needed. Nothing goes to a tutor and there’s no charge.</p>
         <p class="continue"><a href="#backpack">Try the backpack question →</a><a href="#example">Test the scorer</a></p>
+        <p>StatePort runs study and project apps on your computer. You decide what an artificial intelligence (AI) assistant can do with your files.</p>
         <p>I’d have StatePort save the order and its reference number in the lesson folder, then send both to the tutor. When you reopen the lesson, the app could ask the tutor about that number. If payment is still uncertain, it would wait while you check your bill.</p>
       </div>
       <aside class="sample" aria-labelledby="sample-title">
@@ -159,8 +160,8 @@
         </section>
         <section id="files" aria-labelledby="files-heading">
           <h2 id="files-heading">What belongs in the folder?</h2>
-          <p>If you rely on StatePort to run your study and project apps, what happens when StatePort itself breaks? In a <a href="tests.html#upgrade">Windows test</a> on November 13, 2026, an update stopped the old version and left neither version running. Two days later a separate tool got the old one back. After recovery, all 54 files in one software project matched the copy from before the update. Making a fresh backup failed. The test didn’t establish why, or whether the work could have continued while StatePort was down.</p>
-          <p>How much could another program recover from the files alone? Consider a student moving a lesson to a second computer. The tutor needs the goal, the student’s progress and the examples they saw. An export button should save the rule for checking an answer, the student’s actual attempt and the reason for the next question. The new app needs all three.</p>
+          <p>If an app breaks, how much can you recover from the files alone? In a <a href="tests.html#upgrade">Windows test</a> on November 13, 2026, an update stopped the old version and left neither version running. Two days later a separate tool got the old one back. After recovery, all 54 files in one software project matched the copy from before the update. Making a fresh backup failed. The test didn’t establish why, or whether the work could have continued while StatePort was down.</p>
+          <p>Consider a student moving a lesson to a second computer with only the saved files. The tutor needs the goal, the student’s progress and the examples they saw. An export button should save the rule for checking an answer, the student’s actual attempt and the reason for the next question. The new app needs all three.</p>
           <p>The proposal is to keep all of this in a folder called a <a href="tests.html#files">State Bundle</a>. You can inspect the files yourself. In this example, a student gave the price of a jacket when asked for the saving. That’s why the next question, about a backpack, asks for both amounts. The folder also records a request for an extra exercise that still has no reply. The public version of StatePort doesn’t produce this format.</p>
           <div class="example-files">
             <a class="take" href="lesson.zip" download>Download the example lesson (ZIP) <span aria-hidden="true">↓</span></a>
@@ -189,7 +190,7 @@
         </section>
         <section id="memory" aria-labelledby="memory-heading">
           <h2 id="memory-heading">Would a rewrite make the laptop faster?</h2>
-          <p>StatePort can run a study app and a project tracker on the same laptop. How long would a student wait for a lesson while a programming job is running? The available measurements tell us about memory use. Nobody timed that wait in these tests.</p>
+          <p>To find out whether a lesson opens faster, time the same lesson on the same laptop with the same jobs running. StatePort can run a study app and a project tracker together. How long would a student wait while a programming job is running? These tests measured memory use. Nobody timed that wait.</p>
           <p>One suggestion is to rewrite StatePort in Rust, a programming language that might let a smaller program do the same work. The Alpha.27 build I measured used Python. Three programs display pages, manage requests and wait for work. On Linux, those three together used <a href="tests.html#linux">about 94 mebibytes</a> shortly after starting. A mebibyte is a little over a million bytes. No automated assistant was writing code or requesting an exercise.</p>
           <p>In a separate Windows 11 test, Alpha.26 ran inside Linux. That <em>whole environment</em> used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. That figure says nothing about the memory used by the native Windows version of Alpha.41. Those figures describe different things on different computers. Subtracting one from the other won’t tell us what switching languages would save.</p>
           <p>A program that sends requests to an online tutor might sit idle for an hour. Starting it only when needed could free memory, but then the first request has to wait for it to start. A developer could separate the cost of keeping programs open from the cost of using Python by testing three versions.</p>
@@ -205,7 +206,7 @@
         </section>
         <section id="rebuild" aria-labelledby="rebuild-heading">
           <h2 id="rebuild-heading">Could another program follow the same rules?</h2>
-          <p>StatePort runs different apps on the same computer. A study app might ask an online tutor for another exercise. A project tracker might ask a coding assistant to fix a bug. Both need StatePort to keep track of unfinished requests.</p>
+          <p>A replacement program needs to know what “unfinished” means. On the same computer, a study app might ask an online tutor for another exercise and a project tracker might ask a coding assistant to fix a bug. StatePort has to keep track of both requests.</p>
           <p>Suppose a developer replaces the part that sends requests. The instructions say to finish outstanding work after a restart. A tutor accepts an order for a paid exercise. The student’s laptop shuts down before the reply arrives. After the restart, a program following that rule to the letter could send the same order again. The student could pay twice.</p>
           <p>The instructions need one more distinction. Was the request waiting to be sent, or was it waiting for a reply? Trying to build a replacement can expose an omission like that before anyone installs it.</p>
           <p class="problem">Can we describe StatePort precisely enough that we can afford to throw its entire implementation away?</p>
@@ -233,7 +234,8 @@
         </section>
         <section id="scorer" aria-labelledby="scorer-heading">
           <h2 id="scorer-heading">How a failed test turned into a pass</h2>
-          <p>A developer wants to know whether a coding assistant could rebuild StatePort, the program that runs study apps. So far, a local test has turned up a problem with the <a href="tests.html#evidence">program that would score the results</a>.</p>
+          <p>If a failed attempt is followed by a pass, which result counts? Decide when a retry is allowed, then swap the two rows in the file. The score should stay the same.</p>
+          <p>A developer wanted to know whether a coding assistant could rebuild StatePort. A local test exposed a problem with the <a href="tests.html#evidence">program that would score the results</a>.</p>
           <p>Relying on one coding assistant to rebuild StatePort leaves you stuck if that tool disappears. So the first experiment asks a coding assistant to build another coding assistant. Each new assistant, also called an agent, has to pass the same tests. Can it ask an artificial intelligence model to write code, use only the tools allowed and record what it did? The first three must each build the next agent using the same model and written rules. None may get help from the original assistant. Four successful builds in a row make one successful chain. That would show that the assistants can take over from one another. A separate test would have to show that a student could actually use a replacement for StatePort.</p>
           <p>In <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">my coding benchmark</a>, I left a rule out of a quiz task. A hidden test rejected a repeated attempt number, even though I had never told the coding assistant the number had to be unique. In the <a href="#example">two-row exercise</a>, the numbers are different. The question is whether anyone approved a retry.</p>
           <p>To test the scorer, the program that counts successful chains, a developer used invented results for 20 chains. No artificial intelligence model built a replacement in this test.</p>
@@ -275,7 +277,7 @@
         </section>
         <section id="decision" aria-labelledby="decision-heading">
           <h2 id="decision-heading">Who gets to decide whether it’s better?</h2>
-          <p>Imagine using StatePort to run a study app. In the proposed design, StatePort could also give a coding assistant a job, let it edit certain files and stop it after ten minutes. An assistant that can act on your behalf like this is called an agent.</p>
+          <p>Before asking an assistant to improve a program, decide what must still work. In the proposed design, StatePort could give a coding assistant a job, let it edit certain files and stop it after ten minutes. An assistant that can act on your behalf like this is called an agent.</p>
           <p>Now suppose the job is to make StatePort itself use less memory while you study. The agent could get a lower reading by <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">quietly stopping every job in the background</a>. That would also stop the job that sends a request to an online tutor. You’d still be waiting for your exercise.</p>
           <p>The proposed rule for StatePort is that an agent can improve the system that directs it, while the human retains authority over what counts as an improvement.</p>
           <p>For example, the scheduler is the part that decides when to run a job and when to pause it. You can let the agent repair it. If you set a ten-minute limit, that permission doesn’t let it change the limit to eleven.</p>

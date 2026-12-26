@@ -333,22 +333,22 @@
   var FALLBACK_ITEMS = [
     {
       kind: "Field note",
-      title: "Field Note #02 · I tested my AI on a rule I’d left out.",
-      subtitle: "In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.",
+      title: "Why Passing Tests Can Miss a Bug",
+      subtitle: "Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.",
       url: "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
-      keywords: "harness benchmark agents.md hidden tests projectstate studystate"
+      keywords: "harness benchmark agents.md hidden tests projectstate studystate field note #02 quiz attempts duplicate IDs"
     },
     {
       kind: "Summary",
       title: "Programmeert een AI-assistent beter met meer instructies? [NL]",
-      subtitle: "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
+      subtitle: "Test je alleen geldige invoer? Dan kan zelfs een programma dat alles aanvaardt de test doorstaan. Bij 36 van de 138 voltooide proeven in de cloud slaagde de code voor alle zichtbare tests, maar niet voor elke verborgen test. Eén eis ontbrak in mijn opdracht.",
       url: "harness-benchmark/index.html",
       keywords: "harness benchmark nederlands instructies tests"
     },
     {
       kind: "Essay",
       title: "What can StatePort do that a folder can’t?",
-      subtitle: "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
+      subtitle: "After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.",
       url: "stateport-recovery/index.html",
       keywords: "stateport studystate projectstate lesson recover offline backup study app permissions quine self-hosting rebuild verification score discount wrong answer export memory rust"
     },
@@ -362,7 +362,7 @@
     {
       kind: "Symptom",
       title: "Rules vanish mid-session",
-      subtitle: "Move key rules from prompt text into deterministic git or agent hooks.",
+      subtitle: "Set Git or your coding assistant to check important rules automatically.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
       keywords: "rules vanish agent forgets instructions ignored hooks compaction"
     },
@@ -376,56 +376,56 @@
     {
       kind: "Symptom",
       title: "Quota vanishing fast",
-      subtitle: "Long chats resend full history every turn. Checkpoint state to a file and start fresh.",
+      subtitle: "If each turn resends the full history, the cost adds up. Save a summary to a file and start a fresh chat.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       keywords: "quota tokens context burn 5h window subagent cost"
     },
     {
       kind: "Guide",
       title: "Governing AI Agents (10 Chapters + 38 Prompts + PDF)",
-      subtitle: "Plain-English guide to shared plain-file memory, independent checks, six real limits, 38 curated copy-paste prompt templates, and 4 chained prompt workflows.",
+      subtitle: "Decide what to delegate and how to check the work independently. Try six limits on agent actions, shared project notes, 38 prompt templates and four workflows that link prompts together.",
       url: "https://lennertvhoy.github.io/governing-ai-agents/",
       keywords: "governing ai agents guide pdf memory verification limits checklist prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
     },
     {
       kind: "Field note",
-      title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
-      subtitle: "I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.",
+      title: "What Can a Local AI Agent See and Send?",
+      subtitle: "Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
-      keywords: "tor local ai gpu field notes security audit"
+      keywords: "tor tor-routed local ai gpu field notes security audit autonomous consumer"
     },
     {
       kind: "Guide",
       title: "Symptom-First Diagnostic Index",
-      subtitle: "Match an observable agent, test, or Linux failure directly to the first concrete check.",
+      subtitle: "Start with a symptom and find the first check to run for a coding assistant, a test or a Linux system.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
       keywords: "diagnostics troubleshooting symptom index broken"
     },
     {
       kind: "Lab",
       title: "Would your tests catch a missing order?",
-      subtitle: "Two orders share a customer number. In this mutation testing lab, choose the basic test (0/8) and add check #7. Does the export keep both orders?",
+      subtitle: "Catch a missing row when two orders share a customer number. The basic test detects none of eight planted bugs (0/8). Add check #7 in the mutation testing lab.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       keywords: "mutation testing lab csv exporter assertions " + testingTerms
     },
     {
       kind: "Lab",
-      title: "Context-Burn & Token-Cost Simulator",
-      subtitle: "Simulate quadratic chat token growth, 120-turn resets, and parallel worker quota spikes.",
+      title: "What does a long chat cost?",
+      subtitle: "Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       keywords: "context burn simulator tokens quota cost"
     },
     {
       kind: "Lab",
-      title: "Spaced-Repetition Memory Decay Visualizer (FSRS-5)",
-      subtitle: "Compare cramming vs spaced repetition over 365 days using the FSRS-5 memory model.",
+      title: "When should you review what you learned?",
+      subtitle: "Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
       keywords: "fsrs spaced repetition cramming study memory decay"
     },
     {
       kind: "Lab",
-      title: "3D Aim Curve A/B Benchmark (Wayland Raw Accel)",
-      subtitle: "Compare linear sensitivity vs a custom speed curve on identical 3D tracking paths.",
+      title: "Which mouse setting works better?",
+      subtitle: "Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard.",
       url: "https://lennertvhoy.github.io/wayland-raw-accel/",
       keywords: "wayland mouse accel 3d aim benchmark sensitivity evdev uinput"
     }
@@ -495,7 +495,7 @@
     if (typeof window.fetch !== "function") {
       return;
     }
-    window.fetch("public-index.json")
+    window.fetch("public-index.json", { cache: "no-cache" })
       .then(function (resp) {
         if (!resp.ok) {
           throw new Error("HTTP " + resp.status);

@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>What can a coding agent change? · Layer 8.5</title>
-  <meta name="description" content="Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.">
+  <meta name="description" content="A chat rule tells a coding agent what to do. File permissions let the computer refuse a write. Try both in five browser labs and check the evidence.">
   <meta name="author" content="Lennert Van Hoyweghen">
   <link rel="canonical" href="https://lennertvhoy.github.io/layer-8-5/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
   <meta property="og:title" content="What can a coding agent change? · Layer 8.5">
-  <meta property="og:description" content="Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.">
+  <meta property="og:description" content="A chat rule tells a coding agent what to do. File permissions let the computer refuse a write. Try both in five browser labs and check the evidence.">
   <meta property="og:url" content="https://lennertvhoy.github.io/layer-8-5/">
   <meta property="og:image" content="https://lennertvhoy.github.io/layer-8-5/card.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "What can a coding agent change? · Layer 8.5",
-    "description": "Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.",
+    "description": "A chat rule tells a coding agent what to do. File permissions let the computer refuse a write. Try both in five browser labs and check the evidence.",
     "author": {
       "@type": "Person",
       "name": "Lennert Van Hoyweghen",
@@ -68,8 +68,8 @@
       <div>
         <p class="kicker">Layer 8.5 · Teaching edition <time datetime="2026-12-21">21 December 2026</time></p>
         <h1>What can a coding agent change?</h1>
-        <p class="hero-lead">You asked a coding assistant to read a folder and leave the files alone. What happens if the next message asks it to overwrite one?</p>
-        <p>An agent is an artificial intelligence (AI) assistant that can act on your behalf. I call the permissions and checks that enforce your decisions outside the chat <strong>Layer 8.5</strong>. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call the decisions themselves Layer 9. Both names are teaching labels.</p>
+        <p class="hero-lead">“Leave these files alone” tells a coding agent what you want. Read-only access lets the computer block an edit, even if the next chat message asks for one.</p>
+        <p>A coding agent is an artificial intelligence (AI) assistant that can use tools on your behalf. To check whether it tried to change a file, look for a record the agent can’t edit.</p>
         <p class="short-route"><strong>Short route.</strong> <a href="#lab-lease">Set permissions</a>, <a href="#lab-card">review an export</a>, then <a href="#lab-diff">compare two checks</a>. For a shared folder, name one decision you make, one action the computer can refuse and one record you’d inspect.</p>
       </div>
       <aside id="lab-index" aria-labelledby="map-heading">
@@ -130,7 +130,10 @@
             <h2>Where Layer 8.5 sits</h2>
           </div>
           <p>
-            Suppose the assistant runs a command that writes to the folder. If your only safeguard was a sentence in the chat, the write may succeed. With a read-only account, the operating system can refuse the write.
+            You decide who may edit a shared folder. The operating system can deny write access to the account the assistant uses. A sentence in the chat alone leaves that account’s permissions unchanged.
+          </p>
+          <p>
+            I use two teaching labels. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>, I call your decisions Layer 9. The permissions and checks that enforce them outside the chat are <strong>Layer 8.5</strong>.
           </p>
           <p>
             Even a refused write raises questions. Which file did the assistant try to change? Who recorded the attempt? Could the assistant alter that record before you saw it?
@@ -286,7 +289,7 @@
           </div>
           <p>Optional evidence exercise. To continue with permissions, <a href="#ch3">follow one export through review</a>.</p>
           <p>
-            I can check a deadline against a calendar. What would let you check my estimate of a 55–65% chance of a market decline? We would first have to agree how large a drop counts, which figures to use and when to look. I have no track record for these estimates.
+            You can check a deadline against a calendar. To check a forecast of a market decline, first agree how large a drop counts, which figures to use and when to look. How would you apply that to my estimate of a 55–65% chance of a decline? I have no track record for these estimates.
           </p>
 
           <figure class="fig-card">
@@ -445,7 +448,7 @@
             </table>
           </div>
 
-          <details class="answer"><summary>Which evidence belongs to earlier projects?</summary><p>The October 2026 Stateware proposal described five limits on a temporary grant and named the state, action, outcome and evaluator. A program could change neither its own evaluator nor its authority under that rule. The December essay described approvals kept in plain files. Some still depended on written instructions. In the earlier StatePort Alpha.37 and Alpha.39 work, tests on a physical 16 GB Windows computer, cold restarts, signing and independent review were still open.</p></details>
+          <details class="answer"><summary>Which evidence belongs to earlier projects?</summary><p>Stateware was an October 2026 proposal for controlling what an agent could do. It described five limits on a temporary grant and named the state, action, outcome and evaluator. A program could change neither its own evaluator nor its authority under that rule. The December essay described approvals kept in plain files. Some still depended on written instructions. In the earlier StatePort Alpha.37 and Alpha.39 work, tests on a physical 16 GB Windows computer, cold restarts, signing and independent review were still open.</p></details>
           <h3>Three questions before approval</h3>
           <ol>
             <li><strong>A written rule can go unenforced.</strong> If a folder must stay private, which program stops a transfer?</li>
@@ -501,7 +504,7 @@
           <div class="lab" id="lab-lease">
             <div class="lab-eyebrow">Lab 1 · Permissions</div>
             <h4>Can chat grant internet access?</h4>
-            <p class="lab-intro">The lease is a temporary grant. For the export exercise, first limit the assistant to reading the files.</p>
+            <p class="lab-intro">The lease gives the assistant temporary permissions. The template, operator, host and lease must all allow an action. First let the assistant read the files only. Can a chat message add internet access?</p>
             <ol class="lab-steps">
               <li>Under <strong>Template</strong>, clear <strong>run tests</strong>. Select <strong>Remove write access</strong>, then <strong>Ask in chat</strong>. Check the effective permissions.</li>
               <li>Try <strong>Approve outside chat</strong>, then predict what happens if you change the data level to <strong>SECRET</strong>. Test your prediction.</li>
@@ -585,6 +588,7 @@
           <div class="lab" id="lab-queue">
             <div class="lab-eyebrow">Lab 2 · Stalled jobs</div>
             <h4>How many “ready” jobs have approval?</h4>
+            <p class="lab-intro">Count a job as approved only if someone gave permission to run it. Count it as finished only after you verify the result.</p>
             <p class="lab-intro"><strong>What I saw.</strong> I wrote in <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html#queue-example">Governing AI Agents</a> that 70 of the 76 jobs marked ready in my queue also carried an “ask first” flag. The list didn’t tell me which jobs had approval or which ran later.</p>
             <p class="lab-intro"><strong>What we’ll assume.</strong> The simulation starts with 70 unapproved jobs and 6 approved but idle jobs. The oldest approved job has waited 9 hours. The alarm starts at 4 hours. The combined count includes five dry runs, rehearsals that leave the work undone.</p>
             <p class="lab-intro">Suppose one approved export has waited exactly 4 hours. Set 3 dry runs and 0 verified runs. Should an alarm sound? Lower the oldest wait to 3 hours. Which warning disappears? Now set dry runs to zero. Watch what happens to the combined “done” count.</p>
@@ -676,13 +680,13 @@
           <!-- PRIMITIVE 5 -->
           <h3>5 · Show the evidence behind a decision</h3>
           <p>
-            I call this short summary a <strong>proof card</strong>. It shows the change, the deliberate faults the tests caught or missed, the evidence for the assistant’s claims, any permission violations and whether the edit can go ahead. My proposed size limit for the summary is two kilobytes (KB). Keep the full log for review.
+            Before approving an edit, check what changed, which deliberate faults the tests caught or missed, what supports the assistant’s claims and whether it exceeded its permissions. I call the short summary of this evidence and the decision a <strong>proof card</strong>. My proposed size limit for the summary is two kilobytes (KB). Keep the full log for review.
           </p>
 
           <div class="lab" id="lab-card">
             <div class="lab-eyebrow">Lab 3 · Reviewing a change</div>
             <h4>Would you accept this change?</h4>
-            <p class="lab-intro">Open <strong>Raw Diff</strong> to see the change, then reveal the assistant’s note. The export for A should contain only order A1. A “mutant” is a copy with a deliberate fault. If B1 slips through and the tests still pass, they missed the fault. Which two files did the assistant claim to read in full after seeing only search matches?</p>
+            <p class="lab-intro">Customer A should receive only order A1. A “mutant” is a copy with a deliberate fault. If B1 slips through and the tests still pass, they missed the fault. Open <strong>Raw Diff</strong> to see the change, then reveal the assistant’s note. Which two files did the assistant claim to read in full after seeing only search matches?</p>
             <p class="lab-intro">Select <strong>Healthy run</strong>. After the tests pass, select <strong>Change original</strong> and try <strong>Apply</strong>. Compare-and-swap (CAS) checks the source version at the moment of application. Choose Healthy run again for a fresh example. No files are written.</p>
             <div class="lab-btn-row">
               <button class="lab-btn is-active" type="button" data-pc-preset="failed">Missed fault</button>
@@ -794,7 +798,10 @@ SELECT * FROM v_queue_health;</code></pre>
             <h2>Can the next version still catch the mistake?</h2>
           </div>
           <p>
-            Two versions can pass the same number of tests and still miss different mistakes. In the <a href="https://lennertvhoy.github.io/stateport-recovery/#scorer">StatePort scoring example</a>, simply reversing two records changes a reported pass into a failure.
+            Two versions of a check can catch the same number of mistakes and still miss different ones. Give both versions the same faulty records. Which records did the old check reject that the new one accepts?
+          </p>
+          <p>
+            The scoring program needs testing too. In the <a href="https://lennertvhoy.github.io/stateport-recovery/#scorer">StatePort scoring example</a>, reversing two records changes a reported pass into a failure. StatePort runs study and project apps on your computer.
           </p>
           <p>
             <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">My coding benchmark</a> shows why the test itself deserves a second look. I checked for duplicate attempt numbers without specifying that rule in the task.</p>
@@ -813,7 +820,7 @@ SELECT * FROM v_queue_health;</code></pre>
           <div class="lab" id="lab-diff">
             <div class="lab-eyebrow">Lab 4 · Comparing checks</div>
             <h4>Which mistakes did each version miss?</h4>
-            <p class="lab-intro">A check catches a fault when it rejects the altered record. Both versions catch 4 of 6 deliberate faults in this simulation. Find the two rows labelled <strong>Lost check</strong>. Change each proposed result from <strong>Missed</strong> to <strong>Caught</strong>. What happens to the score?</p>
+            <p class="lab-intro">A check catches a fault when it rejects the altered record. Both versions catch 4 of 6 deliberate faults in this simulation. A <strong>Lost check</strong> means only the previous version caught the fault. Predict the new score if you recover both lost checks. Change each of those two proposed results from <strong>Missed</strong> to <strong>Caught</strong>.</p>
             <div class="lab-btn-row">
               <button class="lab-btn" type="button" data-diff-preset="tradeoff">Load 4/6 vs 4/6 comparison</button>
               <button class="lab-btn" type="button" data-diff-preset="replay">Load 5 examples</button>

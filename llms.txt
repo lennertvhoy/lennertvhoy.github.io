@@ -1,6 +1,6 @@
 # Learn how AI works by testing it · Lennert Van Hoyweghen
 
-> See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug.
+> See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate.
 
 [Your first experiment](https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment) takes four steps in a modern browser with JavaScript enabled. No account or installation needed.
 
@@ -13,14 +13,14 @@
 
 ## Essays and field notes
 
-- [Field Note #02 · I tested my AI on a rule I’d left out.](https://lennertvhoy.github.io/field-notes/harness-benchmark/) is the full English account. In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.
+- [Why Passing Tests Can Miss a Bug](https://lennertvhoy.github.io/field-notes/harness-benchmark/) · Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.
 - [Programmeert een AI-assistent beter met meer instructies?](https://lennertvhoy.github.io/harness-benchmark/) [NL] is the Dutch summary with the original charts.
 - [Methods and results](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html) covers 242 confirmatory runs (146 cloud sessions in a graphical interface and 96 local runs over HTTP), 56 probes and 18 A/B runs. The two setups differed. Shortening the templates showed no correctness gain with one model and just one held-out comparison per template.
 - [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) covers project records, independent checks and decisions that need a human. [Prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) · [Teaching PDF · 72 pages · 3.3 MiB](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)
 - [What can a coding agent change? · Layer 8.5](https://lennertvhoy.github.io/layer-8-5/) · Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.
-- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio · 8:54](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)) · I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.
+- [What Can a Local AI Agent See and Send?](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio · 8:54](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)) · Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.
 
-- [What can StatePort do that a folder can’t?](https://lennertvhoy.github.io/stateport-recovery/) ([evidence and test notes](https://lennertvhoy.github.io/stateport-recovery/tests.html)) — StatePort recovery design proposal. StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything. Includes a fictional lesson and a scoring example with 81 synthetic records.
+- [What can StatePort do that a folder can’t?](https://lennertvhoy.github.io/stateport-recovery/) ([evidence and test notes](https://lennertvhoy.github.io/stateport-recovery/tests.html)) · After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket. Includes a fictional lesson and a scoring example with 81 synthetic records.
 
 ## Key Reference Guides (`Lenny_Guides`)
 
@@ -33,7 +33,7 @@
 - [Parallel Git Merges, Safe Quarantine, and Crash Logs](https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/): Compare-and-swap Git object-store merges for parallel branches, 14-day quarantine for 30-day untouched scripts with auto-restoring tripwires, and OOM/crash logs.
 - [Data Isolation, Door Checks, and Crash-Safe Outboxes](https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/): Strict 0600 SQLite data domain isolation, tool-free untrusted input triage, and crash-safe TTL outboxes.
 - [Queue Scheduling & Anti-Stall Health](https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/): Two honest anti-stall queue metrics, real provider quota-band routing, and calm alert design.
-- [Wave Orchestration & Compute Routing](https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/): Choose among 4 execution shapes, run 7 end-to-end chained prompt workflows, and coordinate multi-agent coding work in bounded specialist waves with Git worktree isolation, real quota holds, and artifact-only verification.
+- [Wave Orchestration & Compute Routing](https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/): Decide which jobs can run together. Compare four ways to divide work and seven prompt sequences. Give each agent a separate Git working tree, respect usage limits and review the finished files independently.
 - [Headless Hyprland Desktop for GUI Agents](https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/): Isolate GUI agents inside an invisible nested Hyprland compositor on a virtual HEADLESS output so clicks and screenshots never hijack your live desktop.
 - [Weighted Dimension Grading & Alignment Optimization](https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/): Repeatable 5-step quality audit deriving 0.00-1.00 importance weights from real context, grading from objective probes, and fixing top-leverage gaps.
 - [Classroom AI Toolkit](https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/) & [Hands-On Labs](https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/): Classroom exercises, oral drills, rubrics, and AI-use policies.
@@ -46,19 +46,19 @@
 
 ## Interactive Labs (4 Browser Tools)
 
-- [Would Your Tests Catch This? (Mutation Testing Lab)](https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/)
-- [Context-Burn & Token-Cost Simulator](https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/)
-- [Spaced-Repetition Memory Decay Visualizer (FSRS-5)](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/)
-- [3D Aim Curve A/B Benchmark (Wayland Raw Accel)](https://lennertvhoy.github.io/wayland-raw-accel/)
+- [Would your tests catch a missing order?](https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/)
+- [What does a long chat cost?](https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/)
+- [When should you review what you learned?](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/)
+- [Which mouse setting works better?](https://lennertvhoy.github.io/wayland-raw-accel/)
 
 ## Five plain-file templates and six local tools
 
-- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/)) · The note app saves from source, but the package fails because it lacks title.txt. A fresh Python process reads the saved failure and next step. The example does not test whether a new assistant can solve it. Teaching requires prior written permission. [Package example](https://github.com/lennertvhoy/ProjectState_Template/blob/main/docs/WORKED_EXAMPLE.md)
+- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/)) · Resume work from a saved failure and next step. The example app saves notes from source, but its package lacks title.txt. A fresh Python process reads the record. Whether a new assistant can fix the bug remains untested. Teaching requires prior written permission. [Package example](https://github.com/lennertvhoy/ProjectState_Template/blob/main/docs/WORKED_EXAMPLE.md)
 - [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/)) · Record each attempt and plan when to practise again. The FSRS-5 scheduling model uses your recall history to space out reviews.
-- [ResearchState_Template](https://github.com/lennertvhoy/ResearchState_Template) · Both runs pass 8/10. Compare the saved cases. The new version fixes trace-09 but breaks trace-08. [Baseline](https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_summary.json) · [Tied run](https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_tied.json)
+- [ResearchState_Template](https://github.com/lennertvhoy/ResearchState_Template) · Find what broke despite an unchanged score. Both runs pass 8/10. Compare the saved cases to see how the new version fixes trace-09 but breaks trace-08. [Baseline](https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_summary.json) · [Tied run](https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_tied.json)
 - [CourseState_Template](https://github.com/lennertvhoy/CourseState_Template) · Plan lessons around what students should be able to do. Match each learning goal to an exercise and a way to check it.
-- [RunbookState_Template](https://github.com/lennertvhoy/RunbookState_Template) · The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.
-- [StatePort download](https://lennertvhoy.github.io/StatePort-Site/download/) · StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2). The [Alpha.26 source snapshot](https://github.com/lennertvhoy/StatePort-Source) is archived.
+- [RunbookState_Template](https://github.com/lennertvhoy/RunbookState_Template) · Check a maintenance plan for changes to protected files. The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.
+- [StatePort download](https://lennertvhoy.github.io/StatePort-Site/download/) · Review a coding assistant’s local edits before accepting them. StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2). The [Alpha.26 source snapshot](https://github.com/lennertvhoy/StatePort-Source) is archived.
 - [Game_Center](https://github.com/lennertvhoy/Game_Center) — Cisco Packet Tracer student networking lab
 - [krita-mcp](https://github.com/lennertvhoy/krita-mcp) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/))
 - [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/))

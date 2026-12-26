@@ -10,7 +10,7 @@
     "feed": "https://lennertvhoy.github.io/feed.xml",
     "llms_txt": "https://lennertvhoy.github.io/llms.txt",
     "og_image": "https://lennertvhoy.github.io/assets/og-hub.png",
-    "description": "See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug."
+    "description": "See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate."
   },
   "maintainer": {
     "name": "Lennert Van Hoyweghen",
@@ -309,31 +309,31 @@
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
       "category": "software-testing",
-      "summary": "Two orders share a customer number. In this mutation testing lab, choose the basic test (0/8) and add check #7. Does the export keep both orders?"
+      "summary": "Catch a missing row when two orders share a customer number. The basic test detects none of eight planted bugs (0/8). Add check #7 in the mutation testing lab."
     },
     {
       "id": "context-burn-simulator",
-      "title": "Context-Burn & Token-Cost Simulator",
+      "title": "What does a long chat cost?",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
       "category": "ai-quotas",
-      "summary": "Model quadratic token growth in long coding chats, compare 120-turn file resets, and estimate API cost and quota lag."
+      "summary": "Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota."
     },
     {
       "id": "fsrs-readiness-visualizer",
-      "title": "Spaced-Repetition Memory Decay Visualizer (FSRS-5)",
+      "title": "When should you review what you learned?",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
       "category": "learning-fsrs",
-      "summary": "Compare cramming vs spaced repetition over 365 days using the 19-parameter FSRS-5 memory model."
+      "summary": "Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer."
     },
     {
       "id": "wayland-raw-accel-benchmark",
-      "title": "3D Aim Curve A/B Benchmark (Wayland Raw Accel)",
+      "title": "Which mouse setting works better?",
       "url": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "guide_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "category": "linux-input",
-      "summary": "Playable 3D Pointer-Lock aim tracking benchmark comparing linear sensitivity against custom speed-based mouse acceleration curves."
+      "summary": "Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard."
     }
   ],
   "ai_agents_guide": {
@@ -352,12 +352,12 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 70,
+    "pdf_pages": 72,
     "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
     "audio_duration": "27:56",
-    "summary": "I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs."
+    "summary": "Decide which tasks to delegate and who can change the rules. I let a coding agent edit the program that assigned its work. It added a daily limit I’d never asked for. By lunchtime the queue had stopped."
   },
   "guides": {
     "title": "Lenny Guides",
@@ -387,112 +387,112 @@
         "title": "Symptom-First Diagnostic Index",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
         "section": "Troubleshooting",
-        "summary": "Match 19 observable AI agent, testing, Linux, and teaching failures directly to root cause and the first concrete check."
+        "summary": "Find the first check to run when something goes wrong. Match one of 19 symptoms in coding, testing, Linux or teaching to a likely cause and a guide or browser lab."
       },
       {
         "id": "agent-failure-modes",
         "title": "Seven Real AI Agent Failure Modes",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
         "section": "AI Workflows",
-        "summary": "Seven measured coding-agent failure postmortems with SQL queries, token traces, and mechanical guardrails."
+        "summary": "Find out why a coding agent forgot a rule or got stuck. Follow seven cases using database queries and records of how much text the model processed, then try automatic checks."
       },
       {
         "id": "correlated-verifier-problem",
         "title": "The Correlated Verifier Problem",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
         "section": "Testing",
-        "summary": "Why green test suites written by the same model still miss real bugs, and how independent verification catches them."
+        "summary": "A test and the code it checks can share the same wrong assumption. Plant a bug and see whether an independent test catches it."
       },
       {
         "id": "field-prompting-techniques",
         "title": "16 Short Mid-Flight Prompting Moves",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/",
         "section": "Prompting",
-        "summary": "Sixteen concise mid-session steering habits mined from 966 real prompts across 4 coding CLIs (16-word median)."
+        "summary": "Steer a coding assistant back on task with 16 short prompts, each with a five-minute exercise. The examples draw on 966 prompts across four command-line tools. The median steering message was 16 words."
       },
       {
         "id": "classroom-ai-toolkit",
         "title": "Classroom AI Toolkit",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/",
         "section": "Teaching",
-        "summary": "Seven classroom exercises, four oral check formats, a 6-criterion rubric, and copy-paste AI use policies for educators."
+        "summary": "Check what students can explain unaided. Choose from seven exercises, four oral checks, a rubric with six criteria and three templates for disclosing AI use."
       },
       {
         "id": "turtles-to-silicon",
         "title": "From Chat Loop to Silicon",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/",
         "section": "Concepts",
-        "summary": "Plain-English walkthrough of how an LLM runs from stateless HTTP chat loops down to tokens, attention, and GPU memory bandwidth."
+        "summary": "Follow one chat message through a language model. See how it splits text into tokens, uses attention to weigh context and reads data from graphics memory."
       },
       {
         "id": "mullvad-and-tailscale",
         "title": "Mullvad VPN + Tailscale Coexistence",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/",
         "section": "Linux & Networking",
-        "summary": "Fixing Linux policy-routing conflicts so Tailscale and local SSH stay reachable under a strict VPN kill switch."
+        "summary": "Keep remote access to your Linux computer when Mullvad blocks traffic outside its private network. Check the routes used by Tailscale and remote shell connections."
       },
       {
         "id": "secret-hygiene-and-exports",
         "title": "Secret Hygiene and Clean Repo Exports",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/",
         "section": "Safety",
-        "summary": "Copy-pasteable pre-push audit script and clean staging workflow to prevent credential and personal-data leaks."
+        "summary": "Check a repository for credentials and personal data before sharing it. Run the audit script and prepare a clean copy."
       },
       {
         "id": "prompt-patterns",
         "title": "34 Copy-Paste Prompt Patterns",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/",
         "section": "Prompting",
-        "summary": "34 reusable copy-paste prompt patterns, 7 chained prompt recipes, and before/after prompt diffs for coding agents to prevent sycophancy, scope drift, and unverified done claims."
+        "summary": "Keep a coding assistant on task and ask for evidence before accepting its work. Compare prompts before and after revision, then try 34 reusable patterns and seven sequences."
       },
       {
         "id": "shared-sqlite-memory-mcp",
         "title": "Shared SQLite Memory MCP Server",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/",
         "section": "Local AI",
-        "summary": "Build a zero-dependency Python SQLite FTS5 indexer and stdio Model Context Protocol (MCP) server shared across coding agents, with secure deletion and troubleshooting."
+        "summary": "Let coding assistants search the same project notes. Build a full-text index with Python and SQLite, connect it through the Model Context Protocol and practise secure deletion and troubleshooting."
       },
       {
         "id": "parallel-git-merges-and-quarantine",
         "title": "Parallel Git Merges, Safe Quarantine, and Crash Logs",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/",
         "section": "AI Workflows",
-        "summary": "Merge parallel agent branches inside the Git object store with compare-and-swap safety, move 30-day untouched scripts to a 14-day quarantine with auto-restoring tripwires, and capture OOM and crash logs."
+        "summary": "Merge work from several Git branches while checking that the target has not moved. Set aside scripts untouched for 30 days, restore them automatically if needed during the next 14 days and trace crashes or memory shortages."
       },
       {
         "id": "data-isolation-and-crash-safe-outbox",
         "title": "Data Isolation, Door Checks, and Crash-Safe Outboxes",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/",
         "section": "Safety",
-        "summary": "Separate personal, employer, and public agent data with 0600 SQLite domains, triage untrusted input without tools, and prevent duplicate external sends with crash-safe SQLite outboxes."
+        "summary": "Keep personal, work and public data separate. Restrict access to each SQLite file to its owner, inspect untrusted input without tools and track outgoing messages to avoid sending twice after a crash."
       },
       {
         "id": "queue-scheduling-and-anti-stall",
         "title": "Queue Scheduling & Anti-Stall Health",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/",
         "section": "AI Workflows",
-        "summary": "Detect stalled agent queues with two honest anti-stall metrics, route work across real provider quota bands instead of arbitrary daily caps, and keep notifications calm."
+        "summary": "Spot a stalled queue with two measures of progress. Schedule jobs around the provider’s actual usage limits and decide when a delay warrants an alert."
       },
       {
         "id": "wave-orchestration",
         "title": "Wave Orchestration & Compute Routing",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/",
         "section": "AI Workflows",
-        "summary": "Choose among 4 execution shapes, run 7 end-to-end chained prompt workflows, and coordinate multi-agent coding work in bounded specialist waves with Git worktree isolation, real quota holds, and artifact-only verification."
+        "summary": "Decide which jobs can run together. Compare four ways to divide work and seven prompt sequences. Give each agent a separate Git working tree, respect usage limits and review the finished files independently."
       },
       {
         "id": "headless-agent-desktop",
         "title": "Headless Hyprland Desktop for GUI Agents",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/",
         "section": "Safety",
-        "summary": "Run GUI-capable AI agents inside an invisible nested Hyprland compositor on a virtual HEADLESS output so autonomous clicks and screenshots never hijack your live desktop."
+        "summary": "Let an agent click and take screenshots without interrupting your work. Run it on a separate virtual desktop inside Hyprland on Linux."
       },
       {
         "id": "weighted-dimension-grading",
         "title": "Weighted Dimension Grading & Alignment Optimization",
         "url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/weighted-dimension-grading/",
         "section": "AI Workflows",
-        "summary": "Repeatable 5-step quality audit: define measurable dimensions, derive 0.00-1.00 importance weights from real context, grade from objective probes, measure alignment, and fix top-leverage gaps."
+        "summary": "Decide what to fix first. In five steps, choose measurable criteria, assign weights from 0 to 1, check the results against your priorities and address the largest gaps."
       }
     ]
   },
@@ -503,7 +503,7 @@
       "url": "https://lennertvhoy.github.io/harness-benchmark/",
       "language": "nl-BE",
       "published": "2026-12-25",
-      "summary": "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
+      "summary": "Test je alleen geldige invoer? Dan kan zelfs een programma dat alles aanvaardt de test doorstaan. Bij 36 van de 138 voltooide proeven in de cloud slaagde de code voor alle zichtbare tests, maar niet voor elke verborgen test. Eén eis ontbrak in mijn opdracht.",
       "keywords": [
         "harness",
         "agents.md",
@@ -519,7 +519,7 @@
       "id": "stateport-recovery",
       "title": "What can StatePort do that a folder can’t?",
       "url": "https://lennertvhoy.github.io/stateport-recovery/",
-      "summary": "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
+      "summary": "After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.",
       "keywords": [
         "stateport",
         "studystate",
@@ -577,9 +577,9 @@
     "articles": [
       {
         "id": "harness-benchmark",
-        "title": "Field Note #02 · I tested my AI on a rule I’d left out.",
+        "title": "Why Passing Tests Can Miss a Bug",
         "url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
-        "summary": "In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.",
+        "summary": "Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.",
         "keywords": [
           "benchmark",
           "harness",
@@ -594,17 +594,21 @@
       },
       {
         "id": "tor-routed-agent",
-        "title": "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
+        "title": "What Can a Local AI Agent See and Send?",
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
         "reading_time_minutes": 15,
         "audio_url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3",
         "audio_duration": "8:54",
-        "summary": "I tested Tor routing separately from five offline audits of an invoicing app. The agent found all eight planted flaws every time. Three of the five repairs passed all eight hidden checks.",
+        "summary": "Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.",
         "keywords": [
           "tor",
           "local ai",
-          "gpu"
+          "gpu",
+          "tor-routed",
+          "autonomous",
+          "consumer GPU",
+          "security audit"
         ]
       }
     ]
@@ -616,7 +620,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "The note app saves from source, but the package fails because it lacks title.txt. A fresh Python process reads the saved failure and next step. The example does not test whether a new assistant can solve it. Teaching requires prior written permission.",
+      "summary": "Resume work from a saved failure and next step. The example app saves notes from source, but its package lacks title.txt. A fresh Python process reads the record. Whether a new assistant can fix the bug remains untested. Teaching requires prior written permission.",
       "stars": 1,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:32Z",
@@ -666,7 +670,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/ResearchState_Template",
-      "summary": "Both runs pass 8/10. Compare the saved cases. The new version fixes trace-09 but breaks trace-08.",
+      "summary": "Find what broke despite an unchanged score. Both runs pass 8/10. Compare the saved cases to see how the new version fixes trace-09 but breaks trace-08.",
       "archived": false
     },
     {
@@ -682,7 +686,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/RunbookState_Template",
-      "summary": "The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.",
+      "summary": "Check a maintenance plan for changes to protected files. The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.",
       "archived": false
     },
     {
@@ -692,7 +696,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StatePort-Site",
       "download_url": "https://lennertvhoy.github.io/StatePort-Site/download/",
-      "summary": "StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).",
+      "summary": "Review a coding assistant’s local edits before accepting them. StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).",
       "archived": false
     },
     {
@@ -701,7 +705,7 @@
       "stack": "Cisco Packet Tracer",
       "url": "https://github.com/lennertvhoy/Game_Center",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Complete Cisco Packet Tracer student networking lab with one router, six switches, two /24 LAN segments, physical patching docs, and verification steps.",
+      "summary": "Build and test two networks of 256 addresses each in Cisco Packet Tracer. Connect one router and six switches, follow the cabling diagrams and check which computers can reach each other.",
       "stars": 0,
       "language": null,
       "pushed_at": "2026-12-14T09:39:37Z",
@@ -724,7 +728,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/krita-mcp",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
-      "summary": "Zero-dependency 26-tool MCP server and Krita 6 plugin that gives local coding agents direct canvas and layer control over a private Unix socket.",
+      "summary": "Let a coding assistant draw on a separate layer in Krita 6 on Linux. The Python plugin offers 26 tools for the canvas and layers through a private local connection.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:39Z",
@@ -748,7 +752,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/rocm-gpu-tts",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "summary": "Offline Dutch and English text-to-speech service for AMD GPUs (ROCm) that unloads itself from VRAM when idle.",
+      "summary": "Read Dutch or English aloud on Linux using an AMD or NVIDIA graphics card. The service frees graphics memory when idle. Live speech can send text to online Edge if local speech fails and the optional client is installed. Use --engine gpu for local speech only.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:40Z",
@@ -773,7 +777,7 @@
       "stack": "C / JavaScript",
       "url": "https://github.com/lennertvhoy/wayland-raw-accel",
       "guide_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
-      "summary": "Custom mouse-sensitivity curve tool for Wayland and Hyprland that safely restores mouse control if it crashes, paired with a browser 3D aim benchmark.",
+      "summary": "Tune pointer speed on a Linux Wayland desktop such as Hyprland. Compare settings in a browser aim lab. The tool includes a way to restore mouse control after a crash.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T10:44:41Z",
@@ -799,7 +803,7 @@
       "stack": "PowerShell",
       "url": "https://github.com/lennertvhoy/LenniesAmazingCIDRConverter",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Dutch PowerShell 7 CLI that calculates equal-split, host-based, and VLSM IPv4 subnets step by step and checks student exercises automatically.",
+      "summary": "Divide a network into equal blocks or size each subnet for the computers it needs. This Dutch PowerShell 7 tool shows the steps and checks your answers.",
       "stars": 0,
       "language": "PowerShell",
       "pushed_at": "2026-12-14T09:39:36Z",
@@ -1018,7 +1022,7 @@
     },
     {
       "kind": "Paper",
-      "title": "What passing tests missed in 316 StatePort runs",
+      "title": "How a test score can hide a new bug",
       "subtitle": "Reproduce the analysis and see how identical scores hid different database bugs.",
       "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html",
       "keywords": "StatePort benchmark paper results tests empirical coding agents hidden checks regression 316 runs database quiz local cloud charts reproducibility"
