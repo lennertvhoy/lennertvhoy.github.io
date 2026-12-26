@@ -242,7 +242,7 @@
 .story th[scope="row"] { font-weight: 600; }
 .story .numbers :is(td,th):not(:first-child) { text-align: right; }
 .story .numbers td:last-child { color: var(--foam); font-weight: 600; }
-.story .details-table th:first-child { min-width: 6rem; }
+.story .details-table th:first-child { min-width: 9.5rem; }
 .story .details-table th[scope="row"] { font-size: .95em; }
 .trace {
   margin: 1.65rem 0;

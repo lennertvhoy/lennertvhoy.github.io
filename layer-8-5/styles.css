@@ -265,6 +265,7 @@ progress.progress::-moz-progress-bar { background: var(--accent); }
     container-type: inline-size;
     background: transparent;
   }
+  .chapter > .table-wrap table { overflow-wrap: break-word; }
   .chapter > .table-wrap th {
     font: 650 .9rem/1.35 var(--sans);
     text-transform: none;
