@@ -204,7 +204,7 @@
       var initialInput = inputCount;
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
-          var header = document.querySelector(".site-header");
+          var header = document.querySelector(".essay-mast");
           var boundary = getComputedStyle(header).position === "sticky" ?
             header.getBoundingClientRect().bottom : 0;
           var top = target.getBoundingClientRect().top;

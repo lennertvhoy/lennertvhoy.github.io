@@ -1,5 +1,5 @@
 /* Progressive enhancement for lennertvhoy.github.io/harness-benchmark/
- * Entire essay, all charts, tables, and the diagnostic prompt work without JS.
+ * Summary, chart links and sample questions work without JS.
  */
 (function () {
   "use strict";
@@ -29,7 +29,6 @@
       if (!themeBtn) return;
       var isLight = root.getAttribute("data-theme") === "light";
       themeBtn.textContent = isLight ? "Donker" : "Licht";
-      themeBtn.setAttribute("aria-pressed", String(isLight));
       themeBtn.setAttribute("aria-label", isLight ? "Schakel naar donker thema" : "Schakel naar licht thema");
     }
     if (themeBtn) {

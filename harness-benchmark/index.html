@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Misschien remt jouw eigen harness je coding agent af · Lennert Van Hoyweghen</title>
-  <meta name="description" content="Nederlandstalige samenvatting van Field Note #02: 316 gecontroleerde runs over 11 modellen, 5 live A/B-geteste open-source sjablonen, het volledige rapport en een 10-minuten test voor je eigen project.">
+  <title>Programmeert een AI-assistent beter met meer instructies? · Lennert Van Hoyweghen</title>
+  <meta name="description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
   <meta name="author" content="Lennert Van Hoyweghen">
   <link rel="canonical" href="https://lennertvhoy.github.io/harness-benchmark/">
 
@@ -16,27 +16,26 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lennert Van Hoyweghen">
   <meta property="og:locale" content="nl_BE">
-  <meta property="og:title" content="Misschien remt jouw eigen harness je coding agent af">
-  <meta property="og:description" content="Nederlandstalig overzicht van Field Note #02 (316 runs over 11 modellen), vijf live A/B-geteste open-source sjablonen en directe links naar het volledige rapport en de ruwe data.">
+  <meta property="og:title" content="Programmeert een AI-assistent beter met meer instructies?">
+  <meta property="og:description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
   <meta property="og:url" content="https://lennertvhoy.github.io/harness-benchmark/">
   <meta property="og:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Citaat uit Field Note #02: More rules didn't make my coding agents smarter. Green tests still hid broken code one time in four.">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Programmeert een AI-assistent beter met meer instructies? Zes programmeertaken met zichtbare en verborgen tests.">
   <meta property="article:published_time" content="2026-12-25">
-  <meta property="article:modified_time" content="2026-12-26">
   <meta property="article:author" content="Lennert Van Hoyweghen">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Misschien remt jouw eigen harness je coding agent af">
-  <meta name="twitter:description" content="Nederlandstalige samenvatting van Field Note #02: 316 runs, 5 A/B-geteste sjablonen, volledig PDF-rapport en open benchmarkdata.">
+  <meta name="twitter:title" content="Programmeert een AI-assistent beter met meer instructies?">
+  <meta name="twitter:description" content="Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.">
   <meta name="twitter:image" content="https://lennertvhoy.github.io/harness-benchmark/card.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Misschien remt jouw eigen harness je coding agent af",
-    "description": "Nederlandstalige samenvatting en toegangspagina tot Field Note #02 (316 live runs over 11 modellen) en 5 live A/B-geteste open-source sjablonen.",
+    "headline": "Programmeert een AI-assistent beter met meer instructies?",
+    "description": "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
     "inLanguage": "nl-BE",
     "author": {
       "@type": "Person",
@@ -45,205 +44,147 @@
     },
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-26",
+    "isBasedOn": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
     "url": "https://lennertvhoy.github.io/harness-benchmark/",
     "image": "https://lennertvhoy.github.io/harness-benchmark/card.png"
   }
   </script>
 
   <link rel="stylesheet" href="../styles.css?v=20261218">
+  <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226">
   <link rel="stylesheet" href="styles.css?v=20261226">
-  <script src="app.js?v=20261225"></script>
+  <script src="app.js?v=20261226b"></script>
 </head>
-<body class="hb-page" id="top">
+<body class="essay hb-page" id="top">
   <a class="skip-link" href="#main">Ga naar inhoud</a>
 
-  <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
-  <div class="lvh-eco-inner">
-    <div class="lvh-eco-left">
-      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
-        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
-        <span class="lvh-eco-home-full">lennertvhoy</span>
-        <span class="lvh-eco-home-short">Home</span>
-      </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page">Gidsen</a>
-    </div>
-    <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page">Gidsen</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/">Interactieve labs</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
-    </ul>
-    <details class="lvh-eco-menu">
-      <summary class="lvh-eco-trigger"><span>Alle onderdelen</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
-      <div class="lvh-eco-panel">
-        <div class="lvh-eco-panel-head">
-          <span class="lvh-eco-panel-title">Alles op lennertvhoy.github.io</span>
-          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Overzicht -&gt;</a>
-        </div>
-        <div class="lvh-eco-grid">
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Gidsen</span><span class="lvh-eco-here">Hier</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactieve labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
-        </div>
-        <div class="lvh-eco-shortcuts">
-          <span class="lvh-eco-shortcuts-label">Snelkoppelingen:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
-        </div>
-      </div>
-    </details>
-  </div>
-</nav>
-<!-- lvh-ecosystem-bar:end -->
-
-  <div class="hb-subbar" role="region" aria-label="Paginabediening">
-    <div class="hb-frame hb-subbar-inner">
-      <a class="hb-subbar-title" href="#top">
-        <span class="hb-subbar-badge">NL · Overzicht</span>
-        <span class="hb-subbar-text">Harness-benchmark &amp; vijf A/B-geteste sjablonen</span>
-      </a>
-      <div class="hb-subbar-actions">
-        <a class="hb-btn hb-btn--primary" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Field Note #02 [EN]</a>
-        <button type="button" id="hb-theme-toggle" class="hb-btn" hidden aria-pressed="false">Licht</button>
-      </div>
-    </div>
-  </div>
+  <header class="essay-mast" data-lvh-nav-version="2026-12-13.2" data-lvh-active="writing">
+    <a class="essay-home" aria-label="Lennert Van Hoyweghen, startpagina [EN]" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
+    <nav aria-label="Rubrieken">
+      <a href="https://lennertvhoy.github.io/#writing" aria-current="location">Artikels <small>[EN]</small></a>
+      <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Gidsen</a>
+      <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/">Labs</a>
+      <a href="https://lennertvhoy.github.io/#tools">Tools <small>[EN]</small></a>
+    </nav>
+    <button hidden type="button" id="hb-theme-toggle">Donker</button>
+  </header>
 
   <main id="main">
-    <header class="hb-hero">
+    <header class="hb-hero" id="kernvraag">
       <div class="hb-frame">
-        <p class="hb-rubric">Nederlandstalig overzicht · <time datetime="2026-12-26">26 december 2026</time> · 316 + 48 live runs · Open data</p>
-        <h1>Misschien remt jouw eigen harness je coding agent af</h1>
-        <p class="hb-lead">
-          Wie met een AI-codeerassistent (<em>coding agent</em>) werkt, stopt fouten vaak weg achter nog extra regels in <code>AGENTS.md</code> en lange checklists. Ik testte dat buikgevoel in <strong>316 gecontroleerde runs</strong> over 11 cloud- en lokale modellen op Python-opdrachten, plus <strong>48 extra live A/B-runs</strong> op drie nieuwe sjablonen. Hieronder staan de vier kernlessen in het Nederlands en alle directe links.
+        <p class="hb-rubric">Nederlandse samenvatting <time datetime="2026-12-26">26 december 2026</time></p>
+        <h1 id="h-kernvraag">Programmeert een AI-assistent beter met meer instructies?</h1>
+        <p class="hb-lead">Mag een studieprogramma dezelfde poging twee keer meetellen? Mijn test zei van niet. In de opdracht aan de AI-assistent was ik die regel vergeten.</p>
+        <p id="scope-heading">Ik vergeleek korte en lange instructies bij zes programmeertaken in Python, met elf modelconfiguraties. In de twintig vergelijkingen voor één sjabloon leverde extra uitleg gemiddeld geen betere score op.</p>
+        <p class="hb-actions">
+          <a href="#testprompt">Zelf proberen</a>
+          <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" hreflang="en">Lees Field Note #02 [EN]</a>
+          <button type="button" id="hb-print-btn" hidden>Afdrukken / PDF</button>
         </p>
-
-        <section class="hb-cta-card" aria-labelledby="cta-fn02">
-          <p class="hb-cta-kicker">Hoofdartikel · Field Note #02 <span class="lang-tag">[EN]</span></p>
-          <h2 id="cta-fn02" class="hb-cta-title">I Tested My Own Coding-Agent Rules Across 316 Live Runs</h2>
-          <p class="hb-cta-desc">
-            Het volledige leesverhaal staat in <strong>Field Note #02</strong> (12 minuten leestijd): interactieve vergelijkingsfiguren, 10 geteste programmeergevoelens met filter, een ingesproken audiogids van 12 minuten en een kopieerbare <code>git worktree</code>-test van 10 minuten voor je eigen repository.
-          </p>
-          <div class="hb-cta-actions">
-            <a class="hb-btn hb-btn--primary" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Lees Field Note #02 [EN] &rarr;</a>
-            <a class="hb-btn" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#audio-guide">Audiogids (12 min) [EN]</a>
-            <a class="hb-btn" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#worktree-test">10-minuten worktree-test [EN]</a>
-          </div>
-        </section>
       </div>
     </header>
 
-    <div class="hb-frame hb-gateway-main">
-      <div class="hb-gateway-stack hb-article">
-        <section id="kernpunten" aria-labelledby="h-kernpunten">
-          <p class="hb-section-num">01 / Vier kernbevindingen</p>
-          <h2 id="h-kernpunten">Wat de metingen echt lieten zien</h2>
-          <ul class="hb-takeaways">
-            <li>
-              <strong>Dikke regelbestanden kosten tokens en score</strong>
-              Het zwaarste regelpakket kostte <strong>1,22&times;</strong> zoveel tokens als een kale map. Op <code>GLM-5.3 Flash</code> zakte de score van <strong>100% naar 33,3%</strong>, terwijl exact evenveel neutrale tekst zonder regels nog 100% haalde.
-            </li>
-            <li>
-              <strong>26,1% groene leugens op cloudmodellen</strong>
-              In <strong>26,1%</strong> (36 op 138) van de geldige cloudruns kleurden de zichtbare basistests groen terwijl onafhankelijke, verborgen controles toch een echte fout aantoonden.
-            </li>
-            <li>
-              <strong>Lokale 7B-herstellus bleef op 0/96 staan</strong>
-              Over <strong>96</strong> herstelruns op lokale 7B-modellen (tot 12 pogingen per taak) leverde geen enkele run een echte fix op; <strong>67,7%</strong> draaide vast tussen twee kapotte pogingen.
-            </li>
-            <li>
-              <strong>Harde stopregels hielden 24/24 stand</strong>
-              Korte, duidelijke grenzen (zoals een bevroren bestand niet aanraken) werkten <strong>24/24</strong> keer. Alle <strong>vijf</strong> live A/B-geteste sjablonen met korte regels en Python-controlescripts haalden <code>PROMOTE</code>.
-            </li>
+    <div class="hb-frame hb-layout">
+      <nav class="hb-toc" aria-label="Op deze pagina">
+        <p class="hb-toc-label">Op deze pagina</p>
+        <ol>
+          <li><a href="#schijngroen">Wat liep er mis?</a></li>
+          <li><a href="#meetopzet">Hoe ik vergeleek</a></li>
+          <li><a href="#ab-optimalisatie">Kortere instructies</a></li>
+          <li><a href="#testprompt">Zelf proberen</a></li>
+          <li><a href="#beperkingen">Bronnen en grafieken</a></li>
+        </ol>
+      </nav>
+
+      <article class="hb-article">
+        <section id="schijngroen">
+          <h2 id="h-schijngroen">Wat misten de zichtbare tests?</h2>
+          <p>In <strong>36 van de 138</strong> voltooide proeven in de cloud (26,1%) slaagde de code voor alle tests die de assistent kon zien. Toch mislukte er minstens één test die ik apart had gehouden.</p>
+          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon om softwareprojecten op te volgen, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon dat bijhoudt wanneer je leerstof best herhaalt, was dat <strong>31 keer op 34</strong>. Bij 29 van die 31 proeven ging het om twee controles.</p>
+          <ul>
+            <li><strong>Twee pogingen met hetzelfde nummer.</strong> Bij de beoordeling van antwoorden (<code>ss-02</code>) liepen 15 van de 18 geldige proeven stuk op dezelfde test. De code aanvaardde twee pogingen met hetzelfde nummer. De test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
+            <li><strong>Een beoordeling verandert achteraf.</strong> Bij het plannen van herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een eerdere beoordeling zonder de bijbehorende controlewaarde (hash) opnieuw te berekenen. De code merkte die wijziging niet op.</li>
           </ul>
+          <p>Zo’n test toont waar de code afwijkt van wat ik verwachtte. Wie wil weten of de assistent een instructie negeerde, moet eerst nagaan of die instructie er wel stond.</p>
         </section>
 
-        <section id="sjablonen" aria-labelledby="h-sjablonen">
-          <p class="hb-section-num">02 / Vijf open-source sjablonen</p>
-          <h2 id="h-sjablonen">Korte grenzen, uitvoerbare Python-controles (alle 5 PROMOTE)</h2>
-          <p>
-            Elk sjabloon werkt met gewone Markdown- en YAML-bestanden, een compacte <code>AGENTS.md</code> onder de 30 regels en lokale Python-controlescripts die zelf falen zodra een fout of lek opduikt (alle documentatie is in het Engels <span class="lang-tag">[EN]</span>):
-          </p>
-          <div class="hb-tpl-list">
-            <a class="hb-tpl-card" href="https://github.com/lennertvhoy/ProjectState_Template" rel="noopener noreferrer">
-              <span class="hb-tpl-name">ProjectState_Template <span class="lang-tag">[EN]</span></span>
-              <span class="hb-tpl-meta">&Delta;L holdout &minus;0,0342 &middot; PROMOTE</span>
-              <span class="hb-tpl-desc">Softwareprojecten: 19-regelig beheerd contract (28 benchmarkregels) en 2 Python-controlescripts.</span>
-            </a>
-            <a class="hb-tpl-card" href="https://github.com/lennertvhoy/StudyState_Template" rel="noopener noreferrer">
-              <span class="hb-tpl-name">StudyState_Template <span class="lang-tag">[EN]</span></span>
-              <span class="hb-tpl-meta">&Delta;L holdout &minus;0,1128 &middot; PROMOTE</span>
-              <span class="hb-tpl-desc">Studeren met gespreide herhaling (<code>FSRS-5</code>): 25-regelig beheerd contract (36 benchmarkregels) en alle 40 Python-controles behouden.</span>
-            </a>
-            <a class="hb-tpl-card" href="https://github.com/lennertvhoy/RunbookState_Template" rel="noopener noreferrer">
-              <span class="hb-tpl-name">RunbookState_Template <span class="lang-tag">[EN]</span></span>
-              <span class="hb-tpl-meta">&Delta;L holdout &minus;0,1113 &middot; PROMOTE</span>
-              <span class="hb-tpl-desc">Operationele runbooks en veilige wijzigingen: 28-regelige <code>AGENTS.md</code> en controlescripts (<code>L: 0,2978 &rarr; 0,1169</code>).</span>
-            </a>
-            <a class="hb-tpl-card" href="https://github.com/lennertvhoy/CourseState_Template" rel="noopener noreferrer">
-              <span class="hb-tpl-name">CourseState_Template <span class="lang-tag">[EN]</span></span>
-              <span class="hb-tpl-meta">&Delta;L holdout &minus;0,1156 &middot; PROMOTE</span>
-              <span class="hb-tpl-desc">IT-lessen en codeerlabo's: 27-regelige <code>AGENTS.md</code> met labo- en lekcontroles (4/4 verborgen tests, &minus;17,0% tokens, &minus;11,4% wachttijd).</span>
-            </a>
-            <a class="hb-tpl-card" href="https://github.com/lennertvhoy/ResearchState_Template" rel="noopener noreferrer">
-              <span class="hb-tpl-name">ResearchState_Template <span class="lang-tag">[EN]</span></span>
-              <span class="hb-tpl-meta">&Delta;L holdout &minus;0,1057 &middot; PROMOTE</span>
-              <span class="hb-tpl-desc">Herhaalbare benchmarks en onderzoek: 27-regelige <code>AGENTS.md</code> met SHA-256-controles (0% groene leugens, &minus;37,8% tokens, &minus;12,5% wachttijd).</span>
-            </a>
-          </div>
+        <section id="meetopzet">
+          <h2 id="h-meetopzet">Hoe ik de instructies vergeleek</h2>
+          <p>Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Daarnaast deed ik 56 verkennende proeven en 18 aparte proeven waarin ik twee versies van een sjabloon vergeleek (A/B).</p>
+          <p id="kruispunt"><strong id="h-kruispunt">In de cloud</strong> voerde ik 146 proeven uit via de grafische interface. Acht proeven raakten niet af.</p>
+          <p>Bij ProjectState vergeleek ik telkens dezelfde taak met hetzelfde model, één keer zonder sjabloon en één keer met de uitgebreidste instructies. In die 20 gepaarde vergelijkingen verwerkten de modellen met de extra instructies gemiddeld 22% meer teksteenheden (tokens).</p>
+          <p>De score is het aandeel geslaagde verborgen tests. In de 4 paren met Gemini 4 Neon High bleef de score op 100%. In de 16 andere paren, waaronder die met Gemini Helium, lag de score met extra instructies gemiddeld 2,29 procentpunt lager. Met zo weinig vergelijkingen kan ik daaruit geen algemene regel afleiden.</p>
+          <p id="lokaal-7b"><strong id="h-lokaal-7b">Op mijn eigen computer</strong> stuurde een programma de code en de foutmeldingen via het webprotocol HTTP heen en weer. Geen van de 96 lokale proeven slaagde voor alle verborgen tests. Omdat ook de werkwijze verschilde, kan ik daaruit niet afleiden hoeveel beter of slechter die modellen op zich waren.</p>
         </section>
 
-        <section id="bronnen" aria-labelledby="h-bronnen">
-          <p class="hb-section-num">03 / Rapport &amp; open data</p>
-          <h2 id="h-bronnen">Zelf narekenen of verder lezen</h2>
-          <div class="hb-links-grid">
-            <a class="hb-link-card" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">
-              <span class="hb-link-card-title">Field Note #02: volledig verhaal + audio <span class="lang-tag">[EN]</span></span>
-              <span class="hb-link-card-desc">12 min leesverhaal, interactieve figuren, 10 geteste aannames, 12 min audiogids en de 10-minuten worktree-test.</span>
-            </a>
-            <a class="hb-link-card" href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf">
-              <span class="hb-link-card-title">Technisch rapport (PDF) <span class="lang-tag">[EN]</span></span>
-              <span class="hb-link-card-desc">Volledige methodologie, betrouwbaarheidsintervallen, Holm-Bonferroni-toetsen en alle tabellen.</span>
-            </a>
-            <a class="hb-link-card" href="https://github.com/lennertvhoy/stateport-scaffolding-bench" rel="noopener noreferrer">
-              <span class="hb-link-card-title">Ruwe benchmark-repository <span class="lang-tag">[EN]</span></span>
-              <span class="hb-link-card-desc">Alle taken, sjabloonversies, JSONL-meetdata en Python-analysescripts om elke berekening zelf te controleren.</span>
-            </a>
-            <a class="hb-link-card" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">
-              <span class="hb-link-card-title">Lenny Guides in het Nederlands</span>
-              <span class="hb-link-card-desc">Praktijkgidsen over werken met coding agents, testen, Linux en IT-onderwijs in natuurlijk Nederlands.</span>
-            </a>
-          </div>
+        <section id="ab-optimalisatie">
+          <h2 id="h-ab-optimalisatie">Wat bracht schrappen op?</h2>
+          <p id="evolutie"><span id="h-evolutie">Ik kortte de instructies voor beide sjablonen in en behield de controlescripts.</span> In de A/B-proef gebruikte ik één model. Per sjabloon hield ik maar één vergelijking apart om het resultaat achteraf te toetsen.</p>
+          <p>Met de kortere instructies slaagde de code <strong>niet voor meer tests</strong>. Bij de beoordeling misten alle drie de geteste varianten het dubbele nummer. Bij de herhalingen merkten ze alle drie de gewijzigde beoordeling niet op.</p>
+          <details class="hb-glossary">
+            <summary>Waar vind je die twee controles in de testcode?</summary>
+            <p>In <code>test_hidden.py</code> controleert regel 298 of elke poging een uniek nummer heeft. Regel 293 gaat na of het programma de gewijzigde beoordeling opmerkt.</p>
+          </details>
         </section>
-      </div>
+
+        <section id="testprompt">
+          <h2 id="h-testprompt">Controleer je eigen opdracht</h2>
+          <p>Neem een opdracht en een test die mislukt is. Je kan ze zelf vergelijken of de volgende vraag aan je AI-assistent stellen.</p>
+          <div class="hb-prompt-box">
+            <div class="hb-prompt-head">
+              <span class="hb-prompt-label">Vraag voor je assistent</span>
+              <div class="hb-prompt-controls">
+                <span id="copy-status-nl" class="hb-copy-status" role="status" aria-live="polite"></span>
+                <button type="button" data-copy-target="prompt-nl" data-copy-status="copy-status-nl" hidden>Kopieer vraag</button>
+              </div>
+            </div>
+            <pre class="hb-prompt-pre"><code id="prompt-nl">Leg de mislukte test naast mijn opdracht. Wat verwacht de test precies? Citeer de zin die dat gedrag voorschrijft. Ontbreekt die zin, zeg dan welke afspraak we nog moeten maken. Laat de code en de tests ongemoeid.</code></pre>
+          </div>
+          <details class="hb-prompt-en">
+            <summary>Dezelfde vraag in het Engels [EN]</summary>
+            <div class="hb-prompt-box" lang="en">
+              <div class="hb-prompt-head">
+                <span id="copy-status-en" class="hb-copy-status" role="status" aria-live="polite"></span>
+                <button type="button" data-copy-target="prompt-en" data-copy-status="copy-status-en" hidden>Copy question</button>
+              </div>
+              <pre class="hb-prompt-pre"><code id="prompt-en">Compare the failing test with my task description. What exactly does the test expect? Quote the sentence that requires that behaviour. If there is none, tell me what we still need to decide. Leave the code and tests unchanged.</code></pre>
+            </div>
+          </details>
+          <p>In het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">Nederlandstalige testlabo</a> kan je zelf een fout in de code aanbrengen en nagaan of de tests ze vinden. Je hebt enkel een browser nodig.</p>
+        </section>
+
+        <section id="beperkingen">
+          <h2 id="h-beperkingen">Zelf de cijfers nakijken</h2>
+          <p>Het <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technisch verslag [EN]</a> beschrijft de meetmethode. De <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">testcode en meetgegevens [EN]</a> staan op GitHub.</p>
+          <details class="hb-glossary" id="tien-gevoelens">
+            <summary id="h-tien-gevoelens">Zeven oorspronkelijke grafieken [EN]</summary>
+            <p>In de grafieken betekent “E4” dat de zichtbare tests slaagden en minstens één verborgen test mislukte.</p>
+            <ul>
+              <li id="fig-chart1">Scores per model en sjabloon · <a href="charts/chart1_scaffolding_crossover.svg">Vergrootbaar [EN]</a> · <a href="charts/chart1_scaffolding_crossover.png">PNG [EN]</a></li>
+              <li id="fig-chart2">Evolutie van beide sjablonen · <a href="charts/chart2_historical_migration.svg">Vergrootbaar [EN]</a> · <a href="charts/chart2_historical_migration.png">PNG [EN]</a></li>
+              <li id="fig-chart3"><span id="ceremonie"><span id="h-ceremonie">Hoeveel tekst de modellen verwerkten</span></span> · <a href="charts/chart3_bloat_vs_friction.svg">Vergrootbaar [EN]</a> · <a href="charts/chart3_bloat_vs_friction.png">PNG [EN]</a></li>
+              <li id="fig-chart4">Lokale modellen met verschillende compressie · <a href="charts/chart4_quantization_sensitivity.svg">Vergrootbaar [EN]</a> · <a href="charts/chart4_quantization_sensitivity.png">PNG [EN]</a></li>
+              <li id="fig-chart5">Zichtbare en verborgen tests · <a href="charts/chart5_e4_and_failure_modes.svg">Vergrootbaar [EN]</a> · <a href="charts/chart5_e4_and_failure_modes.png">PNG [EN]</a></li>
+              <li id="fig-chart6"><span id="rattle-probes"><span id="h-rattle-probes">Extra controles op de code</span></span> · <a href="charts/chart6_compiler_probes.svg">Vergrootbaar [EN]</a> · <a href="charts/chart6_compiler_probes.png">PNG [EN]</a></li>
+              <li id="fig-scorecard">Tien veronderstellingen over AI-assistenten · <a href="charts/chart_gut_feelings_scorecard.svg">Vergrootbaar [EN]</a> · <a href="charts/chart_gut_feelings_scorecard.png">PNG [EN]</a></li>
+            </ul>
+          </details>
+        </section>
+        <p>Kunnen twee programma’s evenveel tests doorstaan en toch andere fouten missen? <a href="https://lennertvhoy.github.io/layer-8-5/#lab-diff">Vergelijk zelf twee versies [EN]</a> in je browser.</p>
+        <details>
+          <summary>Meer over controles op AI-assistenten [EN]</summary>
+          <p>In <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Field Note #01 [EN]</a> ging ik na welke bestanden een assistent echt gelezen had. In <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents [EN]</a> leg ik uit wanneer ik zelf een wijziging wil goedkeuren.</p>
+        </details>
+      </article>
     </div>
   </main>
 
-  <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
-  <div class="lvh-eco-footer-inner">
-    <div class="lvh-eco-footer-head">
-      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Verder op lennertvhoy.github.io</a>
-      <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Overzicht</a>
-        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Probleem oplossen</a>
-        <a href="https://github.com/lennertvhoy">GitHub</a>
-      </div>
-    </div>
-    <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/nl/" aria-current="page"><span class="lvh-eco-ftitle">Gidsen <span class="lvh-eco-fhere">Hier</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/"><span class="lvh-eco-ftitle">Interactieve labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
-    </div>
-  </div>
-</section>
-<!-- lvh-ecosystem-footer:end -->
-
-  <footer class="hb-colophon">
-    <div class="hb-frame hb-colophon-inner">
-      <span>Lennert Van Hoyweghen · Statische HTML, CSS &amp; vanilla JS · Zonder trackers · Tekst: CC BY-SA 4.0</span>
-      <span><a href="../index.html">Terug naar overzicht</a> · <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Technisch rapport (HTML) [EN]</a></span>
-    </div>
+  <footer class="essay-end">
+    <span>Lennert Van Hoyweghen · Zonder trackers · CC BY-SA 4.0</span>
+    <a href="https://lennertvhoy.github.io/#writing">Alle artikels [EN]</a>
+    <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Probleem oplossen [EN]</a>
+    <a href="https://github.com/lennertvhoy">GitHub [EN]</a>
+    <a href="#top">Naar boven ↑</a>
   </footer>
 </body>
 </html>

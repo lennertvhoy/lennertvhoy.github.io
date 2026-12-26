@@ -5,11 +5,11 @@
   var root = document.documentElement;
   var themeToggle = document.getElementById("theme-toggle");
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
-  var projectCards = Array.prototype.slice.call(document.querySelectorAll("#project-grid .project-card"));
+  var toolRows = Array.prototype.slice.call(document.querySelectorAll("#project-grid .tool"));
   var catalogSearch = document.getElementById("catalog-search");
   var catalogEmpty = document.getElementById("catalog-empty");
   var filterStatus = document.getElementById("filter-status");
-  var totalCount = projectCards.length;
+  var totalCount = toolRows.length;
   var activeCategory = "all";
   var VALID_CATEGORIES = ["all", "ai-workflows", "linux-local-ai", "teaching"];
   var CATEGORY_ALIASES = {
@@ -30,13 +30,7 @@
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
     if (themeToggle) {
-      var isLight = theme === "light";
-      var label = themeToggle.querySelector(".theme-label");
-      themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.setAttribute("aria-label", "Light theme");
-      if (label) {
-        label.textContent = isLight ? "Dark" : "Light";
-      }
+      themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
     }
     if (persist) {
       try {
@@ -47,6 +41,7 @@
     }
   }
 
+  root.classList.add("interactive");
   applyTheme(getActiveTheme(), false);
 
   if (themeToggle) {
@@ -59,19 +54,13 @@
   /* ---------------- Reading Depth (Overview | Practical | Deep Dive) ---------------- */
 
   var DEPTH_KEY = "lvh-depth";
-  var DEPTH_ORDER = ["overview", "practical", "deep"];
-  var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_STATUS_COPY = {
-    overview: "Overview mode: plain-English starting points, spoken audio tour, and browser labs with no install.",
-    practical: "Practical mode: copy-paste prompt templates, 19-entry symptom diagnostics, classroom exercises, and extra workflow links across cards.",
-    deep: "Deep Dive mode: local GPU isolation, correlated-verifier analysis, zero-dependency Model Context Protocol (MCP), parallel Git quarantine, and all architecture cross-links."
+  var depthChoice = document.getElementById("depth-choice");
+  var depthStatus = document.getElementById("depth-status");
+  var depthDescriptions = {
+    overview: "Introductions, recordings and short exercises",
+    practical: "Hands-on examples and checks",
+    deep: "Technical details and evidence"
   };
-  var depthStatusEl = document.getElementById("depth-status");
-
-  function getActiveDepth() {
-    var d = root.getAttribute("data-depth") || "overview";
-    return Object.prototype.hasOwnProperty.call(DEPTH_RANK, d) ? d : "overview";
-  }
 
   function syncDepthUrl(depth) {
     try {
@@ -88,18 +77,10 @@
   }
 
   function applyDepth(next, persist) {
-    if (!Object.prototype.hasOwnProperty.call(DEPTH_RANK, next)) {
-      return;
-    }
+    if (!Object.prototype.hasOwnProperty.call(depthDescriptions, next)) return;
     root.setAttribute("data-depth", next);
-    Array.prototype.slice.call(document.querySelectorAll('.depth-opt[data-depth-choice]')).forEach(function (btn) {
-      var isActive = btn.getAttribute("data-depth-choice") === next;
-      btn.setAttribute("aria-checked", isActive ? "true" : "false");
-      btn.setAttribute("tabindex", isActive ? "0" : "-1");
-    });
-    if (depthStatusEl && DEPTH_STATUS_COPY[next]) {
-      depthStatusEl.textContent = DEPTH_STATUS_COPY[next];
-    }
+    depthChoice.value = next;
+    depthStatus.textContent = depthDescriptions[next];
     if (persist) {
       try {
         localStorage.setItem(DEPTH_KEY, next);
@@ -110,63 +91,62 @@
     }
   }
 
-  Array.prototype.slice.call(document.querySelectorAll('[role="radiogroup"][aria-label="Reading depth"]')).forEach(function (group) {
-    var radios = Array.prototype.slice.call(group.querySelectorAll('.depth-opt[data-depth-choice]'));
-    radios.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyDepth(btn.getAttribute("data-depth-choice"), true);
-      });
-      btn.addEventListener("keydown", function (ev) {
-        var idx = DEPTH_ORDER.indexOf(btn.getAttribute("data-depth-choice"));
-        var nextIdx = -1;
-        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
-          nextIdx = (idx + 1) % DEPTH_ORDER.length;
-        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
-          nextIdx = (idx + DEPTH_ORDER.length - 1) % DEPTH_ORDER.length;
-        } else if (ev.key === "Home") {
-          nextIdx = 0;
-        } else if (ev.key === "End") {
-          nextIdx = DEPTH_ORDER.length - 1;
-        }
-        if (nextIdx >= 0) {
-          ev.preventDefault();
-          applyDepth(DEPTH_ORDER[nextIdx], true);
-          if (radios[nextIdx]) {
-            radios[nextIdx].focus();
-          }
-        }
-      });
-    });
+  depthChoice.addEventListener("change", function () {
+    applyDepth(depthChoice.value, true);
   });
-
-  applyDepth(getActiveDepth(), false);
+  applyDepth(root.getAttribute("data-depth") || "overview", false);
 
   window.addEventListener("storage", function (ev) {
     if (ev.key === THEME_KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
       applyTheme(ev.newValue, false);
-    } else if (ev.key === DEPTH_KEY && ev.newValue && Object.prototype.hasOwnProperty.call(DEPTH_RANK, ev.newValue)) {
+    } else if (ev.key === DEPTH_KEY && ev.newValue) {
       applyDepth(ev.newValue, false);
     }
   });
 
-  /* ---------------- Mobile Nav Overflow Cue ---------------- */
-
-  var mobileNav = document.querySelector(".mobile-nav");
-  var mobileNavInner = mobileNav ? mobileNav.querySelector(".mobile-nav-inner") : null;
-
-  function syncMobileNavOverflow() {
-    if (!mobileNav || !mobileNavInner) {
-      return;
+  // Preserve the published anchors in local previews. Only the two homepage
+  // destinations are in-page links. Guides and Labs belong to other sites.
+  var mast = document.querySelector(".masthead");
+  var mainNav = mast.querySelector("nav");
+  var currentLinks = mainNav.querySelectorAll('a[href*="#"]');
+  currentLinks.forEach(function (link) {
+    if (link.origin !== location.origin) {
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.hash = link.hash;
+      });
     }
-    var hasMoreRight = mobileNavInner.scrollWidth - mobileNavInner.clientWidth - mobileNavInner.scrollLeft > 2;
-    mobileNav.classList.toggle("has-overflow-right", hasMoreRight);
-  }
+  });
 
-  if (mobileNav && mobileNavInner) {
-    mobileNavInner.addEventListener("scroll", syncMobileNavOverflow, { passive: true });
-    window.addEventListener("resize", syncMobileNavOverflow);
-    syncMobileNavOverflow();
+  var navLinks = mainNav.querySelectorAll("a");
+  var sections = ["writing", "knowledge", "labs", "tools"].map(function (id) {
+    return document.getElementById(id);
+  });
+  var previousSection = -1;
+  var updateQueued = false;
+  function showLocation() {
+    updateQueued = false;
+    var active = 0;
+    var threshold = mast.offsetHeight + 40;
+    sections.forEach(function (section, i) {
+      if (section.getBoundingClientRect().top <= threshold) active = i;
+    });
+    if (active === previousSection) return;
+    previousSection = active;
+    mast.setAttribute("data-lvh-active", active === 1 ? "guides" : sections[active].id);
+    navLinks.forEach(function (link, i) {
+      if (i === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   }
+  function queueLocation() {
+    if (!updateQueued) window.requestAnimationFrame(showLocation);
+    updateQueued = true;
+  }
+  window.addEventListener("scroll", queueLocation, { passive: true });
+  window.addEventListener("resize", queueLocation);
+  showLocation();
 
   /* ---------------- Tools Filter + Search ---------------- */
 
@@ -192,13 +172,14 @@
       teaching: 0
     };
 
-    projectCards.forEach(function (card) {
+    toolRows.forEach(function (card) {
       var categories = (card.getAttribute("data-categories") || "").split(/\s+/).filter(Boolean);
       var catMatch = activeCategory === "all" || categories.indexOf(activeCategory) !== -1;
       var textMatch = true;
 
       if (tokens.length > 0) {
-        var hay = (card.textContent + " " + (card.getAttribute("data-tags") || "")).toLowerCase();
+        var repoName = card.querySelector("h3 a").pathname.split("/").pop();
+        var hay = [card.textContent, repoName, card.getAttribute("data-tags")].join(" ").toLowerCase();
         textMatch = tokens.every(function (tok) {
           return hay.indexOf(tok) !== -1;
         });
@@ -323,6 +304,20 @@
 
   var FALLBACK_ITEMS = [
     {
+      kind: "Field note",
+      title: "Field Note #02 · I tested my AI on a rule I’d left out.",
+      subtitle: "In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.",
+      url: "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+      keywords: "harness benchmark agents.md hidden tests projectstate studystate"
+    },
+    {
+      kind: "Summary",
+      title: "Programmeert een AI-assistent beter met meer instructies? [NL]",
+      subtitle: "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
+      url: "harness-benchmark/index.html",
+      keywords: "harness benchmark nederlands instructies tests"
+    },
+    {
       kind: "Essay",
       title: "What can StatePort do that a folder can’t?",
       subtitle: "StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.",
@@ -365,7 +360,7 @@
       keywords: "governing ai agents guide pdf memory verification limits checklist prompts 38 prompt templates scenario templates copy-paste chained prompts prompt workflows recipes worktree blueprint forge virtual desktop layer 9 execution shapes multi-agent patterns 5 patterns"
     },
     {
-      kind: "Guide",
+      kind: "Field note",
       title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
       subtitle: "15-minute deep dive on running a local coding agent inside a Tor-only VM on a 16 GB AMD GPU.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
@@ -526,27 +521,50 @@
           });
         }
 
-        if (Array.isArray(data.essays)) {
-          data.essays.forEach(function (essay) {
-            pushItem({
-              kind: "Essay",
-              title: essay.title,
-              subtitle: essay.summary,
-              // A local Firefox preview can read the index but opens a directory URL as a file listing.
-              url: essay.url.replace("https://lennertvhoy.github.io/", "").replace(/\/$/, "/index.html"),
-              keywords: (essay.keywords || []).join(" ")
-            });
+        if (data.ai_agents_guide && data.ai_agents_guide.pdf_url) {
+          var guide = data.ai_agents_guide;
+          pushItem({
+            kind: "PDF",
+            title: guide.title + " · Teaching edition",
+            subtitle: guide.pdf_pages + " pages · " + guide.pdf_size_mib + " MiB",
+            url: guide.pdf_url,
+            keywords: "printable download classroom"
           });
         }
 
         if (data.field_notes && Array.isArray(data.field_notes.articles)) {
           data.field_notes.articles.forEach(function (art) {
             pushItem({
-              kind: "Deep Dive",
+              kind: "Field note",
               title: art.title,
               subtitle: art.summary || "",
               url: art.url,
-              keywords: [art.title, art.summary, "tor local ai gpu field note"].join(" ")
+              keywords: [art.title, art.summary, "field note"].concat(art.keywords || []).join(" ")
+            });
+          });
+        }
+
+        if (Array.isArray(data.active_repositories)) {
+          data.active_repositories.forEach(function (repo) {
+            pushItem({
+              kind: repo.archived ? "Archived Tool" : "Tool",
+              title: repo.title || repo.name,
+              subtitle: repo.summary || repo.description || "",
+              url: repo.download_url || (/_Template$/.test(repo.name) ? repo.url : (repo.homepage || repo.url)),
+              keywords: [repo.name, repo.category, repo.stack, repo.summary, repo.archived ? "archived" : ""].concat(repo.topics || []).join(" ")
+            });
+          });
+        }
+
+        if (Array.isArray(data.essays)) {
+          data.essays.forEach(function (essay) {
+            pushItem({
+              kind: essay.language === "nl-BE" ? "Summary" : "Essay",
+              title: essay.title,
+              subtitle: essay.summary,
+              // A local Firefox preview can read the index but opens a directory URL as a file listing.
+              url: essay.url.replace("https://lennertvhoy.github.io/", "").replace(/\/$/, "/index.html"),
+              keywords: (essay.keywords || []).join(" ")
             });
           });
         }
@@ -575,25 +593,13 @@
           });
         }
 
-        if (Array.isArray(data.active_repositories)) {
-          data.active_repositories.forEach(function (repo) {
-            pushItem({
-              kind: repo.archived ? "Archived Tool" : "Tool",
-              title: repo.name,
-              subtitle: repo.summary || repo.description || "",
-              url: repo.homepage || repo.url,
-              keywords: [repo.name, repo.category, repo.stack, repo.summary, repo.archived ? "archived" : ""].concat(repo.topics || []).join(" ")
-            });
-          });
-        }
-
         if (Array.isArray(data.archived_repositories)) {
           data.archived_repositories.forEach(function (repo) {
             pushItem({
               kind: "Archived Tool",
               title: repo.name,
               subtitle: repo.summary || repo.description || "",
-              url: repo.homepage || repo.url,
+              url: repo.url,
               keywords: [repo.name, repo.category, repo.stack, repo.summary, "archived"].concat(repo.topics || []).join(" ")
             });
           });
@@ -666,6 +672,10 @@
 
   function ensureFederatedIndex() {
     if (federatedState !== "idle" || typeof window.fetch !== "function") {
+      return;
+    }
+    // The full guide index is on the published origin. Local previews use the bundled catalog.
+    if (new URL(LENNY_GUIDES_INDEX_URL).origin !== window.location.origin) {
       return;
     }
     federatedState = "loading";
@@ -812,7 +822,6 @@
       activeFederated.push(fed);
     }
 
-    var totalIndexedCount = curatedItems.length + activeFederated.length;
     var scored = [];
 
     curatedItems.forEach(function (item) {
@@ -844,7 +853,7 @@
       });
     }
 
-    var maxVisible = tokens.length > 0 ? 24 : 24;
+    var maxVisible = 24;
     filteredItems = scored.slice(0, maxVisible).map(function (entry) {
       return entry.item;
     });
@@ -865,6 +874,7 @@
     }
 
     cmdkList.textContent = "";
+    if (!preserveSelection) cmdkList.scrollTop = 0;
     filteredItems.forEach(function (item, idx) {
       var isAct = idx === activeIdx;
       var li = document.createElement("li");
@@ -917,9 +927,9 @@
     }
     if (cmdkCount) {
       if (scored.length > filteredItems.length) {
-        cmdkCount.textContent = "Showing " + filteredItems.length + " of " + scored.length + " matches (" + totalIndexedCount + " indexed)";
+        cmdkCount.textContent = "Showing " + filteredItems.length + " of " + scored.length + " matches";
       } else {
-        cmdkCount.textContent = filteredItems.length + " of " + totalIndexedCount + " items";
+        cmdkCount.textContent = filteredItems.length + (filteredItems.length === 1 ? " match" : " matches");
       }
     }
     if (cmdkInput) {
@@ -1000,7 +1010,12 @@
       renderCmdk(cmdkInput.value, false);
     });
     cmdkInput.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowDown") {
+      if (ev.isComposing) return;
+      if (ev.key === "Escape") {
+        // The native search input otherwise clears the query and keeps the dialog open.
+        ev.preventDefault();
+        closeCmdk();
+      } else if (ev.key === "ArrowDown") {
         ev.preventDefault();
         if (filteredItems.length > 0) {
           activeIdx = (activeIdx + 1) % filteredItems.length;
@@ -1086,9 +1101,10 @@
       }
     }
 
+    var pausedLabel = playBtn && playBtn.textContent;
     function syncAudioUi() {
       if (playBtn) {
-        playBtn.textContent = audioEl.paused ? "Play (2:21)" : "Pause";
+        playBtn.textContent = audioEl.paused ? pausedLabel : "Pause";
         playBtn.setAttribute("aria-label", audioEl.paused ? "Play audio orientation" : "Pause audio orientation");
       }
       var cur = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);
@@ -1359,47 +1375,4 @@
     openSpotlightFromTrigger(trigger);
   });
 
-  /* ---------------- 30-Second Video Overview Chapter Seek ---------------- */
-  var videoEls = Array.prototype.slice.call(document.querySelectorAll(".video-player"));
-  videoEls.forEach(function (vid) {
-    vid.addEventListener("play", function () {
-      videoEls.forEach(function (other) {
-        if (other !== vid && !other.paused) {
-          other.pause();
-        }
-      });
-    });
-  });
-
-  Array.prototype.slice.call(document.querySelectorAll(".media-seek[data-video-target]")).forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var targetId = btn.getAttribute("data-video-target");
-      var video = targetId ? document.getElementById(targetId) : null;
-      if (!video) {
-        return;
-      }
-      var sec = parseFloat(btn.getAttribute("data-seek") || "0");
-      if (!isFinite(sec) || sec < 0) {
-        sec = 0;
-      }
-      function jumpAndPlay() {
-        try {
-          video.currentTime = sec;
-        } catch (e) {}
-        var p = video.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function () {});
-        }
-      }
-      if (video.readyState >= 1) {
-        jumpAndPlay();
-      } else {
-        video.addEventListener("loadedmetadata", function onMeta() {
-          video.removeEventListener("loadedmetadata", onMeta);
-          jumpAndPlay();
-        });
-        video.load();
-      }
-    });
-  });
 })();

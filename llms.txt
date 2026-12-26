@@ -1,19 +1,23 @@
-# Lennert Van Hoyweghen — Practical Guides, Labs & Tools
+# Learn how AI works by testing it · Lennert Van Hoyweghen
 
-> Public site maintained by Lennert Van Hoyweghen (`@lennertvhoy`), covering plain-file AI coding workflows, independent verification, Linux/Wayland/ROCm systems, and IT teaching.
+> See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug.
 
-## Navigation (3 Sections)
+[Your first experiment](https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment) takes four steps in a modern browser with JavaScript enabled. No account or installation needed.
 
-- [Guides](https://lennertvhoy.github.io/Lenny_Guides/): Modular EN, NL & FR guides, symptom-first diagnostics, failure postmortems, Linux/ROCm setups, and classroom teaching toolkits.
-- [Interactive Labs](https://lennertvhoy.github.io/Lenny_Guides/interactive/): Four browser-native engineering simulators and benchmarks (Mutation Testing Lab, Context-Burn Simulator, FSRS-5 Memory Decay Visualizer, 3D Aim Curve Benchmark).
-- [Tools](https://lennertvhoy.github.io/#tools): Eleven curated open-source and source-available templates, local AI utilities, Linux tools, and StatePort early-alpha prereleases.
+## Navigation
 
-## Flagship Long-Form Guides
+- [Writing](https://lennertvhoy.github.io/#writing) collects essays and field notes with recordings, practical examples and technical notes.
+- The [Guides](https://lennertvhoy.github.io/Lenny_Guides/) section offers material on coding assistants, Linux and teaching in English, Dutch and French.
+- The [Labs](https://lennertvhoy.github.io/Lenny_Guides/interactive/) section includes four experiments that run in a modern browser with JavaScript enabled. No account or installation needed.
+- The [Tools](https://lennertvhoy.github.io/#tools) section includes five plain-file templates and six local tools.
 
-- [I Tested My Own Coding-Agent Rules Across 316 Live Runs (Field Note #02)](https://lennertvhoy.github.io/field-notes/harness-benchmark/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/harness-benchmark/#audio-guide) · [Dutch Summary Gateway](https://lennertvhoy.github.io/harness-benchmark/)): 12-minute standalone investigation across 316 live runs and 11 models testing AGENTS.md rulebooks against bare repos, byte-matched neutral files, and hidden test suites, plus 48 live A/B runs promoting 5 open-source templates (`ProjectState_Template`, `StudyState_Template`, `RunbookState_Template`, `CourseState_Template`, `ResearchState_Template`), interactive figures, and a 10-minute git worktree test.
-- [Misschien remt jouw eigen harness je coding agent af](https://lennertvhoy.github.io/harness-benchmark/) `[NL]`: Crisp Flemish/Dutch executive summary and gateway to Field Note #02, all 5 live A/B-promoted open-source templates, the full English PDF technical paper, and raw benchmark telemetry.
-- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) ([38 Curated Prompt Templates & 4 Chained Workflows](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) · [Printable A4 PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio Guide](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)): Ten plain-English chapters opening in a non-technical Overview mode (switching on demand to Practical and Deep Dive), covering shared plain-file memory, 2026 harness engineering (Guides & Sensors), OWASP/NIST trust boundaries, independent checks, six real limits, why less scaffolding is needed now, the human job at Layer 9 (iterative discovery, connecting streams, and keeping focus), 11 diagrams, 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, and a starter project checklist.
-- [The Layer 8.5 Field Compendium (Teaching Edition)](https://lennertvhoy.github.io/layer-8-5/): Eight plain-English chapters with 5 interactive browser labs (monotone lease simulator, queue state explorer, Proof Card inspector, check-diff comparator, and Landlock ABI parity checker), 5 diagrams, verified December 2026 frontier lessons, and honest Linux/WSL kernel limits.
+## Essays and field notes
+
+- [Field Note #02 · I tested my AI on a rule I’d left out.](https://lennertvhoy.github.io/field-notes/harness-benchmark/) is the full English account. In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.
+- [Programmeert een AI-assistent beter met meer instructies?](https://lennertvhoy.github.io/harness-benchmark/) [NL] is the Dutch summary with the original charts.
+- [Methods and results](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html) covers 242 confirmatory runs (146 cloud sessions in a graphical interface and 96 local runs over HTTP), 56 probes and 18 A/B runs. The two setups differed. Shortening the templates showed no correctness gain with one model and just one held-out comparison per template.
+- [Governing AI Agents](https://lennertvhoy.github.io/governing-ai-agents/) covers project records, independent checks and decisions that need a human. [Prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) · [Teaching PDF · 70 pages · 3.3 MiB](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) · [Audio](https://lennertvhoy.github.io/governing-ai-agents/#audio-guide)
+- [The Layer 8.5 Field Compendium](https://lennertvhoy.github.io/layer-8-5/) · Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.
 - [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) ([Audio Companion](https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide)): 15-minute standalone investigation on wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU, including a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app and failure modes.
 
 - [What can StatePort do that a folder can’t?](https://lennertvhoy.github.io/stateport-recovery/) ([evidence and test notes](https://lennertvhoy.github.io/stateport-recovery/tests.html)) — StatePort recovery design proposal. StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything. Includes a fictional lesson and a scoring example with 81 synthetic records.
@@ -47,14 +51,14 @@
 - [Spaced-Repetition Memory Decay Visualizer (FSRS-5)](https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/)
 - [3D Aim Curve A/B Benchmark (Wayland Raw Accel)](https://lennertvhoy.github.io/wayland-raw-accel/)
 
-## Curated Open-Source & Source-Available Tools (11)
+## Five plain-file templates and six local tools
 
-- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/))
-- [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/))
-- [RunbookState_Template](https://github.com/lennertvhoy/RunbookState_Template) — Plain-file operational runbook scaffolding with a 28-line `AGENTS.md` and Python change-safety verifiers (MIT)
-- [CourseState_Template](https://github.com/lennertvhoy/CourseState_Template) — Plain-file IT course and coding-lab authoring template with a 27-line `AGENTS.md` and lab-parity & leak verifiers (MIT)
-- [ResearchState_Template](https://github.com/lennertvhoy/ResearchState_Template) — Plain-file reproducible benchmark and investigation template with a 27-line `AGENTS.md`, SHA-256 preregistration locks, and case-diff verifiers (MIT)
-- [StatePort](https://lennertvhoy.github.io/StatePort-Site/) ([Archived Alpha.26 Source](https://github.com/lennertvhoy/StatePort-Source)) — Active unified early-alpha prereleases for Linux x86-64 and Windows 11 WSL2 published on StatePort-Site; only the older `StatePort-Source` Alpha.26 snapshot repo remains archived read-only (standalone ProjectState and StudyState templates remain active)
+- [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/)) · Keep the goal, the last test result and the next step in plain files so a new coding session can pick up where you stopped.
+- [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/)) · Record each attempt and plan when to practise again. The FSRS-5 scheduling model uses your recall history to space out reviews.
+- [ResearchState_Template](https://github.com/lennertvhoy/ResearchState_Template) · Keep a research question, the sources you checked and the evidence for each claim together. Mark what still needs checking.
+- [CourseState_Template](https://github.com/lennertvhoy/CourseState_Template) · Plan lessons around what students should be able to do. Match each learning goal to an exercise and a way to check it.
+- [RunbookState_Template](https://github.com/lennertvhoy/RunbookState_Template) · Write down how to repeat a maintenance task, check the result and undo the change if something goes wrong.
+- [StatePort download](https://lennertvhoy.github.io/StatePort-Site/download/) · StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2). The [Alpha.26 source snapshot](https://github.com/lennertvhoy/StatePort-Source) is archived.
 - [Game_Center](https://github.com/lennertvhoy/Game_Center) — Cisco Packet Tracer student networking lab
 - [krita-mcp](https://github.com/lennertvhoy/krita-mcp) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/))
 - [rocm-gpu-tts](https://github.com/lennertvhoy/rocm-gpu-tts) ([Guide](https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/))

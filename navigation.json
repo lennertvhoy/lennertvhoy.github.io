@@ -2,22 +2,45 @@
   "schema_version": "1.1",
   "nav_version": "2026-12-13.2",
   "origin": "https://lennertvhoy.github.io",
-  "site_name": "lennertvhoy",
+  "site_name": "Lennert Van Hoyweghen",
   "site_title": "lennertvhoy.github.io",
   "site_tagline": "Practical guides, interactive engineering labs, and open-source and source-available tools for AI coding workflows, Linux, and IT teaching.",
   "home_url": "https://lennertvhoy.github.io/",
-  "directory_url": "https://lennertvhoy.github.io/#start",
+  "directory_url": "https://lennertvhoy.github.io/#writing",
   "github_url": "https://github.com/lennertvhoy",
   "sections": [
+    {
+      "id": "writing",
+      "label": "Writing",
+      "nl_label": "Artikels",
+      "fr_label": "Articles",
+      "url": "https://lennertvhoy.github.io/#writing",
+      "prefixes": [
+        "/field-notes/",
+        "/governing-ai-agents/",
+        "/stateport-recovery/",
+        "/harness-benchmark/",
+        "/layer-8-5/"
+      ],
+      "meta": "EN",
+      "summary": "Essays, field notes and research on software development and AI assistants.",
+      "short_summary": "Essays, field notes and research",
+      "sublinks": [
+        { "label": "Field notes", "url": "https://lennertvhoy.github.io/field-notes/" },
+        { "label": "Governing AI Agents", "url": "https://lennertvhoy.github.io/governing-ai-agents/" }
+      ]
+    },
     {
       "id": "guides",
       "label": "Guides",
       "nl_label": "Gidsen",
+      "fr_label": "Guides",
       "meta": "EN · NL · FR",
       "summary": "Practical guides on running AI coding agents, Linux systems, troubleshooting, and classroom teaching.",
       "short_summary": "AI agents, Linux, troubleshooting & teaching",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/",
       "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/",
+      "fr_url": "https://lennertvhoy.github.io/Lenny_Guides/fr/",
       "prefixes": [
         "/Lenny_Guides/",
         "/governing-ai-agents/",
@@ -35,16 +58,19 @@
     },
     {
       "id": "labs",
-      "label": "Interactive Labs",
-      "nl_label": "Interactieve labs",
+      "label": "Labs",
+      "nl_label": "Labs",
+      "fr_label": "Ateliers",
       "meta": "4 Tools",
       "summary": "Four runnable browser simulators and benchmarks: mutation testing, spaced-repetition decay, context burn, and a 3D mouse-curve benchmark.",
       "short_summary": "4 browser-native engineering simulators",
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/",
       "nl_url": "https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/",
+      "fr_url": "https://lennertvhoy.github.io/Lenny_Guides/fr/interactive/",
       "prefixes": [
         "/Lenny_Guides/interactive/",
         "/Lenny_Guides/nl/interactive/",
+        "/Lenny_Guides/fr/interactive/",
         "/wayland-raw-accel/"
       ],
       "sublinks": [
@@ -58,6 +84,7 @@
       "id": "tools",
       "label": "Tools",
       "nl_label": "Tools",
+      "fr_label": "Outils",
       "meta": "Local Tools",
       "summary": "Curated open-source and source-available templates, local AI utilities, Linux tools, and StatePort early-alpha prereleases.",
       "short_summary": "Open-source templates, Linux utilities & local tools",

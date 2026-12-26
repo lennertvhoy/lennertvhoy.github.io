@@ -1,15 +1,16 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-26T09:00:00Z",
+  "updated_at": "2026-12-26T08:30:00Z",
   "checked_at": "2026-12-15T00:28:33Z",
   "last_success_at": "2026-12-15T00:28:33Z",
   "site": {
-    "title": "Lennert Van Hoyweghen — Practical Guides, Labs & Tools",
+    "title": "Learn how AI works by testing it · Lennert Van Hoyweghen",
     "url": "https://lennertvhoy.github.io/",
     "feed": "https://lennertvhoy.github.io/feed.xml",
     "llms_txt": "https://lennertvhoy.github.io/llms.txt",
-    "og_image": "https://lennertvhoy.github.io/assets/og-hub.png"
+    "og_image": "https://lennertvhoy.github.io/assets/og-hub.png",
+    "description": "See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug."
   },
   "maintainer": {
     "name": "Lennert Van Hoyweghen",
@@ -18,10 +19,10 @@
     "linkedin": "https://www.linkedin.com/in/lennert-van-hoyweghen-952217119/"
   },
   "counts": {
-    "nav_sections": 3,
+    "nav_sections": 4,
     "interactive_labs": 4,
     "diagnostics": 19,
-    "featured_guides": 17,
+    "featured_guides": 18,
     "featured_tools": 11
   },
   "diagnostics": [
@@ -343,7 +344,7 @@
     "audio_url": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3",
     "og_image": "https://lennertvhoy.github.io/governing-ai-agents/card.png",
     "published": "2026-12-13",
-    "updated": "2026-12-19",
+    "updated": "2026-12-26",
     "chapters": 10,
     "diagrams": 11,
     "default_depth": "overview",
@@ -351,7 +352,7 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 72,
+    "pdf_pages": 70,
     "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
@@ -368,11 +369,18 @@
     "search_index": "https://lennertvhoy.github.io/Lenny_Guides/search/search_index.json",
     "featured_guides": [
       {
+        "id": "your-first-experiment",
+        "title": "New to AI? Try your first experiment",
+        "url": "https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment",
+        "section": "Learning path",
+        "summary": "Learn how language models use context, what to delegate and why two checks can miss the same bug. Try all four steps in your browser without an account."
+      },
+      {
         "id": "layer-8-5-field-compendium",
         "title": "The Layer 8.5 Field Compendium (Teaching Edition)",
         "url": "https://lennertvhoy.github.io/layer-8-5/",
         "section": "AI Governance",
-        "summary": "Eight plain-English chapters with 5 interactive browser labs: monotone capability leases, Proof Cards under 2 KB, check-diff replay, December 2026 Model 7 and EIM1 lessons, and honest Linux Landlock and WSL kernel limits."
+        "summary": "Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work."
       },
       {
         "id": "symptom-diagnostics",
@@ -491,26 +499,20 @@
   "essays": [
     {
       "id": "harness-benchmark",
-      "title": "Misschien remt jouw eigen harness je coding agent af (NL-overzicht)",
+      "title": "Programmeert een AI-assistent beter met meer instructies? [NL]",
       "url": "https://lennertvhoy.github.io/harness-benchmark/",
       "language": "nl-BE",
       "published": "2026-12-25",
-      "updated": "2026-12-26",
-      "summary": "Nederlandstalige samenvatting van Field Note #02 (316 live runs + 48 A/B-runs) met vier kernlessen, links naar alle vijf live A/B-geteste open-source sjablonen, het volledige Engelstalige PDF-rapport en de open benchmarkdata.",
+      "summary": "Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.",
       "keywords": [
         "harness",
         "agents.md",
         "benchmark",
-        "coding agents",
         "projectstate",
         "studystate",
-        "runbookstate",
-        "coursestate",
-        "researchstate",
-        "stateport",
-        "e4 green lie",
-        "groene leugens",
-        "nederlands"
+        "verborgen tests",
+        "nederlands",
+        "samenvatting"
       ]
     },
     {
@@ -575,11 +577,20 @@
     "articles": [
       {
         "id": "harness-benchmark",
-        "title": "I Tested My Own Coding-Agent Rules Across 316 Live Runs",
+        "title": "Field Note #02 · I tested my AI on a rule I’d left out.",
         "url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
-        "published": "2026-12-26",
-        "reading_time_minutes": 12,
-        "summary": "316 live runs across 11 models testing AGENTS.md rulebooks against bare repos, byte-matched neutral files, and hidden test suites, plus 48 live A/B runs promoting 5 open-source templates, with a 12-minute audio companion and 10-minute worktree test."
+        "summary": "In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.",
+        "keywords": [
+          "benchmark",
+          "harness",
+          "agents.md",
+          "projectstate",
+          "studystate",
+          "hidden tests",
+          "A/B",
+          "field note #02",
+          "longer instructions coding agents quiz attempts duplicate IDs"
+        ]
       },
       {
         "id": "tor-routed-agent",
@@ -587,7 +598,12 @@
         "url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
         "published": "2026-12-11",
         "reading_time_minutes": 15,
-        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture, and where local agents still stall."
+        "summary": "Wiring a local open-weight model into a Tor-only virtual machine on a 16 GB AMD GPU: a 3-minute offline security audit and repair (8 planted flaws plus 1 unplanned) of a small sample app, architecture, and where local agents still stall.",
+        "keywords": [
+          "tor",
+          "local ai",
+          "gpu"
+        ]
       }
     ]
   },
@@ -598,7 +614,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "Plain-file starter template (STATE.yaml and agent hooks) so coding agents keep track of project goals and run real checks between sessions.",
+      "summary": "Keep the goal, the last test result and the next step in plain files so a new coding session can pick up where you stopped.",
       "stars": 1,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:32Z",
@@ -623,7 +639,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StudyState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "summary": "Markdown and YAML study tracker using FSRS-5 spaced repetition that requires repeated recall over time before marking a topic learned.",
+      "summary": "Record each attempt and plan when to practise again. The FSRS-5 scheduling model uses your recall history to space out reviews.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:34Z",
@@ -644,73 +660,37 @@
       "archived": false
     },
     {
-      "name": "RunbookState_Template",
+      "name": "ResearchState_Template",
       "category": "ai-workflows",
-      "stack": "Python",
-      "url": "https://github.com/lennertvhoy/RunbookState_Template",
-      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "summary": "Plain-file operational runbook scaffolding with a 28-line AGENTS.md and deterministic Python change-safety verifiers for service inventories, change plans, and incident timelines.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-26T08:46:26Z",
-      "description": "Plain-file operational runbook scaffolding with a 28-line AGENTS.md and deterministic Python change-safety verifiers.",
-      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "topics": [
-        "ai-agents",
-        "coding-agents",
-        "devops",
-        "ops",
-        "repository-template",
-        "runbooks",
-        "sre"
-      ],
-      "license": "MIT",
+      "stack": "Plain files",
+      "url": "https://github.com/lennertvhoy/ResearchState_Template",
+      "summary": "Keep a research question, the sources you checked and the evidence for each claim together. Mark what still needs checking.",
       "archived": false
     },
     {
       "name": "CourseState_Template",
       "category": "ai-workflows",
-      "stack": "Python",
+      "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/CourseState_Template",
-      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "summary": "Plain-file IT course and coding-lab authoring template with a 27-line AGENTS.md and Python verifiers checking starter/solution parity, prerequisites, and answer-key leaks.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-26T08:46:26Z",
-      "description": "Plain-file IT teaching and coding-lab authoring scaffolding with a 27-line AGENTS.md and deterministic lab-parity and leak verifiers.",
-      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "topics": [
-        "ai-agents",
-        "coding-agents",
-        "course-authoring",
-        "education",
-        "repository-template",
-        "teaching"
-      ],
-      "license": "MIT",
+      "summary": "Plan lessons around what students should be able to do. Match each learning goal to an exercise and a way to check it.",
       "archived": false
     },
     {
-      "name": "ResearchState_Template",
+      "name": "RunbookState_Template",
+      "category": "ai-workflows",
+      "stack": "Plain files",
+      "url": "https://github.com/lennertvhoy/RunbookState_Template",
+      "summary": "Write down how to repeat a maintenance task, check the result and undo the change if something goes wrong.",
+      "archived": false
+    },
+    {
+      "name": "StatePort-Site",
+      "title": "StatePort Alpha.41 · Download",
       "category": "ai-workflows",
       "stack": "Python",
-      "url": "https://github.com/lennertvhoy/ResearchState_Template",
-      "guide_url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "summary": "Plain-file template for reproducible benchmarks and technical investigations with a 27-line AGENTS.md, SHA-256 preregistration locks, and case-level diff verifiers.",
-      "stars": 0,
-      "language": "Python",
-      "pushed_at": "2026-12-26T08:46:26Z",
-      "description": "Plain-file scaffolding for reproducible benchmarks and investigations with SHA-256 preregistration locks and case-diff verifiers.",
-      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/#five-templates",
-      "topics": [
-        "ai-agents",
-        "benchmarks",
-        "coding-agents",
-        "reproducibility",
-        "repository-template",
-        "research"
-      ],
-      "license": "MIT",
+      "url": "https://github.com/lennertvhoy/StatePort-Site",
+      "download_url": "https://lennertvhoy.github.io/StatePort-Site/download/",
+      "summary": "StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).",
       "archived": false
     },
     {
@@ -844,7 +824,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StatePort-Source",
       "guide_url": "https://lennertvhoy.github.io/StatePort-Site/",
-      "summary": "Archived read-only Alpha.26 source snapshot of StatePort. Active unified early-alpha prereleases for Linux x86-64 and Windows 11 WSL2 are published on StatePort-Site, and standalone ProjectState and StudyState templates remain active.",
+      "summary": "Read-only source for StatePort Alpha.26. See the StatePort Alpha.41 download for current builds.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-14T09:39:51Z",

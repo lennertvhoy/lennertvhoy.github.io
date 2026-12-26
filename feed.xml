@@ -1,45 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://lennertvhoy.github.io/feed.xml</id>
-  <title>Lennert Van Hoyweghen — Practical Guides, Labs &amp; Tools</title>
-  <subtitle>Practical guides on AI coding workflows, interactive browser labs, Linux systems, and IT teaching.</subtitle>
+  <title>Learn how AI works by testing it · Lennert Van Hoyweghen</title>
+  <subtitle>See how language models use context, decide what to delegate and catch a missing row in a browser lab. Learn why two checks can miss the same bug.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-26T09:00:00Z</updated>
+  <updated>2026-12-26T08:30:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
   </author>
-  <rights>MIT License</rights>
+  <rights>Site code under MIT. Prose under Creative Commons Attribution-ShareAlike 4.0 International.</rights>
 
   <entry>
     <id>https://lennertvhoy.github.io/field-notes/harness-benchmark/</id>
-    <title>I Tested My Own Coding-Agent Rules Across 316 Live Runs (Field Note #02)</title>
+    <title>Field Note #02 · I tested my AI on a rule I’d left out.</title>
     <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="alternate" type="text/html"/>
-    <updated>2026-12-26T09:00:00Z</updated>
-    <category term="deep-dive"/>
+    <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="related" hreflang="nl"/>
+    <link href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html" rel="related" title="Methods and results"/>
+    <updated>2026-12-26T08:27:00Z</updated>
+    <category term="field-notes"/>
     <category term="benchmarks"/>
-    <summary>316 live runs across 11 models testing AGENTS.md rulebooks against bare repos, byte-matched neutral files, and hidden test suites, plus 48 live A/B runs promoting 5 open-source templates (ProjectState, StudyState, RunbookState, CourseState, ResearchState), with interactive figures, a 12-minute audio companion, and a 10-minute git worktree test.</summary>
+    <summary>In 36 of 138 completed cloud runs, the visible tests passed and at least one hidden check failed. One check required unique attempt IDs. I had left that rule out of the task.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/harness-benchmark/</id>
-    <title>Misschien remt jouw eigen harness je coding agent af (NL-overzicht)</title>
+    <title>Programmeert een AI-assistent beter met meer instructies? [NL]</title>
     <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="alternate" type="text/html"/>
-    <updated>2026-12-26T09:00:00Z</updated>
+    <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="related" hreflang="en"/>
+    <updated>2026-12-26T07:39:00Z</updated>
     <category term="essays"/>
     <category term="benchmarks"/>
-    <summary>Nederlandstalige samenvatting van Field Note #02 (316 live runs + 48 A/B-runs) met vier kernlessen, directe links naar alle vijf live A/B-geteste open-source sjablonen, het volledige Engelstalige PDF-rapport en de open benchmarkdata.</summary>
+    <summary xml:lang="nl-BE">Bij 36 van de 138 voltooide proeven in de cloud slaagden de zichtbare tests, maar liep een verborgen test mis. Eén eis ontbrak zelfs in mijn opdracht.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/layer-8-5/</id>
-    <title>The Layer 8.5 Field Compendium (Teaching Edition): 8 Chapters &amp; 5 Interactive Labs</title>
+    <title>The Layer 8.5 Field Compendium · Five browser labs on agent permissions</title>
     <link href="https://lennertvhoy.github.io/layer-8-5/" rel="alternate" type="text/html"/>
-    <updated>2026-12-21T12:20:00Z</updated>
+    <updated>2026-12-26T07:39:00Z</updated>
     <category term="guides"/>
-    <summary>A plain-English teaching guide to containing AI coding agents below the chat window: December 2026 Model 7 and EIM1 lessons, shrinking capability leases, Proof Cards under 2 KB, check-diff replay, and honest Linux Landlock and WSL kernel limits. Includes 5 interactive browser labs, 5 diagrams, 3 checkpoint quizzes, and a 2-hour classroom workshop plan.</summary>
+    <summary>Give a coding agent read-only access, then try to grant it more rights through chat. Five browser labs show how permissions and independent tests work.</summary>
   </entry>
 
   <entry>
@@ -47,7 +50,7 @@
     <title>What can StatePort do that a folder can’t?</title>
     <link href="https://lennertvhoy.github.io/stateport-recovery/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/stateport-recovery/tests.html" rel="related" type="text/html" title="How to test a StatePort replacement"/>
-    <updated>2026-12-18T13:41:16Z</updated>
+    <updated>2026-12-26T07:39:00Z</updated>
     <category term="essays"/>
     <summary>StatePort runs study and project apps on your computer. A student mixes up the €12 saving and the €68 price of an €80 jacket. A new tutor can use that wrong answer five years later. Can a saved lesson also tell you whether a paid request went through? Try the lesson without installing anything.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
@@ -55,11 +58,12 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/governing-ai-agents/</id>
-    <title>Governing AI Agents: 10 Chapters, 38 Prompt Templates &amp; Printable PDF</title>
+    <title>Governing AI Agents · Teaching edition</title>
     <link href="https://lennertvhoy.github.io/governing-ai-agents/" rel="alternate" type="text/html"/>
-    <updated>2026-12-15T12:00:00Z</updated>
+    <link href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf" rel="related" type="application/pdf" title="Teaching PDF · 70 pages · 3.3 MiB"/>
+    <updated>2026-12-26T07:39:00Z</updated>
     <category term="guides"/>
-    <summary>Ten plain-English chapters on running coding agents daily: shared file memory, short prompts, independent verification, six real limits, human governance above AI execution (Layer 9), 38 curated copy-paste prompt templates, 4 end-to-end chained prompt workflows, 4 execution shapes, 5 durable multi-agent workflow patterns, chapter-by-chapter deep-dive links, and a starter project checklist with printable A4 PDF.</summary>
+    <summary>Decide which tasks to delegate, keep project records and check the results independently. The teaching PDF includes ten chapters and 38 prompt templates (70 pages · 3.3 MiB).</summary>
   </entry>
 
   <entry>

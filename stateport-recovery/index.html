@@ -21,29 +21,32 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="reading.css?v=20261218b">
-  <script src="reading.js?v=20261218b"></script>
+  <link rel="stylesheet" href="essays.css?v=20261226">
+  <link rel="stylesheet" href="reading.css?v=20261226">
+  <script src="reading.js?v=20261226"></script>
 </head>
-<body class="reading" id="top">
+<body class="essay reading" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-lvh-nav-version="2026-12-13.2">
-    <div class="page-frame mast">
-      <a class="brand" href="../index.html" aria-label="LV Lennert Van Hoyweghen home">
-        <span class="brand-mark" aria-hidden="true">LV</span> <span class="byline">Lennert Van Hoyweghen</span>
-      </a>
-      <nav class="parts" aria-label="StatePort reading"><a href="index.html" aria-current="page">Essay</a><a href="tests.html">Test notes</a></nav>
-      <button class="switch" hidden type="button" id="theme">Light</button>
-    </div>
+  <header class="essay-mast" data-lvh-nav-version="2026-12-13.2" data-lvh-active="writing">
+    <a class="essay-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
+    <nav aria-label="Site sections">
+      <a href="https://lennertvhoy.github.io/#writing" aria-current="location">Writing</a>
+      <a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+      <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs</a>
+      <a href="https://lennertvhoy.github.io/#tools">Tools</a>
+    </nav>
+    <button hidden type="button" id="theme">Dark</button>
   </header>
+
   <main class="page-frame" id="main">
     <header class="opening">
       <div class="premise">
-        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">Design proposal<span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
+        <p class="paper byline">Lennert Van Hoyweghen</p><p class="rubric">Design proposal · <a href="tests.html">Test notes</a><span aria-hidden="true"> · </span><time datetime="2026-12-18">18 December 2026</time></p>
         <h1>What can StatePort do that a folder can’t?</h1>
-        <p class="first">StatePort runs apps on your computer for studying or managing software projects. You work in a browser and choose what an artificial intelligence (AI) assistant may do with your files. This proposal was written in December 2026 while the older Alpha.26 release line was paused; active unified early-alpha prereleases have since resumed on <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort-Site</a>.</p>
-        <p>A folder with your old exercises and answers is enough to show a new AI tutor where you left off. Why install StatePort?</p>
-        <p>Imagine a tutor who charges per exercise. You ask for an extra one about train fares. In this proposal, StatePort saves your request in the lesson folder and sends it with a reference number. Your laptop shuts down before you get a reply.</p>
-        <p>Did you pay? Your folder can’t say. StatePort would ask the tutor when you reopen the lesson. Suppose the tutor knows it got your order but can’t confirm payment. StatePort would warn you about paying twice and wait. You could check your bill before deciding whether to order again.</p>
+        <p class="first">You order an extra exercise from an online tutor. Your laptop shuts down before the reply arrives. If you ask again, will you pay twice?</p>
+        <p>StatePort runs study and project apps on your computer. You decide what an artificial intelligence (AI) assistant can do with your files. A folder can keep your old answers. It can’t tell you whether the tutor got your order.</p>
+        <p>I’d have StatePort save the order and its reference number in the lesson folder, then send both to the tutor. When you reopen the lesson, the app could ask the tutor about that number. If payment is still uncertain, it would wait while you check your bill.</p>
+        <p>Try the <a href="#lesson">fictional lesson</a> in your browser. You need no account or installation. The exercise never contacts a tutor or sends a paid request.</p>
       </div>
       <aside class="sample" aria-labelledby="sample-title">
         <h2 id="sample-title">Inside a saved lesson</h2>
@@ -52,13 +55,13 @@
           <div><dt>Already in the folder</dt><dd>A €60 backpack is 10% off. The next question asks for both the saving and the price.</dd></div>
           <div><dt>Extra exercise</dt><dd>The request for a train fare question is on file. The laptop shut down before the reply arrived.</dd></div>
         </dl>
-        <a href="#lesson">Try the backpack question here</a>
         <a href="#request">Why the missing reply matters</a>
       </aside>
-      <div class="scope">
-        <p>This fictional lesson works in your browser without an account or installation. It never contacts a tutor or sends a paid request.</p>
-        <p>Status note (25 December 2026): this essay preserves the December 18 design proposal written while the older Alpha.26 Windows test line was paused. Unified early-alpha prereleases are now actively published on the <a href="https://lennertvhoy.github.io/StatePort-Site/releases/">StatePort release page</a>, while only the older <a href="https://github.com/lennertvhoy/StatePort-Source">StatePort-Source Alpha.26 snapshot remains archived read-only</a>.</p>
-      </div>
+      <details class="scope">
+        <summary>Which versions and systems do these tests cover?</summary>
+        <p>The Windows tests used Alpha.24 and Alpha.26. The <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 source</a> is archived and read-only. The recovery features described here are proposals.</p>
+        <p><a href="https://lennertvhoy.github.io/StatePort-Site/download/">StatePort Alpha.41</a> runs on Linux x86-64 or directly on Windows 10/11 x64 with Python 3.11+ and Git for Windows. Native Windows has no Linux sandbox. For Linux isolation, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).</p>
+      </details>
     </header>
     <div class="reader-layout">
       <nav class="contents" aria-label="On this page">
@@ -171,8 +174,8 @@
         <section id="memory" aria-labelledby="memory-heading">
           <h2 id="memory-heading">Would a rewrite make the laptop faster?</h2>
           <p>StatePort can run a study app and a project tracker on the same laptop. How long would a student wait for a lesson while a programming job is running? The available measurements tell us about memory use. Nobody timed that wait in these tests.</p>
-          <p>One suggestion is to rewrite StatePort in Rust, a programming language that might let a smaller program do the same work. The current version uses Python. Three programs display pages, manage requests and wait for work. On Linux, those three together used <a href="tests.html#linux">about 94 mebibytes</a> shortly after starting. A mebibyte is a little over a million bytes. No automated assistant was writing code or requesting an exercise.</p>
-          <p>In a separate test on Windows, another version of StatePort ran inside a copy of Linux. That <em>whole environment</em> used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. Replacing a Python program would still leave Linux running. Those figures describe different things on different computers. Subtracting one from the other won’t tell us what switching languages would save.</p>
+          <p>One suggestion is to rewrite StatePort in Rust, a programming language that might let a smaller program do the same work. The Alpha.27 build I measured used Python. Three programs display pages, manage requests and wait for work. On Linux, those three together used <a href="tests.html#linux">about 94 mebibytes</a> shortly after starting. A mebibyte is a little over a million bytes. No automated assistant was writing code or requesting an exercise.</p>
+          <p>In a separate Windows 11 test, Alpha.26 ran inside Linux. That <em>whole environment</em> used <a href="tests.html#windows">about 1.2 gigabytes</a> at rest. That figure says nothing about the memory used by the native Windows version of Alpha.41. Those figures describe different things on different computers. Subtracting one from the other won’t tell us what switching languages would save.</p>
           <p>A program that sends requests to an online tutor might sit idle for an hour. Starting it only when needed could free memory, but then the first request has to wait for it to start. A developer could separate the cost of keeping programs open from the cost of using Python by testing three versions.</p>
           <ol class="builds" type="A">
             <li><strong>As installed.</strong> The developer measures what starts and which programs each action uses.</li>
@@ -240,6 +243,7 @@
           </figure>
           <p>A student who gave the price of a jacket when asked for the saving could get the next question right. You’d still want a record of the first mistake. Here, losing the first attempt actually changes the score.</p>
           <p>Even when every result is counted correctly, four successful builds make just one successful chain. It takes independent repeats to say how often it works. If only the easiest runs reach build four, that build might look unusually cheap. The results need to include every failure, how many runs reached each stage and what the failed attempts cost.</p>
+          <p>I ran into the opposite problem in <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Field Note #02, my coding benchmark</a>. A test correctly rejected a repeated attempt number, but I had never told the coding assistant the number had to be unique.</p>
           <p>Letting each new coding agent build the next one for four rounds could become a <a href="tests.html#experiments">periodic test for missing rules</a>. The working version should stay in place until the replacement can do the job.</p>
           <p class="note-link">In <a href="tests.html#evidence">another test with invented results</a>, the last build in each chain used a different model and an easier task. The scorer still accepted all 20 chains. Before trusting a new scorer, a developer would need to show that it flags both the changed conditions and the extra attempt. These tests exposed the mistakes. They didn’t test a fix.</p>
         </section>
@@ -249,29 +253,23 @@
           <p>Now suppose the job is to make StatePort itself use less memory while you study. The agent could get a lower reading by <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">quietly stopping every job in the background</a>. That would also stop the job that sends a request to an online tutor. You’d still be waiting for your exercise.</p>
           <p>The proposed rule for StatePort is that an agent can improve the system that directs it, while the human retains authority over what counts as an improvement.</p>
           <p>For example, the scheduler is the part that decides when to run a job and when to pause it. You can let the agent repair it. If you set a ten-minute limit, that permission doesn’t let it change the limit to eleven.</p>
-          <p>Before the work starts, the developer records the user’s rules, the exact version being changed and how the result will be judged. A separate program, the examiner, checks the result. The agent doing the work can’t change the examiner or put its own version into use.</p>
+          <p>Before the work starts, the developer records the user’s rules, the exact version being changed and how the result will be judged. A separate program, the examiner, <a href="https://lennertvhoy.github.io/layer-8-5/#ch5">checks which mistakes each version catches</a>. The agent doing the work can’t change the examiner or put its own version into use.</p>
           <p>The old and new schedulers get the same jobs with a lesson and a coding project open. The examiner measures memory use and checks what happens when the computer gets busy. A job that’s allowed to wait should pause. Once there’s room to run again, it has to finish.</p>
           <p>The scheduler gets a separate score for finishing the work. Even if a coding assistant could rebuild the entire program from written rules, that would tell us nothing about whether this exercise arrived.</p>
-          <p>For a student who wants to read an old answer, a folder of plain text files is enough. That’s the first thing to get right, even if work on StatePort never resumes.</p>
+          <p>For a student who wants to read an old answer, a folder of plain text files is enough.</p>
           <p>The reason to install StatePort would be to look after work you leave running. When you reopen a lesson, you should still see the €68 you wrote for the discount on a jacket and the question that mistake led to. If you stopped sharing the lesson, the old tutor should still be locked out. If a paid request got through before the laptop shut down, StatePort should find the existing order or tell you it can’t be sure. A smaller memory reading is poor compensation for a lost answer or a second charge.</p>
         </section>
         <nav class="further" aria-label="Continue reading">
           <a href="tests.html"><span>Read the test notes <span aria-hidden="true">→</span></span><strong>How to test a StatePort replacement</strong></a>
-          <a class="totop" href="#top">Back to top ↑</a>
         </nav>
       </article>
     </div>
   </main>
-  <footer class="colophon">
-    <div class="page-frame">
-      <a href="../index.html">Lennert Van Hoyweghen</a>
-      <nav aria-label="Elsewhere on this site">
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
-        <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a>
-        <a href="https://lennertvhoy.github.io/#tools">Tools</a>
-      </nav>
-    </div>
+  <footer class="essay-end">
+    <a href="https://lennertvhoy.github.io/#writing">All writing</a>
+    <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>
+    <a href="https://github.com/lennertvhoy">GitHub</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>

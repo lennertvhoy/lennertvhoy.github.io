@@ -36,6 +36,13 @@ DEFAULT_MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 0.5
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PDF_SIGNATURE = b"%PDF-"
+TEACHING_PDF_URL = "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf"
+TEACHING_PDF_PAGES = 70
+TEACHING_PDF_MIB = 3.3
+TEACHING_PDF_LABEL = f"{TEACHING_PDF_PAGES} pages · {TEACHING_PDF_MIB} MiB"
+STATEPORT_DOWNLOAD = "https://lennertvhoy.github.io/StatePort-Site/download/"
+STATEPORT_MARKERS = ("Alpha.41", "Linux x86-64", "Windows 10/11 x64", "Python 3.11+",
+                     "Git for Windows", "no Linux sandbox", "Ubuntu 24.04", "WSL2")
 ID3_SIGNATURE = b"ID3"
 
 
@@ -47,7 +54,10 @@ class SiteCheck:
 
 
 CORE_CHECKS: tuple[SiteCheck, ...] = (
-    SiteCheck("https://lennertvhoy.github.io/", ("lennertvhoy", "<title>", "data-lvh-nav-version", 'id="start"', 'id="audio-guide"')),
+    SiteCheck("https://lennertvhoy.github.io/", (
+        "lennertvhoy", "<title>", "data-lvh-nav-version", 'id="start"', 'id="audio-guide"',
+        TEACHING_PDF_URL, TEACHING_PDF_LABEL, STATEPORT_DOWNLOAD, *STATEPORT_MARKERS,
+    )),
     SiteCheck("https://lennertvhoy.github.io/assets/audio/hub-tour-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/", ("Lenny Guides", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/assets/audio/guides-overview.mp3", binary_prefix=ID3_SIGNATURE),
@@ -57,16 +67,15 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/", ("Interactieve labs", "data-lvh-nav-version", 'data-lvh-active="labs"')),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/fr/interactive/", ("Labs interactifs", "data-lvh-nav-version", 'data-lvh-active="labs"')),
     SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/", ("Governing AI Agents", "audio-guide", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf", binary_prefix=PDF_SIGNATURE),
+    SiteCheck(TEACHING_PDF_URL, binary_prefix=PDF_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/", ("wayland-raw-accel", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/wayland-raw-accel/assets/wayland-raw-accel-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/", ("StatePort", "data-lvh-nav-version")),
+    SiteCheck(STATEPORT_DOWNLOAD, ("alpha.41", "Linux x86-64", "Windows 10/11 x64", "Python 3.11+",
+                                  "Git for Windows", "WSL2", "Ubuntu 24.04")),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-overview-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/", ("I Tested My Own Coding-Agent Rules Across 316 Live Runs", "audio-guide", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png", binary_prefix=PNG_SIGNATURE),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/harness-benchmark-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("Tor-Routed", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "audio-guide", "data-lvh-nav-version")),
@@ -74,7 +83,17 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
 )
 
 STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
-    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/", ("Misschien remt jouw eigen harness", 'id="kernpunten"', 'id="sjablonen"', 'id="bronnen"', "field-notes/harness-benchmark/", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/harness-benchmark/", (
+        "Nederlandse samenvatting", 'id="tien-gevoelens"', 'id="ab-optimalisatie"', 'id="testprompt"',
+        "4 paren met Gemini 4 Neon High", "16 andere paren", "Gemini Helium", "2,29 procentpunt",
+        "data-lvh-nav-version", "36 van de 138", "242 om vooraf", "56 verkennende", "18 aparte",
+        'href="https://lennertvhoy.github.io/field-notes/harness-benchmark/"',
+        'href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html"',
+    )),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/harness-benchmark/", ("data-lvh-nav-version", "ProjectState", "StudyState")),
+    SiteCheck("https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html", ("ProjectState", "StudyState")),
+    *(SiteCheck(f"https://github.com/lennertvhoy/{name}State_Template", (f"{name}State_Template",))
+      for name in ("Project", "Study", "Research", "Course", "Runbook")),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/card.png", binary_prefix=PNG_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart1_scaffolding_crossover.svg", ("<svg",)),
     SiteCheck("https://lennertvhoy.github.io/harness-benchmark/charts/chart2_historical_migration.svg", ("<svg",)),
@@ -114,9 +133,13 @@ STRICT_NEW_CHECKS: tuple[SiteCheck, ...] = (
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/", ("Classroom", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/", ("Silicon", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/", ("Mullvad", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/feed.xml", ("<feed", "http://www.w3.org/2005/Atom")),
-    SiteCheck("https://lennertvhoy.github.io/llms.txt", ("lennertvhoy.github.io",)),
-    SiteCheck("https://lennertvhoy.github.io/public-index.json", ('"schema_version"', '"diagnostics"')),
+    SiteCheck("https://lennertvhoy.github.io/feed.xml", ("<feed", "http://www.w3.org/2005/Atom", TEACHING_PDF_LABEL)),
+    SiteCheck("https://lennertvhoy.github.io/llms.txt", ("lennertvhoy.github.io", TEACHING_PDF_LABEL, *STATEPORT_MARKERS)),
+    SiteCheck("https://lennertvhoy.github.io/public-index.json", (
+        '"schema_version"', '"diagnostics"', TEACHING_PDF_URL,
+        f'"pdf_pages": {TEACHING_PDF_PAGES}', f'"pdf_size_mib": {TEACHING_PDF_MIB}',
+        STATEPORT_DOWNLOAD, *STATEPORT_MARKERS,
+    )),
     SiteCheck("https://lennertvhoy.github.io/assets/og-hub.png", binary_prefix=PNG_SIGNATURE),
 )
 
@@ -187,9 +210,15 @@ def _fetch_with_retry(
 def _verify_markers(check: SiteCheck, body: bytes) -> tuple[bool, str]:
     """Validate expected binary prefix or case-insensitive content markers."""
     if check.binary_prefix is not None:
-        if body.startswith(check.binary_prefix):
-            return True, "binary-ok"
-        return False, "bad-binary-header"
+        if not body.startswith(check.binary_prefix):
+            return False, "bad-binary-header"
+        if check.url == TEACHING_PDF_URL:
+            # This Chromium export has one uncompressed /Type /Page marker per page.
+            # Do not count the /Pages tree nodes or treat this as a general PDF parser.
+            pages = len(re.findall(rb"/Type\s*/Page\b", body))
+            size = round(len(body) / (1024 * 1024), 1)
+            return (pages, size) == (TEACHING_PDF_PAGES, TEACHING_PDF_MIB), f"{pages} pages, {size} MiB"
+        return True, "binary-ok"
 
     if not check.markers:
         return True, "no-marker"
@@ -213,11 +242,14 @@ def check_urls(include_strict: bool = False, timeout: float = 15.0) -> int:
     for check in checks:
         start = time.monotonic()
         try:
+            read_limit = 4096 if check.binary_prefix is not None else 524288
+            if check.url == TEACHING_PDF_URL:
+                read_limit = None
             code, body, _headers, _final_url, attempts = _fetch_with_retry(
                 check.url,
                 headers={"User-Agent": USER_AGENT},
                 timeout=timeout,
-                read_limit=4096 if check.binary_prefix is not None else 524288,
+                read_limit=read_limit,
             )
             elapsed_ms = int((time.monotonic() - start) * 1000)
             marker_ok, marker_note = _verify_markers(check, body)
@@ -400,6 +432,11 @@ def _validate_index(data: dict[str, Any]) -> None:
     """Validate structural invariants and uniqueness before atomic write."""
     if not data.get("schema_version"):
         raise ValueError("public-index.json missing schema_version")
+    guide = data.get("ai_agents_guide", {})
+    if (guide.get("pdf_url"), guide.get("pdf_pages"), guide.get("pdf_size_mib")) != (
+        TEACHING_PDF_URL, TEACHING_PDF_PAGES, TEACHING_PDF_MIB
+    ):
+        raise ValueError(f"Expected teaching edition PDF metadata for {TEACHING_PDF_LABEL}")
     seen_repos: set[str] = set()
     for section in ("active_repositories", "archived_repositories"):
         entries = data.get(section)

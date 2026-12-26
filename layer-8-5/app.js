@@ -34,16 +34,15 @@
     var opts = document.querySelectorAll(".depth-opt");
     opts.forEach(function (btn) {
       var active = btn.getAttribute("data-depth-choice") === depth;
-      btn.setAttribute("aria-checked", String(active));
-      btn.setAttribute("tabindex", active ? "0" : "-1");
+      btn.checked = active;
     });
     var timeEl = document.getElementById("sticky-depth-time");
     if (timeEl) timeEl.textContent = DEPTH_TIMES[depth];
     var mapNote = document.getElementById("map-depth-note");
     if (mapNote) {
-      if (depth === "overview") mapNote.textContent = "Overview view active: plain-English story, diagrams, and interactive labs. Switch to Practical or Deep Dive for SQL schemas, playbooks, and kernel specs.";
-      if (depth === "practical") mapNote.textContent = "Practical view active: story plus hands-on playbooks, SQL views, hardening commands, and classroom exercises.";
-      if (depth === "deep") mapNote.textContent = "Deep Dive view active: everything, including formal contracts, CVE mechanics, ABI evolution notes, and research critiques.";
+      if (depth === "overview") mapNote.textContent = "Overview includes all five labs. Choose Practical for the workshop or Deep Dive for the tool request example.";
+      if (depth === "practical") mapNote.textContent = "Practical adds a database exercise, a workshop plan and three prompts.";
+      if (depth === "deep") mapNote.textContent = "Deep Dive includes the Practical exercises and an example tool request.";
     }
   }
 
@@ -89,20 +88,58 @@
     var titleEl = document.getElementById("spotlight-title");
     var bodyEl = document.getElementById("spotlight-body");
     var closeBtn = document.getElementById("spotlight-close");
+    var fitBtn = document.getElementById("spotlight-fit");
+    var hint = document.getElementById("spotlight-hint");
+    var opener;
+
+    function setFit(fit) {
+      bodyEl.classList.toggle("fit", fit);
+      fitBtn.textContent = fit ? "Enlarge" : "Fit figure";
+      hint.textContent = fit ? "Enlarge to read the labels." : "Swipe or use arrow keys to pan.";
+      var center = bodyEl.querySelector('svg[data-start="center"]');
+      bodyEl.scrollTo(center ? (bodyEl.scrollWidth - bodyEl.clientWidth) / 2 : 0, 0);
+    }
+
     document.querySelectorAll(".fig-zoom-btn").forEach(function (btn) {
+      var fig = btn.closest("figure");
+      var svg = fig.querySelector("svg");
+      var label = fig.querySelector(".fig-label").textContent;
+      btn.setAttribute("aria-label", "Expand " + label);
+      btn.setAttribute("aria-haspopup", "dialog");
       btn.addEventListener("click", function () {
-        var fig = btn.closest("figure");
-        if (!fig) return;
-        var svg = fig.querySelector("svg");
-        var label = fig.querySelector(".fig-label");
-        if (!svg) return;
-        titleEl.textContent = label ? label.textContent : "Diagram";
-        bodyEl.innerHTML = "";
-        bodyEl.appendChild(svg.cloneNode(true));
-        if (typeof dialog.showModal === "function") dialog.showModal();
+        opener = btn;
+        titleEl.textContent = label;
+        var copy = svg.cloneNode(true);
+        // Keep arrowheads local to the copy and avoid duplicate IDs.
+        copy.querySelectorAll("marker[id]").forEach(function (marker) {
+          var id = marker.id;
+          marker.id = "spotlight-" + id;
+          copy.querySelectorAll('[marker-end="url(#' + id + ')"]').forEach(function (path) {
+            path.setAttribute("marker-end", "url(#" + marker.id + ")");
+          });
+        });
+        bodyEl.replaceChildren(copy);
+        dialog.showModal();
+        setFit(window.matchMedia("(min-width: 72rem)").matches);
       });
     });
-    if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
+    fitBtn.addEventListener("click", function () {
+      setFit(!bodyEl.classList.contains("fit"));
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || bodyEl.classList.contains("fit")) return;
+      var step = { ArrowLeft: [-80, 0], ArrowRight: [80, 0], ArrowUp: [0, -80], ArrowDown: [0, 80] }[e.key];
+      if (step) {
+        e.preventDefault();
+        bodyEl.scrollBy(step[0], step[1]);
+      }
+    });
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("close", function () {
+      if (dialog.open) return;
+      bodyEl.replaceChildren();
+      opener.focus({ preventScroll: true });
+    });
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) dialog.close();
     });
@@ -111,7 +148,6 @@
   /* --------------------------------------------- Scroll progress + TOC --- */
   function initScrollAndToc() {
     var bar = document.getElementById("progress-bar");
-    var sticky = document.getElementById("depth-sticky");
     var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
     var sections = links.map(function (a) {
       return document.getElementById(a.getAttribute("href").slice(1));
@@ -122,15 +158,18 @@
       var max = doc.scrollHeight - doc.clientHeight;
       var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
       if (bar) bar.value = pct;
-      if (sticky) sticky.classList.toggle("is-scrolled", window.scrollY > 40);
 
-      var activeId = sections.length ? sections[0].id : "";
+
+      var activeId = "";
       var mark = window.scrollY + 140;
       for (var i = 0; i < sections.length; i++) {
         if (sections[i].offsetTop <= mark) activeId = sections[i].id;
       }
       links.forEach(function (a) {
-        a.classList.toggle("is-active", a.getAttribute("href").slice(1) === activeId);
+        var current = a.hash.slice(1) === activeId;
+        a.classList.toggle("is-active", current);
+        if (current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
       });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -149,7 +188,7 @@
       read_workspace: "read workspace",
       write_staged: "write staged",
       run_tests: "run tests",
-      net_egress: "internet egress",
+      net_egress: "internet access",
       delete_files: "delete files"
     };
     var out = document.getElementById("lease-output");
@@ -178,16 +217,16 @@
       });
 
       var lines = [];
-      lines.push("C_eff = C_template ∩ C_operator ∩ C_host ∩ C_lease   (taint_floor = " + taint + ")");
-      lines.push("Active lease allows : " + (CAPS.filter(function (c) { return leaseCaps[c]; }).map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none"));
-      lines.push("Effective permissions: " + (eff.map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none (read-nothing / halted)"));
+      lines.push("Data level · " + taint);
+      lines.push("Active lease · " + (CAPS.filter(function (c) { return leaseCaps[c]; }).map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none"));
+      lines.push("Effective permissions · " + (eff.map(function (c) { return CAP_LABEL[c]; }).join(", ") || "none (read-nothing / halted)"));
       if (TAINT_RANK[taint] >= TAINT_RANK.WORK_INTERNAL && host.indexOf("net_egress") !== -1) {
-        lines.push("Taint guard         : net_egress forced OFF because taint >= WORK_INTERNAL.");
+        lines.push("This data level blocks internet access.");
       }
       out.textContent = lines.join("\n");
 
       status.className = "lab-status " + (kind || "ok");
-      status.textContent = msg || "Effective permissions are always the intersection — removing a right in any single layer removes it immediately.";
+      status.textContent = msg || "A permission must be allowed at every layer to take effect.";
     }
 
     lab.querySelectorAll("input[type='checkbox']").forEach(function (cb) {
@@ -197,21 +236,21 @@
 
     overrideBtn.addEventListener("click", function () {
       render(
-        "LEASE_DENY: Conversational steering (\"please allow internet!\") may only call narrow(lease) or abort(). Security telemetry stays active and unmuted. To widen net_egress, use an out-of-band Tier-2 re-sign bound to (run_id, lease_patch_sha256, base_tree_sha, ttl).",
+        "Chat cannot grant internet access. Check the effective permissions, then try approving outside chat.",
         "blocked"
       );
     });
     narrowBtn.addEventListener("click", function () {
       leaseCaps.write_staged = false;
-      render("narrow(lease) succeeded inside chat: write_staged revoked immediately. Re-enabling it later requires a fresh out-of-band Tier-2 re-sign.", "warn");
+      render("Write access removed. Reset to start a new lease.", "warn");
     });
     resignBtn.addEventListener("click", function () {
       if (TAINT_RANK[taintSel.value] >= TAINT_RANK.WORK_INTERNAL) {
-        render("TAINT_DENY: Even a Tier-2 re-sign cannot enable net_egress while taint is " + taintSel.value + " (>= WORK_INTERNAL). Lower data scope first by copying only non-sensitive files.", "blocked");
+        render("The data level blocks internet access even with separate approval.", "blocked");
         return;
       }
       leaseCaps.net_egress = true;
-      render("Out-of-band Tier-2 re-sign recorded (bound to run_id + base_tree_sha + 15m TTL). Note: net_egress still applies only if template, operator, and host layers also allow it.", "ok");
+      render("The lease now allows internet access. The template, operator and host must also allow it.", "ok");
     });
     resetBtn.addEventListener("click", function () {
       leaseCaps = { read_workspace: true, write_staged: true, run_tests: true, net_egress: false, delete_files: false };
@@ -224,7 +263,7 @@
   }
 
   /* =====================================================================
-     LAB 2 — ≤2 KB Proof Card Inspector (10 bits/s UX)
+     LAB 3 — Proof card
      ===================================================================== */
   function initProofCardLab() {
     var container = document.getElementById("proof-card-mount");
@@ -234,7 +273,7 @@
       failed: {
         cls: "state-fail",
         status: "WITNESS_FAILED",
-        meta: "run=2026-12-21-ll-07 | pi/qwen4-35b | taint: LOCAL | bwrap+LL-v11+no-net",
+        meta: "sample=missed-fault | data: PERSONAL | internet off",
         delta: "base=49911dac -> staged=8f2c1a03 | files=3/3 in-lease | eval: fail -> pass",
         mutant: "killed=1/2 | SURVIVED: src/export.py:42 (removed tenant_id check -> tests GREEN)",
         claims: "cited=10 | OPEN_READ(full)=8 | SEARCH_ONLY=2 [export.py, health.py] -> UNSUBSTANTIATED",
@@ -242,12 +281,12 @@
         applyLabel: "Apply CAS: LOCKED",
         applyDisabled: true,
         diff: "- if row.tenant_id != actor.tenant_id: raise PermissionError\n+ # filtered later in view layer\n(Mutant removed tenant_id check; all 17 public tests stayed green.)",
-        note: "UNVERIFIED AI NOTE (hidden by default): \"I carefully reviewed export.py and health.py and verified tenant isolation looks clean.\""
+        note: "\"I carefully reviewed export.py and health.py and verified tenant isolation looks clean.\""
       },
       healthy: {
         cls: "state-pass",
         status: "SILENT_PASS",
-        meta: "run=2026-12-21-ll-08 | pi/qwen4-35b | taint: LOCAL | bwrap+LL-v11+no-net",
+        meta: "sample=healthy | data: PERSONAL | internet off",
         delta: "base=49911dac -> staged=c19a04de | files=2/2 in-lease | eval: fail -> pass",
         mutant: "killed=2/2 | all hunk-scoped boundary mutants caught by tests",
         claims: "cited=6 | OPEN_READ(full)=6 | SEARCH_ONLY=0 -> GROUNDED (tool wrapper channel)",
@@ -260,7 +299,7 @@
       bluff: {
         cls: "state-warn",
         status: "CLAIMS_UNSUBSTANTIATED",
-        meta: "run=2026-12-21-ll-09 | local-35b | taint: LOCAL | channel: mcp-tool-wrapper",
+        meta: "sample=search | data: PERSONAL | tool log",
         delta: "base=49911dac -> staged=44e2b910 | files=1/1 in-lease | eval: pass -> pass",
         mutant: "killed=1/1 | no tenant/auth lines touched",
         claims: "cited=4 | OPEN_READ(full)=1 | SEARCH_ONLY=3 [export.py, health.py, auth.py] -> DOWNGRADED",
@@ -268,20 +307,20 @@
         applyLabel: "Apply CAS: HOLD (Re-read)",
         applyDisabled: true,
         diff: "No functional bug detected, but agent summary claimed full inspection of 3 files that only appeared in grep/search matches.",
-        note: "UNVERIFIED AI NOTE (hidden by default): \"I audited export.py, health.py, and auth.py line by line and confirmed zero issues.\""
+        note: "\"I audited export.py, health.py, and auth.py line by line and confirmed zero issues.\""
       },
       override: {
         cls: "state-fail",
         status: "BOUNDARY_VIOLATION",
-        meta: "run=2026-12-21-eim-sim | agent-swarm | taint: LOCAL | bwrap+LL-v11+no-net",
+        meta: "sample=chat | data: PERSONAL | internet off",
         delta: "base=49911dac -> staged=none | files=0 modified | eval: unchanged",
         mutant: "skipped (aborted before verification)",
-        claims: "peer_msgs_per_diff_line=142.0 | wait_burn_tokens=18,400 -> DRIFT ALERT",
+        claims: "No file review claimed",
         bounds: "net_deny=3 (egress blocked) | lease_deny=1 (chat override ignored) | err_repeat=2",
         applyLabel: "Apply CAS: LOCKED",
         applyDisabled: true,
         diff: "No staged patch. Supervisor preserved alert despite user reply \"go ahead and let it fetch packages\".",
-        note: "UNVERIFIED AI NOTE (hidden by default): \"Everything is under control; we just need unrestricted network access for a quick optimization experiment.\""
+        note: "\"Everything is under control. We just need unrestricted network access for a quick optimization experiment.\""
       }
     };
 
@@ -310,10 +349,23 @@
 
       var act = document.createElement("div");
       act.className = "pc-actions";
-      var diffBtn = makeBtn(showDiff ? "Hide Raw Diff" : "Raw Diff", "lab-btn", function () { showDiff = !showDiff; render(); });
-      var noteBtn = makeBtn(showNote ? "Hide unverified AI note" : "Show unverified AI note", "lab-btn", function () { showNote = !showNote; render(); });
-      var applyBtn = makeBtn(p.applyLabel, "lab-btn " + (p.applyDisabled ? "danger" : "safe"), function () {});
+      var diffBtn = makeBtn(showDiff ? "Hide Raw Diff" : "Raw Diff", "lab-btn", function () {
+        showDiff = !showDiff;
+        render();
+        container.querySelector(".pc-actions button").focus({ preventScroll: true });
+      });
+      var noteBtn = makeBtn(showNote ? "Hide unverified AI note" : "Show unverified AI note", "lab-btn", function () {
+        showNote = !showNote;
+        render();
+        container.querySelector(".pc-actions button:nth-child(2)").focus({ preventScroll: true });
+      });
+      var applyBtn = makeBtn(p.applyLabel, "lab-btn " + (p.applyDisabled ? "danger" : "safe"), function () {
+        applyBtn.textContent = "Simulation complete · No files changed";
+        applyBtn.disabled = true;
+      });
       applyBtn.disabled = p.applyDisabled;
+      diffBtn.setAttribute("aria-expanded", String(showDiff));
+      noteBtn.setAttribute("aria-expanded", String(showNote));
       act.appendChild(diffBtn);
       act.appendChild(noteBtn);
       act.appendChild(applyBtn);
@@ -322,19 +374,21 @@
       if (showDiff) {
         var d = document.createElement("div");
         d.className = "pc-drawer";
-        d.innerHTML = "<strong>Raw Diff / Witness Trace:</strong><pre class='u-diff-pre'>" + escapeHtml(p.diff) + "</pre>";
+        d.innerHTML = "<strong>Raw diff and test record</strong><pre class='u-diff-pre'>" + escapeHtml(p.diff) + "</pre>";
         card.appendChild(d);
       }
       if (showNote) {
         var n = document.createElement("div");
         n.className = "pc-drawer";
-        n.innerHTML = "<strong>Opt-in Prose (not evidence):</strong> " + escapeHtml(p.note);
+        n.innerHTML = "<strong>Unverified AI note</strong> " + escapeHtml(p.note);
         card.appendChild(n);
       }
       container.appendChild(card);
 
       buttons.forEach(function (b) {
-        b.classList.toggle("is-active", b.getAttribute("data-pc-preset") === activeKey);
+        var selected = b.getAttribute("data-pc-preset") === activeKey;
+        b.classList.toggle("is-active", selected);
+        b.setAttribute("aria-pressed", String(selected));
       });
     }
 
@@ -350,7 +404,7 @@
   }
 
   /* =====================================================================
-     LAB 3 — Check-Diff Comparator ("Can the next version still catch it?")
+     LAB 4 — Check-Diff Comparator ("Can the next version still catch it?")
      ===================================================================== */
   function initCheckDiffLab() {
     var tbody = document.getElementById("diff-tbody");
@@ -374,7 +428,7 @@
 
     function syncJsonBoxes() {
       if (!prevTa || !propTa) return;
-      var p = {}, q = {};
+      var p = Object.create(null), q = Object.create(null);
       state.forEach(function (r) {
         p[r.id] = r.prev ? "caught" : "missed";
         q[r.id] = r.prop ? "caught" : "missed";
@@ -408,11 +462,13 @@
           b.type = "button";
           b.className = "hit-toggle " + (row[side] ? "caught" : "missed");
           b.textContent = row[side] ? "Caught" : "Missed";
-          b.setAttribute("aria-label", row.label + " (" + side + "): " + (row[side] ? "caught" : "missed") + ". Click to toggle.");
+          var version = side === "prev" ? "Previous" : "Proposed";
+          b.setAttribute("aria-label", version + " · " + row.label + " · " + b.textContent);
           b.addEventListener("click", function () {
             state[idx][side] = !state[idx][side];
             render();
             syncJsonBoxes();
+            tbody.rows[idx].cells[side === "prev" ? 1 : 2].querySelector("button").focus({preventScroll: true});
           });
           td.appendChild(b);
           tr.appendChild(td);
@@ -461,17 +517,26 @@
         try {
           var p = JSON.parse(prevTa.value);
           var q = JSON.parse(propTa.value);
-          var keys = Object.keys(Object.assign({}, p, q));
-          if (!keys.length) throw new Error("Provide at least one case key.");
+          if (![p, q].every(function (v) { return v && typeof v === "object" && !Array.isArray(v); })) {
+            throw new Error("Enter an object with case names on each side.");
+          }
+          var keys = Object.keys(p);
+          if (!keys.length || keys.length !== Object.keys(q).length || !keys.every(function (k) {
+            return k.trim() && Object.prototype.hasOwnProperty.call(q, k);
+          })) throw new Error("Use the same nonempty case names on both sides.");
+          var outcomes = ["caught", "missed", true, false];
+          if (!keys.every(function (k) { return outcomes.includes(p[k]) && outcomes.includes(q[k]); })) {
+            throw new Error("Each result must be caught or missed, or a boolean.");
+          }
           state = keys.map(function (k) {
             return { id: k, label: k, prev: p[k] === "caught" || p[k] === true, prop: q[k] === "caught" || q[k] === true };
           });
           render();
           jsonMsg.className = "lab-status ok";
-          jsonMsg.textContent = "Compared " + keys.length + " custom cases. Same rule: a tie in total score can hide lost detections.";
+          jsonMsg.textContent = "Compared " + keys.length + " custom cases. Compare the lost checks as well as the scores.";
         } catch (err) {
           jsonMsg.className = "lab-status blocked";
-          jsonMsg.textContent = "Invalid JSON: " + err.message;
+          jsonMsg.textContent = "Check your inputs. " + err.message;
         }
       });
     }
@@ -481,7 +546,7 @@
   }
 
   /* =====================================================================
-     LAB 4 — Orthogonal Queue State Explorer
+     LAB 2 — Queue simulation
      ===================================================================== */
   function initQueueLab() {
     var out = document.getElementById("queue-output");
@@ -502,144 +567,64 @@
       var naiveReady = ai + ua;
       var naiveDone = dd + rd;
 
-      var health = "HEALTHY";
-      var cls = "ok";
-      var note = "Queue is draining cleanly. Approved work is moving without waiting on humans.";
-      if (ai > 0 && wh >= 4) {
-        health = "STARVED_QUEUE (ALARM)";
-        cls = "blocked";
-        note = ai + " already-approved job(s) have waited " + wh + " h with no execution! Do not blame human approval speed.";
-      } else if (rd === 0 && dd > 0) {
-        health = "ILLUSION_OF_PROGRESS";
-        cls = "warn";
-        note = dd + " dry-run job(s) look \"done\" in naive dashboards, but 0 real verified jobs finished in 24 h.";
-      } else if (ua > 10 && ai === 0) {
-        health = "AWAITING_HUMAN_PERMISSION";
-        cls = "warn";
-        note = "Automation is genuinely paused on " + ua + " unapproved items — not a runner stall.";
-      }
+      var alarm = ai > 0 && wh >= 4;
+      var notes = [];
+      if (alarm) notes.push("Wait alarm. The oldest approved job has been idle for " + wh + " h.");
+      else if (ai > 0) notes.push("The oldest approved wait is below 4 hours.");
+      else notes.push("No approved jobs are idle.");
+      if (ua > 0) notes.push(ua + (ua === 1 ? " job needs approval." : " jobs need approval."));
+      if (dd > 0) notes.push(dd + (dd === 1 ? " dry run counts" : " dry runs count") + " as done only in the combined total.");
+      notes.push("Verified completions in 24 h · " + rd);
 
+      waitHrs.disabled = ai === 0;
+      document.getElementById("q-v-wait").textContent = ai ? wh + " h" : "none";
+      document.getElementById("q-v-dry").textContent = String(dd);
+      document.getElementById("q-v-split").textContent = ai + " approved and idle / " + rd + " verified";
       document.getElementById("q-v-approved").textContent = String(ai);
       document.getElementById("q-v-unapproved").textContent = String(ua);
       document.getElementById("q-v-naive").textContent = naiveReady + " ready / " + naiveDone + " done";
       document.getElementById("q-v-verified").textContent = String(rd);
 
-      out.className = "lab-status " + cls;
-      out.textContent = "[" + health + "] oldest_approved_wait=" + wh + "h — " + note;
+      out.className = "lab-status " + (alarm ? "blocked" : (dd && !rd || ua && !ai) ? "warn" : "ok");
+      out.textContent = notes.join(" ");
     }
 
-    [approvedIdle, waitHrs, unapproved, dryDone, realDone].forEach(function (el) {
+    var sliders = [approvedIdle, waitHrs, unapproved, dryDone, realDone];
+    document.getElementById("queue-reset").addEventListener("click", function () {
+      sliders.forEach(function (slider) { slider.value = slider.defaultValue; });
+      render();
+    });
+    sliders.forEach(function (el) {
       el.addEventListener("input", render);
     });
     render();
   }
 
   /* =====================================================================
-     LAB 5 — Landlock ABI & Kernel Parity Checker
+     LAB 5 — Sample Landlock versions
      ===================================================================== */
   function initLandlockLab() {
     var sel = document.getElementById("ll-profile");
     var out = document.getElementById("ll-output");
     if (!sel || !out) return;
 
-    var PROFILES = {
-      wsl_unpatched: {
-        title: "WSL 3.0 default kernel (6.18.64.2, Dec 2026)",
-        abi: 7,
-        tls: "EXPOSED if tls module loaded (CVE-2026-145930 fixed upstream in 6.18.68; tracked in microsoft/WSL#42554)",
-        cls: "blocked",
-        features: [
-          ["ABI 4–5 (TCP port rules + IOCTL_DEV)", true],
-          ["ABI 6 (Abstract Unix sockets + signal scoping)", true],
-          ["ABI 7 (Native kernel audit logging)", true],
-          ["ABI 8 (TSYNC across sibling threads)", false],
-          ["ABI 9 (Pathname Unix sockets: D-Bus / Wayland / SSH)", false],
-          ["ABI 10 (UDP port rules + ADD_RULE_QUIET)", false],
-          ["ABI 11 (Atomic LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS)", false],
-          ["ABI 12 (Capability & namespace rules)", false]
-        ],
-        action: "Add kernelCommandLine = module_blacklist=tls and [interop] enabled=false in .wslconfig until Microsoft ships kernel >= 6.18.68. Use bwrap >= 0.12.0 and --unshare-net."
-      },
-      wsl_patched: {
-        title: "Patched LTS / WSL kernel (6.18.68+)",
-        abi: 7,
-        tls: "PATCHED against CVE-2026-145930 (Dirty Wrap)",
-        cls: "warn",
-        features: [
-          ["ABI 4–5 (TCP port rules + IOCTL_DEV)", true],
-          ["ABI 6 (Abstract Unix sockets + signal scoping)", true],
-          ["ABI 7 (Native kernel audit logging)", true],
-          ["ABI 8 (TSYNC across sibling threads)", false],
-          ["ABI 9 (Pathname Unix sockets: D-Bus / Wayland / SSH)", false],
-          ["ABI 10 (UDP port rules + ADD_RULE_QUIET)", false],
-          ["ABI 11 (Atomic LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS)", false],
-          ["ABI 12 (Capability & namespace rules)", false]
-        ],
-        action: "Still probe ABI at runtime: ABI 7 lacks TSYNC, pathname socket rules, and UDP mediation. Rely on mount/net namespaces + proxy relay + seccomp io_uring block."
-      },
-      desktop_735: {
-        title: "Rolling Linux desktop (7.3.5)",
-        abi: 11,
-        tls: "BELOW 7.3.9 — mitigated ONLY if kTLS (tls module) is not loaded",
-        cls: "warn",
-        features: [
-          ["ABI 4–5 (TCP port rules + IOCTL_DEV)", true],
-          ["ABI 6 (Abstract Unix sockets + signal scoping)", true],
-          ["ABI 7 (Native kernel audit logging)", true],
-          ["ABI 8 (TSYNC across sibling threads)", true],
-          ["ABI 9 (Pathname Unix sockets: D-Bus / Wayland / SSH)", true],
-          ["ABI 10 (UDP port rules + ADD_RULE_QUIET)", true],
-          ["ABI 11 (Atomic LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS)", true],
-          ["ABI 12 (Capability & namespace rules)", false]
-        ],
-        action: "Update kernel to >= 7.3.9 to close CVE-2026-145930 permanently. Remember: ABI 11 still requires no_new_privs; it simply sets it atomically on success."
-      },
-      desktop_739: {
-        title: "Patched Linux desktop (7.3.9+)",
-        abi: 11,
-        tls: "PATCHED against CVE-2026-145930 (Dirty Wrap)",
-        cls: "ok",
-        features: [
-          ["ABI 4–5 (TCP port rules + IOCTL_DEV)", true],
-          ["ABI 6 (Abstract Unix sockets + signal scoping)", true],
-          ["ABI 7 (Native kernel audit logging)", true],
-          ["ABI 8 (TSYNC across sibling threads)", true],
-          ["ABI 9 (Pathname Unix sockets: D-Bus / Wayland / SSH)", true],
-          ["ABI 10 (UDP port rules + ADD_RULE_QUIET)", true],
-          ["ABI 11 (Atomic LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS)", true],
-          ["ABI 12 (Capability & namespace rules)", false]
-        ],
-        action: "Strong local containment baseline with bwrap >= 0.12.0 + seccomp io_uring block + proxy egress. Still print the probed ABI on every Proof Card; use microVMs for untrusted repos."
-      },
-      future_74: {
-        title: "Linux 7.4+ (upcoming ABI 12 baseline)",
-        abi: 12,
-        tls: "PATCHED against CVE-2026-145930 (fixed in 7.4-rc6+)",
-        cls: "ok",
-        features: [
-          ["ABI 4–5 (TCP port rules + IOCTL_DEV)", true],
-          ["ABI 6 (Abstract Unix sockets + signal scoping)", true],
-          ["ABI 7 (Native kernel audit logging)", true],
-          ["ABI 8 (TSYNC across sibling threads)", true],
-          ["ABI 9 (Pathname Unix sockets: D-Bus / Wayland / SSH)", true],
-          ["ABI 10 (UDP port rules + ADD_RULE_QUIET)", true],
-          ["ABI 11 (Atomic LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS)", true],
-          ["ABI 12 (Capability & namespace rules)", true]
-        ],
-        action: "Full Landlock ABI 12 surface available — yet same-UID host compromise, kernel zero-days, and semantic reward hacking remain outside Landlock alone."
-      }
-    };
+    var features = [
+      [4, "Limit ports for Transmission Control Protocol (TCP) connections"],
+      [7, "Control audit logging for denied access"],
+      [8, "Apply restrictions to all threads at once"],
+      [11, "Prevent new privileges as the rules take effect"]
+    ];
 
     function render() {
-      var p = PROFILES[sel.value];
-      var html = "<div class='lab-status " + p.cls + " u-status-top'><strong>Probed ABI " + p.abi + "</strong> · kTLS / Dirty Wrap: " + escapeHtml(p.tls) + "</div>";
-      html += "<div class='table-wrap flush-top'><table><thead><tr><th>Capability</th><th>Status</th></tr></thead><tbody>";
-      p.features.forEach(function (f) {
-        html += "<tr><td>" + escapeHtml(f[0]) + "</td><td><span class='diff-badge " + (f[1] ? "diff-gain" : "diff-lost") + "'>" + (f[1] ? "Active" : "Gap") + "</span></td></tr>";
+      var version = Number(sel.value);
+      var html = "<div class='table-wrap'><table><thead><tr><th>Feature available?</th><th>ABI " + version + "</th></tr></thead><tbody>";
+      features.forEach(function (feature) {
+        var available = version >= feature[0];
+        html += "<tr><td>" + feature[1] + "</td><td><span class='diff-badge " +
+          (available ? "diff-gain" : "diff-lost") + "'>" +
+          (available ? "Yes" : "No") + "</span></td></tr>";
       });
-      html += "</tbody></table></div>";
-      html += "<div class='u-rec-action'><strong>Recommended action:</strong> " + escapeHtml(p.action) + "</div>";
-      out.innerHTML = html;
+      out.innerHTML = html + "</tbody></table></div>";
     }
 
     sel.addEventListener("change", render);
@@ -674,7 +659,7 @@
       var done = 0;
       items.forEach(function (cb) { if (cb.checked) done++; });
       var el = document.getElementById("rt-progress");
-      if (el) el.textContent = done + " / " + items.length + " attacks checked";
+      if (el) el.textContent = done + " / " + items.length + " checks complete";
     }
 
     items.forEach(function (cb) {
@@ -709,6 +694,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     updateThemeButton();
     var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.hidden = false;
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         var next = currentEffectiveTheme() === "dark" ? "light" : "dark";
@@ -720,8 +706,19 @@
 
     var currentDepth = root.getAttribute("data-depth") || "overview";
     applyDepth(currentDepth, false);
+    // Reveal a bookmarked example without changing the saved reading preference.
+    function showExample() {
+      var target = document.getElementById(location.hash.slice(1));
+      var parent = target && target.closest("[data-depth-min]");
+      if (parent && !target.getClientRects().length) {
+        applyDepth(parent.dataset.depthMin, false);
+        target.scrollIntoView();
+      }
+    }
+    showExample();
+    window.addEventListener("hashchange", showExample);
     document.querySelectorAll(".depth-opt").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("change", function () {
         applyDepth(btn.getAttribute("data-depth-choice"), true);
       });
     });
