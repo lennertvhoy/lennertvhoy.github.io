@@ -1,9 +1,9 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-26T10:48:11Z",
-  "checked_at": "2026-12-15T00:28:33Z",
-  "last_success_at": "2026-12-15T00:28:33Z",
+  "updated_at": "2026-12-28T15:33:15Z",
+  "checked_at": "2026-12-28T15:33:15Z",
+  "last_success_at": "2026-12-28T15:33:15Z",
   "site": {
     "title": "Learn how AI works by testing it · Lennert Van Hoyweghen",
     "url": "https://lennertvhoy.github.io/",
@@ -623,7 +623,7 @@
       "summary": "Resume work from a saved failure and next step. The example app saves notes from source, but its package lacks title.txt. A fresh Python process reads the record. Whether a new assistant can fix the bug remains untested. Teaching requires prior written permission.",
       "stars": 1,
       "language": "Python",
-      "pushed_at": "2026-12-14T09:39:32Z",
+      "pushed_at": "2026-12-26T08:54:32Z",
       "description": "Plain-file workflow, verification gate, and Claude Code/OpenCode hooks that stop coding agents from forgetting constraints or faking done.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
       "topics": [
@@ -648,7 +648,7 @@
       "summary": "Record each attempt and plan when to practise again. The FSRS-5 scheduling model uses your recall history to space out reviews.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-14T09:39:34Z",
+      "pushed_at": "2026-12-26T10:37:14Z",
       "description": "Git repository template that turns a coding agent into an auditable study tutor using plain Markdown, YAML, and FSRS-5 (Anki-style) spaced repetition.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
       "topics": [
@@ -671,7 +671,14 @@
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/ResearchState_Template",
       "summary": "Find what broke despite an unchanged score. Both runs pass 8/10. Compare the saved cases to see how the new version fixes trace-09 but breaks trace-08.",
-      "archived": false
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T10:37:11Z",
+      "description": "Plain-file reproducible benchmark & claim-verification template for coding agents — 27-line AGENTS.md + SHA-256 preregistration & case-diff verifiers, live A/B-tested (PROMOTE).",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+      "topics": [],
+      "license": "MIT"
     },
     {
       "name": "CourseState_Template",
@@ -679,7 +686,14 @@
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/CourseState_Template",
       "summary": "Plan lessons around what students should be able to do. Match each learning goal to an exercise and a way to check it.",
-      "archived": false
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T10:37:11Z",
+      "description": "Plain-file IT course & hands-on lab template for coding agents — 27-line AGENTS.md + lab-parity & leak verifiers, live A/B-tested (PROMOTE).",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+      "topics": [],
+      "license": "MIT"
     },
     {
       "name": "RunbookState_Template",
@@ -687,7 +701,14 @@
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/RunbookState_Template",
       "summary": "Check a maintenance plan for changes to protected files. The billing plan passes until you declare a change to the protected service list. The checker sees only declared paths. Compare them with the actual patch and test the rollback yourself.",
-      "archived": false
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T09:13:01Z",
+      "description": "Plain-file runbook & change-safety template for coding agents — 28-line AGENTS.md + Python safety verifiers, live A/B-tested (Round 1->2 PROMOTE).",
+      "homepage": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
+      "topics": [],
+      "license": "MIT"
     },
     {
       "name": "StatePort-Site",
@@ -697,7 +718,21 @@
       "url": "https://github.com/lennertvhoy/StatePort-Site",
       "download_url": "https://lennertvhoy.github.io/StatePort-Site/download/",
       "summary": "Review a coding assistant’s local edits before accepting them. StatePort Alpha.41 is an early release for Linux x86-64 and Windows 10/11 x64. Native Windows needs Python 3.11+ and Git for Windows and has no Linux sandbox. For Linux isolation on Windows, use Ubuntu 24.04 in Windows Subsystem for Linux 2 (WSL2).",
-      "archived": false
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-26T13:57:46Z",
+      "description": "StatePort runs small apps on your computer and keeps AI-assisted work in files you control. Linux and Windows 11 downloads, starter apps, architecture papers and release notes.",
+      "homepage": "https://lennertvhoy.github.io/StatePort-Site/",
+      "topics": [
+        "ai-agents",
+        "documentation",
+        "github-pages",
+        "local-first",
+        "stateport",
+        "static-site"
+      ],
+      "license": null
     },
     {
       "name": "Game_Center",
@@ -731,7 +766,7 @@
       "summary": "Let a coding assistant draw on a separate layer in Krita 6 on Linux. The Python plugin offers 26 tools for the canvas and layers through a private local connection.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-14T09:39:39Z",
+      "pushed_at": "2026-12-26T10:37:17Z",
       "description": "Linux-only Model Context Protocol (MCP) server and Krita 6 plugin letting local AI coding agents inspect and edit canvases over a private Unix socket (zero dependencies).",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/",
       "topics": [
@@ -755,7 +790,7 @@
       "summary": "Read Dutch or English aloud on Linux using an AMD or NVIDIA graphics card. The service frees graphics memory when idle. Live speech can send text to online Edge if local speech fails and the optional client is installed. Use --engine gpu for local speech only.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-14T09:39:40Z",
+      "pushed_at": "2026-12-26T10:37:25Z",
       "description": "Offline text-to-speech daemon for AMD ROCm Linux GPUs (VoxCPM2) that unloads from VRAM when idle, with a fast CLI, SSML-style markup, and Dutch/English normalization.",
       "homepage": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
       "topics": [
@@ -780,7 +815,7 @@
       "summary": "Tune pointer speed on a Linux Wayland desktop such as Hyprland. Compare settings in a browser aim lab. The tool includes a way to restore mouse control after a crash.",
       "stars": 0,
       "language": "Python",
-      "pushed_at": "2026-12-14T10:44:41Z",
+      "pushed_at": "2026-12-26T13:27:03Z",
       "description": "Custom mouse acceleration curves for Linux Wayland/XWayland games (like Windows RawAccel, via evdev/uinput), with Hyprland auto-switching and a 3D browser aim lab.",
       "homepage": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "topics": [
