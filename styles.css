@@ -264,6 +264,31 @@ code {
 .journal[data-theme="light"] #theme-toggle svg:last-child,
 .journal[data-theme="dark"] #theme-toggle svg:first-child { display: none; }
 
+/* A short note from the author before the first experiment. */
+.notebook-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1.21fr) minmax(0,1fr);
+  gap: 7%;
+  align-items: center;
+  padding: clamp(1.25rem,2.4vw,2.1rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.journal .notebook-intro p:first-child {
+  font: 400 clamp(1.24rem,1.85vw,1.62rem)/1.38 var(--serif);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.journal .notebook-intro p + p, .journal .notebook-about {
+  font-size: 1rem; line-height: 1.58; color: var(--muted); text-wrap: pretty;
+}
+.journal .notebook-intro a, .journal .notebook-about a { color: var(--foam); }
+.journal .notebook-about { max-width: 72ch; margin: .85rem 0 1.5rem; }
+@media (max-width: 1050px) { .notebook-intro { gap: 5%; } }
+@media (max-width: 840px) {
+  .notebook-intro { grid-template-columns: 1fr; gap: .7rem; }
+  .journal .notebook-intro p { max-width: 62ch; }
+}
+
 /* Lead and the run-by-run plot */
 .entry-points {
   display: flex;

@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261226p">
+  <link rel="stylesheet" href="styles.css?v=20261231a">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,21 +128,27 @@
 
   <main class="wrap" id="main">
     <div id="start">
+      <div class="notebook-intro">
+        <p>When I ask an AI assistant to do a job for me, I’m hoping to spend less time on it. The awkward part is that the work I hand over is often where I used to spot mistakes.</p>
+        <p>I keep this notebook of experiments I run at home. You can try the <a href="#labs">exercises</a> yourself or read <a href="https://lennertvhoy.github.io/governing-ai-agents/">how I decide what to delegate</a>. Sometimes the mistake I find is my own.</p>
+      </div>
       <div class="entry-points">
-        <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. No account needed.</p>
+        <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. No account or installation needed.</p>
         <a href="#audio-guide" class="listen-jump"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h2v8H5q-2 0-2-2Zm18 0q0-2-2-2h-2v8h2q2 0 2-2Z"/></svg> Listen · 1:14</a>
       </div>
       <article id="harness-benchmark-feature" class="feature" aria-labelledby="headline">
         <div class="story">
           <p class="eyebrow">Field note 02 <span aria-hidden="true">/</span> Coding agents</p>
           <h1 id="headline"><a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Why Passing Tests Can <em>Miss a Bug</em></a></h1>
-          <p class="lead">Test only valid inputs and even a program that accepts everything can pass. Try invalid inputs too. You can keep the test private, but spell out what to reject so nobody has to guess. My assistant’s quiz code accepted the same attempt number twice. Only my hidden test said to reject it.</p>
+          <p class="lead">I asked an AI assistant to write a program to record quiz results. Every test I’d shown it used valid entries. Even a program that accepted everything could pass. When I used the same attempt number twice, the code accepted it. Only my hidden test said to reject it. I’d left that rule out of the assignment.</p>
           <div class="story-links">
             <a class="read" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note <span aria-hidden="true">→</span></a>
             <a href="harness-benchmark/" lang="nl" hreflang="nl">Samenvatting [NL]</a>
           </div>
           <details class="trial" id="duplicate-rule">
             <summary>Ignore or reject a repeat?</summary>
+            <p>If you only test valid entries, a program that accepts everything can pass. Try an invalid entry too. You can keep the example private, but the person or program doing the work needs to know what to reject.</p>
+            <p>Suppose the same quiz attempt arrives twice. Should the program quietly ignore the repeat or report an error?</p>
             <p>Either choice could keep the count at one. Only rejection passes the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden check</a>. Try adding this sentence to the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assignment</a>.</p>
             <p><em>“If an attempt number repeats, raise a <code>ValidationError</code>.”</em></p>
             <p>Would that help? Run fresh trials with the same model, settings, task and tests. Change only that sentence and compare how often the duplicate check passes.</p>
@@ -192,7 +198,7 @@
           </svg>
           <figcaption>
             <p class="stat"><strong>36</strong> <em>of</em> 138 <span>completed cloud runs</span></p>
-            <p>All 138 runs passed the visible tests. Each cross marks a run that failed a hidden check. The 102 dots passed both sets. Hidden checks caught failures in 26% of runs overall, 5% on general software tasks and 91% on quiz recording and review scheduling. Of those 31 failures, <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">15 hit the duplicate check</a>.</p>
+            <p>I ran the same few tasks repeatedly. All 138 completed runs passed the tests the assistants could see. Each cross marks a run that failed a check I’d kept back. The 102 dots passed both sets. Hidden checks caught failures in 26% of runs overall, 5% on general software tasks and 91% on quiz recording and review scheduling. Of those 31 failures, <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">15 hit the duplicate check</a>.</p>
             <details id="benchmark-replay">
               <summary>Replay the benchmark</summary>
               <p>In the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl#L2">second study record</a>, 11 of 12 hidden checks passed. Match <code>assessment_failure_line</code> to <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">line 298</a>. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">task</a> requires unique answer options. Where does it require unique attempt numbers?</p>
@@ -222,13 +228,14 @@
       <ol class="reading-list">
         <li id="card-governing-ai-agents">
           <div><h3><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a></h3>
-            <p>Who should control the work queue when you delegate coding? I let an agent edit the program that assigned its work. By lunchtime, the queue had stopped.</p>
+            <p>An AI agent can choose steps and use tools to do a job for you. I let one edit the program that handed out coding jobs. By lunchtime the queue had stopped. Who should get to change the rules about which work goes ahead?</p>
             <details class="supplements"><summary>Chapters, audio and PDFs</summary>
               <div class="inline">
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/short.html">Short edition</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html">Full essay</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.pdf">Overview PDF</a>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 72 pages · 3.3 MiB</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 73 pages · 3.3 MiB</a>
                 <a data-skip-depth="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio · 27:56</a>
                 <a href="https://github.com/lennertvhoy/governing-ai-agents">Source</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Keeping a queue moving</a>
@@ -246,7 +253,7 @@
         </li>
         <li id="card-tor-routed-agent">
           <div><h3><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">What Can a Local AI Agent See and Send?</a></h3>
-            <p>Trace what a local model sees and what travels over the Tor network. In five separate offline audits, my agent found all eight planted flaws every time. How many repairs passed every hidden check?</p>
+            <p>Running an AI model on my own computer left me wondering what the model saw and what its tools sent over Tor, a network that relays requests. In five separate offline audits the agent found all eight flaws I’d planted every time. How many repairs passed every hidden check?</p>
             <details class="supplements"><summary>Sections and audio</summary>
               <div class="inline">
                 <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">What changed</a>
@@ -261,7 +268,7 @@
         </li>
         <li id="card-layer-8-5">
           <div><h3><a href="layer-8-5/">What can a coding agent change? · Layer 8.5</a></h3>
-            <p>Give an agent read-only access. Can a chat message override it? I call the permissions and checks that software enforces “Layer 8.5”.</p>
+            <p>I can ask an agent to leave a file alone, or I can give it read-only access. Try changing the instructions in the chat and see which limit holds. I call the permissions and checks the software enforces “Layer 8.5”.</p>
             <details class="supplements"><summary>Chapters and exercises</summary>
               <div class="inline">
                 <a href="https://lennertvhoy.github.io/layer-8-5/#ch1">Two case studies</a>
@@ -277,7 +284,7 @@
         </li>
         <li id="stateport-essay">
           <div><h3><a href="stateport-recovery/index.html">What can StatePort do that a folder can’t?</a></h3>
-            <p>After a crash, can you safely order the same exercise again? Try the lesson in my recovery proposal for StatePort, which runs study apps on your computer.</p>
+            <p>StatePort runs study apps on your computer. If the computer crashes just after you order an exercise, the tutor may already have the order. Try the lesson in my recovery proposal and decide when it’s safe to order again.</p>
             <details class="supplements"><summary>Lesson and tests</summary>
               <div class="inline">
                 <a data-skip-depth="overview" href="stateport-recovery/index.html#lesson">Sample lesson</a>
@@ -290,7 +297,7 @@
         </li>
         <li id="delegation">
           <div><h3><a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious delegation</a></h3>
-            <p>If you had to fix the next bug alone, which part of the job would you still want to practise?</p>
+            <p>An assistant can help you explore an unfamiliar problem. Letting it decide that the problem is solved asks more of you. If you had to fix the next bug alone, which part of the job would you still want to practise?</p>
           </div>
         </li>
       </ol>
@@ -490,6 +497,7 @@
 
     <section class="chapter split" id="principles" aria-labelledby="principles-heading">
       <h2 id="principles-heading">About my work</h2>
+      <p class="notebook-about">I like seeing how much I can leave to an AI assistant. The more it can do, the more I need a way to see what happened, question it and change course. That’s why the guide, the tests and the tools belong together. One helps you decide where a person needs to step in, another lets you try to catch a mistake, and a tool like <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a> lets you inspect a proposed edit before you accept it.</p>
       <div class="topics">
         <details><summary>How I check a project</summary>
           <p>I keep the next step in a text file, run the actual build and introduce a small fault to see which tests catch it. I want to be able to stop a tool, reopen it and pick up where I left off.</p>
