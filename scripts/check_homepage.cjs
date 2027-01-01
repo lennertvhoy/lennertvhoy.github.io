@@ -41,7 +41,14 @@ async function check(browser, width, fallback) {
     return route.abort();
   });
   await page.goto(base.href, {waitUntil:'networkidle'});
-  const press = async sel => touch ? page.locator(sel).tap() : page.locator(sel).press('Enter');
+  const press = async sel => {
+    const control = page.locator(sel);
+    // A fragment can reveal a hidden panel on the next hashchange event.
+    // Key presses on hidden buttons go to the body instead.
+    await control.waitFor({state:'visible'});
+    if (touch) await control.tap();
+    else await control.press('Enter');
+  };
   await press('#cmdk-trigger');
   for(const [query,target] of Object.entries(fallback?{Tor:cases.Tor}:cases)){
     await page.fill('#cmdk-input',query);
@@ -66,6 +73,8 @@ async function check(browser, width, fallback) {
       const count = await page.locator('#project-grid > li:visible').count();
       assert.equal(count,Number(await page.locator(selector+' .filter-count').textContent()));
     }
+    await press('.listen-jump');
+    await page.waitForFunction(()=>location.hash==='#audio-guide' && document.querySelector('#audio-guide').getClientRects().length > 0);
     // The native player is ready before the first Play request.
     await press('#audio-guide > div > details > summary');
     await page.waitForFunction(()=>document.querySelector('#hub-audio-el').duration>74);

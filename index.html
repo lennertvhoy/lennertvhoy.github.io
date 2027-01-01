@@ -101,6 +101,8 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css?v=20270101c">
+
+<link rel="stylesheet" href="assets/reading.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -153,7 +155,7 @@
           </details>
         </div>
 
-        <figure class="evidence">
+        <figure data-reading-part="1" data-ov-level="practical" data-ov-title="See the results of 138 runs" class="evidence">
           <div class="plot-labels">
             <span>Software <b>5/104 failed</b></span>
             <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">Quizzes &amp; reviews <b>31/34 failed</b></a>
@@ -305,7 +307,7 @@
       </div>
     </section>
 
-    <section id="audio-guide" class="chapter split">
+    <section data-reading-part="2" data-ov-level="practical" data-ov-title="Listen to the 74-second tour" id="audio-guide" class="chapter split">
       <div>
         <h2>Short audio tour</h2>
         <p>A 74-second spoken overview of this site, or jump straight to the <a href="#labs">browser labs</a> or <a href="#tools">tools</a>.</p>
@@ -348,7 +350,7 @@
         <p>Learn to check code, run AI locally or plan a lesson. Stuck on something like a missed bug or a stalled task? <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Find it by symptom</a>.</p>
         <p class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/">All guides (EN)</a><a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlands</a><a href="https://lennertvhoy.github.io/Lenny_Guides/fr/" lang="fr" hreflang="fr">Français</a></p>
       </div>
-      <div class="topics">
+      <div data-reading-part="3" data-ov-level="practical" data-ov-title="Browse the guide topics" class="topics">
         <details><summary>Check a coding assistant’s work</summary>
           <div class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Seven ways agents fail</a>
           <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">When the reviewer misses the same bug</a>
@@ -396,7 +398,7 @@
         <h2 id="labs-heading">Browser labs</h2>
         <p>Use a modern browser with JavaScript enabled. No account or installation needed.</p>
       </div>
-      <ul class="plain labs">
+      <ul data-reading-part="4" data-ov-level="practical" data-ov-title="Choose a browser lab" class="plain labs">
         <li id="lab-mutation-testing"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a missing order?</a> A customer places two orders. The export keeps only the second. Change the tests until they catch the missing first order.</li>
         <li id="lab-context-burn"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">What does a long chat cost?</a> See how much text a long chat sends back to the model. Compare the cost with starting from a short summary.</li>
         <li id="lab-fsrs"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">When should you review what you learned?</a> Spread the same number of reviews across a year or do them all at once. Compare the estimated chances of remembering the answer.</li>
@@ -409,7 +411,7 @@
         <h2 id="tools-heading">Tools</h2>
         <p>Five starter folders that keep goals, decisions and progress in plain text files any AI assistant can read, plus six standalone tools for coding, teaching and Linux. Some tools fit more than one category. Select a name for setup instructions.</p>
       </div>
-      <div class="catalog-controls">
+      <div data-reading-part="5" data-ov-level="practical" data-ov-title="Browse all 11 tools and templates" class="catalog-controls">
         <div class="filter-bar" role="group" aria-label="Filter tools by use">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="filter-count">11</span></button>
           <button type="button" class="filter-btn" data-filter="ai-workflows" aria-pressed="false">AI workflows <span class="filter-count">6</span></button>
@@ -419,7 +421,7 @@
         <label class="find-tool"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="catalog-search" type="search" aria-label="Find a tool" placeholder="Find a tool"></label>
         <span id="filter-status" aria-live="polite">Showing 11 of 11 tools</span>
       </div>
-      <ul class="plain" id="project-grid" aria-label="Templates and local tools">
+      <ul data-reading-part="5" class="plain" id="project-grid" aria-label="Templates and local tools">
         <li id="repo-projectstate" data-categories="ai-workflows" data-tags="python ai workflow state yaml hooks template project tracker" class="tool">
           <h3><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a></h3>
           <p>Hand a project to a new assistant without retelling the whole story. Record what broke, what you tried and the next check. The example app runs from source but fails after installation because a file is missing. A fresh assistant has yet to try the repair. Requires Git and Python 3.11–3.14. Classroom reuse requires written permission.</p>
@@ -486,13 +488,13 @@
           <div><a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter/blob/main/labs/Lab-Subnetten.ps1">Script [NL]</a></div>
         </li>
       </ul>
-      <div id="catalog-empty" hidden>No tools match. <button id="catalog-reset" type="button">Reset filters</button></div>
+      <div data-reading-part="5" id="catalog-empty" hidden>No tools match. <button id="catalog-reset" type="button">Reset filters</button></div>
     </section>
 
     <section class="chapter split" id="principles" aria-labelledby="principles-heading">
       <h2 id="principles-heading">About my work</h2>
       <p class="notebook-about">I like seeing how much I can leave to an AI assistant. The more it can do, the more I need a way to see what happened, question it and change course. That’s why the guide, the tests and the tools belong together. One helps you decide where a person needs to step in, another lets you try to catch a mistake, and a tool like <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a> lets you inspect a proposed edit before you accept it.</p>
-      <div class="topics">
+      <div data-reading-part="6" data-ov-level="deep" data-ov-title="How I work and what I’ve archived" class="topics">
         <details><summary>How I check a project</summary>
           <p>I keep the next step in a text file, run the actual build and introduce a small fault to see which tests catch it. I want to be able to stop a tool, reopen it and pick up where I left off.</p>
         </details>
@@ -575,5 +577,7 @@
   </dialog>
 
   <script src="app.js?v=20270101f" defer></script>
+
+<script src="assets/reading.js" defer></script>
 </body>
 </html>

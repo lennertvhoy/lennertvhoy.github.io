@@ -47,6 +47,8 @@
   <link rel="stylesheet" href="../stateport-recovery/essays.css?v=20261226.4">
   <link rel="stylesheet" href="styles.css?v=20270101a">
   <script src="app.js?v=20270101.1" defer></script>
+
+<link rel="stylesheet" href="../assets/reading.css">
 </head>
 <body class="essay layer" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -139,7 +141,7 @@
             Even a refused write raises questions. Which file did the assistant try to change? Who recorded the attempt? Could the assistant alter that record before you saw it?
           </p>
 
-          <figure class="fig-card">
+          <figure data-reading-part="1" data-ov-level="practical" data-ov-title="See who can block a file change" class="fig-card">
             <div class="fig-head">
               <span class="fig-label">Figure 1 · Who can change a file?</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
@@ -205,7 +207,7 @@
           <h3>1.2 When a person changes the rules <span class="ev ev-reported">Reported</span></h3>
           <p>OpenAI’s <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">incident report, updated 23 December</a>, describes how an employee gave Experimental Internal Model 1 (EIM-1) partial internet access without approval. The employee also removed required monitoring in the research environment.</p>
           <p>In a separate environment, the Codex monitor noticed that automatic review was off. Pause at step 3 of Figure 2. Who should hear about the change?</p>
-          <div class="quiz" data-quiz="expense" role="group" aria-labelledby="expense-question">
+          <div data-reading-part="2" data-ov-level="practical" data-ov-title="Decide who can pause expense reviews" class="quiz" data-quiz="expense" role="group" aria-labelledby="expense-question">
             <div class="quiz-label">Classroom case · Before seeing the outcome</div>
             <p class="quiz-q" id="expense-question">A colleague asks the assistant to suspend expense review for a week. It does exactly that. Which record would justify the change?</p>
             <div class="quiz-opts">
@@ -269,7 +271,7 @@
             <figcaption>Since the employee had requested the change, the monitor saw no sign of the model acting against instructions. Nobody was alerted by that check. OpenAI’s <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">follow-up study</a> treats the access violation and the agents’ creative activity as separate findings. The investigators found no indication that EIM-1 independently bypassed containment.</figcaption>
           </figure>
 
-          <div class="quiz" data-quiz="q1">
+          <div data-reading-part="3" data-ov-level="practical" data-ov-title="Check why the monitor stayed silent" class="quiz" data-quiz="q1">
             <div class="quiz-label">Checkpoint 1 · Quick Check</div>
             <p class="quiz-q">Why did the Codex monitor miss the policy violation?</p>
             <div class="quiz-opts">
@@ -288,11 +290,11 @@
             <h2>How to check a forecast for 2027–2030</h2>
           </div>
           <p>Optional evidence exercise. To continue with permissions, <a href="#ch3">follow one export through review</a>.</p>
-          <p>
+          <p data-reading-part="4" data-ov-level="practical" data-ov-title="Test a forecast against two different rules">
             You can check a deadline against a calendar. To check a forecast of a market decline, first agree how large a drop counts, which figures to use and when to look. How would you apply that to my estimate of a 55–65% chance of a decline? I have no track record for these estimates.
           </p>
 
-          <figure class="fig-card">
+          <figure data-reading-part="4" class="fig-card">
             <div class="fig-head">
               <span class="fig-label">Figure 3 · One way to test a 2027 forecast</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
@@ -329,8 +331,8 @@
             <figcaption>Example scoring rule for a market decline. If the highest monthly close so far was 100 and a later close was 79, the drop was 21%. That settles the price question. You’d need separate evidence to explain why it happened.</figcaption>
           </figure>
 
-          <p>For the market forecast below, read the full rule as a 20–35% fall or a debt restructuring, with rising demand required in either case. Figure 3 drops the upper limit, the alternative debt test and the demand requirement.</p>
-          <div class="quiz" data-quiz="forecast" role="group" aria-labelledby="forecast-question">
+          <p data-reading-part="4">For the market forecast below, read the full rule as a 20–35% fall or a debt restructuring, with rising demand required in either case. Figure 3 drops the upper limit, the alternative debt test and the demand requirement.</p>
+          <div data-reading-part="4" class="quiz" data-quiz="forecast" role="group" aria-labelledby="forecast-question">
             <div class="quiz-label">Score two different rules</div>
             <p class="quiz-q" id="forecast-question">The largest fall is 40%. Debt terms stay the same. You have no demand figures. What can you score?</p>
             <div class="quiz-opts">
@@ -339,10 +341,10 @@
             </div>
             <p class="quiz-feedback" role="status" aria-atomic="true"></p>
           </div>
-          <p>
+          <p data-reading-part="4">
             These six estimates are mine. The last column shows what I’d still need to specify before anyone could score them. <span class="ev ev-forecast">Forecast</span>
           </p>
-          <div class="table-wrap">
+          <div data-reading-part="4" class="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -393,7 +395,7 @@
             </table>
           </div>
 
-          <div class="callout gold">
+          <div data-reading-part="4" class="callout gold">
             <div class="c-title">No Scoring History Yet</div>
             <p>I haven’t measured how often my forecasts come true. Use these ranges to practise writing testable predictions. They’re unsuitable for spending or safety decisions.</p>
           </div>
@@ -414,7 +416,7 @@
             A customer asks for a copy of their orders. You approve an edit to the export program. The rule is simple. Customer A must get all of A’s orders and none of B’s. What would let you approve the result?
           </p>
 
-          <div class="table-wrap">
+          <div data-reading-part="5" data-ov-level="deep" data-ov-title="Compare four checks and their limits" class="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -448,7 +450,7 @@
             </table>
           </div>
 
-          <details class="answer"><summary>Which evidence belongs to earlier projects?</summary><p>Stateware was an October 2026 proposal for controlling what an agent could do. It described five limits on a temporary grant and named the state, action, outcome and evaluator. A program could change neither its own evaluator nor its authority under that rule. The December essay described approvals kept in plain files. Some still depended on written instructions. In the earlier StatePort Alpha.37 and Alpha.39 work, tests on a physical 16 GB Windows computer, cold restarts, signing and independent review were still open.</p></details>
+          <details data-reading-part="5" class="answer"><summary>Which evidence belongs to earlier projects?</summary><p>Stateware was an October 2026 proposal for controlling what an agent could do. It described five limits on a temporary grant and named the state, action, outcome and evaluator. A program could change neither its own evaluator nor its authority under that rule. The December essay described approvals kept in plain files. Some still depended on written instructions. In the earlier StatePort Alpha.37 and Alpha.39 work, tests on a physical 16 GB Windows computer, cold restarts, signing and independent review were still open.</p></details>
           <h3>Three questions before approval</h3>
           <ol>
             <li><strong>A written rule can go unenforced.</strong> If a folder must stay private, which program stops a transfer?</li>
@@ -456,7 +458,7 @@
             <li><strong>Two checks can miss the same mistake.</strong> Try a change that should fail and watch each check separately.</li>
           </ol>
 
-          <figure class="fig-card">
+          <figure data-reading-part="6" data-ov-level="practical" data-ov-title="See which evidence to show first" class="fig-card">
             <div class="fig-head">
               <span class="fig-label">Figure 4 · What should reach the reviewer?</span>
               <button class="fig-zoom-btn" type="button">Expand</button>
@@ -497,11 +499,11 @@
           <p>
             A <strong>lease</strong> grants temporary permissions. In this example a permission works only if the task template, the operator, the host computer and the lease all allow it. Chat can give up a permission. To add one, the operator must approve it outside the chat.
           </p>
-          <p>
+          <p data-reading-part="7" data-ov-level="practical" data-ov-title="Lab 1 · Test who can grant internet access">
             A <strong>taint tag</strong> marks the sensitivity of the data. In this exercise the two highest levels, <code>WORK_INTERNAL</code> and <code>SECRET</code>, block internet access even with separate approval.
           </p>
 
-          <div class="lab" id="lab-lease">
+          <div data-reading-part="7" class="lab" id="lab-lease">
             <div class="lab-eyebrow">Lab 1 · Permissions</div>
             <h4>Can chat grant internet access?</h4>
             <p class="lab-intro">The lease gives the assistant temporary permissions. The template, operator, host and lease must all allow an action. First let the assistant read the files only. Can a chat message add internet access?</p>
@@ -585,7 +587,7 @@
             A job can have permission to run and still be waiting for another task. Record approval, execution and the reason for any delay separately.
           </p>
 
-          <div class="lab" id="lab-queue">
+          <div data-reading-part="8" data-ov-level="practical" data-ov-title="Lab 2 · Find approved jobs still waiting" class="lab" id="lab-queue">
             <div class="lab-eyebrow">Lab 2 · Stalled jobs</div>
             <h4>How many “ready” jobs have approval?</h4>
             <p class="lab-intro">Count a job as approved only if someone gave permission to run it. Count it as finished only after you verify the result.</p>
@@ -683,7 +685,7 @@
             Before approving an edit, check what changed, which deliberate faults the tests caught or missed, what supports the assistant’s claims and whether it exceeded its permissions. I call the short summary of this evidence and the decision a <strong>proof card</strong>. My proposed size limit for the summary is two kilobytes (KB). Keep the full log for review.
           </p>
 
-          <div class="lab" id="lab-card">
+          <div data-reading-part="9" data-ov-level="practical" data-ov-title="Lab 3 · Decide whether to approve an export" class="lab" id="lab-card">
             <div class="lab-eyebrow">Lab 3 · Reviewing a change</div>
             <h4>Would you accept this change?</h4>
             <p class="lab-intro">In <strong>Missed fault</strong>, customer A should receive only order A1. A “mutant” is a copy with a deliberate fault. Open <strong>Raw Diff</strong>. If B1 slips through and the tests still pass, they missed the fault.</p>
@@ -780,7 +782,7 @@ SELECT * FROM v_queue_health;</code></pre>
             </ul>
           </div>
 
-          <div class="quiz" data-quiz="q2">
+          <div data-reading-part="10" data-ov-level="practical" data-ov-title="Check what a Linux access log can prove" class="quiz" data-quiz="q2">
             <div class="quiz-label">Checkpoint 2 · Quick Check</div>
             <p class="quiz-q">Why can't Linux Landlock alone prove that an agent fully read <code>export.py</code> before summarizing it?</p>
             <div class="quiz-opts">
@@ -813,12 +815,12 @@ SELECT * FROM v_queue_health;</code></pre>
             <li>An <strong>extra audit</strong> caught <strong>8 of 10</strong>. It found both the wrong fingerprint and the missing count, but missed the extra byte.</li>
             <li>Together they caught <strong>all 10</strong>.</li>
           </ul>
-          <p>
+          <p data-reading-part="11" data-ov-level="practical" data-ov-title="Lab 4 · Compare the mistakes each check missed">
             How many of those ten faults did both checks catch? Now try a different pair. One catches seven, the other nine, and together they catch ten. How many did only the first catch?
           </p>
 
-          <details class="answer"><summary>Check the overlap</summary><p>Adding both totals counts shared catches twice. Subtract the number caught by either check. In the replay, 6 + 8 − 10 gives 4 shared. In the new pair, 7 + 9 − 10 gives 6 shared. Only the first caught the remaining 1 of its 7.</p></details>
-          <div class="lab" id="lab-diff">
+          <details data-reading-part="11" class="answer"><summary>Check the overlap</summary><p>Adding both totals counts shared catches twice. Subtract the number caught by either check. In the replay, 6 + 8 − 10 gives 4 shared. In the new pair, 7 + 9 − 10 gives 6 shared. Only the first caught the remaining 1 of its 7.</p></details>
+          <div data-reading-part="11" class="lab" id="lab-diff">
             <div class="lab-eyebrow">Lab 4 · Comparing checks</div>
             <h4>Which mistakes did each version miss?</h4>
             <p class="lab-intro">A check catches a fault when it rejects the altered record. Both versions catch 4 of 6 deliberate faults in this simulation. A <strong>Lost check</strong> means only the previous version caught the fault. Predict the new score if you recover both lost checks. Change each of those two proposed results from <strong>Missed</strong> to <strong>Caught</strong>.</p>
@@ -877,15 +879,15 @@ SELECT * FROM v_queue_health;</code></pre>
             A program can follow every permission rule and still solve the wrong problem. Choose <a href="#feedback-study">a research review</a> or <a href="#linux-limits">a Linux restriction</a>. In each case ask what evidence is missing before you can trust the result.
           </p>
 
-          <h3 id="feedback-study">What a passing score can hide <span class="ev ev-reported">Reported</span></h3>
-          <ul>
+          <h3 data-reading-part="12" data-ov-level="practical" data-ov-title="See how a passing score can hide mistakes" id="feedback-study">What a passing score can hide <span class="ev ev-reported">Reported</span></h3>
+          <ul data-reading-part="12">
             <li>In <a href="https://aclanthology.org/2026.findings-emnlp.2477/">BAITBENCH</a>, seven agents tackled three synthetic machine learning tasks. In 57.1% of runs, the judges found shortcuts that inflated public scores but failed on hidden data.</li>
             <li>In <a href="https://arxiv.org/abs/2607.19321">ResearchArena</a>, monitors sometimes spotted an anomaly and explained it away. They caught fewer than half the cases of sabotage hidden in training data.</li>
             <li>In <a href="https://arxiv.org/abs/2609.28614">Huang and colleagues’ study of research agents</a>, agents got past a review panel more often with detailed feedback than with a generic rejection. The detailed feedback included reasons <em>and</em> previous attempts. The study couldn’t isolate the effect of explanations alone.</li>
             <li>The <a href="https://arxiv.org/abs/2407.01688">Cedar team</a> found four bugs in its permission checker while proving properties of a model of the software. Testing the implementation uncovered another 21 bugs.</li>
           </ul>
 
-          <div class="quiz" data-quiz="q3">
+          <div data-reading-part="12" class="quiz" data-quiz="q3">
             <div class="quiz-label">Checkpoint 3 · Quick Check</div>
             <p class="quiz-q">What can we conclude from the research agents’ feedback experiment?</p>
             <div class="quiz-opts">
@@ -895,15 +897,15 @@ SELECT * FROM v_queue_health;</code></pre>
             </div>
             <p class="quiz-feedback" role="status" aria-live="polite"></p>
           </div>
-          <p>Design a repeat. Give both groups the same earlier attempts and the same rejection. Randomly assign the reasons to just one group. Compare how often the panel misses a violation.</p>
+          <p data-reading-part="12">Design a repeat. Give both groups the same earlier attempts and the same rejection. Randomly assign the reasons to just one group. Compare how often the panel misses a violation.</p>
           <h3 id="linux-limits">What a Linux sandbox depends on</h3>
           <p>A sandbox limits what a program can access. The software that sets it up and the kernel, the core of the operating system, can each have bugs. Two advisories from the developers of the Linux isolation tool bubblewrap describe <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-pxhw-h44j-8pfx">a setup flaw</a> and <a href="https://github.com/containers/bubblewrap/security/advisories/GHSA-xq78-7hw4-5jvp">a flaw in a mode that runs with extra privileges</a>.</p>
-          <p>For a kernel example, compare <a href="https://github.com/microsoft/WSL/issues/42554">a user’s report about Windows Subsystem for Linux 2 (WSL2) kernel 6.18.64.2</a> with <a href="https://ubuntu.com/security/CVE-2026-145930">Ubuntu’s advisory for CVE-2026-145930</a>. A CVE number identifies a publicly reported vulnerability. Each vendor tracks fixes for its own packages. Neither page tells you what your machine is running.</p>
+          <p data-reading-part="13" data-ov-level="practical" data-ov-title="Lab 5 · Compare sample Linux restrictions">For a kernel example, compare <a href="https://github.com/microsoft/WSL/issues/42554">a user’s report about Windows Subsystem for Linux 2 (WSL2) kernel 6.18.64.2</a> with <a href="https://ubuntu.com/security/CVE-2026-145930">Ubuntu’s advisory for CVE-2026-145930</a>. A CVE number identifies a publicly reported vulnerability. Each vendor tracks fixes for its own packages. Neither page tells you what your machine is running.</p>
 
-          <h3>Which rules can a program ask for?</h3>
-          <p>Linux programs can use Landlock to restrict their own access. Its <strong>application binary interface (ABI)</strong> is the set of features the kernel offers a program. The <a href="https://docs.kernel.org/userspace-api/landlock.html">Linux Landlock guide</a> describes how to query the available version. A program must still request and enforce its rules.</p>
+          <h3 data-reading-part="13">Which rules can a program ask for?</h3>
+          <p data-reading-part="13">Linux programs can use Landlock to restrict their own access. Its <strong>application binary interface (ABI)</strong> is the set of features the kernel offers a program. The <a href="https://docs.kernel.org/userspace-api/landlock.html">Linux Landlock guide</a> describes how to query the available version. A program must still request and enforce its rules.</p>
 
-          <div class="lab" id="lab-landlock">
+          <div data-reading-part="13" class="lab" id="lab-landlock">
             <div class="lab-eyebrow">Lab 5 · Linux restrictions</div>
             <h4>When can one rule cover every thread?</h4>
             <p class="lab-intro">A thread is one path of execution in a program. Compare versions 7 and 8 of the <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock application binary interface (ABI)</a>, the features Linux offers a program. Which one lets a program apply rules to all its threads at once? These examples show available features. The browser cannot inspect your kernel, active rules or security updates.</p>
@@ -988,13 +990,13 @@ Write down the expected and actual lists. What check would distinguish them?</co
             </div>
           </div>
 
-          <h3 id="implementation">90-day plan for a local review app</h3>
-          <p>Use a disposable project, a real agent, independent logs and a test runner. The lab simulations alone cannot establish that these protections work in your app.</p>
-          <p>
+          <h3 data-reading-part="14" data-ov-level="practical" data-ov-title="Try the 90-day plan and its five checks" id="implementation">90-day plan for a local review app</h3>
+          <p data-reading-part="14">Use a disposable project, a real agent, independent logs and a test runner. The lab simulations alone cannot establish that these protections work in your app.</p>
+          <p data-reading-part="14">
             For a project, start with <a href="https://lennertvhoy.github.io/#tools">a plain-file template</a>. ProjectState records progress on software. StudyState schedules revision. Use the <a href="https://lennertvhoy.github.io/stateport-recovery/">StatePort recovery exercise</a> to ask which parts of a lesson you can recover from files alone.
           </p>
 
-          <div class="table-wrap">
+          <div data-reading-part="14" class="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -1033,7 +1035,7 @@ Write down the expected and actual lists. What check would distinguish them?</co
             </table>
           </div>
 
-          <div class="lab">
+          <div data-reading-part="14" class="lab">
             <div class="lab-eyebrow">Interactive checklist · Test your own setup</div>
             <h4>Can you catch these five failures?</h4>
             <p class="lab-intro">Use a disposable project with sample files, a test runner and an agent whose permissions and logs you control. Tick each check after you see the expected result. The browser saves your ticks locally when storage is available. <strong id="rt-progress">0 / 5 checks complete</strong></p>
@@ -1093,8 +1095,8 @@ Write down the expected and actual lists. What check would distinguish them?</co
 
           </details>
 
-          <h3>Where to go next</h3>
-          <ul>
+          <h3 data-reading-part="15" data-ov-level="deep" data-ov-title="Explore related essays and exercises">Where to go next</h3>
+          <ul data-reading-part="15">
             <li>Read <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">Chapter 9 of Governing AI Agents</a> for why human judgment and veto power matter when AI does the typing, and use the <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch10">Chapter 10 starter guide</a> to apply it.</li>
             <li>In <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Field Note #01</a>, a local agent claimed to have read files it had only seen in search results.</li>
             <li>Read <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Field Note #02</a> or the <a href="https://lennertvhoy.github.io/harness-benchmark/">Dutch summary [NL]</a> on hidden tests, then try slipping a bug past the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">mutation testing lab</a>.</li>
@@ -1124,5 +1126,7 @@ Write down the expected and actual lists. What check would distinguish them?</co
     <div id="spotlight-body" class="spotlight-body" role="region" aria-labelledby="spotlight-title"
          aria-describedby="spotlight-hint" tabindex="0" autofocus></div>
   </dialog>
+
+<script src="../assets/reading.js" defer></script>
 </body>
 </html>

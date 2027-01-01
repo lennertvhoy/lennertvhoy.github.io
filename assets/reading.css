@@ -1,0 +1,325 @@
+/* All rules are conditional on the reading controls mounting successfully. */
+.ov-ready body {
+  --ov-accent: var(--accent, var(--md-typeset-a-color, currentColor));
+  --ov-ink: var(--ink, var(--md-default-fg-color, currentColor));
+  --ov-rule: color-mix(in srgb, var(--ov-ink) 18%, transparent);
+  --ov-quiet: color-mix(in srgb, var(--ov-ink) 84%, transparent);
+  --ov-type: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+html.ov-ready .ov-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.1vw, 28px);
+  min-height: 49px;
+  padding: 0;
+  margin: 0;
+  border-block-end: 1px solid var(--ov-rule);
+  color: var(--ov-ink);
+  font: 520 15px/1.26 var(--ov-type);
+}
+.ov-ready .md-content__inner .ov-bar {
+  margin-bottom: 1.55em;
+}
+.ov-ready .hb-page .ov-bar {
+  width: var(--frame, min(92%, 75rem));
+  margin-inline: auto;
+}
+html.ov-ready .ov-bar .ov-option,
+html.ov-ready body button.ov-fold {
+  appearance: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.35;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  color: var(--ov-quiet);
+  margin: 0;
+  padding: 0;
+}
+html.ov-ready .ov-bar .ov-option {
+  border-block: 3px solid transparent;
+  min-height: 49px;
+}
+html.ov-ready .ov-bar .ov-option[aria-pressed="true"] {
+  color: var(--ov-accent);
+  border-block-end-color: currentColor;
+  font-weight: 690;
+}
+.ov-brand {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font: 650 11px/1.2 var(--ov-type);
+  color: var(--ov-quiet);
+  padding-inline-end: 1em;
+  border-inline-end: 1px solid var(--ov-rule);
+}
+html.ov-ready body button.ov-fold {
+  display: flex;
+  gap: 0.68em;
+  padding: 0.6em 0;
+  max-width: 100%;
+  font: 570 15px/1.5 var(--ov-type);
+  text-align: start;
+  color: var(--ov-accent);
+  margin: 0.55em 0 1.15em;
+}
+html.ov-ready body .ov-sign {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font: 400 16px/1 var(--ov-type);
+}
+.ov-sign::before {
+  content: "+";
+}
+.ov-fold[aria-expanded="true"] .ov-sign::before {
+  content: "−";
+}
+html.ov-ready body button.ov-fold:hover,
+html.ov-ready .ov-bar button:hover {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+  color: var(--ov-ink);
+}
+html.ov-ready body button.ov-fold:focus-visible,
+html.ov-ready .ov-bar :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+html.ov-ready body .ov-fold[hidden],
+.ov-ready #depth-sticky,
+.ov-ready #map-depth-note,
+.ov-ready #depth-trails .depth-info {
+  display: none !important;
+}
+@media screen {
+  .ov-ready [data-ov-folded],
+  .ov-ready:not([data-ov-mode="deep"]) #read-time,
+  .ov-ready[data-ov-mode="deep"] .ov-time {
+    display: none !important;
+  }
+  .ov-ready .layer #ch0 {
+    padding-top: 0.25em;
+  }
+  /* Hidden text is excluded from focus and layout. The diagram engine still needs its width. */
+  html.ov-ready .md-typeset .ov-material[data-ov-folded] {
+    display: block !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none;
+  }
+  html.ov-ready .md-typeset .ov-material {
+    max-width: 100%;
+  }
+  .ov-ready .prose .ov-fold + .notes {
+    margin-top: 0;
+  }
+  .ov-ready .prose .ov-fold {
+    margin-block: 0 1.3em;
+  }
+  .ov-ready .prose > .ov-fold + section {
+    margin-top: 2rem;
+  }
+  .ov-ready .ov-fold:has(+ .evidence) {
+    grid-column: 1/-1;
+  }
+  .ov-ready #principles .ov-fold {
+    grid-column: 2;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) {
+    display: block;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) {
+    padding-block: 1.8rem 1.3rem;
+  }
+  html.ov-ready #harness-benchmark-feature button.ov-fold {
+    margin-block: 0.65rem 0;
+  }
+  .ov-ready .journal .wrap > .ov-fold {
+    margin: 0;
+  }
+  .ov-ready[data-ov-mode="overview"] .notebook-intro {
+    padding-block: 1.15rem;
+  }
+  .ov-ready[data-ov-mode="overview"] .chapter.split:has(> [data-ov-folded]) {
+    align-items: center;
+  }
+  .ov-ready[data-ov-mode="overview"] #writing {
+    padding-top: 1.55rem;
+  }
+  .ov-ready[data-ov-mode="overview"] #depth-trails {
+    margin-bottom: 0.55rem;
+  }
+  .ov-ready[data-ov-mode="overview"] #main.wrap > .chapter:not(#writing) {
+    padding-block: 1.35rem;
+  }
+  .ov-ready[data-ov-mode="overview"] .chapter.split > .ov-fold {
+    margin: 0;
+  }
+  .ov-ready[data-ov-mode="overview"] #tools .ov-fold {
+    margin-bottom: 0;
+  }
+  .ov-ready .prose > section [data-reading-part],
+  .ov-ready .prose > [data-reading-part] {
+    scroll-margin-top: 1.5rem;
+  }
+}
+@media screen and (min-width: 841px) {
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr);
+    column-gap: 7%;
+    align-items: start;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) .lead {
+    grid-column: 2;
+    grid-row: 1/5;
+    align-self: center;
+    margin: 0;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) h1 {
+    font-size: clamp(2.6rem, 4.1vw, 3.55rem);
+    margin-block: 0.8rem 1.2rem;
+  }
+  .ov-ready
+    #harness-benchmark-feature:has(.ov-fold:not([hidden]))
+    .story-links {
+    margin-top: 0;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) .trial {
+    grid-column: 1;
+  }
+  .ov-ready
+    #harness-benchmark-feature:has(.ov-fold[aria-expanded="true"])
+    .story {
+    max-width: 100%;
+  }
+  .ov-ready
+    #harness-benchmark-feature:has(.ov-fold[aria-expanded="true"])
+    .evidence {
+    max-width: 42rem;
+    margin-top: 1em;
+  }
+}
+@media screen and (max-width: 840px) {
+  .ov-ready .ov-brand {
+    display: none;
+  }
+  html.ov-ready .ov-bar {
+    gap: clamp(11px, 3vw, 20px);
+    font-size: 14px;
+  }
+  .ov-ready #principles .ov-fold {
+    grid-column: auto;
+  }
+  .ov-ready #harness-benchmark-feature:has(.ov-fold:not([hidden])) h1 {
+    font-size: clamp(2.12rem, 8vw, 3.2rem);
+    margin-block: 0.8rem;
+  }
+  .ov-ready
+    #harness-benchmark-feature:has(.ov-fold:not([hidden]))
+    .story-links {
+    margin-block: 1rem 0.25rem;
+  }
+  .ov-ready .ov-time {
+    flex: 1 1 43%;
+  }
+}
+@media screen and (max-width: 480px) {
+  html.ov-ready .ov-bar {
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+  }
+  html.ov-ready .ov-bar .ov-option {
+    min-height: 48px;
+  }
+  html.journal.ov-ready .evidence .stat span {
+    display: block;
+    margin: 0.35rem 0 0;
+  }
+}
+@media print {
+  html.ov-ready body .ov-bar,
+  html.ov-ready body button.ov-fold,
+  html.ov-ready body .ov-time {
+    display: none !important;
+  }
+}
+@media screen {
+  html.ov-ready .md-typeset .ov-material[data-ov-folded] * {
+    visibility: hidden !important;
+  }
+}
+/* Each open list belongs directly below its disclosure. Percentage row gaps can
+   outrun an auto-sized section, crossing a rule when another row appears. */
+@media screen {
+  .journal.ov-ready #main.wrap .chapter.split {
+    row-gap: 1rem;
+  }
+  html.journal.ov-ready #main.wrap .chapter.split > button.ov-fold {
+    align-self: start;
+    justify-self: start;
+    width: fit-content;
+    margin: 0;
+  }
+  html.journal.ov-ready
+    #main.wrap
+    .chapter.split
+    > button.ov-fold[aria-expanded="false"] {
+    align-self: center;
+  }
+  html.journal.ov-ready
+    #main.wrap
+    .chapter.split
+    > button.ov-fold[aria-expanded="true"] {
+    margin-bottom: 0;
+  }
+  html.journal.ov-ready #principles .notebook-about {
+    margin-block: 0;
+  }
+  html.journal.ov-ready #tour-position {
+    margin-top: 0.55rem;
+  }
+  html.journal.ov-ready .evidence .stat span {
+    text-wrap: balance;
+  }
+}
+@media screen and (min-width: 841px) {
+  .journal.ov-ready #main.wrap .chapter.split {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .journal.ov-ready
+    #main.wrap
+    .chapter.split
+    > :is(.ov-fold, .topics, .labs, .notebook-about) {
+    grid-column: 2;
+  }
+  .journal.ov-ready
+    #main.wrap
+    :is(#knowledge, #labs):has(.ov-fold[aria-expanded="true"]:not([hidden]))
+    > :first-child {
+    grid-column: 1;
+    grid-row: 1/3;
+    align-self: start;
+  }
+}
