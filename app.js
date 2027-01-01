@@ -399,10 +399,10 @@
     },
     {
       kind: "Field note",
-      title: "What Can a Local AI Agent See and Send?",
-      subtitle: "Follow a request for a manual through Tor, a network of relays. See what the website receives and what the AI model on your computer gets to read.",
+      title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
+      subtitle: "I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
-      keywords: "tor tor-routed local ai gpu field notes security audit autonomous consumer"
+      keywords: "tor tor-routed local AI agent see and send GPU field notes security audit autonomous consumer gaming PC patience"
     },
     {
       kind: "Guide",

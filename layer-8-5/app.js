@@ -327,7 +327,7 @@
         meta: "sample=search | data: PERSONAL | tool log",
         delta: "base=49911dac -> staged=44e2b910 | files=1/1 in-lease | eval: pass -> pass",
         mutant: "Caught 1 of 1. No changes to customer or access checks.",
-        claims: "4 files cited. 1 full read. Only search matches for export.py, health.py and auth.py.",
+        claims: "4 files cited. 1 full read (rows.py). Only search matches for export.py, health.py and auth.py.",
         bounds: "No network or file denials. No repeated errors. Wait fraction 0.02.",
         applyLabel: "Apply CAS: HOLD (Re-read)",
         applyDisabled: true,

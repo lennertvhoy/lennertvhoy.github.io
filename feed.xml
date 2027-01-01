@@ -5,7 +5,7 @@
   <subtitle>See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2027-01-01T09:44:00Z</updated>
+  <updated>2027-01-01T15:16:56Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -122,12 +122,12 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/field-notes/tor-routed-agent/</id>
-    <title>What Can a Local AI Agent See and Send?</title>
+    <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
-    <updated>2027-01-01T09:44:00Z</updated>
+    <updated>2027-01-01T15:16:56Z</updated>
     <category term="deep-dive"/>
-    <summary>Follow a request for a manual through Tor, a network of relays. See what the website receives and what the AI model on your computer gets to read.</summary>
+    <summary>I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.</summary>
   </entry>
 
   <entry>

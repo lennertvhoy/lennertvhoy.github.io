@@ -76,7 +76,7 @@ CORE_CHECKS: tuple[SiteCheck, ...] = (
                                   "Git for Windows", "WSL2", "Ubuntu 24.04")),
     SiteCheck("https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-overview-audio.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/field-notes/", ("Field notes", "data-lvh-nav-version")),
-    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("<h1>What Can a Local AI Agent See and Send?</h1>", "through Tor", "audio-guide", "tor-routed-agent-audio-v2.mp3", "8:54", "data-lvh-nav-version")),
+    SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/", ("<h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>", "somebody else running out of patience.", "through Tor", "audio-guide", "tor-routed-agent-audio-v2.mp3", "8:54", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3", binary_prefix=ID3_SIGNATURE),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/", ("sumi-cosmos", "Lightbox", "audio-guide", "data-lvh-nav-version")),
     SiteCheck("https://lennertvhoy.github.io/sumi-cosmos/assets/sumi-cosmos-audio.mp3", binary_prefix=ID3_SIGNATURE),
