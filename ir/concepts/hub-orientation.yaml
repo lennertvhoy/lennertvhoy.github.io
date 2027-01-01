@@ -1,24 +1,25 @@
 id: hub-orientation
-title: Start at the Hub
+title: What to check
 quadrant: explanation
-audience: cold_student
+audience: first_time_reader
 prerequisites: []
 canonical_terms:
-- term: ecosystem hub
-  aliases_banned:
-  - doc dump
-claim_ids: &id001
+- term: hidden test
+  aliases_banned: []
+- term: troubleshooting
+  aliases_banned: []
+claim_ids:
 - clm-hub-002
-learning_objective: Choose between essays, practical guides, interactive labs, and
-  lookup references.
-page_path: ../
+learning_objective: See how a quiz program passed the visible tests and missed a rule I had left out of the assignment.
+page_path: ../#harness-benchmark-feature
 visual_plan:
   engine: graphviz
-  purpose: Map site sections
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-hub-002
 assessment_probes:
-- q: What role does Start at the Hub serve in this site?
+- q: Why did the quiz test demand an error?
   expected_concept_edge:
-  - hub_orientation
-  - supports
-  - cold_reader
+  - hidden_test
+  - requires
+  - rejection_of_reused_attempt

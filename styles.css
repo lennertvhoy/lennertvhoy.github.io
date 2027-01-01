@@ -521,11 +521,13 @@ code {
 .labs li + li { margin-top: .85rem; }
 .labs a { font-weight: 570; margin-right: .3em; }
 .playback, .chapters { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.55rem; }
-.playback button { min-height: 2.75rem; font-variant-numeric: tabular-nums; }
+.playback button { min-width: 2rem; min-height: 2.75rem; font-variant-numeric: tabular-nums; }
 #hub-audio-play { color: var(--gold); font-weight: 650; min-width: 7rem; text-align: left; }
 #hub-audio-play::before { content: "▶"; font-size: .76em; margin-right: .6rem; }
 #hub-audio-play[aria-label^="Pause"]::before { content: "Ⅱ"; }
 #audio-guide details { margin-top: .65rem; }
+#tour-position { display: none; }
+.interactive #tour-position { display: block; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .92rem; }
 .chapters { margin-top: .9rem; align-items: start; flex-direction: column; font-size: .92rem; }
 .chapters .is-active { color: var(--gold); }
 .journal .hub-audio-transcript-body { max-width: 65ch; }
@@ -539,7 +541,7 @@ code {
 }
 .catalog-controls { justify-content: space-between; margin-block: 1.55rem 1rem; }
 .filter-bar { color: var(--muted); font-size: .94rem; }
-.filter-btn { min-height: 2.75rem; }
+.filter-btn { min-width: 2rem; min-height: 2.75rem; }
 .filter-btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: .4em; }
 .filter-count { font-size: .78rem; margin-left: .16em; }
 .find-tool {
@@ -562,7 +564,7 @@ code {
 }
 .tool p { color: var(--muted); font-size: .96rem; }
 .tool > div:not(.tool-copy) { display: flex; flex-wrap: wrap; gap: .3rem .9rem; justify-content: end; font-size: .9rem; }
-#catalog-empty button, #hero-search-trigger { color: var(--accent); text-decoration: underline; }
+#catalog-empty button, #hero-search-trigger { min-height: 2.75rem; color: var(--accent); text-decoration: underline; }
 .tool-copy { min-width: 0; }
 .chess img { display: block; width: 100%; margin-top: 1rem; }
 .archive { margin-top: 1rem; display: flex; gap: .65rem; flex-wrap: wrap; }

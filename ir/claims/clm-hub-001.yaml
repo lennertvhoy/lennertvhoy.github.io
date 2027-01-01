@@ -1,12 +1,12 @@
 id: clm-hub-001
-statement: The ecosystem index tracks site metadata, diagnostics, featured guides,
-  labs, and tools in public-index.json.
+statement: The directory counts troubleshooting entries, featured guides, browser labs and tools separately.
 kind: fact
 transferability: general
 reliability: ast_verified
 source_refs:
 - path: public-index.json
-  selector: schema_version|counts
-  sha256: a1933b4c46c3c9fd485d7709a9dceab279acb7af46476c5587155ce687eafbde
+  selector: counts
+  sha256: 6d039b90ed47cc916b3a2e52ca18eb7c3a2cd6b9f3a4578d16487e0e7bb824b3
+  selection: The counts for each section of the directory.
 last_verified: '2027-01-01'
 adr_ref: docs/adr/0001-diataxis-ecosystem-split.yaml

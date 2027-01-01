@@ -74,8 +74,8 @@
       <div class="hb-frame">
         <p class="hb-rubric">Nederlandse samenvatting <time datetime="2026-12-26">26 december 2026</time></p>
         <h1 id="h-kernvraag">Programmeert een AI-assistent beter met meer instructies?</h1>
-        <p class="hb-lead">Laat een assistent met artificiële intelligentie (AI) twee keer dezelfde taak uitvoeren. Geef één keer extra uitleg. Beoordeel beide oplossingen met dezelfde tests. Zo’n vaste proef heet een benchmark.</p>
-        <p id="scope-heading">De assistent ziet sommige tests meteen. Andere blijven verborgen tot de beoordeling. Staat alles wat je test ook in de opdracht? Kijk zelf mee in je browser.</p>
+        <p class="hb-lead">Geef een assistent met artificiële intelligentie (AI) twee keer dezelfde taak, één keer met extra uitleg. Vergelijk de resultaten met dezelfde tests. Zo’n vaste proef heet een benchmark.</p>
+        <p id="scope-heading">Sommige tests ziet de assistent pas achteraf. Staat alles wat die verborgen tests eisen ook in de opdracht? Kijk mee in je browser.</p>
         <figure class="hb-count">
           <svg viewBox="0 0 322 84" aria-hidden="true">
             <defs>
@@ -116,31 +116,31 @@
       <article class="hb-article">
         <section id="schijngroen">
           <h2 id="h-schijngroen">Wat misten de zichtbare tests?</h2>
-          <p>In 26,1% van de voltooide cloudproeven ging het pas mis bij de verborgen tests. Hoe vaak per groep?</p>
-          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. Ook de taken verschilden. Daardoor weten we niet hoeveel het sjabloon uitmaakte. Twee controles verklaren 29 van die 31 gevallen.</p>
+          <p>Bij 26,1% van de voltooide cloudproeven ging het pas mis bij de verborgen tests.</p>
+          <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. De taken verschilden ook. Hoeveel verschil het sjabloon maakte, weten we dus niet. Twee controles verklaren 29 van die 31 gevallen.</p>
           <ul>
-            <li><strong>Mag een studieprogramma dezelfde poging twee keer meetellen?</strong> Bij de beoordelingstaak aanvaardde de code 15 van de 18 keer een dubbel nummer. Mijn test eiste een uniek nummer per poging, maar in mijn <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> moesten alleen de antwoordopties een uniek nummer hebben—die regel stond dus nergens beschreven.</li>
-            <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingstaak mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
+            <li><strong>Wat als een leerling hetzelfde pogingnummer opnieuw gebruikt?</strong> In 15 van de 18 proeven bleef de foutmelding uit. Mijn test eiste een uniek nummer per poging. Dat stond nergens in de opdracht. Alleen de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">antwoordopties [EN]</a> moesten een uniek nummer krijgen.</li>
+            <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingstaak mislukten 16 proeven. In 14 daarvan bleef een gewijzigde beoordeling met een oude controlewaarde (hash) onopgemerkt.</li>
           </ul>
           <p class="continue"><a href="#testprompt">Controleer de opdracht →</a></p>
         </section>
 
         <section id="meetopzet">
           <h2 id="h-meetopzet">Hoe ik de instructies vergeleek</h2>
-          <p>Ik testte elf modelconfiguraties op zes programmeertaken in Python. Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Daarnaast waren er 56 verkennende en 18 aparte vergelijkende proeven (A/B).</p>
+          <p>Ik vergeleek elf modelconfiguraties bij zes Pythonopdrachten. Van de 316 proeven dienden er <strong>242 om vooraf vastgelegde vragen te toetsen</strong>. Er waren ook 56 verkennende en 18 aparte vergelijkingen (A/B).</p>
           <p id="kruispunt"><strong id="h-kruispunt">In de cloud</strong> verliepen 146 proeven via de grafische interface. Acht raakten niet af.</p>
-          <p>Bij ProjectState hield ik taak en model gelijk. Ik vergeleek de versie zonder sjabloon met de uitgebreidste instructies. In die 20 paren verwerkten de modellen met extra uitleg gemiddeld 22% meer teksteenheden (tokens).</p>
+          <p>Bij ProjectState vergeleek ik 20 paren met dezelfde taak en hetzelfde model. Met de uitgebreidste instructies verwerkten de modellen gemiddeld 22% meer teksteenheden (tokens) dan zonder sjabloon.</p>
           <p>De score is het aandeel geslaagde verborgen tests. Gemiddeld steeg die niet. In de 4 paren met Gemini 4 Neon High bleef die op 100%. In de 16 andere paren, ook die met Gemini Helium, daalde de score gemiddeld met 2,29 procentpunt. Met zo weinig vergelijkingen blijft dat resultaat onzeker.</p>
           <p id="lokaal-7b"><strong id="h-lokaal-7b">Lokaal</strong> wisselde een programma code en foutmeldingen uit via het webprotocol HTTP. Geen van de 96 lokale proeven slaagde voor alle verborgen tests. Door de andere werkwijze kan ik de modellen niet rechtstreeks vergelijken.</p>
         </section>
 
         <section id="ab-optimalisatie">
           <h2 id="h-ab-optimalisatie">Wat bracht schrappen op?</h2>
-          <p id="evolutie"><span id="h-evolutie">Ik schrapte uitleg uit beide sjablonen en behield de controlescripts.</span> Voor de A/B-proef gebruikte ik één model. Per sjabloon hield ik één vergelijking apart als eindcontrole.</p>
+          <p id="evolutie"><span id="h-evolutie">Ik schrapte uitleg uit beide sjablonen en behield de controlescripts.</span> Ik gebruikte één model en hield per sjabloon één vergelijking apart als eindcontrole.</p>
           <p>Met kortere instructies slaagde de code <strong>niet voor meer tests</strong>. Bij de beoordeling misten alle drie de geteste varianten het dubbele nummer. Bij de herhalingen misten ze alle drie de gewijzigde beoordeling.</p>
           <details class="hb-glossary">
             <summary>Waar staan de controles?</summary>
-            <p>In de beoordelingstest op <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">regel 298 [EN]</a> moet een dubbel nummer een foutmelding opleveren. Regel 293 van de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L293">herhalingstest [EN]</a> controleert de gewijzigde beoordeling.</p>
+            <p>In de beoordelingstest (ss-02) op <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">regel 298 [EN]</a> moet een dubbel nummer een foutmelding opleveren. Regel 293 van de <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L293">herhalingstest (ss-01) [EN]</a> controleert de gewijzigde beoordeling.</p>
           </details>
         </section>
 
@@ -151,7 +151,7 @@
             <summary>Welke vraag lost dit op?</summary>
             <p>Beide tijdzones zijn verdedigbaar. Geldt 17 uur in Brussel of in Montréal?</p>
           </details>
-          <p>Vergelijk zelf of vraag hulp.</p>
+          <p>Vraag eventueel hulp.</p>
           <div class="hb-prompt-box">
             <div class="hb-prompt-head">
               <span class="hb-prompt-label">Vraag voor je assistent</span>
@@ -172,7 +172,7 @@
               <pre class="hb-prompt-pre"><code id="prompt-en">Compare the failing test with my task description. What exactly does the test expect? Quote the sentence that requires that behaviour. If it is missing or ambiguous, what do we still need to decide? Leave the code and tests unchanged.</code></pre>
             </div>
           </details>
-          <p>Probeer het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">Nederlandstalige testlabo</a> met JavaScript. Twee rijen mogen hetzelfde nummer hebben. Kies “Alleen de basistest” en vink controle 7 aan. Welke rij ging verloren?</p>
+          <p>In het <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/interactive/mutation-testing-lab/">testlabo</a> (JavaScript) bestelt één klant twee keer. Beide rijen moeten blijven staan. Kies “Alleen de basistest” en vink controle 7 aan. Welke rij verdwijnt?</p>
         </section>
 
         <section id="beperkingen">

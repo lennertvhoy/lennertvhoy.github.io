@@ -1,10 +1,8 @@
 id: 0001-diataxis-ecosystem-split
 date: '2027-01-01'
-decision: Separate the hub's deterministic Reference & Provenance table from reading
-  essays, guides, and browser labs.
-rejected_alternative: Mixing machine-extracted provenance tables directly inside narrative
-  landing pages.
-failure_prevented: Cognitive-mode conflict and per-commit prose thrash.
+decision: The homepage links to the experiments. This page lists the files behind the links and diagrams.
+rejected_alternative: Putting the file details on every card would make it harder to choose a starting point.
+failure_prevented: Keeping them here lets you check the evidence without interrupting the introduction.
 transferable: true
 affects_claims:
 - clm-hub-001

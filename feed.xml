@@ -5,7 +5,7 @@
   <subtitle>See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-31T14:47:00Z</updated>
+  <updated>2027-01-01T09:44:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -18,10 +18,10 @@
     <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="related" hreflang="nl"/>
     <link href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html" rel="related" title="Methods and results"/>
-    <updated>2026-12-26T08:27:00Z</updated>
+    <updated>2027-01-01T09:44:00Z</updated>
     <category term="field-notes"/>
     <category term="benchmarks"/>
-    <summary>Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.</summary>
+    <summary>If a quiz program accepts the same attempt number twice, who made the mistake? I found the rule in my hidden test. I’d left it out of the assignment.</summary>
   </entry>
 
   <entry>
@@ -47,12 +47,12 @@
 
   <entry>
     <id>https://lennertvhoy.github.io/stateport-recovery/</id>
-    <title>What can StatePort do that a folder can’t?</title>
+    <title>What can you recover after a crash?</title>
     <link href="https://lennertvhoy.github.io/stateport-recovery/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/stateport-recovery/tests.html" rel="related" type="text/html" title="How to test a StatePort replacement"/>
-    <updated>2026-12-26T07:39:00Z</updated>
+    <updated>2027-01-01T09:44:00Z</updated>
     <category term="essays"/>
-    <summary>After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.</summary>
+    <summary>Your laptop shuts down just after you order a lesson. Did the order go through? Try checking before you pay twice. This browser exercise illustrates a proposed feature for StatePort, an app that saves work on your computer.</summary>
     <rights>Creative Commons Attribution-ShareAlike 4.0 International</rights>
   </entry>
 
@@ -125,18 +125,18 @@
     <title>What Can a Local AI Agent See and Send?</title>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
-    <updated>2026-12-26T10:15:38Z</updated>
+    <updated>2027-01-01T09:44:00Z</updated>
     <category term="deep-dive"/>
-    <summary>Even when an AI model runs privately on your own computer, its tools can still read local files or fetch web pages online through Tor (a network of relays). In an offline security audit of an invoicing app, the agent spotted all eight planted flaws plus one unexpected flaw while all ten normal tests stayed green, yet only three of five repairs passed every hidden check.</summary>
+    <summary>Follow a request for a manual through Tor, a network of relays. See what the website receives and what the AI model on your computer gets to read.</summary>
   </entry>
 
   <entry>
     <id>https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/</id>
     <title>Would your tests catch a missing order?</title>
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/" rel="alternate" type="text/html"/>
-    <updated>2026-12-13T08:15:00Z</updated>
+    <updated>2027-01-01T09:44:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Catch a missing row when two orders share a customer number. Plant bugs in a program that exports comma-separated values, then add stronger tests or try an independent check.</summary>
+    <summary>A customer places two orders. The export keeps only the second. Change the tests until they catch the missing first order.</summary>
   </entry>
 
   <entry>
@@ -172,7 +172,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T18:00:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota.</summary>
+    <summary>See how much text a long chat sends back to the model. Compare the cost with starting from a short summary.</summary>
   </entry>
 
   <entry>
@@ -181,7 +181,7 @@
     <link href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T17:30:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer.</summary>
+    <summary>Spread the same number of reviews across a year or do them all at once. Compare the estimated chances of remembering the answer.</summary>
   </entry>
 
   <entry>
@@ -190,6 +190,6 @@
     <link href="https://lennertvhoy.github.io/wayland-raw-accel/" rel="alternate" type="text/html"/>
     <updated>2026-12-08T15:30:00Z</updated>
     <category term="interactive-lab"/>
-    <summary>Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard.</summary>
+    <summary>Compare time on target with fixed sensitivity and a speed boost for fast swipes. Explore the curve on a phone. Timed rounds need a desktop browser, mouse and keyboard.</summary>
   </entry>
 </feed>

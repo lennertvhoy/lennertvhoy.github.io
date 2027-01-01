@@ -128,10 +128,16 @@
   function showLocation() {
     updateQueued = false;
     var active = 0;
-    var threshold = mast.offsetHeight + 40;
+    var threshold = Math.max(mast.offsetHeight + 40, window.innerHeight * 0.28);
     sections.forEach(function (section, i) {
       if (section.getBoundingClientRect().top <= threshold) active = i;
     });
+    // A centred control can be in use while the preceding section is still on screen.
+    var focused = document.activeElement;
+    if (focused && focused.closest(".catalog-controls")) {
+      var rect = focused.getBoundingClientRect();
+      if (rect.top >= mast.offsetHeight && rect.bottom <= innerHeight) active = 3;
+    }
     if (active === previousSection) return;
     previousSection = active;
     mast.setAttribute("data-lvh-active", active === 1 ? "guides" : sections[active].id);
@@ -146,6 +152,9 @@
   }
   window.addEventListener("scroll", queueLocation, { passive: true });
   window.addEventListener("resize", queueLocation);
+  document.addEventListener("focusin", queueLocation);
+  document.addEventListener("toggle", queueLocation, true);
+  document.addEventListener("click", queueLocation);
   showLocation();
 
   /* ---------------- Tools Filter + Search ---------------- */
@@ -215,6 +224,7 @@
     if (catalogEmpty) {
       catalogEmpty.hidden = visibleCount !== 0;
     }
+    queueLocation();
   }
 
   function setActiveCategory(category) {
@@ -318,14 +328,14 @@
     {
       kind: "Experiment",
       title: "Boundary Chess",
-      subtitle: "Why two methods could both pick a best move every time and score 0.374.",
+      subtitle: "See how a scoring rule penalised two methods that each found a best move.",
       url: "#boundary-chess",
       keywords: "archived chess engine walkthrough tied moves king escape"
     },
     {
       kind: "Experiment",
       title: "Coding agent benchmark replay",
-      subtitle: "Trace a hidden failure to the duplicate check in the saved results.",
+      subtitle: "Recount saved results and check which rule was missing from the quiz assignment.",
       url: "#benchmark-replay",
       keywords: "stateport-scaffolding-bench 316 trials 36 138 studystate assessment"
     }
@@ -334,7 +344,7 @@
     {
       kind: "Field note",
       title: "Why Passing Tests Can Miss a Bug",
-      subtitle: "Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.",
+      subtitle: "If a quiz program accepts the same attempt number twice, who made the mistake? I found the rule in my hidden test. I’d left it out of the assignment.",
       url: "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
       keywords: "harness benchmark agents.md hidden tests projectstate studystate field note #02 quiz attempts duplicate IDs"
     },
@@ -347,8 +357,8 @@
     },
     {
       kind: "Essay",
-      title: "What can StatePort do that a folder can’t?",
-      subtitle: "After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.",
+      title: "What can you recover after a crash?",
+      subtitle: "Your laptop shuts down just after you order a lesson. Did the order go through? Try checking before you pay twice. This browser exercise illustrates a proposed feature for StatePort, an app that saves work on your computer.",
       url: "stateport-recovery/index.html",
       keywords: "stateport studystate projectstate lesson recover offline backup study app permissions quine self-hosting rebuild verification score discount wrong answer export memory rust"
     },
@@ -390,13 +400,13 @@
     {
       kind: "Field note",
       title: "What Can a Local AI Agent See and Send?",
-      subtitle: "Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.",
+      subtitle: "Follow a request for a manual through Tor, a network of relays. See what the website receives and what the AI model on your computer gets to read.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
       keywords: "tor tor-routed local ai gpu field notes security audit autonomous consumer"
     },
     {
       kind: "Guide",
-      title: "Symptom-First Diagnostic Index",
+      title: "Diagnose a problem",
       subtitle: "Start with a symptom and find the first check to run for a coding assistant, a test or a Linux system.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/diagnostics/",
       keywords: "diagnostics troubleshooting symptom index broken"
@@ -404,28 +414,28 @@
     {
       kind: "Lab",
       title: "Would your tests catch a missing order?",
-      subtitle: "Catch a missing row when two orders share a customer number. The basic test detects none of eight planted bugs (0/8). Add check #7 in the mutation testing lab.",
+      subtitle: "A customer places two orders. The export keeps only the second. Change the tests until they catch the missing first order.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       keywords: "mutation testing lab csv exporter assertions " + testingTerms
     },
     {
       kind: "Lab",
       title: "What does a long chat cost?",
-      subtitle: "Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota.",
+      subtitle: "See how much text a long chat sends back to the model. Compare the cost with starting from a short summary.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       keywords: "context burn simulator tokens quota cost"
     },
     {
       kind: "Lab",
       title: "When should you review what you learned?",
-      subtitle: "Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer.",
+      subtitle: "Spread the same number of reviews across a year or do them all at once. Compare the estimated chances of remembering the answer.",
       url: "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
       keywords: "fsrs spaced repetition cramming study memory decay"
     },
     {
       kind: "Lab",
       title: "Which mouse setting works better?",
-      subtitle: "Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard.",
+      subtitle: "Compare time on target with fixed sensitivity and a speed boost for fast swipes. Explore the curve on a phone. Timed rounds need a desktop browser, mouse and keyboard.",
       url: "https://lennertvhoy.github.io/wayland-raw-accel/",
       keywords: "wayland mouse accel 3d aim benchmark sensitivity evdev uinput"
     }
@@ -580,8 +590,8 @@
             });
             var label = row ? row.querySelector("h3 a").textContent : "";
             var summary = repo.summary || repo.description || "";
-            if (row && row.id === "repo-rocm-gpu-tts") {
-              // Keep the online fallback warning visible in search results.
+            if (row && row.querySelector("p")) {
+              // Keep search in step with the visible card, including privacy and setup limits.
               summary = row.querySelector("p").textContent;
             }
             pushItem({
@@ -742,6 +752,19 @@
 
   loadIndexItems();
 
+  // Prefer complete words to pieces of unrelated words. Retain the old substring
+  // search for partial input, but sort those hits below exact matches across both indexes.
+  function matchesWord(field, token) {
+    var from = 0;
+    while ((from = field.indexOf(token, from)) !== -1) {
+      var end = from + token.length;
+      if ((from === 0 || !/[\p{L}\p{N}]/u.test(field[from - 1])) &&
+          (end === field.length || !/[\p{L}\p{N}]/u.test(field[end]))) return true;
+      from += 1;
+    }
+    return false;
+  }
+
   function scoreItem(item, tokens) {
     if (tokens.length === 0) {
       return CURATED_TIER_BONUS;
@@ -749,19 +772,25 @@
     var titleLow = item.title.toLowerCase();
     var hay = (item.kind + " " + item.title + " " + item.subtitle + " " + (item.keywords || "")).toLowerCase();
     var score = 0;
+    var whole = true;
     for (var i = 0; i < tokens.length; i += 1) {
       var tok = tokens[i];
       if (hay.indexOf(tok) === -1) {
         return 0;
       }
+      // A word in the final URL component identifies a specific article.
+      // Give it more weight than the same keyword on its directory page.
       if (titleLow.indexOf(tok) === -1 && item.url.startsWith("https://lennertvhoy.github.io/StatePort-Site/") &&
           item.url.split("/").pop().split(/[.\-]/).includes(tok)) {
-        score += 2;
+        score += 3;
       }
-      if (titleLow.indexOf(tok) !== -1) {
-        score += 4;
+      if (matchesWord(titleLow, tok)) {
+        score += 6;
+      } else if (matchesWord(hay, tok)) {
+        score += 2;
       } else {
-        score += 1;
+        whole = false;
+        score += titleLow.indexOf(tok) !== -1 ? 1 : 0.25;
       }
     }
     // A project name should take readers to its homepage before secondary resources.
@@ -774,7 +803,7 @@
          (tokens.includes("missed") && tokens.includes("bugs")))) {
       score += 12;
     }
-    return CURATED_TIER_BONUS + score;
+    return (whole ? CURATED_TIER_BONUS : 0) + score;
   }
 
   function scoreFederatedItem(item, tokens, q) {
@@ -783,12 +812,14 @@
     var bodyLow = item.body.toLowerCase();
     var hay = pageLow + " " + headLow + " " + bodyLow;
     var score = 0;
+    var whole = true;
 
     for (var i = 0; i < tokens.length; i += 1) {
       var tok = tokens[i];
       if (hay.indexOf(tok) === -1) {
         return 0;
       }
+      if (!matchesWord(hay, tok)) whole = false;
       if (pageLow.indexOf(tok) !== -1) {
         score += 12;
       } else if (headLow.indexOf(tok) !== -1) {
@@ -808,7 +839,7 @@
     if (!item.isSection) {
       score += 0.5;
     }
-    return score;
+    return (whole ? CURATED_TIER_BONUS / 2 : 0) + score;
   }
 
   function updateActiveOption(shouldScroll) {
@@ -904,6 +935,9 @@
     }
 
     if (tokens.length > 0) {
+      if (scored.some(function (hit) { return hit.score >= CURATED_TIER_BONUS / 2; })) {
+        scored = scored.filter(function (hit) { return hit.score >= CURATED_TIER_BONUS / 2; });
+      }
       scored.sort(function (a, b) {
         return b.score - a.score;
       });
@@ -1158,6 +1192,21 @@
       }
     }
 
+    // Load the native player's duration when readers choose to open it.
+    // The full page does not need to fetch audio to show the written tour.
+    var tourDetails = audioEl.closest("details");
+    if (tourDetails) {
+      tourDetails.addEventListener("toggle", function () {
+        if (tourDetails.open && audioEl.preload === "none" && audioEl.readyState === 0) {
+          audioEl.preload = "metadata";
+        }
+      });
+    }
+    var elapsed = document.getElementById("tour-position");
+    function clockText(seconds) {
+      var t = Math.floor(seconds || 0);
+      return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+    }
     var pausedLabel = playBtn && playBtn.textContent;
     function syncAudioUi() {
       if (playBtn) {
@@ -1165,6 +1214,9 @@
         playBtn.setAttribute("aria-label", audioEl.paused ? "Play audio orientation" : "Pause audio orientation");
       }
       var cur = pendingSeek !== null ? pendingSeek : (audioEl.currentTime || 0);
+      if (elapsed) {
+        elapsed.textContent = clockText(cur) + " / " + clockText(tourDuration);
+      }
       var active = 0;
       chBtns.forEach(function (btn, idx) {
         var start = parseFloat(btn.getAttribute("data-seek") || "0");

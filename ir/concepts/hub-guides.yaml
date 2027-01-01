@@ -1,24 +1,24 @@
 id: hub-guides
-title: Guides & Diagnostics
+title: Find a guide
 quadrant: howto
-audience: cold_student
+audience: first_time_reader
 prerequisites:
 - hub-orientation
 canonical_terms:
-- term: diagnostic lookup
-  aliases_banned:
-  - error pile
-claim_ids: &id001
+- term: first experiment
+  aliases_banned: []
+claim_ids:
 - clm-hub-001
-learning_objective: Find symptom-driven troubleshooting steps and multilingual guides.
+learning_objective: Start with a symptom or follow four short examples about what an assistant might miss.
 page_path: https://lennertvhoy.github.io/Lenny_Guides/
 visual_plan:
   engine: graphviz
-  purpose: Route reader tasks
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-hub-001
 assessment_probes:
-- q: What role does Guides & Diagnostics serve in this site?
+- q: Where can you start when you know only the symptom?
   expected_concept_edge:
-  - hub_guides
-  - supports
-  - cold_reader
+  - symptom
+  - leads_to
+  - first_check

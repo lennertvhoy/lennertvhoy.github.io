@@ -1,26 +1,28 @@
 id: hub-reference
-title: Tier-1 Reference & Provenance
+title: Check this directory
 quadrant: reference
-audience: cold_student
+audience: first_time_reader
 prerequisites:
 - hub-orientation
 canonical_terms:
-- term: claim provenance
-  aliases_banned:
-  - auto blog
-claim_ids: &id001
+- term: source file
+  aliases_banned: []
+claim_ids:
 - clm-hub-001
 - clm-hub-002
 - clm-hub-003
-learning_objective: Inspect exact source selectors, SHA-256 hashes, and recorded decisions.
+learning_objective: Inspect the navigation, counts and diagram settings that the pages use.
 page_path: ./
 visual_plan:
   engine: graphviz
-  purpose: Anchor facts deterministically
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-hub-001
+  - clm-hub-002
+  - clm-hub-003
 assessment_probes:
-- q: What role does Tier-1 Reference & Provenance serve in this site?
+- q: What do the fingerprints compare?
   expected_concept_edge:
-  - hub_reference
-  - supports
-  - cold_reader
+  - fingerprint
+  - checks
+  - selected_source

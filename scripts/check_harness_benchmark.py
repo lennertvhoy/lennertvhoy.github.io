@@ -74,29 +74,20 @@ BANNED_CALQUES = (
     "rooktest",
 )
 
-PRIVATE_LEAKS = (
-    "/home/ff",
-    "HEADLESS-18",
-    ".kimi-code",
-    "codex-runtimes",
-    "ms-brief",
-    "ms-search",
-    "ms-pack",
-    "herdr",
-    "game-yield",
-    "workpilot",
-    "archmap",
-    "ff-update-guard",
-    "oomd-watch",
-    "imggen",
-    "BL-116",
-    "Wave 1",
-    "Wave 2",
-    "Wave 4",
-    "Wave 5",
-    "limitsFetchedAt",
-    "lvh-theme",
-)
+# Keep real workstation identifiers outside public checkouts. Test route and path
+# shapes anywhere, and also consult the local names on machines that have them.
+PRIVATE_LEAKS = ("BL-116", "Wave 1", "Wave 2", "Wave 4", "Wave 5", "limitsFetchedAt", "lvh-theme")
+PRIVATE_PATH = re.compile(r"(?i)(?:/(?:home|Users)/[^/\s]+|HEADLESS-\d+|\.[a-z]+-code/|codex-runtimes|\b[A-Za-z0-9.-]+\.ts\.net\b)")
+
+
+def private_names() -> set[str]:
+    path = Path.home() / ".config/pedagogical-compiler/local-glue.yaml"
+    names = {item.casefold() for item in PRIVATE_LEAKS}
+    if path.is_file():
+        # This small local file has one quoted tool name per line.
+        text = path.read_text(encoding="utf-8").partition("private_tools:")[2]
+        names.update(item.casefold() for item in re.findall(r'(?m)^\s*-\s*["\x27]([a-zA-Z0-9_-]+)["\x27]\s*$', text))
+    return names
 
 SELF_INFLATION = (
     "Masterclass",
@@ -283,10 +274,12 @@ def main() -> int:
             errors.append(f"Banned Dutch calque found: {c!r}")
 
     leaks_found: list[str] = []
-    for leak in PRIVATE_LEAKS:
+    if PRIVATE_PATH.search(visible_text):
+        errors.append("Private workstation path or output name found in prose")
+    for leak in private_names():
         if leak.lower() in visible_low:
-            leaks_found.append(leak)
-            errors.append(f"Private workstation/internal leak found in prose: {leak!r}")
+            leaks_found.append("private marker")
+            errors.append("Private workstation or internal label found in prose")
 
     for phrase in SELF_INFLATION:
         if phrase.lower() in visible_low:

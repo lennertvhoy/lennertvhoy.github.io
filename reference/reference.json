@@ -1,10 +1,8 @@
 {
-  "schema": "pedc-tier1-reference/v1",
-  "site_title": "lennertvhoy.github.io",
-  "built_at_utc": "2027-01-01 02:58 UTC",
+  "schema": "pedc-tier1-reference/v2",
+  "site_title": "Lennert Van Hoyweghen",
   "quadrant": "reference",
   "tier": 1,
-  "llm_prose": false,
   "counts": {
     "claims": 3,
     "general_claims": 3,
@@ -20,20 +18,21 @@
     "hub-labs",
     "hub-reference"
   ],
-  "dag_cycles": [],
-  "missing_prerequisites": [],
   "claims": [
     {
       "id": "clm-hub-001",
-      "statement": "The ecosystem index tracks site metadata, diagnostics, featured guides, labs, and tools in public-index.json.",
+      "statement": "The directory counts troubleshooting entries, featured guides, browser labs and tools separately.",
       "kind": "fact",
       "transferability": "general",
       "reliability": "ast_verified",
       "source_refs": [
         {
           "path": "public-index.json",
-          "selector": "schema_version|counts",
-          "sha256": "a1933b4c46c3c9fd485d7709a9dceab279acb7af46476c5587155ce687eafbde"
+          "selector": "counts",
+          "sha256": "6d039b90ed47cc916b3a2e52ca18eb7c3a2cd6b9f3a4578d16487e0e7bb824b3",
+          "selection": "The counts for each section of the directory.",
+          "observed_sha256": "6d039b90ed47cc916b3a2e52ca18eb7c3a2cd6b9f3a4578d16487e0e7bb824b3",
+          "href": "https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/public-index.json"
         }
       ],
       "adr_ref": "docs/adr/0001-diataxis-ecosystem-split.yaml",
@@ -42,15 +41,18 @@
     },
     {
       "id": "clm-hub-002",
-      "statement": "Shared cross-site navigation defines four top-level sections: Writing, Guides, Labs, and Tools.",
+      "statement": "The four main links are Writing, Guides, Labs and Tools.",
       "kind": "invariant",
       "transferability": "general",
       "reliability": "ast_verified",
       "source_refs": [
         {
           "path": "navigation.json",
-          "selector": "schema_version|nav_version|sections.id",
-          "sha256": "eeac4dd64329c15e59c48385f4df8fd3d2c60cc93f3a6f5dc31683cc527480cf"
+          "selector": "sections.id|sections.label",
+          "sha256": "0638c46063b9459eff861839888fc2f39d2550ce87042cff861dd62402715343",
+          "selection": "The names and identifiers of the four navigation links.",
+          "observed_sha256": "0638c46063b9459eff861839888fc2f39d2550ce87042cff861dd62402715343",
+          "href": "https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/navigation.json"
         }
       ],
       "adr_ref": "docs/adr/0001-diataxis-ecosystem-split.yaml",
@@ -59,15 +61,18 @@
     },
     {
       "id": "clm-hub-003",
-      "statement": "The Layer 8.5 explainer keeps diagram labels at or above 11 px on desktop and scrolls horizontally on phones instead of shrinking text.",
+      "statement": "The permissions diagram has a minimum width. On a narrow screen, you can scroll across it to read the labels.",
       "kind": "invariant",
       "transferability": "general",
       "reliability": "manual_note",
       "source_refs": [
         {
           "path": "layer-8-5/styles.css",
-          "selector": "fig-card|min-width",
-          "sha256": "8eb4e1aaa46ea453f737884491cf5664ccd80b7f04a58b3afce827ef0ad0f0de"
+          "selector": "\\.fig-card svg|\\.fig-card|overflow-x: auto|min-width: 7[26]0px",
+          "sha256": "bbac896d0dd30a91a4890915b365f73df522bd9eddffbec5a3877844aa9c2f20",
+          "selection": "The rules that set the diagram width and allow sideways scrolling.",
+          "observed_sha256": "bbac896d0dd30a91a4890915b365f73df522bd9eddffbec5a3877844aa9c2f20",
+          "href": "https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/layer-8-5/styles.css"
         }
       ],
       "last_verified": "2027-01-01",
@@ -77,12 +82,85 @@
   "adrs": [
     {
       "id": "0001-diataxis-ecosystem-split",
-      "decision": "Separate the hub's deterministic Reference & Provenance table from reading essays, guides, and browser labs.",
-      "rejected_alternative": "Mixing machine-extracted provenance tables directly inside narrative landing pages.",
-      "failure_prevented": "Cognitive-mode conflict and per-commit prose thrash.",
+      "decision": "The homepage links to the experiments. This page lists the files behind the links and diagrams.",
+      "rejected_alternative": "Putting the file details on every card would make it harder to choose a starting point.",
+      "failure_prevented": "Keeping them here lets you check the evidence without interrupting the introduction.",
       "transferable": true,
-      "date": "2027-01-01"
+      "date": "2027-01-01",
+      "affects_claims": [
+        "clm-hub-001",
+        "clm-hub-002"
+      ]
     }
   ],
-  "taste_constraints_count": 3
+  "fingerprints": {
+    "claims": {
+      "clm-hub-001": "6eaa9196ac878aebd0d926c74cb30fd82ecd2f7f61773ed2a4af6175845644f5",
+      "clm-hub-002": "ed5ff84b86d8ba4a1287b961da04f0299cf0e0b03db07d2d887f67a338dd5b59",
+      "clm-hub-003": "695f149c95206b124a3a19f937df908043a90c94b8d2d94f738b5f32efd828df"
+    },
+    "concepts": {
+      "hub-guides": "e87ef6a76eea2e492a339ad90ca1c3131b7e1e3c65ce1ef374a1737dc7fda12b",
+      "hub-labs": "802a6512f5e8aa337cb51997185a1fa8aa84a7e84b6b2f751e3564766de3875c",
+      "hub-orientation": "37c906de7462c58118e33cc3fff9811eed3033dba17d2e8c0bb0ad13838f5e87",
+      "hub-reference": "42485c7076514ee6825a53a1ae3bff35c9e14a0d3ce40c0d23043ebda8a6c895"
+    },
+    "adrs": {
+      "0001-diataxis-ecosystem-split": "d58e29b247106d47657718ffe900f4bea69db879ff8bad79b3dac19842e3d33b"
+    }
+  },
+  "topics": [
+    {
+      "id": "hub-orientation",
+      "title": "What to check",
+      "objective": "See how a quiz program passed the visible tests and missed a rule I had left out of the assignment.",
+      "link": "../#harness-benchmark-feature",
+      "mode": "explanation",
+      "prerequisites": [],
+      "claim_ids": [
+        "clm-hub-002"
+      ]
+    },
+    {
+      "id": "hub-guides",
+      "title": "Find a guide",
+      "objective": "Start with a symptom or follow four short examples about what an assistant might miss.",
+      "link": "https://lennertvhoy.github.io/Lenny_Guides/",
+      "mode": "howto",
+      "prerequisites": [
+        "hub-orientation"
+      ],
+      "claim_ids": [
+        "clm-hub-001"
+      ]
+    },
+    {
+      "id": "hub-labs",
+      "title": "Try a browser lab",
+      "objective": "Change a test and see if it catches a missing order. You can also compare study schedules, chat costs or mouse settings.",
+      "link": "https://lennertvhoy.github.io/Lenny_Guides/interactive/",
+      "mode": "tutorial",
+      "prerequisites": [
+        "hub-guides"
+      ],
+      "claim_ids": [
+        "clm-hub-001"
+      ]
+    },
+    {
+      "id": "hub-reference",
+      "title": "Check this directory",
+      "objective": "Inspect the navigation, counts and diagram settings that the pages use.",
+      "link": "index.html#claims",
+      "mode": "reference",
+      "prerequisites": [
+        "hub-orientation"
+      ],
+      "claim_ids": [
+        "clm-hub-001",
+        "clm-hub-002",
+        "clm-hub-003"
+      ]
+    }
+  ]
 }

@@ -1,12 +1,12 @@
 id: clm-hub-002
-statement: 'Shared cross-site navigation defines four top-level sections: Writing,
-  Guides, Labs, and Tools.'
+statement: The four main links are Writing, Guides, Labs and Tools.
 kind: invariant
 transferability: general
 reliability: ast_verified
 source_refs:
 - path: navigation.json
-  selector: schema_version|nav_version|sections.id
-  sha256: eeac4dd64329c15e59c48385f4df8fd3d2c60cc93f3a6f5dc31683cc527480cf
+  selector: sections.id|sections.label
+  sha256: 0638c46063b9459eff861839888fc2f39d2550ce87042cff861dd62402715343
+  selection: The names and identifiers of the four navigation links.
 last_verified: '2027-01-01'
 adr_ref: docs/adr/0001-diataxis-ecosystem-split.yaml

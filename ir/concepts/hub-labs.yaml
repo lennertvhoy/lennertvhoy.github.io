@@ -1,25 +1,25 @@
 id: hub-labs
-title: Interactive Browser Labs
+title: Try a browser lab
 quadrant: tutorial
-audience: cold_student
+audience: first_time_reader
 prerequisites:
 - hub-guides
 canonical_terms:
-- term: browser simulator
-  aliases_banned:
-  - toy widget
-claim_ids: &id001
+- term: browser lab
+  aliases_banned: []
+claim_ids:
 - clm-hub-001
-learning_objective: Test concepts directly by changing inputs and inspecting real
-  outputs.
+learning_objective: Change a test and see if it catches a missing order. You can also compare study schedules, chat
+  costs or mouse settings.
 page_path: https://lennertvhoy.github.io/Lenny_Guides/interactive/
 visual_plan:
   engine: graphviz
-  purpose: Connect theory to practice
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-hub-001
 assessment_probes:
-- q: What role does Interactive Browser Labs serve in this site?
+- q: What should remain in the exported order list?
   expected_concept_edge:
-  - hub_labs
-  - supports
-  - cold_reader
+  - export
+  - preserves
+  - every_order

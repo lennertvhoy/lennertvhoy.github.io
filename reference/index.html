@@ -1,184 +1,168 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="pastel">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-WRpCjZIryn6p0C2s3N03EfB9v0RWMdij4oMUEunuvgg='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lennertvhoy.github.io — Reference &amp; Provenance</title>
-<meta name="description" content="Lookup table to verify documented claims against exact source files, detect outdated entries, and follow concept prerequisites.">
+<title>Lennert Van Hoyweghen · Reading paths and sources</title>
+<meta name="description" content="What should you check before trusting an AI assistant’s work? Pick a question to read about or try a test in your browser. The exercises need JavaScript and no account.">
+<link rel="canonical" href="https://lennertvhoy.github.io/reference/">
 <style>
-
-:root{--bg:#f6f5f1;--surface:#fffdf8;--ink:#1f2428;--muted:#3d4852;--line:#d9d4c7;--accent:#4c3b7a;--accent-soft:#ece8f6;--ok:#14532d;--ok-bg:#dcfce7;--warn:#7c2d12;--warn-bg:#fef3c7;--code-bg:#e7e4db;}
-@media (prefers-color-scheme:dark){:root{--bg:#15181e;--surface:#1d212a;--ink:#e6e8ec;--muted:#cbd5e1;--line:#313744;--accent:#b6a6e6;--accent-soft:#2a2540;--ok:#86efac;--ok-bg:#143322;--warn:#fcd34d;--warn-bg:#3c2a12;--code-bg:#2a303c;}}
-
-*{box-sizing:border-box;}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px;}
-nav{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px;}
-nav a{color:var(--accent);text-decoration:none;font-weight:600;}
-nav a:hover{text-decoration:underline;}
-h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;margin:0 0 10px;}
-h2{font-size:1.3rem;margin:34px 0 10px;}
-.lead{color:var(--muted);max-width:74ch;margin:0 0 16px;}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0 28px;}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
-.card .num{font-size:1.55rem;font-weight:700;color:var(--accent);}
-.card .lbl{font-size:0.86rem;color:var(--muted);}
-.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px;table-layout:auto;}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);}
-tr:last-child td{border-bottom:none;}
-th{background:var(--accent-soft);font-weight:600;font-size:13px;}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;color:var(--ink);background:var(--code-bg);padding:2px 5px;border-radius:4px;white-space:nowrap;}
-td.stmt-cell{min-width:220px;max-width:310px;}
-td.path-cell{min-width:190px;max-width:300px;}
-td.path-cell code{white-space:normal;overflow-wrap:break-word;display:inline-block;margin-bottom:2px;line-height:1.35;}
-td.path-cell code.sel-tok{white-space:nowrap;font-size:0.80em;}
-.sha-details{margin-top:3px;}
-.sha{color:var(--muted);font-size:0.84em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;display:inline-block;}
-.sha-full{display:block;margin-top:2px;font-size:0.78em;word-break:break-all;white-space:normal !important;}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;}
-.badge.ok{background:var(--ok-bg);color:var(--ok);}
-.badge.warn{background:var(--warn-bg);color:var(--warn);}
-.dag-wrap{margin:14px 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.dag-wrap svg{width:auto !important;max-width:min(100%,860px) !important;max-height:760px;height:auto !important;display:block;margin:0 auto;}
-@media (max-width:720px){.dag-wrap svg{min-width:600px;max-width:none !important;max-height:none;}}
-figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center;}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);}
-@media (max-width:640px){.wrap{padding:16px 14px 48px;}table{font-size:13px;}}
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf6; --ink: #292738; --muted: #585568; --accent: #15636b; --line: #d3cedb;
+  --paper: #fffefa; --tint: #efebf5; --spot: #644187; --warn: #9c3d14;
+}
+:root.stateport { --bg: #f7faff; --ink: #14213c; --muted: #465474; --accent: #194dc0; --line: #cbd9ed; --paper: #fff; --tint: #e6effc; --spot: #205ba4; }
+@media(prefers-color-scheme:dark) {
+  :root { --bg: #191824; --ink: #ece9fa; --muted: #c2c0d8; --accent: #9bdbdd; --line: #4a465d; --paper: #222133; --tint: #343148; --spot: #d4b8f5; --warn: #ffba97; }
+  :root.stateport { --bg: #121f3c; --ink: #f1f5ff; --muted: #c1cde3; --accent: #a7d2ff; --line: #405374; --paper: #1b2b4c; --tint: #273e61; --spot: #9dc9ff; }
+  .dag-wrap .edge path { stroke: var(--muted); }
+  .dag-wrap .edge polygon { stroke: var(--muted); fill: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.4rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.06rem/1.58 system-ui,sans-serif; }
+.wrap { width: min(94%, 68rem); margin: 0 auto; padding: 0 1.2rem 3rem; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .075em; }
+a:hover, a:active { color: var(--accent); text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: absolute; top: -9rem; left: 1rem; padding: .8rem 1rem; background: var(--paper); }
+.skip-link:focus { position: static; display: inline-block; margin: .65rem 1rem; transform: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.45rem; color: var(--muted); font-size: .96rem; }
+nav a, footer a, .source a, .topic a, .decision a, .quick { display: inline-block; padding-block: .4rem; }
+nav a:first-child { margin-right: auto; font-weight: 650; color: var(--ink); text-decoration: none; }
+header { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+h1,h2,h3 { font-family: Georgia,serif; font-weight: 600; line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
+h1 { margin: .45rem 0 1rem; font-size: clamp(2.2rem,4.6vw,3.8rem); }
+h2 { margin: 0 0 .85rem; font-size: clamp(1.7rem,3vw,2.1rem); }
+h3 { margin: 0; font-size: 1.32rem; }
+p { max-width: 70ch; margin: 0 0 .85rem; }
+.intro { padding: clamp(1.8rem,4vw,3.25rem) 0 2rem; }
+.kicker,.kind { font: 650 .8rem/1.5 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--spot); }
+.lead { font: 1.27rem/1.5 Georgia,serif; max-width: 58ch; }
+.intro .quick { font-size: .97rem; font-weight: 600; margin-right: 1.15rem; }
+section, footer { padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.reading { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: start; gap: 2.5rem; }
+.path { list-style: none; margin: 0; padding: 0; }
+.topic { display: grid; grid-template-columns: 2.55rem 1fr; align-items: baseline; padding-block: .9rem; }
+.topic + .topic { border-top: 1px solid var(--line); }
+.topic p,.source p,.decision p { margin: .3rem 0; }
+.dag-wrap { background: var(--paper); border: 1px solid var(--line); padding: 1.3rem .6rem 1rem; margin: 0; border-radius: .6rem; }
+.diagram { overflow: auto; padding: 4px; }
+.diagram svg { display: block; max-width: none; height: auto; margin-inline: auto; }
+.diagram a:focus-visible path,.diagram a:hover path { stroke: #1d4ed8; stroke-width: 3; }
+figcaption { font-size: .94rem; line-height: 1.5; padding: .75rem .45rem 0; text-align: center; color: var(--muted); }
+.source { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .5rem 2rem; border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1.3rem; }
+.source p { max-width: 52ch; }
+.source a,code,summary,.topic,.where { overflow-wrap: anywhere; }
+.where { min-width: 0; font-size: .96rem; }
+.where + .where { margin-top: .9rem; }
+.where a { font-weight: 600; }
+.kind { display: inline-block; margin-bottom: .15rem; }
+.warn { color: var(--warn); }
+code { font: .9em/1.65 ui-monospace,monospace; }
+summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; margin-block: .24rem; color: var(--accent); }
+.sha-full { display: block; background: var(--tint); padding: .8rem; user-select: all; border-radius: .25rem; }
+.checks > p,.decision p,footer { color: var(--muted); }
+.decision { max-width: 68ch; margin-top: 1.5rem; }
+footer { font-size: .96rem; }
+@media(max-width: 50rem) {
+  .wrap { width: 100%; padding-inline: 1.15rem; }
+  .reading,.source { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .topic { grid-template-columns: 2.05rem 1fr; }
+  .intro,section { padding-block: 1.65rem; }
+  nav { gap: .15rem 1rem; }
+  nav a:first-child { flex-basis: 100%; }
+  .dag-wrap { max-width: 29rem; width: 100%; margin-inline: auto; }
+}
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: black; font-size: 11pt; }
+  a,.kind,.decision p,.checks > p,footer { color: black; }
+  nav,.skip-link,.quick { display: none; }
+  .source,.topic,figure,.decision { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
-  <nav><a href="../">← Hub home</a><a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a><a href="https://lennertvhoy.github.io/field-notes/">Field notes</a><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a></nav>
-  <header>
-    <h1>lennertvhoy.github.io — Reference &amp; Provenance</h1>
-    <p class="lead">lennertvhoy.github.io is the central directory linking practical guides, browser labs, field notes, and local tools on AI-assisted software work.</p>
-    <p class="lead">This is a <strong>Tier-1 Reference</strong> page — meaning it is generated automatically from source files and YAML records with zero AI-written prose. Use it to check three things: <strong>what to read first</strong> (the prerequisite graph below), <strong>where each documented claim comes from</strong> (source file, field or code symbol, and SHA-256 fingerprint hash; tap or click any abbreviated hash to reveal the full value), and <strong>whether a claim is outdated</strong> (status <code>fresh</code> matches the current file; any other status flags drift). Content is grouped into the four <strong>Di&aacute;taxis</strong> documentation modes: <em>tutorial</em> (guided practice), <em>howto</em> (task steps), <em>reference</em> (lookup tables like this page), and <em>explanation</em> (concepts and reasons). Short design decision records (micro-ADRs) record why key choices were made.</p>
-  </header>
-
-  <section class="meta-grid" aria-label="Reference summary">
-    <div class="card"><div class="num">3</div><div class="lbl">Verified claims</div></div>
-    <div class="card"><div class="num">3</div><div class="lbl">General (teaching-safe)</div></div>
-    <div class="card"><div class="num">4</div><div class="lbl">Concept nodes</div></div>
-    <div class="card"><div class="num">1</div><div class="lbl">Micro-ADRs</div></div>
-    <div class="card"><div class="num">0</div><div class="lbl">Stale claims</div></div>
-  </section>
-
-  
-<section id="concept-dag">
-  <h2>Concept prerequisite order</h2>
-  <p class="lead">Generated deterministically from <code>concepts/*.yaml</code> with Graphviz <code>dot</code>. Arrows point from prerequisite to dependent concept.</p>
-  <figure class="dag-wrap">
-    <!-- Generated by graphviz version 16.1.2 (0)
- -->
-<!-- Title: ConceptDAG Pages: 1 -->
-<svg role="img"
- viewBox="0.00 0.00 523.00 169.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 150.91)">
-<title>ConceptDAG</title>
-<!-- hub&#45;guides -->
-<g id="node1" class="node">
-<title>hub&#45;guides</title>
-<g id="a_node1"><a xlink:href="https://lennertvhoy.github.io/Lenny_Guides/" xlink:title="Find symptom&#45;driven troubleshooting steps and multilingual guides.">
-<path fill="#dcfce7" stroke="#15803d" stroke-width="1.4" d="M277.84,-132.91C277.84,-132.91 160.42,-132.91 160.42,-132.91 154.42,-132.91 148.42,-126.91 148.42,-120.91 148.42,-120.91 148.42,-99.12 148.42,-99.12 148.42,-93.12 154.42,-87.12 160.42,-87.12 160.42,-87.12 277.84,-87.12 277.84,-87.12 283.84,-87.12 289.84,-93.12 289.84,-99.12 289.84,-99.12 289.84,-120.91 289.84,-120.91 289.84,-126.91 283.84,-132.91 277.84,-132.91"/>
-<text xml:space="preserve" text-anchor="middle" x="219.13" y="-112.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Guides &amp; Diagnostics</text>
-<text xml:space="preserve" text-anchor="middle" x="219.13" y="-98.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[howto]</text>
-</a>
-</g>
-</g>
-<!-- hub&#45;labs -->
-<g id="node2" class="node">
-<title>hub&#45;labs</title>
-<g id="a_node2"><a xlink:href="https://lennertvhoy.github.io/Lenny_Guides/interactive/" xlink:title="Test concepts directly by changing inputs and inspecting real outputs.">
-<path fill="#fef3c7" stroke="#b45309" stroke-width="1.4" d="M475.01,-132.91C475.01,-132.91 341.84,-132.91 341.84,-132.91 335.84,-132.91 329.84,-126.91 329.84,-120.91 329.84,-120.91 329.84,-99.12 329.84,-99.12 329.84,-93.12 335.84,-87.12 341.84,-87.12 341.84,-87.12 475.01,-87.12 475.01,-87.12 481.01,-87.12 487.01,-93.12 487.01,-99.12 487.01,-99.12 487.01,-120.91 487.01,-120.91 487.01,-126.91 481.01,-132.91 475.01,-132.91"/>
-<text xml:space="preserve" text-anchor="middle" x="408.42" y="-112.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Interactive Browser Labs</text>
-<text xml:space="preserve" text-anchor="middle" x="408.42" y="-98.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[tutorial]</text>
-</a>
-</g>
-</g>
-<!-- hub&#45;guides&#45;&gt;hub&#45;labs -->
-<g id="edge2" class="edge">
-<title>hub&#45;guides&#45;&gt;hub&#45;labs</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M290.4,-110.02C299.9,-110.02 309.74,-110.02 319.5,-110.02"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="319.25,-112.82 327.25,-110.02 319.25,-107.22 319.25,-112.82"/>
-</g>
-<!-- hub&#45;orientation -->
-<g id="node3" class="node">
-<title>hub&#45;orientation</title>
-<g id="a_node3"><a xlink:href="../" xlink:title="Choose between essays, practical guides, interactive labs, and lookup references.">
-<path fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" d="M96.42,-92.91C96.42,-92.91 12,-92.91 12,-92.91 6,-92.91 0,-86.91 0,-80.91 0,-80.91 0,-59.12 0,-59.12 0,-53.12 6,-47.12 12,-47.12 12,-47.12 96.42,-47.12 96.42,-47.12 102.42,-47.12 108.42,-53.12 108.42,-59.12 108.42,-59.12 108.42,-80.91 108.42,-80.91 108.42,-86.91 102.42,-92.91 96.42,-92.91"/>
-<text xml:space="preserve" text-anchor="middle" x="54.21" y="-72.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Start at the Hub</text>
-<text xml:space="preserve" text-anchor="middle" x="54.21" y="-58.62" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[explanation]</text>
-</a>
-</g>
-</g>
-<!-- hub&#45;orientation&#45;&gt;hub&#45;guides -->
-<g id="edge1" class="edge">
-<title>hub&#45;orientation&#45;&gt;hub&#45;guides</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M109.01,-83.22C118.42,-85.53 128.39,-87.98 138.33,-90.42"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="137.48,-93.1 145.92,-92.29 138.81,-87.66 137.48,-93.1"/>
-</g>
-<!-- hub&#45;reference -->
-<g id="node4" class="node">
-<title>hub&#45;reference</title>
-<g id="a_node4"><a xlink:href="./" xlink:title="Inspect exact source selectors, SHA&#45;256 hashes, and recorded decisions.">
-<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" d="M270.34,-60.03C270.34,-60.03 167.92,-60.03 167.92,-60.03 161.92,-60.03 155.92,-54.03 155.92,-48.03 155.92,-48.03 155.92,-12 155.92,-12 155.92,-6 161.92,0 167.92,0 167.92,0 270.34,0 270.34,0 276.34,0 282.34,-6 282.34,-12 282.34,-12 282.34,-48.03 282.34,-48.03 282.34,-54.03 276.34,-60.03 270.34,-60.03"/>
-<text xml:space="preserve" text-anchor="middle" x="219.13" y="-39.99" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Tier&#45;1 Reference &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="219.13" y="-25.74" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Provenance</text>
-<text xml:space="preserve" text-anchor="middle" x="219.13" y="-11.49" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[reference]</text>
-</a>
-</g>
-</g>
-<!-- hub&#45;orientation&#45;&gt;hub&#45;reference -->
-<g id="edge3" class="edge">
-<title>hub&#45;orientation&#45;&gt;hub&#45;reference</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M109.01,-56.81C120.83,-53.91 133.52,-50.79 145.93,-47.74"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="146.33,-50.53 153.43,-45.9 145,-45.09 146.33,-50.53"/>
-</g>
-</g>
-</svg>
-    <figcaption>Inlined SVG (never <code>&lt;img&gt;</code>) checked against desktop 11&nbsp;px and mobile 10&nbsp;px font floors.</figcaption>
-  </figure>
-</section>
-
-
-  <section id="concepts">
-    <h2>Concept inventory (Di&aacute;taxis modes)</h2>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th>ID</th><th>Title</th><th>Quadrant</th><th>Prerequisites</th><th>Bound claims</th><th>Learning objective</th></tr></thead>
-      <tbody><tr><td><code>hub-orientation</code></td><td><a href="../">Start at the Hub</a></td><td><code>explanation</code></td><td>&mdash;</td><td><code>clm-hub-002</code></td><td>Choose between essays, practical guides, interactive labs, and lookup references.</td></tr><tr><td><code>hub-guides</code></td><td><a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides &amp; Diagnostics</a></td><td><code>howto</code></td><td><code>hub-orientation</code></td><td><code>clm-hub-001</code></td><td>Find symptom-driven troubleshooting steps and multilingual guides.</td></tr><tr><td><code>hub-labs</code></td><td><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Browser Labs</a></td><td><code>tutorial</code></td><td><code>hub-guides</code></td><td><code>clm-hub-001</code></td><td>Test concepts directly by changing inputs and inspecting real outputs.</td></tr><tr><td><code>hub-reference</code></td><td><a href="./">Tier-1 Reference &amp; Provenance</a></td><td><code>reference</code></td><td><code>hub-orientation</code></td><td><code>clm-hub-001</code>, <code>clm-hub-002</code>, <code>clm-hub-003</code></td><td>Inspect exact source selectors, SHA-256 hashes, and recorded decisions.</td></tr></tbody>
-    </table>
-    </div>
-  </section>
-
-  <section id="claims">
-    <h2>Claim provenance table</h2>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th>Claim ID</th><th>Statement</th><th>Kind</th><th>Scope</th><th>Status</th><th>Source selector &amp; hash</th><th>ADR</th></tr></thead>
-      <tbody><tr><td><code>clm-hub-001</code></td><td class="stmt-cell">The ecosystem index tracks site metadata, diagnostics, featured guides, labs, and tools in public-index.json.</td><td><code>fact</code></td><td><code>general</code></td><td><span class="badge ok">fresh</span></td><td class="path-cell"><code>public-index.json</code><br><code class="sel-tok">schema_version</code><br><code class="sel-tok">counts</code><details class="sha-details"><summary class="sha">sha:a1933b4c46</summary><code class="sha-full">a1933b4c46c3c9fd485d7709a9dceab279acb7af46476c5587155ce687eafbde</code></details></td><td class="path-cell"><code>docs/adr/0001-diataxis-ecosystem-split.yaml</code></td></tr><tr><td><code>clm-hub-002</code></td><td class="stmt-cell">Shared cross-site navigation defines four top-level sections: Writing, Guides, Labs, and Tools.</td><td><code>invariant</code></td><td><code>general</code></td><td><span class="badge ok">fresh</span></td><td class="path-cell"><code>navigation.json</code><br><code class="sel-tok">schema_version</code><br><code class="sel-tok">nav_version</code><br><code class="sel-tok">sections.id</code><details class="sha-details"><summary class="sha">sha:eeac4dd643</summary><code class="sha-full">eeac4dd64329c15e59c48385f4df8fd3d2c60cc93f3a6f5dc31683cc527480cf</code></details></td><td class="path-cell"><code>docs/adr/0001-diataxis-ecosystem-split.yaml</code></td></tr><tr><td><code>clm-hub-003</code></td><td class="stmt-cell">The Layer 8.5 explainer keeps diagram labels at or above 11 px on desktop and scrolls horizontally on phones instead of shrinking text.</td><td><code>invariant</code></td><td><code>general</code></td><td><span class="badge ok">fresh</span></td><td class="path-cell"><code>layer-8-5/styles.css</code><br><code class="sel-tok">fig-card</code><br><code class="sel-tok">min-width</code><details class="sha-details"><summary class="sha">sha:8eb4e1aaa4</summary><code class="sha-full">8eb4e1aaa46ea453f737884491cf5664ccd80b7f04a58b3afce827ef0ad0f0de</code></details></td><td class="path-cell">&mdash;</td></tr></tbody>
-    </table>
-    </div>
-  </section>
-
-  
-<section id="adrs">
-  <h2>Recorded design decisions (micro-ADRs)</h2>
-  <div class="table-scroll">
-  <table>
-    <thead><tr><th>ID</th><th>Decision</th><th>Rejected alternative</th><th>Failure prevented</th><th>Transferable</th></tr></thead>
-    <tbody><tr><td><code>0001-diataxis-ecosystem-split</code></td><td>Separate the hub&#x27;s deterministic Reference &amp; Provenance table from reading essays, guides, and browser labs.</td><td>Mixing machine-extracted provenance tables directly inside narrative landing pages.</td><td>Cognitive-mode conflict and per-commit prose thrash.</td><td><code>true</code></td></tr></tbody>
-  </table>
+<header><nav aria-label="Related pages"><a class="" href="../">← Home</a><a class="" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a><a class="" href="https://lennertvhoy.github.io/field-notes/">Field notes</a><a class="" href="https://lennertvhoy.github.io/StatePort-Site/">Review AI edits with StatePort</a></nav></header>
+<main id="main" tabindex="-1">
+  <div class="intro">
+    <div class="kicker">Lennert Van Hoyweghen</div>
+    <h1>Reading paths and sources</h1>
+    <p class="lead">What should you check before trusting an AI assistant’s work? Pick a question to read about or try a test in your browser. The exercises need JavaScript and no account.</p>
+    <a class="quick" href="#concepts">Choose a topic</a>
+    <a class="quick" href="#claims">Check the sources</a>
   </div>
-</section>
+  <section class="reading" id="concepts">
+    <div><h2>Where to start</h2><ol class="path"><li class="topic" id="topic-hub-orientation"><span class="kind">01</span><div><h3><a class="" href="../#harness-benchmark-feature">What to check</a></h3><p>See how a quiz program passed the visible tests and missed a rule I had left out of the assignment.</p></div></li><li class="topic" id="topic-hub-guides"><span class="kind">02</span><div><h3><a class="" href="https://lennertvhoy.github.io/Lenny_Guides/">Find a guide</a></h3><p>Start with a symptom or follow four short examples about what an assistant might miss.</p></div></li><li class="topic" id="topic-hub-labs"><span class="kind">03</span><div><h3><a class="" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Try a browser lab</a></h3><p>Change a test and see if it catches a missing order. You can also compare study schedules, chat costs or mouse settings.</p></div></li><li class="topic" id="topic-hub-reference"><span class="kind">04</span><div><h3><a class="" href="index.html#claims">Check this directory</a></h3><p>Inspect the navigation, counts and diagram settings that the pages use.</p></div></li></ol></div>
+    <div id="concept-dag"><figure class="dag-wrap"><div class="diagram"><svg role="group" viewBox="0.00 0.00 152.00 313.00" xmlns="http://www.w3.org/2000/svg" width="152.00" height="313.00" aria-label="Lennert Van Hoyweghen reading paths">
+<title>Lennert Van Hoyweghen reading paths</title><desc>Arrows point from each prerequisite to the topic that needs it.</desc><g class="graph" transform="scale(1 1) rotate(0) translate(10.8 302.67)">
+<g class="node">
+<title>hub-guides</title>
+<a href="https://lennertvhoy.github.io/Lenny_Guides/" aria-label="Find a guide. First learn What to check"><title>Start with a symptom or follow four short examples about what an assistant might miss.</title><path fill="#dcfce7" stroke="#15803d" stroke-width="1.4" d="M105.79,-216.09C105.79,-216.09 24.38,-216.09 24.38,-216.09 18.38,-216.09 12.37,-210.09 12.37,-204.09 12.37,-204.09 12.37,-179.31 12.37,-179.31 12.37,-173.31 18.37,-167.31 24.37,-167.31 24.37,-167.31 105.79,-167.31 105.79,-167.31 111.79,-167.31 117.79,-173.31 117.79,-179.31 117.79,-179.31 117.79,-204.09 117.79,-204.09 117.79,-210.09 111.79,-216.09 105.79,-216.09" />
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-194.15" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#1e293b">Find a guide</text>
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-178.4" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">How-to guide</text>
+</a></g>
+
+<g class="node">
+<title>hub-labs</title>
+<a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/" aria-label="Try a browser lab. First learn Find a guide"><title>Change a test and see if it catches a missing order. You can also compare study schedules, chat costs or mouse settings.</title><path fill="#fef3c7" stroke="#b45309" stroke-width="1.4" d="M118.17,-48.78C118.17,-48.78 12,-48.78 12,-48.78 6,-48.78 0,-42.78 0,-36.78 0,-36.78 0,-12 0,-12 0,-6 6,0 12,0 12,0 118.17,0 118.17,0 124.17,0 130.17,-6 130.17,-12 130.17,-12 130.17,-36.78 130.17,-36.78 130.17,-42.78 124.17,-48.78 118.17,-48.78" />
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-26.84" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#1e293b">Try a browser lab</text>
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-11.09" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Tutorial</text>
+</a></g>
+
+<g class="edge" aria-hidden="true">
+<title>hub-guides-&gt;hub-labs</title>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M35.91,-166.73C28.7,-159.12 21.94,-150.1 18.08,-140.31 7.57,-113.63 7.57,-102.46 18.08,-75.78 20.8,-68.89 24.95,-62.39 29.68,-56.49" />
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="31.46,-58.7 34.62,-50.84 27.24,-55.02 31.46,-58.7" />
+</g>
+
+<g class="node">
+<title>hub-reference</title>
+<a href="index.html#claims" aria-label="Check this directory. First learn What to check"><title>Inspect the navigation, counts and diagram settings that the pages use.</title><path fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" d="M97.54,-140.31C97.54,-140.31 32.62,-140.31 32.62,-140.31 26.62,-140.31 20.62,-134.31 20.62,-128.31 20.62,-128.31 20.62,-87.78 20.62,-87.78 20.62,-81.78 26.62,-75.78 32.62,-75.78 32.62,-75.78 97.54,-75.78 97.54,-75.78 103.54,-75.78 109.54,-81.78 109.54,-87.78 109.54,-87.78 109.54,-128.31 109.54,-128.31 109.54,-134.31 103.54,-140.31 97.54,-140.31" />
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-118.37" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#1e293b">Check this</text>
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-102.62" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#1e293b">directory</text>
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-86.87" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Reference</text>
+</a></g>
 
 
-  <footer>
-    Built deterministically (automatically generated reference, zero AI prose) on 2027-01-01 02:58 UTC.
-    Machine-readable export (including full SHA-256 hashes): <a href="reference.json"><code>reference.json</code></a>.
-    Di&aacute;taxis mode: <code>reference</code>.
-  </footer>
+<g class="node">
+<title>hub-orientation</title>
+<a href="../#harness-benchmark-feature" aria-label="What to check"><title>See how a quiz program passed the visible tests and missed a rule I had left out of the assignment.</title><path fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" d="M109.17,-291.87C109.17,-291.87 21,-291.87 21,-291.87 15,-291.87 9,-285.87 9,-279.87 9,-279.87 9,-255.09 9,-255.09 9,-249.09 15,-243.09 21,-243.09 21,-243.09 109.17,-243.09 109.17,-243.09 115.17,-243.09 121.17,-249.09 121.17,-255.09 121.17,-255.09 121.17,-279.87 121.17,-279.87 121.17,-285.87 115.17,-291.87 109.17,-291.87" />
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-269.93" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#1e293b">What to check</text>
+<text xml:space="preserve" text-anchor="middle" x="65.08" y="-254.18" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Explanation</text>
+</a></g>
+
+<g class="edge" aria-hidden="true">
+<title>hub-orientation-&gt;hub-guides</title>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M65.08,-242.73C65.08,-237.52 65.08,-231.9 65.08,-226.38" />
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="67.89,-226.63 65.09,-218.63 62.29,-226.63 67.89,-226.63" />
+</g>
+
+<g class="edge" aria-hidden="true">
+<title>hub-orientation-&gt;hub-reference</title>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M100.9,-242.4C109.05,-235 116.61,-226.13 121.08,-216.09 129.91,-196.29 129.18,-187.42 121.08,-167.31 118.42,-160.69 114.6,-154.4 110.19,-148.57" />
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="112.38,-146.82 105.13,-142.43 108.06,-150.38 112.38,-146.82" />
+</g>
+
+</g>
+</svg></div><figcaption>Follow an arrow to the next topic. Select a title to open it.</figcaption></figure></div>
+  </section>
+  <section class="checks" id="claims">
+    <h2>Check the sources</h2>
+    <p>Each file has a digital fingerprint (SHA-256) for the part used here.
+    “Source unchanged” means that part matched the recorded fingerprint when this page was built.
+    Open the file to judge whether it supports the statement. A matching fingerprint alone cannot tell you that.</p>
+    <article class="source" id="clm-hub-001"><div><strong class="kind ">Source unchanged</strong><p>The directory counts troubleshooting entries, featured guides, browser labs and tools separately.</p></div><div><div class="where"><a class="" href="https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/public-index.json">public-index.json</a><details class="sha-details"><summary>Show selection and fingerprint</summary><p>The counts for each section of the directory.</p><code class="sha-full">6d039b90ed47cc916b3a2e52ca18eb7c3a2cd6b9f3a4578d16487e0e7bb824b3</code></details></div></div></article><article class="source" id="clm-hub-002"><div><strong class="kind ">Source unchanged</strong><p>The four main links are Writing, Guides, Labs and Tools.</p></div><div><div class="where"><a class="" href="https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/navigation.json">navigation.json</a><details class="sha-details"><summary>Show selection and fingerprint</summary><p>The names and identifiers of the four navigation links.</p><code class="sha-full">0638c46063b9459eff861839888fc2f39d2550ce87042cff861dd62402715343</code></details></div></div></article><article class="source" id="clm-hub-003"><div><strong class="kind ">Source unchanged</strong><p>The permissions diagram has a minimum width. On a narrow screen, you can scroll across it to read the labels.</p></div><div><div class="where"><a class="" href="https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/layer-8-5/styles.css">layer-8-5/styles.css</a><details class="sha-details"><summary>Show selection and fingerprint</summary><p>The rules that set the diagram width and allow sideways scrolling.</p><code class="sha-full">bbac896d0dd30a91a4890915b365f73df522bd9eddffbec5a3877844aa9c2f20</code></details></div></div></article>
+  </section>
+  <section id="adrs"><h2>Why this approach?</h2><div class="decision"><p><strong>The homepage links to the experiments. This page lists the files behind the links and diagrams.</strong></p><p>Putting the file details on every card would make it harder to choose a starting point. Keeping them here lets you check the evidence without interrupting the introduction.</p><a class="" href="https://github.com/lennertvhoy/lennertvhoy.github.io/blob/main/docs/adr/0001-diataxis-ecosystem-split.yaml">Read the decision record</a></div></section>
+</main>
+<footer><a href="reference.json" download="reference.json">Download the source list and fingerprints (JSON)</a></footer>
 </div>
+
 </body>
 </html>

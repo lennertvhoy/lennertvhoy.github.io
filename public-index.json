@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2026-12-28T15:33:15Z",
+  "updated_at": "2027-01-01T09:44:00Z",
   "checked_at": "2026-12-28T15:33:15Z",
   "last_success_at": "2026-12-28T15:33:15Z",
   "site": {
@@ -28,276 +28,295 @@
   "diagnostics": [
     {
       "id": "rules-disappear-mid-session",
-      "symptom": "Rules disappear mid-session",
+      "symptom": "The assistant forgets an instruction",
       "aliases": [
         "Rules vanish mid-session",
         "agent forgets earlier decisions",
         "instructions ignored",
         "constraints dropped after compaction",
-        "context drift"
+        "context drift",
+        "Rules disappear mid-session"
       ],
-      "cause": "Long chat history pushes prose rules out of active context; only automated git or host-level agent hooks survive turn 20+.",
-      "first_test": "Replay the same task with host-level enforcement hooks toggled off vs. on.",
+      "cause": "A rule may be lost when a conversation is shortened or an earlier instruction drops out of view.",
+      "first_test": "Ask the assistant to start each task with TODO. Add a task later in the chat. Does the new line still start with TODO?",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#hooks",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/"
     },
     {
       "id": "tiny-edit-huge-context",
-      "symptom": "Tiny edit consumes huge context",
+      "symptom": "A small edit uses up a lot of your allowance",
       "aliases": [
         "Quota vanishing fast",
         "burning tokens",
         "context burn",
         "5h window hit 90%",
         "subagent fanout spike",
-        "cost explosion"
+        "cost explosion",
+        "Tiny edit consumes huge context"
       ],
-      "cause": "Long chats resend full history on every turn (quadratic token growth) and parallel workers overshoot stale quota meters.",
-      "first_test": "Compare resent (uncached) input tokens against newly generated output tokens.",
+      "cause": "The assistant may be resending the full conversation or large files for each reply.",
+      "first_test": "Repeat the edit in a new chat with a short summary. Compare the amount of input and check whether the result still works.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/#resends",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/"
     },
     {
       "id": "consultant-demands-repo",
-      "symptom": "Isolated review model asks for full repo access",
+      "symptom": "A reviewer asks for access to all the code",
       "aliases": [
         "zero-tool review",
         "sanitized brief",
         "model routing",
         "local model vs frontier",
-        "expensive model wasted on mechanical chores"
+        "expensive model wasted on mechanical chores",
+        "Isolated review model asks for full repo access"
       ],
-      "cause": "A zero-tool review model stalls when the brief omits concrete schemas, boundaries, or measurements needed to judge the design.",
-      "first_test": "Check whether your sanitized architecture brief included exact schemas, constraints, and measurements.",
+      "cause": "A review can stall when the question omits a relevant constraint, data format or measurement.",
+      "first_test": "Ask which fact is missing. Give a small invented input and the expected result. Can the reviewer now explain the decision?",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/#zero-tool",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/"
     },
     {
       "id": "green-dashboard-stuck-queue",
-      "symptom": "Dashboard is green while approved tasks sit stuck",
+      "symptom": "The dashboard looks healthy but approved jobs wait",
       "aliases": [
         "stuck queue",
         "anti-stall",
         "agent stalls behind unrequested gates",
         "dry run by default",
-        "shadow mode"
+        "shadow mode",
+        "Dashboard is green while approved tasks sit stuck"
       ],
-      "cause": "Daemon liveness checks stay green even when unrequested gates, broken routing, or silent scheduling failures block approved work.",
-      "first_test": "Measure oldest approved wait age and 7-day completed job count instead of daemon liveness.",
+      "cause": "A running scheduler can report success while a particular job is still waiting.",
+      "first_test": "Compare the oldest approved wait with the number of verified results since midnight UTC (Coordinated Universal Time). A growing wait can hide a stalled task.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/#anti-stall-metrics",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/"
     },
     {
       "id": "chat-looping-after-two-fixes",
-      "symptom": "Chat keeps looping after two failed fix attempts",
+      "symptom": "Two attempted fixes leave the same error",
       "aliases": [
         "fresh eyes",
         "fix loop",
         "longer prompts produce worse agent steering",
         "prompt bloat",
-        "wall of text prompt"
+        "wall of text prompt",
+        "Chat keeps looping after two failed fix attempts"
       ],
-      "cause": "Earlier wrong guesses stay in chat history and anchor the model into repeating variations of the same broken patch.",
-      "first_test": "Stop patching in the same thread and hand only the raw error log and relevant file paths to a fresh zero-history session.",
+      "cause": "An early guess can keep shaping later fixes even after the evidence changes.",
+      "first_test": "Give a fresh session the error and a small example with private details removed. Ask which observation would rule out the first explanation.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/field-prompting-techniques/#6-fresh-eyes-escalation",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/"
     },
     {
       "id": "green-locally-broken-remotely",
-      "symptom": "Green locally, broken remotely",
+      "symptom": "It works on my machine but fails for someone else",
       "aliases": [
         "works on my machine",
         "stale remote",
         "clean clone mismatch",
-        "untracked file missing"
+        "untracked file missing",
+        "Green locally, broken remotely"
       ],
-      "cause": "Local uncommitted files, untracked assets, or unpushed commits pass tests in the working tree while the remote branch is missing them.",
-      "first_test": "Compare the remote commit SHA and file list against a fresh clean clone.",
+      "cause": "A local file or installed dependency may never have reached the delivered copy.",
+      "first_test": "Get a fresh copy of the same version and follow the setup instructions. Note the first missing file, dependency or setting.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#delivery",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/"
     },
     {
       "id": "valid-csv-fails-tests",
-      "symptom": "Valid CSV output fails tests",
+      "symptom": "A correct spreadsheet export fails a test",
       "aliases": [
         "brittle assertions",
         "csv quoting test failure",
         "Tests green, bug shipped",
-        "mutation testing"
+        "mutation testing",
+        "Valid CSV output fails tests"
       ],
-      "cause": "Tests assert one exact serialization string instead of validating RFC-compliant parsed data across valid quoting styles.",
-      "first_test": "Run the assertion against both minimal-quoting and always-quoted valid CSV outputs.",
+      "cause": "A test may require one exact spelling of the file when the task only requires the same values.",
+      "first_test": "Try two valid comma-separated files (CSV), one with quotes around every value. If only one passes, check whether the task actually requires that exact format.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/#brittleness",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
     },
     {
       "id": "two-reviewers-miss-defect",
-      "symptom": "Two reviewers miss the identical defect",
+      "symptom": "Two reviewers miss the same mistake",
       "aliases": [
         "Tests green, bug shipped",
         "correlated verifier",
         "agent wrote its own tests",
         "mock passed real path broke",
         "false green ci",
-        "anchoring bias"
+        "anchoring bias",
+        "Two reviewers miss the identical defect"
       ],
-      "cause": "Reviewers anchored on the same summary, model context, or fixture inherit the author's exact blind spots.",
-      "first_test": "Check whether both reviewers read the same narrative or fixture instead of inspecting artifacts independently.",
+      "cause": "Both reviewers may have relied on the same explanation or example.",
+      "first_test": "Let someone check the finished work against the original request without seeing the first review. Compare what each reviewer tested.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#anchoring",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
     },
     {
       "id": "test-runner-silently-skips-tests",
-      "symptom": "Test runner exits green while silently skipping new tests",
+      "symptom": "The test suite passes even when a new test should fail",
       "aliases": [
         "skipped tests",
         "false green test runner",
         "0 tests collected",
-        "red test check"
+        "red test check",
+        "Test runner exits green while silently skipping new tests"
       ],
-      "cause": "Filename conventions, test filters, or missing discovery config cause the runner to report success without executing the new file.",
-      "first_test": "Plant one deliberately failing assertion in the new test file and confirm your exact test command actually fails.",
+      "cause": "The command may skip a file because of its name, location or a filter.",
+      "first_test": "In a disposable copy, make the new test fail on purpose. Run the usual command. If that failure never appears, check which tests ran. Undo the change.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/#test-runner-check",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
     },
     {
       "id": "public-page-confuses-cold-reader",
-      "symptom": "Public README, guide, or diagram confuses a first-time reader",
+      "symptom": "A new reader gets lost in a guide",
       "aliases": [
         "cold reader",
         "undefined acronyms",
         "insider jargon",
-        "documentation audit"
+        "documentation audit",
+        "Public README, guide, or diagram confuses a first-time reader"
       ],
-      "cause": "Assumed prior context leaves project names, acronyms, OS requirements, or local paths unexplained to someone landing directly on the page.",
-      "first_test": "Run a zero-context cold-reader check for undefined acronyms, missing prerequisites, unrunnable commands, and private tool leaks.",
+      "cause": "The introduction may assume knowledge the reader has no reason to have.",
+      "first_test": "Hand someone the page without an introduction. Ask what it helps them do, what they need and how they will recognise success. Note the first guess.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/"
     },
     {
       "id": "duplicate-outbound-send-after-crash",
-      "symptom": "Agent crashes mid-request and risks sending duplicate messages or API writes",
+      "symptom": "An interrupted request might be sent twice",
       "aliases": [
         "duplicate send",
         "idempotency key",
         "crash-safe outbox",
-        "NEEDS_CHECK"
+        "NEEDS_CHECK",
+        "Agent crashes mid-request and risks sending duplicate messages or API writes"
       ],
-      "cause": "Retrying an external side effect after an ambiguous crash without an outbox state and idempotency key duplicates messages or mutations.",
-      "first_test": "Inspect rows stuck in NEEDS_CHECK and verify remote state read-only inside the key retention window before any retry.",
+      "cause": "The recipient may have accepted the request before the reply was lost.",
+      "first_test": "Look up the original reference at the receiving end without sending anything again. If you cannot tell whether it arrived, keep the status unknown.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/#crash-safe-outbox",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/"
     },
     {
       "id": "gui-launches-invisibly",
-      "symptom": "GUI agent window opens invisibly or steals desktop focus",
+      "symptom": "An app opens on the wrong desktop",
       "aliases": [
         "headless desktop",
         "focus stolen",
         "nested hyprland",
-        "wayland display"
+        "wayland display",
+        "GUI agent window opens invisibly or steals desktop focus"
       ],
-      "cause": "Mismatched Wayland or Hyprland environment variables route GUI agent windows onto the live desktop or an unrendered workspace.",
-      "first_test": "Inspect WAYLAND_DISPLAY and HYPRLAND_INSTANCE_SIGNATURE to confirm which compositor receives the window.",
+      "cause": "The launcher may still be connected to the desktop you are using.",
+      "first_test": "On Linux, compare the display name used by the launcher with the one for the separate desktop. They should match before the assistant opens a window.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/#display",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/"
     },
     {
       "id": "gpu-remains-idle",
-      "symptom": "Local AMD GPU (Linux/ROCm) remains idle or hits VRAM contention",
+      "symptom": "A local model leaves the graphics card idle",
       "aliases": [
         "Local GPU service hangs or starves desktop VRAM",
         "rocm oom",
         "vram leak",
         "gpu tts freezes",
-        "amd rocm crash"
+        "amd rocm crash",
+        "Local AMD GPU (Linux/ROCm) remains idle or hits VRAM contention"
       ],
-      "cause": "Missing ROCm device visibility or always-on GPU daemons holding gigabytes of VRAM leave inference on CPU or starve desktop workloads.",
-      "first_test": "Check rocminfo GPU devices and free GPU memory under /sys/class/drm/card*/device/mem_info_vram_*.",
+      "cause": "The model may be running on the main processor because the card is unavailable or its memory is full.",
+      "first_test": "On Linux with AMD’s ROCm software installed, run rocminfo. Check that the card appears and that enough video memory is free to load the model.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/#discovery",
       "lab_url": "https://github.com/lennertvhoy/rocm-gpu-tts"
     },
     {
       "id": "mcp-interactive-only",
-      "symptom": "MCP server works only in an interactive shell",
+      "symptom": "A tool only starts from a terminal",
       "aliases": [
         "mcp env missing",
         "stdio mcp fails",
         "krita-mcp",
-        "non-interactive PATH"
+        "non-interactive PATH",
+        "MCP server works only in an interactive shell"
       ],
-      "cause": "Non-interactive agent launchers inherit a stripped environment missing login-shell PATH entries or XDG_RUNTIME_DIR socket paths.",
-      "first_test": "Compare PATH and XDG_RUNTIME_DIR in the non-interactive launcher against your login shell.",
+      "cause": "The launcher and terminal can have different program search paths and session settings.",
+      "first_test": "Compare where the terminal and the launcher look for programs. If the launcher cannot find the command, check its search path first.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/#environment",
       "lab_url": "https://github.com/lennertvhoy/krita-mcp"
     },
     {
       "id": "cleanup-deleted-active-script-or-image",
-      "symptom": "Cleanup script deleted a rarely used script or container image still needed later",
+      "symptom": "Cleanup removed something I still need",
       "aliases": [
         "script quarantine",
         "auto-restoring stub",
         "tripwire",
-        "deleted container image"
+        "deleted container image",
+        "Cleanup script deleted a rarely used script or container image still needed later"
       ],
-      "cause": "Hard-deleting old utilities or unpinned images removes rarely run tools before a monthly or seasonal workflow invokes them.",
-      "first_test": "Check whether untouched scripts move to a 14-day quarantine with auto-restoring stubs and whether container images are checked against pinned digests.",
+      "cause": "Infrequent use does not establish that a file is safe to remove.",
+      "first_test": "Pause cleanup. Look for the last working copy in temporary storage or a backup. Test the restored copy separately before replacing anything.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/#quarantine-cleanup",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/"
     },
     {
       "id": "merge-broke-dirty-tree-or-combined-code",
-      "symptom": "Parallel agent merge clobbered dirty edits or broke combined code after a clean text merge",
+      "symptom": "Two changes work alone but fail together",
       "aliases": [
         "parallel git merge",
         "dirty tree clobbered",
         "merge-tree",
-        "compare-and-swap"
+        "compare-and-swap",
+        "Parallel agent merge clobbered dirty edits or broke combined code after a clean text merge"
       ],
-      "cause": "Merging directly in a shared working directory overwrites local edits, and conflict-free text merges can still break combined semantics.",
-      "first_test": "Build the merged tree with git merge-tree --write-tree, run full combined tests in a detached worktree, and advance the branch with compare-and-swap.",
+      "cause": "A clean text merge does not tell you how the two changes behave together.",
+      "first_test": "Keep your unfinished edits. Combine the two changes in a separate copy and run the test that passed on each version. Record the first difference.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/#object-store-merge",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/"
     },
     {
       "id": "secret-indexed-in-local-sqlite",
-      "symptom": "Deleted secret still shows up inside local SQLite search database",
+      "symptom": "A deleted value still appears in search",
       "aliases": [
         "sqlite secret leak",
         "wal checkpoint",
         "vacuum",
-        "fts5 secure delete"
+        "fts5 secure delete",
+        "Deleted secret still shows up inside local SQLite search database"
       ],
-      "cause": "SQLite DELETE leaves old bytes on free pages and in write-ahead log (WAL) files until the database is vacuumed and checkpointed.",
-      "first_test": "Delete the row, run VACUUM and PRAGMA wal_checkpoint(TRUNCATE), then scan the database and WAL files with strings.",
+      "cause": "Removing a search result does not necessarily remove every stored copy.",
+      "first_test": "Use an invented marker in a disposable copy of the search database. Remove the test entry, then check both the results and the stored files for that marker.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/#sqlite-vacuum",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/"
     },
     {
       "id": "students-equate-green-correctness",
-      "symptom": "Students equate green tests with correctness",
+      "symptom": "Students think a passing test proves the whole program works",
       "aliases": [
         "Tests green, bug shipped",
         "mutation survived",
         "weak assertions",
-        "classroom testing"
+        "classroom testing",
+        "Students equate green tests with correctness"
       ],
-      "cause": "Passing happy-path assertions give false confidence when nobody checks whether the suite fails on deliberate edge-case bugs.",
-      "first_test": "Count surviving mutants after running the test suite against deliberate injected bugs.",
+      "cause": "A single valid example leaves many ways for the program to fail.",
+      "first_test": "Try the basic test in the order lab. It accepts a file that has lost an order. Add a check that compares both rows and see which error it catches.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/#survivors",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/"
     },
     {
       "id": "demo-fails-student-machine",
-      "symptom": "Classroom demo fails on a student machine",
+      "symptom": "The classroom demo fails on another computer",
       "aliases": [
         "student setup broken",
         "offline classroom",
         "lab preflight",
-        "teaching checklist"
+        "teaching checklist",
+        "Classroom demo fails on a student machine"
       ],
-      "cause": "Instructor machines hide cached packages, global tools, and pre-existing config files that are missing on a clean student install.",
-      "first_test": "Replay the full lab sheet from an empty directory or fresh offline VM snapshot before class.",
+      "cause": "A saved setting or preinstalled program may be missing on the other computer.",
+      "first_test": "Try the worksheet on a clean practice machine without your saved settings. Record the first step that needs an extra file, account or connection.",
       "source_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/#preflight",
       "lab_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/"
     }
@@ -309,7 +328,7 @@
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/",
       "category": "software-testing",
-      "summary": "Catch a missing row when two orders share a customer number. The basic test detects none of eight planted bugs (0/8). Add check #7 in the mutation testing lab."
+      "summary": "A customer places two orders. The export keeps only the second. Change the tests until they catch the missing first order."
     },
     {
       "id": "context-burn-simulator",
@@ -317,7 +336,7 @@
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/",
       "category": "ai-quotas",
-      "summary": "Compare the cost of resending the full chat with restarting from a summary every 120 turns. The simulator shows how repeated history can make input grow with the square of the turn count and how parallel work uses up a shared quota."
+      "summary": "See how much text a long chat sends back to the model. Compare the cost with starting from a short summary."
     },
     {
       "id": "fsrs-readiness-visualizer",
@@ -325,7 +344,7 @@
       "url": "https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
       "category": "learning-fsrs",
-      "summary": "Compare cramming with spaced repetition over 365 days. The Free Spaced Repetition Scheduler (FSRS-5) uses 19 parameters to estimate your chance of recalling an answer."
+      "summary": "Spread the same number of reviews across a year or do them all at once. Compare the estimated chances of remembering the answer."
     },
     {
       "id": "wayland-raw-accel-benchmark",
@@ -333,7 +352,7 @@
       "url": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "guide_url": "https://lennertvhoy.github.io/wayland-raw-accel/",
       "category": "linux-input",
-      "summary": "Compare time on target with fixed sensitivity and a speed boost for fast swipes. This 3D aim benchmark accompanies the Wayland mouse acceleration tool. Live rounds need a desktop browser, mouse and keyboard."
+      "summary": "Compare time on target with fixed sensitivity and a speed boost for fast swipes. Explore the curve on a phone. Timed rounds need a desktop browser, mouse and keyboard."
     }
   ],
   "ai_agents_guide": {
@@ -517,9 +536,9 @@
     },
     {
       "id": "stateport-recovery",
-      "title": "What can StatePort do that a folder can’t?",
+      "title": "What can you recover after a crash?",
       "url": "https://lennertvhoy.github.io/stateport-recovery/",
-      "summary": "After a crash, how can you tell whether a paid order went through? Try a lesson without installing anything. StatePort runs study and project apps on your computer. In this proposal, a tutor can see a mistake five years later. A student confused the €12 saving with the €68 price of an €80 jacket.",
+      "summary": "Your laptop shuts down just after you order a lesson. Did the order go through? Try checking before you pay twice. This browser exercise illustrates a proposed feature for StatePort, an app that saves work on your computer.",
       "keywords": [
         "stateport",
         "studystate",
@@ -579,7 +598,7 @@
         "id": "harness-benchmark",
         "title": "Why Passing Tests Can Miss a Bug",
         "url": "https://lennertvhoy.github.io/field-notes/harness-benchmark/",
-        "summary": "Test only valid inputs and even a program that accepts everything can pass. In 36 of 138 completed cloud runs, the code passed the visible tests and failed a hidden check. My quiz test required unique attempt numbers. I’d left that rule out of the assignment.",
+        "summary": "If a quiz program accepts the same attempt number twice, who made the mistake? I found the rule in my hidden test. I’d left it out of the assignment.",
         "keywords": [
           "benchmark",
           "harness",
@@ -600,7 +619,7 @@
         "reading_time_minutes": 15,
         "audio_url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3",
         "audio_duration": "8:54",
-        "summary": "Even when an AI model runs privately on your own computer, its tools can still read local files or fetch web pages online through Tor (a network of relays). In an offline security audit of an invoicing app, the agent spotted all eight planted flaws plus one unexpected flaw while all ten normal tests stayed green, yet only three of five repairs passed every hidden check.",
+        "summary": "Follow a request for a manual through Tor, a network of relays. See what the website receives and what the AI model on your computer gets to read.",
         "keywords": [
           "tor",
           "local ai",
@@ -620,7 +639,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/ProjectState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/",
-      "summary": "Starter folder for resuming unfinished software work in a new chat. Save what broke, what was tried and the next step in plain files; illustrated with a sample app that runs from source yet fails after installation because a required file was left out (fixing it with a fresh assistant remains untested). Classroom reuse requires written permission first.",
+      "summary": "Hand a project to a new assistant without retelling the whole story. Record what broke, what you tried and the next check. The example app runs from source but fails after installation because a file is missing. A fresh assistant has yet to try the repair. Requires Git and Python 3.11–3.14. Classroom reuse requires written permission.",
       "stars": 1,
       "language": "Python",
       "pushed_at": "2026-12-26T08:54:32Z",
@@ -645,7 +664,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/StudyState_Template",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/",
-      "summary": "Record each attempt and plan when to practise again. The FSRS-5 scheduling model uses your recall history to space out reviews.",
+      "summary": "A correct answer with a hint tells you less than one you can explain unaided. Record which kind you gave and plan when to try again. Uses a local coding assistant, Git, Python 3.10+ and PyYAML.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-26T10:37:14Z",
@@ -670,7 +689,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/ResearchState_Template",
-      "summary": "Starter folder for finding regressions that a total score hides. When two versions both score 8/10 across ten test cases, comparing individual cases reveals that one failure was fixed while a previously passing case broke.",
+      "summary": "Two versions can both score 8 out of 10 and fail on different cases. Compare the results one by one to find the fix that came with a new bug. Requires Git and Python 3.11+.",
       "archived": false,
       "stars": 0,
       "language": "Python",
@@ -685,7 +704,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/CourseState_Template",
-      "summary": "Plan lessons around what students should be able to do. Match each learning goal to an exercise and a way to check it.",
+      "summary": "Would your test pass before anyone did the exercise? Run it on the starter files and the completed solution. If both pass, check whether you gave away the answer or tested the wrong thing. Requires Git and Python 3.11+.",
       "archived": false,
       "stars": 0,
       "language": "Python",
@@ -700,7 +719,7 @@
       "category": "ai-workflows",
       "stack": "Plain files",
       "url": "https://github.com/lennertvhoy/RunbookState_Template",
-      "summary": "Starter folder for checking a planned maintenance checklist (runbook) before touching protected files. The sample plan passes until it lists an edit to a protected configuration file. Because the checker inspects declared paths only, you still verify the real patch, approval and rollback yourself.",
+      "summary": "Check a maintenance plan before changing files. The example flags a proposed edit to a protected file. It can only check the steps you list, so compare them with the actual changes, permissions and recovery plan. Requires Git and Python 3.11+.",
       "archived": false,
       "stars": 0,
       "language": "Python",
@@ -740,7 +759,7 @@
       "stack": "Cisco Packet Tracer",
       "url": "https://github.com/lennertvhoy/Game_Center",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/",
-      "summary": "Build and test two networks of 256 addresses each in Cisco Packet Tracer. Connect one router and six switches, follow the cabling diagrams and check which computers can reach each other.",
+      "summary": "Connect two computers through a switch and test who can reach them. This lab uses Cisco Packet Tracer, a free network simulator that requires a Cisco account to download. You can read the sample settings in a browser.",
       "stars": 0,
       "language": null,
       "pushed_at": "2026-12-14T09:39:37Z",
@@ -787,7 +806,7 @@
       "stack": "Python",
       "url": "https://github.com/lennertvhoy/rocm-gpu-tts",
       "guide_url": "https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/",
-      "summary": "Read Dutch or English aloud on Linux using an AMD or NVIDIA graphics card. The service frees graphics memory when idle. Live speech can send text to online Edge if local speech fails and the optional client is installed. Use --engine gpu for local speech only.",
+      "summary": "Read Dutch or English text aloud on a Linux graphics card. For private text, use --engine gpu every time. Otherwise, if local speech fails, an optional speech client can send the text to Microsoft. Installing the Edge browser alone doesn’t install that client.",
       "stars": 0,
       "language": "Python",
       "pushed_at": "2026-12-26T10:37:25Z",
