@@ -2,67 +2,67 @@
  -->
 <!-- Title: ConceptDAG Pages: 1 -->
 <svg role="img"
- viewBox="0.00 0.00 543.00 174.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 155.91)">
+ viewBox="0.00 0.00 523.00 169.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 150.91)">
 <title>ConceptDAG</title>
 <!-- hub&#45;guides -->
 <g id="node1" class="node">
 <title>hub&#45;guides</title>
-<g id="a_node1"><a xlink:title="Find symptom&#45;driven troubleshooting steps and multilingual guides.">
-<path fill="#dcfce7" stroke="#15803d" stroke-width="1.4" d="M287.84,-137.91C287.84,-137.91 170.42,-137.91 170.42,-137.91 164.42,-137.91 158.42,-131.91 158.42,-125.91 158.42,-125.91 158.42,-104.12 158.42,-104.12 158.42,-98.12 164.42,-92.12 170.42,-92.12 170.42,-92.12 287.84,-92.12 287.84,-92.12 293.84,-92.12 299.84,-98.12 299.84,-104.12 299.84,-104.12 299.84,-125.91 299.84,-125.91 299.84,-131.91 293.84,-137.91 287.84,-137.91"/>
-<text xml:space="preserve" text-anchor="middle" x="229.13" y="-117.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Guides &amp; Diagnostics</text>
-<text xml:space="preserve" text-anchor="middle" x="229.13" y="-103.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[howto]</text>
+<g id="a_node1"><a xlink:href="https://lennertvhoy.github.io/Lenny_Guides/" xlink:title="Find symptom&#45;driven troubleshooting steps and multilingual guides.">
+<path fill="#dcfce7" stroke="#15803d" stroke-width="1.4" d="M277.84,-132.91C277.84,-132.91 160.42,-132.91 160.42,-132.91 154.42,-132.91 148.42,-126.91 148.42,-120.91 148.42,-120.91 148.42,-99.12 148.42,-99.12 148.42,-93.12 154.42,-87.12 160.42,-87.12 160.42,-87.12 277.84,-87.12 277.84,-87.12 283.84,-87.12 289.84,-93.12 289.84,-99.12 289.84,-99.12 289.84,-120.91 289.84,-120.91 289.84,-126.91 283.84,-132.91 277.84,-132.91"/>
+<text xml:space="preserve" text-anchor="middle" x="219.13" y="-112.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Guides &amp; Diagnostics</text>
+<text xml:space="preserve" text-anchor="middle" x="219.13" y="-98.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[howto]</text>
 </a>
 </g>
 </g>
 <!-- hub&#45;labs -->
 <g id="node2" class="node">
 <title>hub&#45;labs</title>
-<g id="a_node2"><a xlink:title="Test concepts directly by changing inputs and inspecting real outputs.">
-<path fill="#fef3c7" stroke="#b45309" stroke-width="1.4" d="M495.01,-137.91C495.01,-137.91 361.84,-137.91 361.84,-137.91 355.84,-137.91 349.84,-131.91 349.84,-125.91 349.84,-125.91 349.84,-104.12 349.84,-104.12 349.84,-98.12 355.84,-92.12 361.84,-92.12 361.84,-92.12 495.01,-92.12 495.01,-92.12 501.01,-92.12 507.01,-98.12 507.01,-104.12 507.01,-104.12 507.01,-125.91 507.01,-125.91 507.01,-131.91 501.01,-137.91 495.01,-137.91"/>
-<text xml:space="preserve" text-anchor="middle" x="428.42" y="-117.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Interactive Browser Labs</text>
-<text xml:space="preserve" text-anchor="middle" x="428.42" y="-103.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[tutorial]</text>
+<g id="a_node2"><a xlink:href="https://lennertvhoy.github.io/Lenny_Guides/interactive/" xlink:title="Test concepts directly by changing inputs and inspecting real outputs.">
+<path fill="#fef3c7" stroke="#b45309" stroke-width="1.4" d="M475.01,-132.91C475.01,-132.91 341.84,-132.91 341.84,-132.91 335.84,-132.91 329.84,-126.91 329.84,-120.91 329.84,-120.91 329.84,-99.12 329.84,-99.12 329.84,-93.12 335.84,-87.12 341.84,-87.12 341.84,-87.12 475.01,-87.12 475.01,-87.12 481.01,-87.12 487.01,-93.12 487.01,-99.12 487.01,-99.12 487.01,-120.91 487.01,-120.91 487.01,-126.91 481.01,-132.91 475.01,-132.91"/>
+<text xml:space="preserve" text-anchor="middle" x="408.42" y="-112.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Interactive Browser Labs</text>
+<text xml:space="preserve" text-anchor="middle" x="408.42" y="-98.61" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[tutorial]</text>
 </a>
 </g>
 </g>
 <!-- hub&#45;guides&#45;&gt;hub&#45;labs -->
 <g id="edge2" class="edge">
 <title>hub&#45;guides&#45;&gt;hub&#45;labs</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M300.52,-115.02C313.13,-115.02 326.42,-115.02 339.45,-115.02"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="339.38,-117.82 347.38,-115.02 339.38,-112.22 339.38,-117.82"/>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M290.4,-110.02C299.9,-110.02 309.74,-110.02 319.5,-110.02"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="319.25,-112.82 327.25,-110.02 319.25,-107.22 319.25,-112.82"/>
 </g>
 <!-- hub&#45;orientation -->
 <g id="node3" class="node">
 <title>hub&#45;orientation</title>
-<g id="a_node3"><a xlink:title="Choose between essays, practical guides, interactive labs, and lookup references.">
-<path fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" d="M96.42,-94.91C96.42,-94.91 12,-94.91 12,-94.91 6,-94.91 0,-88.91 0,-82.91 0,-82.91 0,-61.12 0,-61.12 0,-55.12 6,-49.12 12,-49.12 12,-49.12 96.42,-49.12 96.42,-49.12 102.42,-49.12 108.42,-55.12 108.42,-61.12 108.42,-61.12 108.42,-82.91 108.42,-82.91 108.42,-88.91 102.42,-94.91 96.42,-94.91"/>
-<text xml:space="preserve" text-anchor="middle" x="54.21" y="-74.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Start at the Hub</text>
-<text xml:space="preserve" text-anchor="middle" x="54.21" y="-60.62" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[explanation]</text>
+<g id="a_node3"><a xlink:href="../" xlink:title="Choose between essays, practical guides, interactive labs, and lookup references.">
+<path fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" d="M96.42,-92.91C96.42,-92.91 12,-92.91 12,-92.91 6,-92.91 0,-86.91 0,-80.91 0,-80.91 0,-59.12 0,-59.12 0,-53.12 6,-47.12 12,-47.12 12,-47.12 96.42,-47.12 96.42,-47.12 102.42,-47.12 108.42,-53.12 108.42,-59.12 108.42,-59.12 108.42,-80.91 108.42,-80.91 108.42,-86.91 102.42,-92.91 96.42,-92.91"/>
+<text xml:space="preserve" text-anchor="middle" x="54.21" y="-72.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Start at the Hub</text>
+<text xml:space="preserve" text-anchor="middle" x="54.21" y="-58.62" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[explanation]</text>
 </a>
 </g>
 </g>
 <!-- hub&#45;orientation&#45;&gt;hub&#45;guides -->
 <g id="edge1" class="edge">
 <title>hub&#45;orientation&#45;&gt;hub&#45;guides</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M108.98,-85.38C121.42,-88.48 134.93,-91.84 148.22,-95.14"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="147.5,-97.85 155.94,-97.06 148.85,-92.42 147.5,-97.85"/>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M109.01,-83.22C118.42,-85.53 128.39,-87.98 138.33,-90.42"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="137.48,-93.1 145.92,-92.29 138.81,-87.66 137.48,-93.1"/>
 </g>
 <!-- hub&#45;reference -->
 <g id="node4" class="node">
 <title>hub&#45;reference</title>
-<g id="a_node4"><a xlink:title="Inspect exact source selectors, SHA&#45;256 hashes, and recorded decisions.">
-<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" d="M280.34,-60.03C280.34,-60.03 177.92,-60.03 177.92,-60.03 171.92,-60.03 165.92,-54.03 165.92,-48.03 165.92,-48.03 165.92,-12 165.92,-12 165.92,-6 171.92,0 177.92,0 177.92,0 280.34,0 280.34,0 286.34,0 292.34,-6 292.34,-12 292.34,-12 292.34,-48.03 292.34,-48.03 292.34,-54.03 286.34,-60.03 280.34,-60.03"/>
-<text xml:space="preserve" text-anchor="middle" x="229.13" y="-39.99" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Tier&#45;1 Reference &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="229.13" y="-25.74" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Provenance</text>
-<text xml:space="preserve" text-anchor="middle" x="229.13" y="-11.49" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[reference]</text>
+<g id="a_node4"><a xlink:href="./" xlink:title="Inspect exact source selectors, SHA&#45;256 hashes, and recorded decisions.">
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" d="M270.34,-60.03C270.34,-60.03 167.92,-60.03 167.92,-60.03 161.92,-60.03 155.92,-54.03 155.92,-48.03 155.92,-48.03 155.92,-12 155.92,-12 155.92,-6 161.92,0 167.92,0 167.92,0 270.34,0 270.34,0 276.34,0 282.34,-6 282.34,-12 282.34,-12 282.34,-48.03 282.34,-48.03 282.34,-54.03 276.34,-60.03 270.34,-60.03"/>
+<text xml:space="preserve" text-anchor="middle" x="219.13" y="-39.99" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Tier&#45;1 Reference &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="219.13" y="-25.74" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">Provenance</text>
+<text xml:space="preserve" text-anchor="middle" x="219.13" y="-11.49" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#1e293b">[reference]</text>
 </a>
 </g>
 </g>
 <!-- hub&#45;orientation&#45;&gt;hub&#45;reference -->
 <g id="edge3" class="edge">
 <title>hub&#45;orientation&#45;&gt;hub&#45;reference</title>
-<path fill="none" stroke="#64748b" stroke-width="1.3" d="M108.98,-58.96C123.75,-55.37 140.03,-51.41 155.67,-47.61"/>
-<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="156.29,-50.35 163.4,-45.74 154.97,-44.9 156.29,-50.35"/>
+<path fill="none" stroke="#64748b" stroke-width="1.3" d="M109.01,-56.81C120.83,-53.91 133.52,-50.79 145.93,-47.74"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.3" points="146.33,-50.53 153.43,-45.9 145,-45.09 146.33,-50.53"/>
 </g>
 </g>
 </svg>

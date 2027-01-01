@@ -12,7 +12,7 @@ claim_ids: &id001
 - clm-hub-001
 learning_objective: Test concepts directly by changing inputs and inspecting real
   outputs.
-page_path: ../Lenny_Guides/interactive/
+page_path: https://lennertvhoy.github.io/Lenny_Guides/interactive/
 visual_plan:
   engine: graphviz
   purpose: Connect theory to practice
