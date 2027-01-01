@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "generated_at": "2026-12-14T13:15:00Z",
-  "updated_at": "2027-01-01T15:16:56Z",
+  "updated_at": "2027-01-01T17:02:00Z",
   "checked_at": "2026-12-28T15:33:15Z",
   "last_success_at": "2026-12-28T15:33:15Z",
   "site": {
@@ -619,7 +619,7 @@
         "reading_time_minutes": 15,
         "audio_url": "https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3",
         "audio_duration": "8:54",
-        "summary": "I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.",
+        "summary": "An AI agent on my gaming PC took about three minutes to check a small invoicing app I’d written for the test. It found a flaw I’d missed. Then I thought about how many other people already owned a PC like mine.",
         "keywords": [
           "tor",
           "local ai",

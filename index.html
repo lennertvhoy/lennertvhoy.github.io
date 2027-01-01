@@ -140,7 +140,7 @@
         <div class="story">
           <p class="eyebrow">Experiment <span aria-hidden="true">/</span> AI coding assistants</p>
           <h1 id="headline"><a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Why Passing Tests Can <em>Miss a Bug</em></a></h1>
-          <p class="lead">I asked an AI assistant to write a program that records quiz scores. It passed every test I gave it. Then I used the same attempt number twice, with a different score. I expected an error and got none. When I went looking for the rule, I found it in my hidden test. I’d left it out of the assignment.</p>
+          <p class="lead">I asked an AI assistant to write a program that records quiz scores. It passed every test it could see. My hidden test submitted two different scores under the same attempt number. I expected the program to reject the second one. When I went looking for that rule, I found it in my test. I’d left it out of the assignment.</p>
           <div class="story-links">
             <a class="read" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note <span aria-hidden="true">→</span></a>
             <a href="harness-benchmark/" lang="nl" hreflang="nl">Samenvatting [NL]</a>
@@ -250,9 +250,9 @@
         </li>
         <li id="card-tor-routed-agent">
           <div><h3><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">An Autonomous, Tor-Routed AI Agent on a Consumer GPU</a></h3>
-            <p>I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.</p>
+            <p>An AI agent on my gaming PC took about three minutes to check a small invoicing app I’d written for the test. It found a flaw I’d missed. Then I thought about how many other people already owned a PC like mine.</p>
             <details class="supplements"><summary>Sections and audio</summary>
-              <p>I used Tor, a network of relays, to see where a web request went. I disconnected the internet for the five tests on my invoicing app. Each time the agent found all eight flaws I’d planted. Only three repairs passed every hidden check.</p>
+              <p>I checked whether a web request went through Tor, a network of relays. I disconnected the internet for the five tests on my invoicing app. The agent found all eight planted flaws every time. Only three repairs passed every hidden check.</p>
               <div class="inline">
                 <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">What changed</a>
                 <a data-skip-depth="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">How the setup works</a>
@@ -574,6 +574,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20270101e" defer></script>
+  <script src="app.js?v=20270101f" defer></script>
 </body>
 </html>

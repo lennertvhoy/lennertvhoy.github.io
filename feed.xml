@@ -5,7 +5,7 @@
   <subtitle>See why a passing test can miss a broken rule. Catch a missing order in a browser lab, explore how AI uses context and decide what to delegate.</subtitle>
   <link href="https://lennertvhoy.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lennertvhoy.github.io/" rel="alternate" type="text/html"/>
-  <updated>2027-01-01T15:16:56Z</updated>
+  <updated>2027-01-01T17:02:00Z</updated>
   <author>
     <name>Lennert Van Hoyweghen</name>
     <uri>https://lennertvhoy.github.io/</uri>
@@ -18,7 +18,7 @@
     <link href="https://lennertvhoy.github.io/field-notes/harness-benchmark/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/harness-benchmark/" rel="related" hreflang="nl"/>
     <link href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html" rel="related" title="Methods and results"/>
-    <updated>2027-01-01T09:44:00Z</updated>
+    <updated>2027-01-01T17:02:00Z</updated>
     <category term="field-notes"/>
     <category term="benchmarks"/>
     <summary>If a quiz program accepts the same attempt number twice, who made the mistake? I found the rule in my hidden test. I’d left it out of the assignment.</summary>
@@ -125,9 +125,9 @@
     <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</title>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/" rel="alternate" type="text/html"/>
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
-    <updated>2027-01-01T15:16:56Z</updated>
+    <updated>2027-01-01T17:02:00Z</updated>
     <category term="deep-dive"/>
-    <summary>I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.</summary>
+    <summary>An AI agent on my gaming PC took about three minutes to check a small invoicing app I’d written for the test. It found a flaw I’d missed. Then I thought about how many other people already owned a PC like mine.</summary>
   </entry>
 
   <entry>

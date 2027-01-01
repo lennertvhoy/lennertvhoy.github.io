@@ -400,7 +400,7 @@
     {
       kind: "Field note",
       title: "An Autonomous, Tor-Routed AI Agent on a Consumer GPU",
-      subtitle: "I spent a year and a half trying to get a useful AI agent running on my gaming PC. When it found a flaw I’d missed in my own software, I started thinking about who else already owned a PC like mine.",
+      subtitle: "An AI agent on my gaming PC took about three minutes to check a small invoicing app I’d written for the test. It found a flaw I’d missed. Then I thought about how many other people already owned a PC like mine.",
       url: "https://lennertvhoy.github.io/field-notes/tor-routed-agent/",
       keywords: "tor tor-routed local AI agent see and send GPU field notes security audit autonomous consumer gaming PC patience"
     },
