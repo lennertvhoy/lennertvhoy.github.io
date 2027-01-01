@@ -127,7 +127,7 @@
     <link href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/tor-routed-agent-audio-v2.mp3" rel="related" type="audio/mpeg" title="Audio · 8:54"/>
     <updated>2026-12-26T10:15:38Z</updated>
     <category term="deep-dive"/>
-    <summary>Trace what a local model sees and what travels over the Tor network. In five separate offline audits of an invoicing app, the agent found all eight planted flaws every time. Three repairs passed all eight hidden checks.</summary>
+    <summary>Even when an AI model runs privately on your own computer, its tools can still read local files or fetch web pages online through Tor (a network of relays). In an offline security audit of an invoicing app, the agent spotted all eight planted flaws plus one unexpected flaw while all ten normal tests stayed green, yet only three of five repairs passed every hidden check.</summary>
   </entry>
 
   <entry>

@@ -130,39 +130,37 @@
     <div id="start">
       <div class="notebook-intro">
         <p>When I ask an AI assistant to do a job for me, I’m hoping to spend less time on it. The awkward part is that the work I hand over is often where I used to spot mistakes.</p>
-        <p>I keep this notebook of experiments I run at home &mdash; try the <a href="#labs">exercises</a> yourself, or start with the core question behind all of it: <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9"><strong>if AI can write the code, what stays human?</strong></a></p>
+        <p>I teach IT in Belgium and run these experiments at home, mostly with coding tasks because errors show up fast when a program has to run. Try the <a href="#labs">browser exercises</a> yourself, or start with the core question behind all of it: <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9"><strong>if AI can write the code, what stays human?</strong></a></p>
       </div>
       <div class="entry-points">
-        <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser. No account or installation needed.</p>
-        <a href="#audio-guide" class="listen-jump"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h2v8H5q-2 0-2-2Zm18 0q0-2-2-2h-2v8h2q2 0 2-2Z"/></svg> Listen · 1:14</a>
+        <p class="first-step">New to AI? <a href="https://lennertvhoy.github.io/Lenny_Guides/#your-first-experiment">Start the four-step introduction</a> in your browser to see what AI misses and how to check it. No account or installation needed.</p>
+        <a href="#audio-guide" class="listen-jump"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h2v8H5q-2 0-2-2Zm18 0q0-2-2-2h-2v8h2q2 0 2-2Z"/></svg> Site tour · 1:14</a>
       </div>
       <article id="harness-benchmark-feature" class="feature" aria-labelledby="headline">
         <div class="story">
-          <p class="eyebrow">Field note 02 <span aria-hidden="true">/</span> Coding agents</p>
+          <p class="eyebrow">Experiment <span aria-hidden="true">/</span> AI coding assistants</p>
           <h1 id="headline"><a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Why Passing Tests Can <em>Miss a Bug</em></a></h1>
-          <p class="lead">I asked an AI assistant to write a program to record quiz results. Every test I’d shown it used valid entries. Even a program that accepted everything could pass. When I used the same attempt number twice, the code accepted it. Only my hidden test said to reject it. I’d left that rule out of the assignment.</p>
+          <p class="lead">I asked an AI assistant to write a program to record quiz results. Every test I showed it used valid entries, so even a program that accepted everything could pass. When I submitted the same quiz attempt twice, the code recorded it again instead of rejecting it. Only a separate test I’d kept hidden caught that—because I’d forgotten to put the rule in the assignment.</p>
           <div class="story-links">
             <a class="read" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note <span aria-hidden="true">→</span></a>
             <a href="harness-benchmark/" lang="nl" hreflang="nl">Samenvatting [NL]</a>
           </div>
           <details class="trial" id="duplicate-rule">
-            <summary>Ignore or reject a repeat?</summary>
-            <p>If you only test valid entries, a program that accepts everything can pass. Try an invalid entry too. You can keep the example private, but the person or program doing the work needs to know what to reject.</p>
-            <p>Suppose the same quiz attempt arrives twice. Should the program quietly ignore the repeat or report an error?</p>
-            <p>Either choice could keep the count at one. Only rejection passes the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden check</a>. Try adding this sentence to the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assignment</a>.</p>
-            <p><em>“If an attempt number repeats, raise a <code>ValidationError</code>.”</em></p>
-            <p>Would that help? Run fresh trials with the same model, settings, task and tests. Change only that sentence and compare how often the duplicate check passes.</p>
+            <summary>Should a repeated quiz submission be ignored or rejected?</summary>
+            <p>Testing only valid entries lets a careless program pass. You can keep your exact test case private from the assistant, as long as the assignment states the behavior you expect.</p>
+            <p>When the same quiz attempt arrives twice, both ignoring it silently and rejecting it with an error prevent double counting. My hidden test required an error even though the assignment never said so—the clearest fix is to state that rule in plain English (in Python, raising a <code>ValidationError</code>).</p>
+            <p>You can compare the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">original assignment</a> and the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden duplicate check</a>. I have not yet run fresh trials with that sentence added, so how much it improves pass rates remains unmeasured.</p>
           </details>
         </div>
 
         <figure class="evidence">
           <div class="plot-labels">
-            <span>Software <b>5/104</b></span>
-            <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">Quizzes &amp; reviews <b>31/34</b></a>
+            <span>Software <b>5/104 failed</b></span>
+            <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">Quizzes &amp; reviews <b>31/34 failed</b></a>
           </div>
           <svg viewBox="0 0 500 125" role="img" aria-labelledby="plot-title plot-desc">
-            <title id="plot-title">138 completed cloud runs</title>
-            <desc id="plot-desc">All 138 runs passed the visible tests. Crosses mark hidden failures in 5 of 104 runs on general software tasks on the left and 31 of 34 runs on quiz recording and review scheduling on the right. The 102 dots passed both sets of tests.</desc>
+            <title id="plot-title">36 of 138 completed runs failed a hidden test</title>
+            <desc id="plot-desc">All 138 completed runs passed the visible tests. Crosses mark runs that failed a hidden check: 5 of 104 on general software tasks on the left and 31 of 34 on quiz recording and review scheduling on the right. The 102 dots passed both sets of tests.</desc>
             <defs>
               <path id="miss-0" d="M-5-5Q-1-2 5 5M5-6Q1-2-5 5"/>
               <path id="miss-1" d="M-5-5Q0 0 5 6M5-5L-5 5"/>
@@ -197,15 +195,14 @@
             </g>
           </svg>
           <figcaption>
-            <p class="stat"><strong>36</strong> <em>of</em> 138 <span>completed cloud runs</span></p>
-            <p>I ran the same few tasks repeatedly. All 138 completed runs passed the tests the assistants could see. Each cross marks a run that failed a check I’d kept back. The 102 dots passed both sets. Hidden checks caught failures in 26% of runs overall, 5% on general software tasks and 91% on quiz recording and review scheduling. Of those 31 failures, <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/#green-lies">15 hit the duplicate check</a>.</p>
+            <p class="stat"><strong>36</strong> <em>of</em> 138 <span>completed runs failed a hidden test</span></p>
+            <p>Across six Python coding tasks repeated with different AI assistants, all 138 completed cloud runs passed the tests the assistants could see. Crosses mark runs that failed a hidden check (5% on general software tasks; 91% on quiz-recording and review-scheduling tasks); dots passed both sets. Fifteen of the 31 quiz-and-review failures hit the unstated duplicate-attempt rule.</p>
             <details id="benchmark-replay">
-              <summary>Replay the benchmark</summary>
-              <p>In the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl#L2">second study record</a>, 11 of 12 hidden checks passed. Match <code>assessment_failure_line</code> to <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">line 298</a>. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">task</a> requires unique answer options. Where does it require unique attempt numbers?</p>
-              <p>The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">replay script</a> recounts 316 saved trials. It cannot rerun agents, regrade their code or tell you what clearer wording would change. For the replay, use Linux or macOS with Git and Python 3.11 or later.</p>
-              <p><a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Methods and results</a></p>
+              <summary>Recount the saved results</summary>
+              <p>The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">repository script</a> recounts 316 saved Python coding trials in total: the 138 completed cloud runs in the chart above, 8 unfinished cloud runs, local runs and exploratory comparisons. It reproduces the published counts from saved records without rerunning AI models (requires Linux or macOS, Git and Python 3.11+).</p>
+              <p>In the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">quiz assignment</a>, the instructions required unique answer options, yet never mentioned unique attempt numbers—a gap reflected in the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl#L2">saved study record</a>. <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">Full methods and results →</a></p>
             </details>
-            <p class="plot-lab"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a missing order?</a></p>
+            <p class="plot-lab"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Related lab: would your tests catch a missing order?</a></p>
           </figcaption>
         </figure>
       </article>
@@ -228,38 +225,38 @@
       <ol class="reading-list">
         <li id="card-governing-ai-agents">
           <div><h3><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a></h3>
-            <p>An AI agent can choose steps and use tools to do a job for you. I let one edit the program that handed out coding jobs. By lunchtime the queue had stopped. Who should get to change the rules about which work goes ahead?</p>
+            <p>An AI agent is a program that can choose steps and use tools to act for you. I let one edit the program that handed out coding jobs; by lunchtime the queue had stopped. This handbook looks at who should control the rules, how to check an agent’s work and what stays human.</p>
             <details class="supplements"><summary>Chapters, audio and PDFs</summary>
               <div class="inline">
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview</a>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/short.html">Short edition</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/?depth=overview">Overview mode (interactive page)</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/short.html">Short standalone edition</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.html">Full essay</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/essay.pdf">Overview PDF</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf">Teaching PDF · 74 pages · 3.3 MiB</a>
-                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio · 27:56</a>
-                <a href="https://github.com/lennertvhoy/governing-ai-agents">Source</a>
+                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Audio guide · 27:56</a>
+                <a href="https://github.com/lennertvhoy/governing-ai-agents">Repository files</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch1">Keeping a queue moving</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch2">Why long chats forget</a>
                 <a data-skip-depth="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a>
                 <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch5">Limits on agent actions</a>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">What stays human</a>
-                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch10">First project</a>
-                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Prompt library</a>
-                <a href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a">Why coding agents freeze · 24:18</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">What stays human (Ch. 9)</a>
+                <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch10">First project guide (Ch. 10)</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Copy-ready prompts</a>
+                <a href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a">Companion podcast: why agents freeze · 24:18</a>
               </div>
             </details>
           </div>
-          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Listen · 27:56</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Try a prompt</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a></div>
+          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/governing-ai-agents/#audio-guide">Listen · 27:56</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library">Copy-ready prompts</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Independent checks</a></div>
         </li>
         <li id="card-tor-routed-agent">
           <div><h3><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">What Can a Local AI Agent See and Send?</a></h3>
-            <p>Running an AI model on my own computer left me wondering what the model saw and what its tools sent over Tor, a network that relays requests. In five separate offline audits the agent found all eight flaws I’d planted every time. How many repairs passed every hidden check?</p>
+            <p>Even when an AI model runs privately on your own computer, the tools attached to it can still read local files or fetch web pages online. This field note checks both sides: first tracing whether online lookups passed through Tor (a network of relays), then testing the agent in a separate offline security audit of an invoicing app. It spotted all eight planted flaws plus one unexpected flaw while all ten normal tests stayed green—yet only three of five repairs passed every hidden check.</p>
             <details class="supplements"><summary>Sections and audio</summary>
               <div class="inline">
                 <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#what-changed">What changed</a>
-                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">The setup</a>
-                <a data-skip-depth="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a>
-                <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#implications">Implications</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">How the setup works</a>
+                <a data-skip-depth="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where the repairs stalled</a>
+                <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#implications">What this means</a>
                 <a data-skip-depth="overview" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Audio · 8:54</a>
               </div>
             </details>
@@ -267,50 +264,50 @@
           <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#audio-guide">Listen · 8:54</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#architecture">See the setup</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/#tension">Where it stalled</a></div>
         </li>
         <li id="card-layer-8-5">
-          <div><h3><a href="layer-8-5/">What can a coding agent change? · Layer 8.5</a></h3>
-            <p>I can ask an agent to leave a file alone, or I can give it read-only access. Try changing the instructions in the chat and see which limit holds. I call the permissions and checks the software enforces “Layer 8.5”.</p>
+          <div><h3><a href="layer-8-5/">What can a coding agent change?</a></h3>
+            <p>Asking an AI assistant to leave a file alone only changes the conversation; giving it read-only access changes what the software actually allows. Five browser labs let you try changing chat instructions safely and see which enforced limits hold (the permission layer I call “Layer 8.5”).</p>
             <details class="supplements"><summary>Chapters and exercises</summary>
               <div class="inline">
-                <a href="https://lennertvhoy.github.io/layer-8-5/#ch1">Two case studies</a>
-                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions</a>
-                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Replay old tests</a>
-                <a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Linux limits</a>
+                <a href="https://lennertvhoy.github.io/layer-8-5/#ch1">Two permission case studies</a>
+                <a data-skip-depth="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions lab</a>
+                <a data-skip-depth="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Compare overlapping tests</a>
+                <a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Linux permission limits</a>
                 <a href="https://lennertvhoy.github.io/layer-8-5/#ch7">Classroom workshop</a>
                 <a data-skip-depth="deep" href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a>
               </div>
             </details>
           </div>
-          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions lab</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Replay old tests</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a></div>
+          <div class="reading-extra"><a data-depth-only="overview" href="https://lennertvhoy.github.io/layer-8-5/#ch4">Permissions lab</a><a data-depth-only="practical" href="https://lennertvhoy.github.io/layer-8-5/#ch5">Compare tests</a><a data-depth-only="deep" href="https://lennertvhoy.github.io/layer-8-5/?depth=deep">Technical guide</a></div>
         </li>
         <li id="stateport-essay">
           <div><h3><a href="stateport-recovery/index.html">What can StatePort do that a folder can’t?</a></h3>
-            <p>StatePort runs study apps on your computer. If the computer crashes just after you order an exercise, the tutor may already have the order. Try the lesson in my recovery proposal and decide when it’s safe to order again.</p>
+            <p>StatePort is a local app that keeps study and project progress in plain files so you can pick up where you left off. This design proposal (not yet built) explores a crash case ordinary files can’t solve alone: if your laptop shuts down right after sending a paid request to an online tutor, how to check whether it went through before paying twice.</p>
             <details class="supplements"><summary>Lesson and tests</summary>
               <div class="inline">
-                <a data-skip-depth="overview" href="stateport-recovery/index.html#lesson">Sample lesson</a>
-                <a data-skip-depth="practical" href="stateport-recovery/index.html#scorer">Scoring exercise</a>
+                <a data-skip-depth="overview" href="stateport-recovery/index.html#lesson">Fictional lesson</a>
+                <a data-skip-depth="practical" href="stateport-recovery/index.html#scorer">Score recovery outcomes</a>
                 <a data-skip-depth="deep" href="stateport-recovery/tests.html">Test notes</a>
               </div>
             </details>
           </div>
-          <div class="reading-extra"><a data-depth-only="overview" href="stateport-recovery/index.html#lesson">Try the lesson</a><a data-depth-only="practical" href="stateport-recovery/index.html#scorer">Test the scorer</a><a data-depth-only="deep" href="stateport-recovery/tests.html">Test notes</a></div>
+          <div class="reading-extra"><a data-depth-only="overview" href="stateport-recovery/index.html#lesson">Try the lesson</a><a data-depth-only="practical" href="stateport-recovery/index.html#scorer">Scoring example</a><a data-depth-only="deep" href="stateport-recovery/tests.html">Test notes</a></div>
         </li>
         <li id="delegation">
-          <div><h3><a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious delegation</a></h3>
-            <p>An assistant can help you explore an unfamiliar problem. Letting it decide that the problem is solved asks more of you. If you had to fix the next bug alone, which part of the job would you still want to practise?</p>
+          <div><h3><a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious delegation: what should you still practise?</a></h3>
+            <p>An assistant can help you explore an unfamiliar problem, yet letting it declare the job solved means trusting both its answer and its checks. This short essay offers practical questions for deciding what to delegate and what to keep practising so you can still fix the next bug yourself.</p>
           </div>
         </li>
       </ol>
       <div class="after-list">
         <a href="https://lennertvhoy.github.io/field-notes/">All field notes →</a>
-        <p class="find-start"><button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search by symptom <kbd id="hero-cmdk-kbd"></kbd></button></p>
+        <p class="find-start"><button type="button" id="hero-search-trigger" aria-haspopup="dialog" aria-controls="cmdk-dialog">Search topics &amp; common failures <kbd id="hero-cmdk-kbd"></kbd></button></p>
       </div>
     </section>
 
     <section id="audio-guide" class="chapter split">
       <div>
-        <h2>Listen</h2>
-        <p>I teach IT in Belgium. Take a short tour or go straight to the <a href="#labs">browser labs</a> or <a href="#tools">tools</a>.</p>
+        <h2>Short audio tour</h2>
+        <p>A 74-second spoken overview of this site, or jump straight to the <a href="#labs">browser labs</a> or <a href="#tools">tools</a>.</p>
       </div>
       <div>
         <div class="playback" role="group" aria-label="Spoken site tour">
@@ -325,7 +322,7 @@
           <div class="chapters">
             <button type="button" class="hub-audio-ch is-active" data-seek="0" aria-pressed="true">0:00 · Try the four-step introduction</button>
             <button type="button" class="hub-audio-ch" data-seek="39.02" aria-pressed="false">0:39 · Search by symptom</button>
-            <button type="button" class="hub-audio-ch" data-seek="55.57" aria-pressed="false">0:56 · Read the essay</button>
+            <button type="button" class="hub-audio-ch" data-seek="55.57" aria-pressed="false">0:56 · Governing AI Agents essay</button>
           </div>
           <p class="inline"><a href="assets/audio/hub-tour-audio.mp3?v=20261226" download>Download the tour</a></p>
           <details class="hub-audio-transcript">
@@ -346,8 +343,8 @@
     <section class="chapter split" id="knowledge" aria-labelledby="knowledge-heading">
       <div id="card-lenny-guides">
         <h2 id="knowledge-heading">Guides</h2>
-        <p>Learn to check code, run AI locally or plan a lesson. Stuck? <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Start with a symptom</a>.</p>
-        <p class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/">All guides</a><a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlands</a><a href="https://lennertvhoy.github.io/Lenny_Guides/fr/" lang="fr" hreflang="fr">Français</a></p>
+        <p>Learn to check code, run AI locally or plan a lesson. Stuck on something like a missed bug or a stalled task? <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Find it by symptom</a>.</p>
+        <p class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/">All guides (EN)</a><a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlands</a><a href="https://lennertvhoy.github.io/Lenny_Guides/fr/" lang="fr" hreflang="fr">Français</a></p>
       </div>
       <div class="topics">
         <details><summary>Check a coding assistant’s work</summary>
@@ -377,7 +374,7 @@
           <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Keep credentials out of exports</a></div>
         </details>
         <details><summary>Plan a lesson and check what students learned</summary>
-          <p>Ask the class to record quiz attempts. Give only half the class the <a href="#duplicate-rule">extra sentence about duplicates</a>. Before showing the test, ask each group to predict what happens on the second attempt with the same number. Which words support their answer?</p>
+          <p>Ask students to build a small quiz-attempt recorder. Give half the class an extra rule: <em>“If an attempt number is submitted twice, reject it with an error.”</em> Before showing the test, ask both groups what should happen on a duplicate submission—and which words in their assignment back that up.</p>
           <div class="inline"><a href="https://lennertvhoy.github.io/Lenny_Guides/getting-started/student-setup/">Student setup</a>
           <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom exercises</a>
           <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Hands-on networking labs</a>
@@ -398,17 +395,17 @@
         <p>Use a modern browser with JavaScript enabled. No account or installation needed.</p>
       </div>
       <ul class="plain labs">
-        <li id="lab-mutation-testing"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a missing order?</a> Two orders share a customer number. The basic test catches none of eight planted bugs (0/8). Add check #7 to catch the missing row.</li>
-        <li id="lab-context-burn"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">What does a long chat cost?</a> Compare the cost of resending the full chat with restarting from a short summary. Keep the number of turns fixed.</li>
-        <li id="lab-fsrs"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">When should you review what you learned?</a> See how spacing out the same number of reviews changes your predicted chance of recalling an answer.</li>
-        <li id="lab-wayland-benchmark"><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Which mouse setting works better?</a> Compare how long you stay on target with and without a speed boost for fast swipes. Use a desktop browser, mouse and keyboard.</li>
+        <li id="lab-mutation-testing"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Would your tests catch a missing order?</a> Two separate orders share a customer number (unlike a quiz submission ID, both must be kept). A buggy exporter drops the second order, and the basic test misses all eight planted bugs—add stronger checks until you catch it.</li>
+        <li id="lab-context-burn"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">What does a long chat cost?</a> Compare the token cost of resending an entire chat history with restarting from a short summary over the same number of turns.</li>
+        <li id="lab-fsrs"><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/fsrs-readiness-visualizer/">When should you review what you learned?</a> Explore a spacing model that predicts how likely you are to recall an answer when you spread the same number of reviews across a year.</li>
+        <li id="lab-wayland-benchmark"><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Which mouse setting works better?</a> A quick test of whether a settings tweak actually improves performance: compare how long you stay on target with fixed sensitivity versus faster high-speed turns. Requires a desktop browser, mouse and keyboard.</li>
       </ul>
     </section>
 
     <section class="chapter" id="tools" aria-labelledby="tools-heading">
       <div class="heading">
         <h2 id="tools-heading">Tools</h2>
-        <p>Track work with five plain-file templates or explore six local tools for coding, teaching and Linux. Select a name for setup instructions.</p>
+        <p>Five starter folders that keep goals, decisions and progress in plain text files any AI assistant can read, plus six standalone tools for coding, teaching and Linux. Some tools fit more than one category. Select a name for setup instructions.</p>
       </div>
       <div class="catalog-controls">
         <div class="filter-bar" role="group" aria-label="Filter tools by use">
@@ -423,71 +420,66 @@
       <ul class="plain" id="project-grid" aria-label="Templates and local tools">
         <li id="repo-projectstate" data-categories="ai-workflows" data-tags="python ai workflow state yaml hooks template project tracker" class="tool">
           <h3><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a></h3>
-          <p>Resume a project from a saved failure and next step. The example app saves notes when run from source. Its package lacks <code>title.txt</code>. A fresh Python process reads the record. Whether a new assistant could fix the bug remains untested. Use Git and Python 3.11–3.14. Teaching rights are reserved. Get written permission first.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Guide</a> <a href="https://github.com/lennertvhoy/ProjectState_Template/blob/main/docs/WORKED_EXAMPLE.md">Package example</a></div>
+          <p>Starter folder for resuming unfinished software work in a new chat. Save what broke, what was tried and the next step in plain files; demonstrated with a sample app that runs from source yet fails after installation because a required file was left out (fixing it with a fresh assistant remains untested). Requires Git and Python 3.11–3.14. Classroom reuse requires written permission first.</p>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Guide</a> <a href="https://github.com/lennertvhoy/ProjectState_Template/blob/main/docs/WORKED_EXAMPLE.md">Worked example</a></div>
         </li>
         <li id="repo-studystate" data-categories="ai-workflows teaching" data-tags="python template fsrs learning teaching spaced repetition markdown yaml benchmark replay" class="tool">
           <h3><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a></h3>
-          <p>Schedule a review after each attempt. Solve a problem with a hint today, then try it unaided. Can you explain the answer? Use a coding assistant that can run local commands, Git, Python 3.10+ and PyYAML.</p>
-          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">Guide</a> <a href="#benchmark-replay">Benchmark</a></div>
+          <p>Starter folder for tracking practice attempts and scheduling when to revisit a problem—separating what you solved with a hint from what you can explain unaided. Designed for use with a local coding assistant, Git, Python 3.10+ and PyYAML.</p>
+          <div><a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">Guide</a> <a href="#benchmark-replay">Benchmark counts</a></div>
         </li>
         <li id="repo-researchstate" data-categories="ai-workflows" data-tags="template plain files research notes" class="tool">
           <h3><a href="https://github.com/lennertvhoy/ResearchState_Template">ResearchState</a></h3>
-          <p>Find bugs that a total score hides. Both runs pass 8/10. Compare the saved cases to see how the new version fixes <code>trace-09</code> but breaks <code>trace-08</code>. Use Git and Python 3.11+.</p>
-          <div><a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_summary.json">Baseline</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_tied.json">Tied run</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/state/claims.yaml">Sample claims</a></div>
+          <p>Starter folder for finding regressions that a total score hides. When two versions both score 8/10 across ten test cases, comparing individual cases reveals that one failure was fixed while a previously passing case broke. Requires Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_summary.json">Original results</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/artifacts/sample_tied.json">Revised results</a> <a href="https://github.com/lennertvhoy/ResearchState_Template/blob/main/state/claims.yaml">Claims file</a></div>
         </li>
         <li id="repo-coursestate" data-categories="ai-workflows teaching" data-tags="template plain files course planning" class="tool">
           <h3><a href="https://github.com/lennertvhoy/CourseState_Template">CourseState</a></h3>
-          <p>Match lesson goals to exercises. Run the same tests on a subnet exercise and its solution. If both pass, did you give away the answer? Use Git and Python 3.11+.</p>
-          <div><a href="https://github.com/lennertvhoy/CourseState_Template/blob/main/state/labs.yaml">Lab plan</a></div>
+          <p>Starter folder for teachers matching lesson goals to classroom exercises. Run the same automated test against both the unfinished exercise and the completed solution: if both pass, either the exercise gives away the answer or the test fails to tell them apart. Requires Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/CourseState_Template/blob/main/state/labs.yaml">Sample lab plan</a></div>
         </li>
         <li id="repo-runbookstate" data-categories="ai-workflows" data-tags="template plain files operations" class="tool">
           <h3><a href="https://github.com/lennertvhoy/RunbookState_Template">RunbookState</a></h3>
-          <p>Check a maintenance plan for changes to protected files. The billing upgrade plan gets <code>ALLOW</code>. Declare a change to the protected <code>state/services.yaml</code> file and it gets <code>DENY</code>. The checker reads declared paths only. Compare them with the actual patch, confirm approval and test the rollback yourself. Use Git and Python 3.11+.</p>
-          <div><a href="https://github.com/lennertvhoy/RunbookState_Template#see-a-refusal-without-changing-a-file">Test a refusal</a></div>
+          <p>Starter folder for checking a planned maintenance checklist (runbook) before touching protected files. The sample plan passes until it lists an edit to a protected configuration file. Because the checker only inspects files listed in the plan, you still verify the real patch, approval and rollback yourself. Requires Git and Python 3.11+.</p>
+          <div><a href="https://github.com/lennertvhoy/RunbookState_Template#see-a-refusal-without-changing-a-file">Example of a blocked plan</a></div>
         </li>
         <li id="repo-stateport" data-categories="ai-workflows" data-tags="python agpl stateport local-first runtime approvals alpha early-alpha linux windows wsl2" class="tool">
           <h3><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a></h3>
-          <div class="tool-copy"><p>Review an assistant’s local edits. You asked for a title change from “Resuts” to “Results”. The assistant also removed a paragraph. Which change would you accept?</p>
-            <details><summary>Expected result and system requirements</summary><p>Keep the corrected title and the whole paragraph. Try sample files first. Alpha.41 is an early release. Setup needs internet access and Python 3.11+.</p><p>Linux x86-64 needs Git, the Python package manager uv and a systemd user session for background services. Native Windows 10/11 x64 needs Git for Windows and has no Linux sandbox. For isolation, use Ubuntu 24.04 with systemd in Windows Subsystem for Linux 2 (WSL2).</p></details>
+          <div class="tool-copy"><p>Local browser app that comes with ten offline starter apps for projects and study, shows every edit an AI assistant proposes, lets you approve only what you want, and saves a receipt of what changed. If you asked to fix a typo and the assistant also removed a paragraph, you spot it before accepting.</p>
+            <details><summary>System requirements (early prerelease Alpha.41)</summary><p>Early release—try sample files first. Setup needs internet access and Python 3.11+.</p><p>Linux x86-64 needs Git, the Python package manager uv and a systemd user session for background services. Native Windows 10/11 x64 needs Git for Windows and has no Linux sandbox (it runs directly under your normal Windows account without Linux process isolation). For isolation, use Ubuntu 24.04 with systemd in Windows Subsystem for Linux 2 (WSL2).</p></details>
           </div>
-          <div><a href="https://lennertvhoy.github.io/StatePort-Site/docs/">Docs</a> <a href="https://lennertvhoy.github.io/StatePort-Site/papers/">Papers</a> <a href="https://lennertvhoy.github.io/StatePort-Site/download/">Download</a> <a href="https://github.com/lennertvhoy/StatePort-Source">Alpha.26 archive</a></div>
+          <div><a href="https://lennertvhoy.github.io/StatePort-Site/docs/">Docs</a> <a href="https://lennertvhoy.github.io/StatePort-Site/papers/">Papers</a> <a href="https://lennertvhoy.github.io/StatePort-Site/download/">Download Alpha.41</a> <a href="https://github.com/lennertvhoy/StatePort-Source">Older Alpha.26 archive</a></div>
         </li>
         <li id="repo-game-center" data-categories="teaching" data-tags="cisco packet tracer networking router switch subnetting teaching lab" class="tool">
           <h3><a href="https://github.com/lennertvhoy/Game_Center">Game Center</a></h3>
-          <div class="tool-copy"><p>In Cisco Packet Tracer, build a guest network. <strong>PC A ↔ switch ↔ PC B</strong>. Give A and B the addresses 192.168.20.11 and 192.168.20.12 with mask 255.255.255.0. A should get a reply when it pings B.</p>
-            <details><summary>Add a third computer</summary><p>Connect C to another active port on the switch. Give it the same mask and address 192.168.20.13. Which computers should reply? From C, try <code>ping 192.168.20.11</code>, then <code>ping 192.168.20.12</code>. Expect both to reply. Downloading the simulator requires a Cisco account. You can also read the <a href="https://github.com/lennertvhoy/Game_Center/tree/main/Configuratie">switch settings</a> online.</p></details>
+          <div class="tool-copy"><p>Student networking lab built for Cisco Packet Tracer (a free network simulator; downloading it requires a Cisco account). Connect simulated computers through a switch, assign addresses and verify which devices can reach each other. You can also browse the switch configuration files online without installing the simulator.</p>
+            <details><summary>What the starter lab covers</summary><p>Students start by connecting two computers through a switch on the same network, testing connectivity, then adding a third computer to predict and check who can reply. <a href="https://github.com/lennertvhoy/Game_Center/tree/main/Configuratie">Browse switch settings online</a>.</p></details>
           </div>
           <div><a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Teaching guide</a></div>
         </li>
         <li id="repo-krita-mcp" data-categories="linux-local-ai" data-tags="python qt6 krita mcp server canvas layers local ai" class="tool">
           <h3><a href="https://github.com/lennertvhoy/krita-mcp">Krita controls</a></h3>
-          <p>Paint shapes and labels on a fresh layer in Krita 6 on Linux. Ask your assistant to add “North” and “East” in separate calls. Use <code>krita_undo</code> once, then <code>krita_view</code>. Check that “East” is gone and “North” and the original drawing remain before exporting. Requires Python 3.10+ and the Krita Python plugin.</p>
+          <p>Lets an AI assistant draw shapes and labels on a separate layer in Krita 6 (a free drawing app on Linux), undo the last edit without losing earlier work, and inspect the canvas before exporting. Requires Linux, Python 3.10+ and the Krita Python plugin.</p>
           <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/building-zero-dep-mcp-servers/">How it works</a></div>
         </li>
         <li id="repo-rocm-gpu-tts" data-categories="linux-local-ai" data-tags="python rocm amd gpu tts dutch english vram local ai" class="tool">
-          <h3><a href="https://github.com/lennertvhoy/rocm-gpu-tts">Offline speech</a></h3>
-          <div class="tool-copy"><p>Read Dutch or English aloud. <strong>Live speech can send text to online Edge</strong> if local synthesis fails and the optional Edge client is installed.</p>
-            <details><summary>Test local speech only</summary><p>Use Linux, Python 3.11+ and a supported AMD or NVIDIA graphics card with at least 10 gibibytes of free video memory. After setup, try harmless text without playback.</p><pre><code><span class="command">gpu-tts</span> speak <span class="option">--engine</span> gpu <span class="option">--no-play</span> <span class="option">--json</span> <span class="argument">"Hello"</span></code></pre><p>Check the <code>engine</code> field. Expect <code>gpu</code> on success or <code>none</code> if unavailable. This command never tries Edge. Keep <code>--engine gpu</code> on each local request.</p></details>
+          <h3><a href="https://github.com/lennertvhoy/rocm-gpu-tts">Local speech (optional online fallback)</a></h3>
+          <div class="tool-copy"><p>Converts Dutch or English text into spoken audio on a Linux graphics card. <strong>Privacy note:</strong> if local speech fails and the optional Edge speech client is installed (separate from simply having the Microsoft Edge browser installed), live requests can fall back to Microsoft’s online Edge Neural TTS service—pass <code>--engine gpu</code> on every command to force local-only output.</p>
+            <details><summary>Requirements and local-only test</summary><p>Requires Linux, Python 3.11+ and a supported AMD or NVIDIA graphics card with at least 10 GiB of free video memory. In a terminal, run this check to verify which engine runs without playing audio or touching the internet:</p><pre><code><span class="command">gpu-tts</span> speak <span class="option">--engine</span> gpu <span class="option">--no-play</span> <span class="option">--json</span> <span class="argument">"Hello"</span></code></pre><p>Look for <code>"engine": "gpu"</code> on success (or <code>"none"</code> if the local graphics card isn’t available).</p></details>
           </div>
           <div><a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">Speech guide</a></div>
         </li>
         <li id="repo-wayland-raw-accel" data-categories="linux-local-ai" data-tags="c js linux wayland hyprland evdev uinput mouse accel" class="tool">
           <h3><a href="https://github.com/lennertvhoy/wayland-raw-accel">Wayland mouse acceleration</a></h3>
-          <div class="tool-copy"><p>Tune pointer speed on a Wayland desktop on Linux. Raise only the <code>classic</code> curve’s speed multiplier limit (<code>cap</code>). Slow tracking should stay the same while fast turns get quicker. Live rounds in the separate aim lab need a desktop browser, mouse and keyboard.</p>
-            <details><summary>Compare speed tables before a blind trial</summary><p>On Linux with Git, Make, a C compiler and sed, print both tables without activating the mouse driver.</p><pre><code><span class="command">git</span> clone https://github.com/lennertvhoy/wayland-raw-accel.git
-<span class="command">cd</span> wayland-raw-accel
-<span class="command">make</span>
-<span class="command">./accel-proxy</span> <span class="option">--config</span> config.default <span class="option">--print-curve</span>
-<span class="command">sed</span> <span class="argument">'s/^cap = 1[.]5$/cap = 2.0/'</span> config.default &gt; faster.conf
-<span class="command">./accel-proxy</span> <span class="option">--config</span> faster.conf <span class="option">--print-curve</span></code></pre><p>Compare the multiplier at 20 and 80 centimetres per second. It should match up to 30 and differ above it. For a blind trial, use the same mouse and task, hide the setting and vary the order.</p></details>
+          <div class="tool-copy"><p>Linux tool for tuning pointer speed on a Wayland desktop so slow, precise tracking stays the same while fast swipes turn farther. Includes a separate browser aim lab that works on Windows, macOS or Linux without installing anything.</p>
+            <details><summary>Preview speed curves before installing</summary><p>Requires Linux with Git, Make, a C compiler and sed. Build the tool and print default versus faster speed tables without activating the mouse driver—then compare the multiplier at slow versus fast hand speeds. Full commands and blind-trial steps are in the repository README and aim lab.</p></details>
           </div>
-          <div><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Aim lab</a></div>
+          <div><a href="https://lennertvhoy.github.io/wayland-raw-accel/">Aim lab &amp; guide</a></div>
         </li>
         <li id="repo-cidr-converter" data-categories="teaching" data-tags="powershell teaching ipv4 cidr vlsm subnetting dutch networking" class="tool">
           <h3><a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter">Subnet calculator [NL]</a></h3>
-          <div class="tool-copy"><p>Find where the next subnet starts. This Dutch exercise uses PowerShell 7 on Windows, Linux or macOS. <span lang="nl">Bij 192.0.2.70/26 blijven er 6 bits over. Elk blok telt dus 2⁶ = 64 adressen. Het adres ligt in het blok dat begint bij 192.0.2.64. Waar begint het volgende?</span></p>
-            <details lang="nl"><summary>Controleer je antwoord</summary><p lang="nl">Tel 64 bij het laatste getal van het netwerkadres. Het volgende netwerk begint bij 192.0.2.128. Verdeel 192.0.2.0/24 in vier gelijke blokken om dat na te gaan.</p></details>
+          <div class="tool-copy"><p>Dutch PowerShell 7 exercise (Windows, Linux or macOS) that walks step by step through splitting an IP address range into smaller network blocks (subnets) and checks your answers.</p>
+            <details lang="nl"><summary>Bekijk een kort voorbeeld</summary><p lang="nl">Een <code>/26</code>-netwerk laat 6 bits over voor adressen, goed voor blokken van 2⁶ = 64 adressen. Het adres <code>192.0.2.70/26</code> valt dus in het blok vanaf <code>192.0.2.64</code>; tel 64 op en het volgende blok begint bij <code>192.0.2.128</code>.</p></details>
           </div>
           <div><a href="https://github.com/lennertvhoy/LenniesAmazingCIDRConverter/blob/main/labs/Lab-Subnetten.ps1">Script [NL]</a></div>
         </li>
@@ -502,13 +494,12 @@
         <details><summary>How I check a project</summary>
           <p>I keep the next step in a text file, run the actual build and introduce a small fault to see which tests catch it. I want to be able to stop a tool, reopen it and pick up where I left off.</p>
         </details>
-        <details id="boundary-chess"><summary>Boundary Chess · Can the king escape?</summary>
+        <details id="boundary-chess"><summary>Boundary Chess · An archived scoring experiment</summary>
           <figure class="chess">
             <a href="assets/boundary-chess.png" data-spotlight><img loading="lazy" src="assets/boundary-chess.png" alt="Chess analysis with safe regions and escape routes outlined in yellow"></a>
             <figcaption>
-              <p>On a board without edges, a move can narrow the king’s escape routes. The yellow outlines show ways out of the area under study. Fewer exits alone don’t prove checkmate.</p>
-              <p>Suppose four moves tie for best. Choosing one is correct but finds only a quarter of them. In this <a href="https://github.com/lennertvhoy/boundary-chess-engine">archived experiment</a>, both methods chose a best move in all five positions. With 8, 13, 3, 3 and 1 best moves respectively, the highest possible average was 0.374. These five positions can’t tell us which method plays better.</p>
-              <p><a href="https://github.com/lennertvhoy/boundary-chess-engine/blob/main/docs/WALKTHROUGH.md">Follow the chess walkthrough</a></p>
+              <p>An archived experiment showing how a scoring metric can mislead you. In five test positions where multiple chess moves tied for best, both move-search methods tested picked a winning move every time—yet because the metric counted the share of all tied moves found and each method returned only one move, the highest possible average score was 37.4%. Those five positions alone cannot tell which method plays better.</p>
+              <p>The image shows an edge-free board variant where yellow outlines mark ways for the king to leave the analysed region (fewer exits alone do not prove checkmate). <a href="https://github.com/lennertvhoy/boundary-chess-engine">Archived repository</a> · <a href="https://github.com/lennertvhoy/boundary-chess-engine/blob/main/docs/WALKTHROUGH.md">Walkthrough</a></p>
             </figcaption>
           </figure>
         </details>

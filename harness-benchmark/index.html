@@ -119,10 +119,9 @@
           <p>In 26,1% van de voltooide cloudproeven ging het pas mis bij de verborgen tests. Hoe vaak per groep?</p>
           <p>Bij <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState [EN]</a>, een sjabloon voor softwareprojecten, gebeurde dat 5 keer op 104. Bij <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState [EN]</a>, een sjabloon voor studieplanning, was dat <strong>31 keer op 34</strong>. Ook de taken verschilden. Daardoor weten we niet hoeveel het sjabloon uitmaakte. Twee controles verklaren 29 van die 31 gevallen.</p>
           <ul>
-            <li><strong>Mag een studieprogramma dezelfde poging twee keer meetellen?</strong> Bij <code>ss-02</code> (beoordeling) aanvaardde de code 15 van de 18 keer een dubbel nummer. Mijn test eiste een uniek nummer per poging. Dat stond nergens in de opdracht.</li>
-            <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingen (<code>ss-01</code>) mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
+            <li><strong>Mag een studieprogramma dezelfde poging twee keer meetellen?</strong> Bij de beoordelingstaak aanvaardde de code 15 van de 18 keer een dubbel nummer. Mijn test eiste een uniek nummer per poging, maar in mijn <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> moesten alleen de antwoordopties een uniek nummer hebben—die regel stond dus nergens beschreven.</li>
+            <li><strong>Een beoordeling verandert achteraf.</strong> Bij de herhalingstaak mislukten 16 proeven. In 14 daarvan wijzigde de test een beoordeling zonder de controlewaarde (hash) aan te passen. De code merkte dat niet op.</li>
           </ul>
-          <p>In mijn <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">opdracht [EN]</a> moesten alleen de antwoordopties een uniek nummer hebben.</p>
           <p class="continue"><a href="#testprompt">Controleer de opdracht →</a></p>
         </section>
 
