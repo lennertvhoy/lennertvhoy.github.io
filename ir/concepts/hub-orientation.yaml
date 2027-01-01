@@ -1,0 +1,24 @@
+id: hub-orientation
+title: Start at the Hub
+quadrant: explanation
+audience: cold_student
+prerequisites: []
+canonical_terms:
+- term: ecosystem hub
+  aliases_banned:
+  - doc dump
+claim_ids: &id001
+- clm-hub-002
+learning_objective: Choose between essays, practical guides, interactive labs, and
+  lookup references.
+page_path: ../
+visual_plan:
+  engine: graphviz
+  purpose: Map site sections
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Start at the Hub serve in this site?
+  expected_concept_edge:
+  - hub_orientation
+  - supports
+  - cold_reader

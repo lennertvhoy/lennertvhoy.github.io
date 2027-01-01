@@ -1,0 +1,26 @@
+id: hub-reference
+title: Tier-1 Reference & Provenance
+quadrant: reference
+audience: cold_student
+prerequisites:
+- hub-orientation
+canonical_terms:
+- term: claim provenance
+  aliases_banned:
+  - auto blog
+claim_ids: &id001
+- clm-hub-001
+- clm-hub-002
+- clm-hub-003
+learning_objective: Inspect exact source selectors, SHA-256 hashes, and recorded decisions.
+page_path: ./
+visual_plan:
+  engine: graphviz
+  purpose: Anchor facts deterministically
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Tier-1 Reference & Provenance serve in this site?
+  expected_concept_edge:
+  - hub_reference
+  - supports
+  - cold_reader

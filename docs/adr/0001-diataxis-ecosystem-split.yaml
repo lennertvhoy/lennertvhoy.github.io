@@ -1,0 +1,11 @@
+id: 0001-diataxis-ecosystem-split
+date: '2027-01-01'
+decision: Separate the hub's deterministic Reference & Provenance table from reading
+  essays, guides, and browser labs.
+rejected_alternative: Mixing machine-extracted provenance tables directly inside narrative
+  landing pages.
+failure_prevented: Cognitive-mode conflict and per-commit prose thrash.
+transferable: true
+affects_claims:
+- clm-hub-001
+- clm-hub-002

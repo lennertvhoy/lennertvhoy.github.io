@@ -1,0 +1,24 @@
+id: hub-guides
+title: Guides & Diagnostics
+quadrant: howto
+audience: cold_student
+prerequisites:
+- hub-orientation
+canonical_terms:
+- term: diagnostic lookup
+  aliases_banned:
+  - error pile
+claim_ids: &id001
+- clm-hub-001
+learning_objective: Find symptom-driven troubleshooting steps and multilingual guides.
+page_path: ../Lenny_Guides/
+visual_plan:
+  engine: graphviz
+  purpose: Route reader tasks
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Guides & Diagnostics serve in this site?
+  expected_concept_edge:
+  - hub_guides
+  - supports
+  - cold_reader

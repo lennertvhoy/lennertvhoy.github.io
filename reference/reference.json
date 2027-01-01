@@ -1,0 +1,88 @@
+{
+  "schema": "pedc-tier1-reference/v1",
+  "site_title": "lennertvhoy.github.io",
+  "built_at_utc": "2027-01-01 02:33 UTC",
+  "quadrant": "reference",
+  "tier": 1,
+  "llm_prose": false,
+  "counts": {
+    "claims": 3,
+    "general_claims": 3,
+    "local_glue_claims": 0,
+    "concepts": 4,
+    "adrs": 1,
+    "stale_claims": 0,
+    "tier2_rebuild_count": 0
+  },
+  "ordered_concepts": [
+    "hub-orientation",
+    "hub-guides",
+    "hub-labs",
+    "hub-reference"
+  ],
+  "dag_cycles": [],
+  "missing_prerequisites": [],
+  "claims": [
+    {
+      "id": "clm-hub-001",
+      "statement": "The ecosystem index tracks site metadata, diagnostics, featured guides, labs, and tools in public-index.json.",
+      "kind": "fact",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "public-index.json",
+          "selector": "schema_version|counts",
+          "sha256": "a1933b4c46c3c9fd485d7709a9dceab279acb7af46476c5587155ce687eafbde"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-diataxis-ecosystem-split.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    },
+    {
+      "id": "clm-hub-002",
+      "statement": "Shared cross-site navigation defines four top-level sections: Writing, Guides, Labs, and Tools.",
+      "kind": "invariant",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "navigation.json",
+          "selector": "schema_version|nav_version|sections.id",
+          "sha256": "eeac4dd64329c15e59c48385f4df8fd3d2c60cc93f3a6f5dc31683cc527480cf"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-diataxis-ecosystem-split.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    },
+    {
+      "id": "clm-hub-003",
+      "statement": "The Layer 8.5 explainer keeps diagram labels at or above 11 px on desktop and scrolls horizontally on phones instead of shrinking text.",
+      "kind": "invariant",
+      "transferability": "general",
+      "reliability": "manual_note",
+      "source_refs": [
+        {
+          "path": "layer-8-5/styles.css",
+          "selector": "fig-card|min-width",
+          "sha256": "8eb4e1aaa46ea453f737884491cf5664ccd80b7f04a58b3afce827ef0ad0f0de"
+        }
+      ],
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "0001-diataxis-ecosystem-split",
+      "decision": "Separate the hub's deterministic Reference & Provenance table from reading essays, guides, and browser labs.",
+      "rejected_alternative": "Mixing machine-extracted provenance tables directly inside narrative landing pages.",
+      "failure_prevented": "Cognitive-mode conflict and per-commit prose thrash.",
+      "transferable": true,
+      "date": "2027-01-01"
+    }
+  ],
+  "taste_constraints_count": 3
+}

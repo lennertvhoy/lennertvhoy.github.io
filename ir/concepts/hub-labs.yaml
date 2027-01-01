@@ -1,0 +1,25 @@
+id: hub-labs
+title: Interactive Browser Labs
+quadrant: tutorial
+audience: cold_student
+prerequisites:
+- hub-guides
+canonical_terms:
+- term: browser simulator
+  aliases_banned:
+  - toy widget
+claim_ids: &id001
+- clm-hub-001
+learning_objective: Test concepts directly by changing inputs and inspecting real
+  outputs.
+page_path: ../Lenny_Guides/interactive/
+visual_plan:
+  engine: graphviz
+  purpose: Connect theory to practice
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Interactive Browser Labs serve in this site?
+  expected_concept_edge:
+  - hub_labs
+  - supports
+  - cold_reader

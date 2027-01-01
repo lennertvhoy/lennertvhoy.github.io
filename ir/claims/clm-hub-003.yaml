@@ -1,0 +1,11 @@
+id: clm-hub-003
+statement: The Layer 8.5 explainer keeps diagram labels at or above 11 px on desktop
+  and scrolls horizontally on phones instead of shrinking text.
+kind: invariant
+transferability: general
+reliability: manual_note
+source_refs:
+- path: layer-8-5/styles.css
+  selector: fig-card|min-width
+  sha256: 8eb4e1aaa46ea453f737884491cf5664ccd80b7f04a58b3afce827ef0ad0f0de
+last_verified: '2027-01-01'
