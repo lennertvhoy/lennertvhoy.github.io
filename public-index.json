@@ -352,7 +352,7 @@
     "chained_prompt_workflows": 4,
     "multi_agent_patterns": 5,
     "execution_shapes": 4,
-    "pdf_pages": 72,
+    "pdf_pages": 74,
     "pdf_size_mib": 3.3,
     "overview_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.html",
     "overview_pdf_url": "https://lennertvhoy.github.io/governing-ai-agents/essay.pdf",
