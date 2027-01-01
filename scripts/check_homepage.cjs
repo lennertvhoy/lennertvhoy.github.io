@@ -66,6 +66,8 @@ async function check(browser, width, fallback) {
       const count = await page.locator('#project-grid > li:visible').count();
       assert.equal(count,Number(await page.locator(selector+' .filter-count').textContent()));
     }
+    await press('.listen-jump');
+    await page.waitForFunction(()=>location.hash==='#audio-guide' && document.querySelector('#audio-guide').getClientRects().length > 0);
     // The native player is ready before the first Play request.
     await press('#audio-guide > div > details > summary');
     await page.waitForFunction(()=>document.querySelector('#hub-audio-el').duration>74);
