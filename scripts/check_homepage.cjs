@@ -41,7 +41,14 @@ async function check(browser, width, fallback) {
     return route.abort();
   });
   await page.goto(base.href, {waitUntil:'networkidle'});
-  const press = async sel => touch ? page.locator(sel).tap() : page.locator(sel).press('Enter');
+  const press = async sel => {
+    const control = page.locator(sel);
+    // A fragment can reveal a hidden panel on the next hashchange event.
+    // Key presses on hidden buttons go to the body instead.
+    await control.waitFor({state:'visible'});
+    if (touch) await control.tap();
+    else await control.press('Enter');
+  };
   await press('#cmdk-trigger');
   for(const [query,target] of Object.entries(fallback?{Tor:cases.Tor}:cases)){
     await page.fill('#cmdk-input',query);
